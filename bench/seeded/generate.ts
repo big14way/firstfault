@@ -9,8 +9,11 @@
 // These runs are ours and the faults are ours. They are not a claim about anyone else's runs.
 //
 //   set -a; . ./.env; set +a
-//   node bench/seeded/generate.ts --pack refund|trip [--model google:gemini-3.1-flash-lite]
-import { writeFile } from "node:fs/promises";
+//   node bench/seeded/generate.ts --pack refund|trip [--model google:gemini-3.1-flash-lite] [--resume] [--pause 20]
+//
+// --resume keeps the runs already in the pack's files and records only the scenarios that are missing.
+// --pause is the wait in seconds between runs, to stay under a free model's requests-per-minute limit.
+import { readFile, writeFile } from "node:fs/promises";
 import { loadRuns } from "../../src/runs.ts";
 import { lit, TrajectDb } from "../../src/trajectdb.ts";
 import type { Run } from "../../src/types.ts";
@@ -51,9 +54,29 @@ const place = (run: Run, scenario: Scenario<never>): number | null => {
   return calls[scenario.fault.call - 1]?.position ?? null;
 };
 
-const labels: Record<string, unknown>[] = [];
-const thinSpans: Record<string, unknown>[] = [];
-const richSpans: Record<string, unknown>[] = [];
+let labels: Record<string, unknown>[] = [];
+let thinSpans: Record<string, unknown>[] = [];
+let richSpans: Record<string, unknown>[] = [];
+const pause = Number(flag("--pause", "20")) * 1000;
+if (process.argv.includes("--resume")) {
+  try {
+    labels = (JSON.parse(await readFile(`bench/seeded/${packName}-labels.json`, "utf8")) as { runs: Record<string, unknown>[] }).runs;
+    thinSpans = (JSON.parse(await readFile(`samples/${packName}-thin.json`, "utf8")) as { spans: Record<string, unknown>[] }).spans;
+    richSpans = (JSON.parse(await readFile(`samples/${packName}-rich.json`, "utf8")) as { spans: Record<string, unknown>[] }).spans;
+    console.log(`Resuming: ${labels.length} runs already recorded.`);
+  } catch {
+    console.log("Nothing to resume from; recording every scenario.");
+  }
+}
+const recorded = new Set(labels.map((label) => String(label["scenario"])));
+const save = async (): Promise<void> => {
+  // Scenario order, whatever order the runs were recorded in.
+  const order = new Map(pack.scenarios.map((scenario, index) => [scenario.name, index]));
+  labels.sort((a, b) => (order.get(String(a["scenario"])) ?? 0) - (order.get(String(b["scenario"])) ?? 0));
+  await writeFile(`samples/${packName}-thin.json`, `${JSON.stringify({ spans: thinSpans }, null, 1)}\n`);
+  await writeFile(`samples/${packName}-rich.json`, `${JSON.stringify({ spans: richSpans }, null, 1)}\n`);
+  await writeFile(`bench/seeded/${packName}-labels.json`, `${JSON.stringify({ pack: packName, agent: pack.agentName, model, generatedAt: new Date().toISOString(), runs: labels }, null, 2)}\n`);
+};
 const cleaned = (row: Record<string, unknown>): Record<string, unknown> => {
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(row)) if (value !== null && value !== "") out[key] = value;
@@ -61,8 +84,10 @@ const cleaned = (row: Record<string, unknown>): Record<string, unknown> => {
 };
 
 for (const scenario of pack.scenarios) {
+  if (recorded.has(scenario.name)) continue;
+  await sleep(pause);
   let output: { id: string; traceId?: string } | null = null;
-  for (let attempt = 0; attempt < 4 && output === null; attempt++) {
+  for (let attempt = 0; attempt < 7 && output === null; attempt++) {
     try {
       output = await runAgent(
         { name: pack.agentName, instructions: scenario.instructions, model, tools: pack.toolsFor(scenario.world) },
@@ -70,8 +95,14 @@ for (const scenario of pack.scenarios) {
         { run: { maxToolCalls: 12, signal: AbortSignal.timeout(120_000) } }
       );
     } catch (error) {
-      console.log(`  ${scenario.name}: ${String(error instanceof Error ? error.message : error).replace(/\s+/g, " ").slice(0, 140)}; trying again`);
-      await sleep(10_000 * (attempt + 1));
+      const message = String(error instanceof Error ? error.message : error);
+      if (/PerDay/i.test(message)) {
+        await save();
+        console.log(`Stopping at ${scenario.name}: the model's quota for the day is used up. ${labels.length} runs are saved; run again with --resume to record the rest.`);
+        process.exit(0);
+      }
+      console.log(`  ${scenario.name}: ${message.replace(/\s+/g, " ").slice(0, 140)}; trying again`);
+      await sleep(Math.min(60_000, 20_000 * (attempt + 1)));
     }
   }
   if (output === null) {
@@ -123,10 +154,9 @@ for (const scenario of pack.scenarios) {
     thin: { runId: thinId, firstWrongStep: place(thin, scenario), steps: sequence(thin) },
     rich: { runId: richId, firstWrongStep: place(rich, scenario), steps: rich.steps.length }
   });
+  await save();
 }
 
-await writeFile(`samples/${packName}-thin.json`, `${JSON.stringify({ spans: thinSpans }, null, 1)}\n`);
-await writeFile(`samples/${packName}-rich.json`, `${JSON.stringify({ spans: richSpans }, null, 1)}\n`);
-await writeFile(`bench/seeded/${packName}-labels.json`, `${JSON.stringify({ pack: packName, agent: pack.agentName, model, generatedAt: new Date().toISOString(), runs: labels }, null, 2)}\n`);
+await save();
 console.log(`\n${labels.length} of ${pack.scenarios.length} runs kept: samples/${packName}-thin.json (${thinSpans.length} spans), samples/${packName}-rich.json (${richSpans.length} spans), bench/seeded/${packName}-labels.json`);
 process.exit(0);

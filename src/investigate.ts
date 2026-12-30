@@ -113,6 +113,11 @@ const question = (run: Run, options: InvestigateOptions, rendered: { text: strin
 
 const transient = (message: string): boolean => /\b(429|500|502|503|504)\b|rate.?limit|high demand|overloaded|unavailable|timeout|timed out|aborted|stream ended|incomplete|ECONNRESET|fetch failed/i.test(message);
 
+/** A free model's requests-per-day limit. Waiting a minute does not help, so it is never retried. */
+export const dailyLimit = (message: string): boolean => /PerDay/i.test(message);
+
+const failure = (message: string): string => `${dailyLimit(message) ? "daily quota used up: " : ""}${message.slice(0, 300)}`;
+
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Ask the investigator about one run, then check everything it says against the record. */
@@ -181,12 +186,12 @@ export const investigate = async (run: Run, options: InvestigateOptions): Promis
         break;
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        if (retry >= 4 || !transient(message)) {
-          result.error = message.slice(0, 300);
+        if (retry >= 6 || !transient(message) || dailyLimit(message)) {
+          result.error = failure(message);
           return result;
         }
-        options.onRetry?.(`turn failed (${message.slice(0, 120)}), retry ${retry + 1}`);
-        await sleep(Math.min(45_000, 5000 * 2 ** retry));
+        options.onRetry?.(`turn failed (${message.replace(/\s+/g, " ").slice(0, 120)}), retry ${retry + 1}`);
+        await sleep(Math.min(60_000, 10_000 * 2 ** retry));
       }
     }
 
@@ -302,12 +307,12 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
         break;
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        if (retry >= 4 || !transient(message)) {
-          result.error = message.slice(0, 300);
+        if (retry >= 6 || !transient(message) || dailyLimit(message)) {
+          result.error = failure(message);
           return result;
         }
-        options.onRetry?.(`challenge turn failed (${message.slice(0, 120)}), retry ${retry + 1}`);
-        await sleep(Math.min(45_000, 5000 * 2 ** retry));
+        options.onRetry?.(`challenge turn failed (${message.replace(/\s+/g, " ").slice(0, 120)}), retry ${retry + 1}`);
+        await sleep(Math.min(60_000, 10_000 * 2 ** retry));
       }
     }
     const parsed = parseChallenge(reply);

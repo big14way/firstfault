@@ -99,8 +99,8 @@ const run = async (): Promise<void> => {
     if (finding.modelError) {
       // Do not record a rules-only answer under the model's name.
       console.log(`not recorded ${runId}: the model could not be asked`);
-      if (/quota|exceeded|limit|429/i.test(finding.modelError)) {
-        console.log("Stopping: the model's quota is used up. Run the same command again later to carry on.");
+      if (/daily quota/i.test(finding.modelError)) {
+        console.log("Stopping: the model's quota for the day is used up. Run the same command again later to carry on.");
         return;
       }
       continue;
