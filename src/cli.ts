@@ -105,6 +105,7 @@ const main = async (): Promise<void> => {
 
   let runIds: string[];
   let source: string;
+  let pageSource: string; // the same, in the words the report page shows
   if (args.file !== null) {
     const raw = await readFile(args.file, "utf8").catch(() => fail(`Cannot read ${args.file}.`));
     const project = (args.flags.get("--project") as string | undefined) ??
@@ -114,15 +115,19 @@ const main = async (): Promise<void> => {
     for (const body of converted.otlp) await db.ingestOtlp(body);
     runIds = converted.runIds;
     source = `${args.file} (${converted.format}, ${runIds.length} runs)`;
+    pageSource = basename(args.file);
   } else if (typeof args.flags.get("--run") === "string") {
     runIds = [args.flags.get("--run") as string];
     source = `run ${runIds[0]!}`;
+    pageSource = source;
   } else if (typeof args.flags.get("--project") === "string") {
     runIds = await listRunIds(db, args.flags.get("--project") as string);
     source = `project ${args.flags.get("--project") as string}`;
+    pageSource = source;
   } else if (args.flags.has("--all")) {
     runIds = await listRunIds(db);
     source = "every run stored";
+    pageSource = "every run in the database";
   } else {
     return fail(USAGE);
   }
@@ -148,7 +153,7 @@ const main = async (): Promise<void> => {
   }
   const htmlPath = args.flags.get("--html");
   if (typeof htmlPath === "string") {
-    const data = await pageData(db, findings, { source, trajectdb: url, readBy: model !== "" ? `rules + ${model}` : "rules only" });
+    const data = await pageData(db, findings, { source: pageSource, trajectdb: url, readBy: model !== "" ? `rules and ${model}` : "rules alone, with no model" });
     await writeFile(htmlPath, reportPage(data));
     console.log(`\nReport page written to ${htmlPath}`);
   }

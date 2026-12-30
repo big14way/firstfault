@@ -64,6 +64,13 @@ test("a fault group is stated with its step name escaped", () => {
   assert.ok(!html.includes("<b>lookup"));
 });
 
+test("the opening line says in plain words where the runs came from, who read them and when", () => {
+  const clean: Finding = { ...finding, runId: "fine", verdict: "CLEAN", firstWrongStep: null, cause: "", evidence: [] };
+  const html = reportPage(assemble([clean], [run("fine", ["lookup_order"])], { source: "runs.json", trajectdb: "http://x", readBy: "rules alone, with no model", generatedAt: "2026-12-30T16:07:31.123Z" }));
+  assert.ok(html.includes("<p>1 run checked, from runs.json. Read by rules alone, with no model.</p>"));
+  assert.ok(html.includes("Made on 30 Dec 2026 at 16:07 UTC from runs.json."));
+});
+
 test("the page asks the network for nothing: typeface and pictures travel inside the file", () => {
   const html = page("ok");
   assert.ok(html.includes("@font-face"));

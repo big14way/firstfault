@@ -41,7 +41,10 @@ export const reportPage = (data: PageData): string => {
   const json = JSON.stringify(data).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
   const { runs, failed, unsure, clean } = data.counts;
   const summary = `${runs} runs checked: ${failed} failed, ${unsure} unsure, ${clean} clean`;
-  const made = data.generatedAt.replace(/\.\d+Z$/, "Z");
+  const madeAt = new Date(data.generatedAt);
+  const made = Number.isNaN(madeAt.getTime())
+    ? data.generatedAt
+    : `${madeAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })} at ${madeAt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC`;
   const headline = failed > 0 ? [`${plural(failed, "run", "runs")} failed.`, "Here is where."] : unsure > 0 ? ["No run failed.", `${unsure} left unsure.`] : ["No run failed.", "Nothing to chase."];
   const groups = data.groups.slice(0, 3);
   const pictures: Photo[] = ["switches", "junction", "pair"];
@@ -93,7 +96,7 @@ ${picture("track")}<div class="light"></div><div class="shade"></div>
 <svg class="signal" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="base" d="M-40 715C210 700 280 560 430 520S690 430 800 372S1000 268 1100 232S1220 178 1260 150"/><path class="live" pathLength="1" stroke-dasharray="0.6 1" d="M-40 715C210 700 280 560 430 520S690 430 800 372S1000 268 1100 232S1220 178 1260 150"/><circle cx="430" cy="520" r="5"/><circle cx="800" cy="372" r="5" class="fault"/><circle cx="1100" cy="232" r="5"/></svg>
 <div class="opening">
 <h1>${headline[0]}<br>${headline[1]}</h1>
-<p>${plural(runs, "run", "runs")} checked from ${escapeHtml(data.source)}. Read by ${escapeHtml(data.readBy)}.</p>
+<p>${plural(runs, "run", "runs")} checked, from ${escapeHtml(data.source)}. Read by ${escapeHtml(data.readBy)}.</p>
 <a class="primary" href="#workspace" data-first>${failed > 0 ? "Open the first failure" : "Open the runs"}</a>
 </div>
 <div class="bottom">
@@ -160,7 +163,7 @@ ${picture("desk")}
 <div class="console-main">
 <div>
 <h2>Start from the first fault.</h2>
-<p>Made ${escapeHtml(made)} from ${escapeHtml(data.source)}, read by ${escapeHtml(data.readBy)}, against TrajectDB at ${escapeHtml(data.trajectdb)}.</p>
+<p>Made on ${escapeHtml(made)} from ${escapeHtml(data.source)}. Read by ${escapeHtml(data.readBy)}, against TrajectDB at ${escapeHtml(data.trajectdb)}.</p>
 </div>
 <div class="console-links"><a href="#workspace">Open the workspace</a>${groups.length > 0 ? `<a href="#groups">See the fault groups</a>` : ""}<a href="#runs">See every run</a></div>
 </div>

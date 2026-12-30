@@ -34,9 +34,10 @@ export interface RunView {
 
 export interface PageData {
   generatedAt: string;
+  /** Where the runs came from, in the page's words: a file name, a run, a project. */
   source: string;
   trajectdb: string;
-  /** "rules only", or the model that read the content. */
+  /** Who read the runs, in words that follow "Read by": the rules alone, or the rules and a model. */
   readBy: string;
   counts: { runs: number; failed: number; unsure: number; clean: number };
   /** Failed runs that share an agent, a first wrong step and a reason. */
