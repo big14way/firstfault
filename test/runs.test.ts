@@ -63,3 +63,49 @@ test("where only tool calls are recorded, calls started within 25 ms are one bat
   assert.equal(run.steps[0]!.batch, run.steps[1]!.batch);
   assert.notEqual(run.steps[1]!.batch, run.steps[2]!.batch);
 });
+
+// The shape Future AGI's platform receives from Omega (traceAI attribute names), stored in TrajectDB.
+// Its clock ticks in milliseconds, so a model turn and the tool call it asked for can start together.
+const ms = (n: number) => T0 + n * 1_000_000;
+const platform = [
+  row(0, { span_id: "root", parent_span_id: null, kind: "AGENT", name: "invoke_agent desk", agent_name: "Desk", start_ns: ms(0), end_ns: ms(60), attributes: { "input.value": "Please refund order A-1." } }),
+  row(1, { kind: "CHAIN", name: "run.checkpointed", agent_name: "shop", start_ns: ms(1), end_ns: ms(1), output_text: '{"checkpointKind":"context_version"}', attributes: { "omega.event.kind": "run.checkpointed", "service.name": "shop" } }),
+  // Written out of order on purpose: the call first, then the turn that asked for it, same start.
+  row(2, { span_id: "tool-1", name: "execute_tool read_policy", agent_name: "shop", tool_name: "read_policy", status: "ERROR", start_ns: ms(20), end_ns: ms(21), tool_args: "{}", tool_result: "policy service unavailable (HTTP 503)", output_text: "policy service unavailable (HTTP 503)", attributes: { "gen_ai.tool.call.id": "c1", "service.name": "shop" } }),
+  row(3, {
+    span_id: "turn-1", kind: "LLM", name: "chat some-model", agent_name: "shop", start_ns: ms(20), end_ns: ms(20),
+    input_text: "Never refund without reading the policy.\nPlease refund order A-1.",
+    output_text: JSON.stringify({ role: "assistant", content: "", tool_calls: [{ id: "c1", name: "read_policy", arguments: {} }] }),
+    attributes: {
+      "service.name": "shop",
+      "llm.input_messages.0.message.role": "system", "llm.input_messages.0.message.content": "Never refund without reading the policy.",
+      "llm.input_messages.1.message.role": "user", "llm.input_messages.1.message.content": "Please refund order A-1."
+    }
+  }),
+  // Both of these start and end in the same millisecond: only the call id tells the order.
+  row(4, { span_id: "tool-2", name: "execute_tool issue_refund", agent_name: "shop", tool_name: "issue_refund", start_ns: ms(30), end_ns: ms(30), tool_args: '{"orderId":"A-1"}', tool_result: '{"refundId":"R-1"}', output_text: '{"refundId":"R-1"}', attributes: { "omega.tool.call_id": "c2", "service.name": "shop" } }),
+  row(5, { span_id: "turn-2", kind: "LLM", name: "chat some-model", agent_name: "shop", start_ns: ms(30), end_ns: ms(30), output_text: JSON.stringify({ role: "assistant", content: "", tool_calls: [{ id: "c2", function: { name: "issue_refund", arguments: '{"orderId":"A-1"}' } }] }), attributes: { "service.name": "shop" } }),
+  row(6, { span_id: "turn-3", kind: "LLM", name: "chat some-model", agent_name: "shop", start_ns: ms(40), end_ns: ms(41), output_text: "Refund R-1 has been issued.", attributes: { "service.name": "shop" } })
+];
+
+test("a run in the platform's trace shape keeps its order when a turn and its tool call start together", () => {
+  const run = buildRun("t1", platform, []);
+  assert.deepEqual(run.steps.map((step) => step.spanId), ["turn-1", "tool-1", "turn-2", "tool-2", "turn-3"]);
+  assert.equal(run.steps[1]!.status, "ERROR");
+  assert.equal(run.steps[1]!.error, "policy service unavailable (HTTP 503)");
+});
+
+test("in the platform's trace shape the task, the instructions, the tool calls and the agent are found", () => {
+  const run = buildRun("t1", platform, []);
+  assert.equal(run.agent, "Desk");
+  assert.equal(run.task, "Please refund order A-1.");
+  assert.equal(run.instructions, "Never refund without reading the policy.");
+  assert.match(run.steps[0]!.args, /"name":"read_policy"/);
+  assert.match(run.steps[2]!.args, /"name":"issue_refund"/);
+  assert.equal(run.steps[0]!.text, "");
+  // The steps carry the service name; the agent span above them says who acted.
+  assert.equal(run.steps[1]!.actor, "Desk");
+  // A tool result copied into the span output is kept once.
+  assert.equal(run.steps[3]!.text, "");
+  assert.equal(run.steps[3]!.result, '{"refundId":"R-1"}');
+});

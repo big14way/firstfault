@@ -29,23 +29,32 @@ const CONTAINER_KINDS = new Set(["AGENT", "CHAIN"]);
 
 const SPAN_COLUMNS =
   "trace_id, span_id, parent_span_id, kind, name, agent_name, tool_name, status, status_message, " +
-  "step_index, start_ns, tool_args, tool_result, output_text, input_text, attributes";
+  "step_index, start_ns, end_ns, tool_args, tool_result, output_text, input_text, attributes";
 
 export const spansQuery = (runIds: string[]): string =>
   `SELECT ${SPAN_COLUMNS} FROM spans WHERE trace_id IN (${runIds.map(lit).join(", ")}) ORDER BY trace_id, start_ns`;
 
 /**
- * OpenTelemetry GenAI traces record a model turn as a list of messages made of parts.
- * Pull the words and the tool calls out of it; anything else is returned as it is.
+ * A model turn is recorded as a list of messages made of parts (OpenTelemetry GenAI), or as one
+ * chat message with its tool calls (the shape Future AGI's platform receives). Pull the words and
+ * the tool calls out of it; anything else is returned as it is.
  */
 const readMessages = (raw: string): { text: string; calls: string } | null => {
-  if (!raw.startsWith("[{")) return null;
+  const list = raw.startsWith("[{");
+  if (!list && !(raw.startsWith("{") && raw.includes('"role"'))) return null;
   try {
-    const messages = JSON.parse(raw) as { role?: unknown; parts?: unknown; content?: unknown }[];
+    const parsed = JSON.parse(raw) as unknown;
+    const messages = (list ? parsed : [parsed]) as { role?: unknown; parts?: unknown; content?: unknown; tool_calls?: unknown }[];
     const words: string[] = [];
     const calls: { name: unknown; arguments: unknown }[] = [];
     for (const message of messages) {
       if (typeof message.content === "string" && message.content !== "") words.push(message.content);
+      if (Array.isArray(message.tool_calls)) {
+        for (const call of message.tool_calls as Record<string, unknown>[]) {
+          const fn = (typeof call["function"] === "object" && call["function"] !== null ? call["function"] : call) as Record<string, unknown>;
+          calls.push({ name: fn["name"], arguments: fn["arguments"] });
+        }
+      }
       if (!Array.isArray(message.parts)) continue;
       for (const part of message.parts as Record<string, unknown>[]) {
         if (part["type"] === "text" && typeof part["content"] === "string" && part["content"] !== "") words.push(part["content"]);
@@ -84,9 +93,11 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
   });
   const containerIds = new Set(containers.map((row) => str(row["span_id"])));
   // Runtime bookkeeping (checkpoints, contract checks) is not something the agent did.
+  // The platform shape records it as CHAIN spans that carry the runtime's own record as output.
   const bookkeeping = (row: Row): boolean =>
     attrs(row)["omega.event.kind"] !== undefined && str(row["tool_name"]) === "" &&
-    str(row["output_text"]) === "" && str(row["tool_result"]) === "" && str(row["tool_args"]) === "";
+    (str(row["kind"]).toUpperCase() === "CHAIN" ||
+      (str(row["output_text"]) === "" && str(row["tool_result"]) === "" && str(row["tool_args"]) === ""));
   const stepRows = rows.filter((row) => !containerIds.has(str(row["span_id"])) && !bookkeeping(row));
 
   const anyOmegaIndex = stepRows.some((row) => num(attrs(row)["omega.step_index"]) !== null);
@@ -97,9 +108,21 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     return null;
   };
 
+  // Clocks that tick in milliseconds give a model turn and the tool call it asked for the same
+  // start. The turn had ended before the call began, so the earlier end goes first; if that ties
+  // too, the turn that names the call's id goes before the call.
+  const asksFor = (turn: Row, call: Row): boolean => {
+    if (str(turn["kind"]).toUpperCase() !== "LLM" || str(call["tool_name"]) === "") return false;
+    const id = str(attrs(call)["gen_ai.tool.call.id"]) || str(attrs(call)["omega.tool.call_id"]);
+    return id !== "" && str(turn["output_text"]).includes(`"${id}"`);
+  };
   const ordered = [...stepRows].sort((a, b) => {
     const byTime = (num(a["start_ns"]) ?? 0) - (num(b["start_ns"]) ?? 0);
     if (byTime !== 0) return byTime;
+    const byEnd = (num(a["end_ns"]) ?? 0) - (num(b["end_ns"]) ?? 0);
+    if (byEnd !== 0 && num(a["end_ns"]) !== null && num(b["end_ns"]) !== null) return byEnd;
+    if (asksFor(a, b)) return -1;
+    if (asksFor(b, a)) return 1;
     const byIndex = (recordedIndexOf(a) ?? 0) - (recordedIndexOf(b) ?? 0);
     if (byIndex !== 0) return byIndex;
     return str(a["span_id"]).localeCompare(str(b["span_id"]));
@@ -119,6 +142,21 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     batches.push(together ? batches[i - 1]! : (batches[i - 1] ?? 0) + 1);
   });
 
+  // Some recorders put the service or project name on every step and the agent's own name only
+  // on its agent span. Then the step's actor is the nearest agent span above it.
+  const byId = new Map(rows.map((row) => [str(row["span_id"]), row]));
+  const actorOf = (row: Row): string => {
+    const own = str(row["agent_name"]);
+    const a = attrs(row);
+    if (own !== "" && own !== str(a["service.name"]) && own !== str(a["project_name"])) return own;
+    let parent = byId.get(str(row["parent_span_id"]));
+    for (let depth = 0; parent !== undefined && depth < 50; depth++) {
+      if (str(parent["kind"]).toUpperCase() === "AGENT" && str(parent["agent_name"]) !== "") return str(parent["agent_name"]);
+      parent = byId.get(str(parent["parent_span_id"]));
+    }
+    return own;
+  };
+
   const steps: Step[] = ordered.map((row, i) => {
     const kind = str(row["kind"]).toUpperCase() || "CUSTOM";
     const rawStatus = str(row["status"]).toUpperCase();
@@ -133,12 +171,13 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
       spanId: str(row["span_id"]),
       kind,
       name: kind === "TOOL" && tool !== "" ? tool : str(row["name"]) || tool || kind.toLowerCase(),
-      actor: str(row["agent_name"]),
+      actor: actorOf(row),
       status,
       error: status === "ERROR" ? str(row["status_message"]) || str(attrs(row)["omega.error"]) || unquoted(result) || str(attrs(row)["error.type"]) : "",
       args: str(row["tool_args"]) || (turn?.calls ?? ""),
       result,
-      text: turn ? turn.text : str(row["output_text"])
+      // A recorder that copies a tool's result into the span output has said it once already.
+      text: turn ? turn.text : str(row["output_text"]) === result ? "" : str(row["output_text"])
     };
   });
 
@@ -151,7 +190,7 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     if (/^(failed|error|crashed|aborted|timeout)$/.test(said) || str(row["status"]).toUpperCase() === "ERROR") declared = "failed";
     else if (declared !== "failed" && (/^(succeeded|success|completed|ok)$/.test(said) || (said === "" && str(row["status"]).toUpperCase() === "OK"))) declared = "succeeded";
     if (agent === "" && str(row["parent_span_id"]) === "") agent = str(row["agent_name"]);
-    if (task === "") task = str(row["input_text"]);
+    if (task === "") task = str(row["input_text"]) || (str(row["parent_span_id"]) === "" ? str(a["input.value"]) : "");
   }
   if (agent === "") agent = str(containers[0]?.["agent_name"]) || str(stepRows[0]?.["agent_name"]) || "agent";
   if (task === "") task = steps.find((step) => step.kind === "CUSTOM" && step.name === "user")?.text ?? "";
@@ -173,6 +212,22 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
         instructions = "";
       }
     }
+  }
+
+  // The platform shape keeps the messages a turn was sent as numbered attributes.
+  if (firstTurn && instructions === "") {
+    const a = attrs(firstTurn);
+    const system: string[] = [];
+    const user: string[] = [];
+    for (let i = 0; i < 50 && a[`llm.input_messages.${i}.message.role`] !== undefined; i++) {
+      const role = str(a[`llm.input_messages.${i}.message.role`]);
+      const content = str(a[`llm.input_messages.${i}.message.content`]);
+      if (content === "") continue;
+      if (role === "system" || role === "developer") system.push(content);
+      else if (role === "user") user.push(content);
+    }
+    instructions = system.join("\n");
+    if (system.length > 0 && user.length > 0 && (task === "" || task === str(firstTurn["input_text"]))) task = user[0]!;
   }
 
   return {
