@@ -30,6 +30,8 @@ interface ResultLine {
   model: string;
   error: string;
   cause: string;
+  quotes?: { step: number; quote: string }[];
+  problems?: string[];
 }
 
 const flag = (name: string, fallback?: string): string => {
@@ -99,7 +101,9 @@ const run = async (): Promise<void> => {
         attempts: found.attempts,
         model,
         error: found.error,
-        cause: found.proposal?.cause ?? ""
+        cause: found.proposal?.cause ?? "",
+        quotes: (found.proposal?.evidence ?? []).map((item) => ({ step: item.step, quote: item.quote.slice(0, 240) })),
+        problems: found.problems
       };
       await appendFile(path, `${JSON.stringify(line)}\n`);
       const mark = line.error !== "" ? "ERR " : line.predictedIndex === line.labelIndex ? "HIT " : "miss";

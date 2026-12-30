@@ -10,3 +10,42 @@ miss ww-hc-8    label   8 (WebSurfer)  said   46 (Orchestrator (thought))  quote
   "error": {
     "code": 503,
     "message": "This model is curren), retry 1
+     ww-hc-9: turn failed (The operation was aborted due to timeout), retry 2
+miss ww-hc-9    label  25 (Orchestrator)  said   26 (Orchestrator (thought))  quote ok  275s
+     ww-hc-10: turn failed (Model provider google:gemini-3.5-flash failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your cu), retry 1
+HIT  ww-hc-10   label   9 (Orchestrator)  said    9 (Orchestrator (thought))  quote ok  83s
+     ww-ag-1: turn failed (Model provider google:gemini-3.5-flash failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your cu), retry 1
+     ww-ag-1: turn failed (Model provider google:gemini-3.5-flash failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your cu), retry 2
+     ww-ag-1: turn failed (Model provider google:gemini-3.5-flash failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your cu), retry 3
+     ww-ag-1: turn failed (Model provider google:gemini-3.5-flash failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your cu), retry 4
+ERR  ww-ag-1    label   0 (Excel_Expert)  said null ()  quote not found  78s  Model provider google:gemini-3.5-flash failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your cu
+Stopping: the model's quota is used up. Run the same command again later to carry on.
+Who&When, google:gemini-3.5-flash: 10 runs answered
+
+All
+  exact step:        40.0% (4 of 10)
+  responsible agent: 80.0% (8 of 10)
+  quote checked out: 100.0% (10 of 10); exact step among those: 40.0% (4 of 10)
+
+Hand-crafted systems
+  exact step:        40.0% (4 of 10)
+  responsible agent: 80.0% (8 of 10)
+  quote checked out: 100.0% (10 of 10); exact step among those: 40.0% (4 of 10)

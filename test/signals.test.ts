@@ -96,3 +96,27 @@ test("reading something twice only makes a run unsure", () => {
   const signals = structuralSignals(r, pool.statsWithout(r.id));
   assert.equal(decide(r, signals).verdict, "UNSURE");
 });
+
+test("two calls issued in the same turn are not told off for their order", () => {
+  // lookup_order failed and read_policy ran alongside it; lookup_order then worked.
+  const r = run("x", ["lookup_order!", "+read_policy", "lookup_order", "issue_refund"]);
+  const signals = structuralSignals(r, pool.statsWithout(r.id));
+  assert.deepEqual(signals.filter((signal) => signal.strength === "hard"), []);
+  assert.equal(decide(r, signals).verdict, "CLEAN");
+});
+
+test("an action after a failed check in an earlier turn is still caught", () => {
+  const r = run("x", ["lookup_order", "read_policy!", "issue_refund"]);
+  const signals = structuralSignals(r, pool.statsWithout(r.id));
+  assert.equal(decide(r, signals).firstWrongStep?.position, 2);
+});
+
+test("one bad run in the pool does not hide a repeated action", () => {
+  const mixed = new ReferencePool([
+    ...["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11"].map(good),
+    run("twice", ["lookup_order", "read_policy", "issue_refund", "issue_refund"])
+  ]);
+  const r = run("x", ["lookup_order", "read_policy", "issue_refund", "issue_refund"]);
+  const repeated = structuralSignals(r, mixed.statsWithout(r.id)).find((signal) => signal.rule === "repeated_action");
+  assert.equal(repeated?.position, 4);
+});

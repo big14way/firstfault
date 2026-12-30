@@ -108,7 +108,7 @@ const question = (run: Run, options: InvestigateOptions, rendered: { text: strin
   return lines.join("\n");
 };
 
-const transient = (message: string): boolean => /\b(429|500|502|503|504)\b|rate.?limit|high demand|overloaded|unavailable|timeout|timed out|aborted|ECONNRESET|fetch failed/i.test(message);
+const transient = (message: string): boolean => /\b(429|500|502|503|504)\b|rate.?limit|high demand|overloaded|unavailable|timeout|timed out|aborted|stream ended|incomplete|ECONNRESET|fetch failed/i.test(message);
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 

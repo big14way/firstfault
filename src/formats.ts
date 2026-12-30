@@ -183,6 +183,7 @@ const runToSpans = (run: Json, ordinal: number, usedIds: Set<string>, projectId:
   const start = BASE_NS + ordinal * 1000 * STEP_NS;
   let task = firstText(run, TASK_KEYS);
 
+  const USER_NAMES = /^(user|human|customer|client|end[ _-]?user|user[ _-]?proxy)$/i;
   const pending = new Map<string, ToolCall>();
   let lastCalls: ToolCall[] = [];
   const steps: SpanInput[] = [];
@@ -237,7 +238,10 @@ const runToSpans = (run: Json, ordinal: number, usedIds: Set<string>, projectId:
       steps.push({ ...base, kind: "CUSTOM", name: "system", agent_name: "system", output_text: content });
       return;
     }
-    if (role === "user" || role === "human") {
+    // In group-chat logs every turn can carry role "user" with the speaking agent's name;
+    // only an unnamed turn, or one named like a person, is the user talking.
+    const named = firstText(item, ["name", "agent", "speaker"]);
+    if ((role === "user" || role === "human") && (named === "" || USER_NAMES.test(named))) {
       if (task === "") task = content;
       steps.push({ ...base, kind: "CUSTOM", name: "user", agent_name: speaker === "user" || speaker === "human" ? "user" : speaker, output_text: content });
       return;

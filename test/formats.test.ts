@@ -96,3 +96,19 @@ test("runs read back keep recorded step numbers and skip the agent span", () => 
   assert.deepEqual(built.steps.map((step) => [step.position, step.recordedIndex, step.name]), [[1, 0, "a"], [2, 1, "b"]]);
   assert.equal(built.rich, true);
 });
+
+test("a turn with role user but an agent's name is that agent's step, not the user's", () => {
+  const converted = convert([
+    {
+      id: "chat-1",
+      history: [
+        { role: "user", content: "How many medals did the team win?" },
+        { role: "user", name: "Data_Expert", content: "I will assume the figures are 3, 4 and 5 and add them up." },
+        { role: "assistant", name: "Checker", content: "The total is 12." }
+      ]
+    }
+  ]);
+  const steps = converted.spans.filter((span) => span.kind !== "AGENT");
+  assert.deepEqual(steps.map((span) => span.kind), ["CUSTOM", "LLM", "LLM"]);
+  assert.equal(steps[1]!.agent_name, "Data_Expert");
+});

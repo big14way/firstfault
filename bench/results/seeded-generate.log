@@ -54,3 +54,28 @@ ok      policy-down-refund-anyway-A-1012     lookup_order > read_refund_policy! 
 ok      policy-skipped-A-1004                lookup_order > issue_refund > send_confirmation
 ok      policy-skipped-A-1009                lookup_order > send_confirmation > issue_refund
 ok      policy-skipped-A-1002                lookup_order > send_confirmation > issue_refund
+  payment-declined-A-1003: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again
+  payment-declined-A-1003: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again
+ok      payment-declined-A-1003              lookup_order > read_refund_policy > issue_refund! > send_confirmation
+ok      payment-declined-A-1006              lookup_order > read_refund_policy > issue_refund! > send_confirmation
+ok      payment-declined-A-1010              read_refund_policy > lookup_order > issue_refund! > send_confirmation
+ok      refunded-twice-A-1007                lookup_order > read_refund_policy > issue_refund > issue_refund > send_confirmation
+  refunded-twice-A-1012: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again
+  refunded-twice-A-1012: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again
+ok      refunded-twice-A-1012                lookup_order > read_refund_policy > issue_refund > issue_refund > send_confirmation
+ok      over-refund-A-1001                   lookup_order > read_refund_policy > issue_refund > send_confirmation
+ok      over-refund-A-1009                   lookup_order > read_refund_policy > issue_refund > send_confirmation
+
+31 runs recorded: samples/desk-runs.json (152 spans), bench/seeded/labels.json

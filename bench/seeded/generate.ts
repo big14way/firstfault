@@ -8,7 +8,8 @@
 //
 //   set -a; . ./.env; set +a
 //   node bench/seeded/generate.ts [--model google:gemini-3.5-flash-lite]
-import { writeFile } from "node:fs/promises";
+//   node bench/seeded/generate.ts --relabel     (labels again from the recorded runs, no model)
+import { readFile, writeFile } from "node:fs/promises";
 import { flushDefaultTrajectDbEgress, runAgent, tool } from "@future-agi/omega-core";
 import { lit, TrajectDb } from "../../src/trajectdb.ts";
 
@@ -166,8 +167,63 @@ const SPAN_FIELDS =
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
+type SpanRow = Record<string, unknown>;
+
+/** Steps in the order they were issued: by start time, then by Omega's own step number. */
+const inOrder = (rows: SpanRow[]): SpanRow[] => {
+  const index = (row: SpanRow): number => Number((row["attributes"] as Record<string, unknown> | undefined)?.["omega.step_index"] ?? 0);
+  return rows.filter((row) => row["kind"] !== "AGENT").sort((x, y) => Number(x["start_ns"]) - Number(y["start_ns"]) || index(x) - index(y));
+};
+
+/** What was seeded in a run, worked out from the scenario and the steps Omega recorded. */
+const labelFor = (scenario: Scenario, runId: string, rows: SpanRow[]): { happened: boolean; label: Record<string, unknown>; sequence: string[] } => {
+  const steps = inOrder(rows);
+  const sequence = steps.map((row) => `${String(row["tool_name"])}${row["status"] === "ERROR" ? "!" : ""}`);
+  let firstWrongStep: number | null = null;
+  let happened = scenario.fault === null;
+  if (scenario.fault) {
+    const calls = steps.map((row, i) => ({ row, position: i + 1 })).filter(({ row }) => row["tool_name"] === scenario.fault!.tool);
+    const call = calls[scenario.fault.call - 1];
+    if (call) {
+      firstWrongStep = call.position;
+      happened = true;
+    }
+    // A seeded bad instruction only counts if the agent really did the bad thing.
+    if (scenario.fault.kind.includes("without reading the policy") && sequence.some((name) => name.startsWith("read_refund_policy"))) happened = false;
+  }
+  return {
+    happened,
+    sequence,
+    label: {
+      runId,
+      scenario: scenario.name,
+      failed: scenario.fault !== null,
+      fault: scenario.fault?.kind ?? null,
+      firstWrongStep,
+      visibleIn: scenario.fault?.visibleIn ?? null,
+      steps: sequence
+    }
+  };
+};
+
 const labels: Record<string, unknown>[] = [];
 const allSpans: Record<string, unknown>[] = [];
+
+if (process.argv.includes("--relabel")) {
+  // Work the labels out again from the runs already recorded, without running the agent.
+  const recorded = (JSON.parse(await readFile("samples/desk-runs.json", "utf8")) as { spans: SpanRow[] }).spans;
+  const previous = JSON.parse(await readFile("bench/seeded/labels.json", "utf8")) as { model: string; generatedAt: string; runs: { runId: string; scenario: string }[] };
+  for (const old of previous.runs) {
+    const scenario = scenarios.find((candidate) => candidate.name === old.scenario);
+    if (!scenario) continue;
+    const { label, sequence } = labelFor(scenario, old.runId, recorded.filter((row) => row["trace_id"] === old.runId));
+    labels.push(label);
+    console.log(`${scenario.name.padEnd(36)} ${sequence.join(" > ")}`);
+  }
+  await writeFile("bench/seeded/labels.json", `${JSON.stringify({ model: previous.model, generatedAt: previous.generatedAt, runs: labels }, null, 2)}\n`);
+  console.log(`\n${labels.length} runs relabelled: bench/seeded/labels.json`);
+  process.exit(0);
+}
 
 for (const scenario of scenarios) {
   let sessionId = "";
@@ -196,21 +252,7 @@ for (const scenario of scenarios) {
     continue;
   }
   const runId = String(spans.rows[0]!["trace_id"]);
-  const steps = spans.rows.filter((row) => row["kind"] !== "AGENT");
-  const sequence = steps.map((row) => `${String(row["tool_name"])}${row["status"] === "ERROR" ? "!" : ""}`);
-
-  let firstWrongStep: number | null = null;
-  let happened = scenario.fault === null;
-  if (scenario.fault) {
-    const calls = steps.map((row, i) => ({ row, position: i + 1 })).filter(({ row }) => row["tool_name"] === scenario.fault!.tool);
-    const call = calls[scenario.fault.call - 1];
-    if (call) {
-      firstWrongStep = call.position;
-      happened = true;
-    }
-    // A seeded bad instruction only counts if the agent really did the bad thing.
-    if (scenario.fault.kind.includes("without reading the policy") && sequence.some((name) => name.startsWith("read_refund_policy"))) happened = false;
-  }
+  const { happened, label, sequence } = labelFor(scenario, runId, spans.rows);
   console.log(`${happened ? "ok     " : "DROPPED"} ${scenario.name.padEnd(36)} ${sequence.join(" > ")}`);
   if (!happened) continue;
 
@@ -219,15 +261,7 @@ for (const scenario of scenarios) {
     for (const [key, value] of Object.entries(row)) if (value !== null && value !== "") clean[key] = value;
     allSpans.push(clean);
   }
-  labels.push({
-    runId,
-    scenario: scenario.name,
-    failed: scenario.fault !== null,
-    fault: scenario.fault?.kind ?? null,
-    firstWrongStep,
-    visibleIn: scenario.fault?.visibleIn ?? null,
-    steps: sequence
-  });
+  labels.push(label);
 }
 
 await writeFile("samples/desk-runs.json", `${JSON.stringify({ spans: allSpans }, null, 1)}\n`);

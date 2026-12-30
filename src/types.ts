@@ -4,6 +4,8 @@ export interface Step {
   position: number;
   /** The step number the recorder wrote (step_index or omega.step_index), when it wrote one. */
   recordedIndex: number | null;
+  /** Steps the agent issued in the same turn (parallel tool calls) share a batch number. */
+  batch: number;
   spanId: string;
   /** TOOL, LLM, AGENT, RETRIEVER, GUARDRAIL, HANDOFF ... as recorded. */
   kind: string;

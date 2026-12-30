@@ -25,8 +25,8 @@ export interface ReferenceStats {
   prerequisites: Map<string, { tool: string; support: number; total: number }[]>;
   /** The action most good runs end on, with the share that do. */
   usualLast: { tool: string; share: number } | null;
-  /** For an action, the most successful calls any good run makes, and how many good runs use it. */
-  mostCalls: Map<string, { max: number; total: number }>;
+  /** For an action: how many good runs use it, and how many of those do it successfully exactly once. */
+  callsOnce: Map<string, { once: number; total: number }>;
 }
 
 /** Names that suggest a step changes something outside the agent: money, messages, records. */
@@ -119,6 +119,8 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       const needed = reference.prerequisites.get(step.name) ?? [];
       for (const need of needed) {
         if (doneOk.has(need.tool) || reported.has(`${step.name}<${need.tool}`)) continue;
+        // Issued in the same turn: this step could not have waited for that one's result.
+        if (actions.some((other) => other.batch === step.batch && other.name === need.tool)) continue;
         reported.add(`${step.name}<${need.tool}`);
         const attempted = actions.some((other) => other.position < step.position && other.name === need.tool);
         signals.push({
@@ -143,14 +145,14 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       okCalls.get(step.name)!.push(step);
     }
     for (const [name, calls] of okCalls) {
-      const usual = reference.mostCalls.get(name);
-      if (!usual || usual.total < MIN_POOL_HARD || usual.max !== 1 || calls.length < 2) continue;
+      const usual = reference.callsOnce.get(name);
+      if (!usual || usual.total < MIN_POOL_HARD || usual.once / usual.total < 0.9 || calls.length < 2) continue;
       const extra = calls[1]!;
       signals.push({
         rule: "repeated_action",
         position: extra.position,
         strength: CHANGES_SOMETHING.test(name) ? "hard" : "soft",
-        summary: `${name} succeeded ${calls.length} times; step ${extra.position} is the second. None of ${usual.total} good runs does it more than once.`,
+        summary: `${name} succeeded ${calls.length} times; step ${extra.position} is the second. ${usual.once} of ${usual.total} good runs do it exactly once.`,
         evidence: calls.slice(0, 3).map((call) => ({ position: call.position, field: "name" as const, quote: call.name })),
         query: stepsQuery(run, name)
       });

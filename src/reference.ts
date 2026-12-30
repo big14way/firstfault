@@ -77,15 +77,15 @@ export class ReferencePool {
       const count = rawCount - (own?.last === tool ? 1 : 0);
       if (withLast > 0 && (usualLast === null || count / withLast > usualLast.share)) usualLast = { tool, share: count / withLast };
     }
-    const mostCalls = new Map<string, { max: number; total: number }>();
+    const callsOnce = new Map<string, { once: number; total: number }>();
     for (const [id, c] of this.contributions) {
       if (id === runId) continue;
       for (const action of c.actions) {
-        const seen = mostCalls.get(action) ?? { max: 0, total: 0 };
-        mostCalls.set(action, { max: Math.max(seen.max, c.okCalls.get(action) ?? 0), total: seen.total + 1 });
+        const seen = callsOnce.get(action) ?? { once: 0, total: 0 };
+        callsOnce.set(action, { once: seen.once + (c.okCalls.get(action) === 1 ? 1 : 0), total: seen.total + 1 });
       }
     }
-    return { poolSize, prerequisites, usualLast, mostCalls };
+    return { poolSize, prerequisites, usualLast, callsOnce };
   }
 }
 

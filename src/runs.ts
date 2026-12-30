@@ -64,6 +64,20 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     return str(a["span_id"]).localeCompare(str(b["span_id"]));
   });
 
+  // Tool calls issued in one model turn belong together: none of them could have waited
+  // for another's result. Where the model's turns are recorded, calls with no turn between
+  // them are one batch; where only tool calls are recorded, calls started within 25 ms are.
+  const ACTION_KINDS = new Set(["TOOL", "MCP", "RETRIEVER"]);
+  const kindOf = (row: Row): string => str(row["kind"]).toUpperCase() || "CUSTOM";
+  const turnsRecorded = ordered.some((row) => !ACTION_KINDS.has(kindOf(row)));
+  const batches: number[] = [];
+  ordered.forEach((row, i) => {
+    const previous = ordered[i - 1];
+    const together = previous !== undefined && ACTION_KINDS.has(kindOf(row)) && ACTION_KINDS.has(kindOf(previous)) &&
+      (turnsRecorded || Math.abs((num(row["start_ns"]) ?? 0) - (num(previous["start_ns"]) ?? 0)) <= 25_000_000);
+    batches.push(together ? batches[i - 1]! : (batches[i - 1] ?? 0) + 1);
+  });
+
   const steps: Step[] = ordered.map((row, i) => {
     const kind = str(row["kind"]).toUpperCase() || "CUSTOM";
     const rawStatus = str(row["status"]).toUpperCase();
@@ -72,6 +86,7 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     return {
       position: i + 1,
       recordedIndex: recordedIndexOf(row),
+      batch: batches[i]!,
       spanId: str(row["span_id"]),
       kind,
       name: kind === "TOOL" && tool !== "" ? tool : str(row["name"]) || tool || kind.toLowerCase(),
