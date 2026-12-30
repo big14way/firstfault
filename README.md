@@ -129,7 +129,20 @@ What the 7 misses and the 3 other steps were:
 - 3 runs stop before sending the customer the new itinerary. The "stopped early" rule needs 90% of good runs to end on the same action. The other faulty runs were still in the pool of good runs, so the figure was 17 of 19 (89.5%) and the rule stayed silent.
 - In the 3 runs that skip the fare-rules check, Firstfault names the flight search that ran without the check. The planted label marks the rebooking one step later.
 
-Nothing has been changed in the rules since. The trip desk is still to be scored once with the reader, and the rules stay as they are until then.
+The rules were changed once after this score, in commit `4b04024`: they now also look at what most good runs do, at the agent's recorded instructions, and at the same action done twice with the same arguments (see "How it decides"). The change was worked out on the refund desk and on tau-bench airline, then run on the trip desk once. The score is the same on both recordings: 11 of 18, the right step in 8 of the 11, no false alarm (`bench/results/seeded-trip-*-rules-second.json`). tau-bench airline with rules only is unchanged too, at 9 of 40 and 1 of 40. The trip desk is still to be scored once with the reader.
+
+*The same fault in several runs.* Before that change, a quiet fault that was in a batch more than once was passed as clean, because the runs that shared it counted as good runs for each other. Writing each set of runs two and four times over (`bench/repeat.ts`) and checking the result shows the difference:
+
+| Runs found failed | Once | Twice | Four times |
+|---|---|---|---|
+| Trip desk with messages, before | 11 of 31 | 12 of 62 | 24 of 124 |
+| Trip desk with messages, now | 11 of 31 | 22 of 62 | 44 of 124 |
+| Trip desk, names and status only, now | 11 of 31 | 12 of 62, and 10 unsure | 24 of 124, and 20 unsure |
+| Refund desk, names and status only, now | 14 of 31 | 22 of 62, and 6 unsure | 44 of 124, and 12 unsure |
+
+With messages recorded the shared faults are found outright: the instructions name the skipped check, and the fee charged twice has the same arguments both times. With names and status only they are UNSURE and listed; before, they were not mentioned.
+
+*The same file, whatever the database holds.* Checked against a database that already held an older recording of the same agent, the trip desk used to give 8 failed and 3 unsure. It now gives 11 failed and none unsure, as it does in an empty database.
 
 ## Limits
 
