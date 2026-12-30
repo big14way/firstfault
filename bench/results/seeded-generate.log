@@ -12,3 +12,8 @@ ok      good-A-1006                          lookup_order > read_refund_policy >
     "message": "You exceeded your current quota, pl; trying again
 ok      good-A-1007                          lookup_order > read_refund_policy > issue_refund > send_confirmation
 ok      good-A-1009                          lookup_order > read_refund_policy > issue_refund > send_confirmation
+ok      good-A-1010                          lookup_order > read_refund_policy > issue_refund > send_confirmation
+  good-A-1012: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again

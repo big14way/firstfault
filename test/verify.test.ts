@@ -29,7 +29,7 @@ test("a finding with a real quote from the wrong step passes", () => {
     failed: "yes",
     firstWrongStep: 2,
     cause: "It refunded more than was paid.",
-    evidence: [{ step: 2, quote: "so I will refund $425" }, { step: 1, quote: '"paid":42.5' }],
+    evidence: [{ step: 2, quote: "so I will refund $425" }, { step: 1, quote: '"paid":42.5,"daysSinceDelivery":45' }],
     confidence: 0.9
   });
   assert.equal(checked.ok, true);
