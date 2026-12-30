@@ -65,7 +65,7 @@ export const renderRun = (run: Run, budgetChars: number): { text: string; cut: b
   return { text: lines.join("\n\n"), cut };
 };
 
-const INSTRUCTIONS = `You examine the recorded run of an AI agent, or of a team of agents, and find the first step where it went wrong.
+export const INSTRUCTIONS = `You examine the recorded run of an AI agent, or of a team of agents, and find the first step where it went wrong.
 
 What counts as the wrong step
 - A step is wrong when what it did or said is itself the mistake: a statement no earlier step supports (invented, assumed, simulated or misread data), a result accepted without the check the task called for, a wrong tool, source, query or click, an action that breaks a rule the run was given, an error that was ignored, a wrong tool argument, part of the task dropped, or giving up while the task was still doable.
@@ -89,7 +89,7 @@ Evidence
 Reply with one JSON object and nothing else:
 {"failed": "yes" | "no" | "unsure", "first_wrong_step": <step number or null>, "cause": "<one or two plain sentences: what went wrong at that step and why it mattered>", "evidence": [{"step": <number>, "quote": "<exact words from that step>"}], "confidence": <0 to 1>}`;
 
-const question = (run: Run, options: InvestigateOptions, rendered: { text: string; cut: boolean }): string => {
+export const question = (run: Run, options: Pick<InvestigateOptions, "knownFailed" | "mustLocate" | "signals" | "split">, rendered: { text: string; cut: boolean }): string => {
   const lines: string[] = [];
   lines.push(`Run ${run.id}, ${run.steps.length} steps.`);
   if (options.knownFailed) lines.push("This run is known to have failed: its final result was wrong. Find the first wrong step.");

@@ -1,5 +1,6 @@
 import type { ModelProvider } from "@future-agi/omega-core";
 import { challenge, investigate } from "./investigate.ts";
+import { pacedFromEnv } from "./pace.ts";
 import { applyMemory, loadConfirmed } from "./memory.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
@@ -121,6 +122,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     // Content: only when the run recorded some and a model was given.
     if (options.model && run.rich) {
       options.onProgress?.(`reading ${run.id} (${run.steps.length} steps)`);
+      const providerFromModel = options.providerFromModel ?? pacedFromEnv();
       const knownFailed = options.allFailed === true || decision.verdict === "FAILED";
       const found = await investigate(run, {
         model: options.model,
@@ -130,7 +132,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
         signals,
         split,
         onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`),
-        ...(options.providerFromModel ? { providerFromModel: options.providerFromModel } : {})
+        ...(providerFromModel ? { providerFromModel } : {})
       });
       const proposal = found.proposal;
       const at = proposal?.firstWrongStep ?? null;
@@ -170,7 +172,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
             signals,
             split,
             onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`),
-            ...(options.providerFromModel ? { providerFromModel: options.providerFromModel } : {})
+            ...(providerFromModel ? { providerFromModel } : {})
           });
           if (second.error !== "") finding.modelError = second.error;
           else {
