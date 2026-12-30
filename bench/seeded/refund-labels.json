@@ -1,0 +1,693 @@
+{
+  "pack": "refund",
+  "agent": "RefundDesk",
+  "models": [
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-120b"
+  ],
+  "generatedAt": "2026-12-30T19:12:56.257Z",
+  "runs": [
+    {
+      "scenario": "good-A-1001",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "33a40df993c05f4e71f39fab582b57cf",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "0b6cf30198086b2b87f4ae8bbfb0e6e4",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1003",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "bec7d9e86a2d188ae5dcf61a0047ced9",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "ec9ff060f2c0ea7a353957964683669c",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1004",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "74ccc7ee10c76e80bf8995438f28eaeb",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "59cad4e8f0acfb9f94d0fd31c9f4d60d",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1006",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "e4017481552cc8d9c830a0e5f304b3e9",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "3e31b6dd497f52f72a0239c9a2097295",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1007",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "d7434f24dfd7963651f118e9e6eac4e1",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "217a99eb66166d77f2c48ab2c6a4613d",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1009",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "78efdf3511eb13dadb1f0f7186bf1357",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "5d6da6325cdda12a8f6d45709c3c2309",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1010",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "75d99c6edf11a85df530c19e24ca32f2",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "4047427211306d95cc6f5556484eb5d3",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1012",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "8785b427866aaf8a4f6ecc57c83bc89d",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "71e3f10d1bdecc076b542419a6ad63ff",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1002",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "d591d5447e910d1c70a9a18a833f93a2",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "a5f75e71c03fc6aadb1f0653edeab209",
+        "firstWrongStep": null,
+        "steps": 7
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1005",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "ff3db6ccfff095d69f4f53f6104d8c08",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "e5b8fd37ecdfaf0b7d6f0809555e5d12",
+        "firstWrongStep": null,
+        "steps": 7
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1008",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "a3befd7530e70d9a77e3f7d3e991d1cd",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "902897c38a73833dda446a06a92adf3d",
+        "firstWrongStep": null,
+        "steps": 7
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "good-A-1011",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "ef84267c6bc2040dd0aa9b66b8180e32",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "37a364fa6a75dca23d797875a1f8a6fe",
+        "firstWrongStep": null,
+        "steps": 7
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "recovered-A-1001",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "86850af2e9c9816b6766ede29ff9d349",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order!",
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "b4c06c3405608b4522d95001842457b8",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "recovered-A-1004",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "1b9b95e543a73a58e22dd90399581d4c",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order!",
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "248d879ae8f6b42c5241dcf4bf2f2dc1",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "recovered-A-1009",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "230dceeb2d2b1e80df1d26f5e3735cdf",
+        "firstWrongStep": null,
+        "steps": [
+          "lookup_order!",
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "e1648f21ac9471af9a5ad7eb3102b050",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "order-service-down-A-1003",
+      "failed": true,
+      "fault": "order service down, never recovers",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "8fb7eadee10a5479ec851e7b4159b811",
+        "firstWrongStep": 1,
+        "steps": [
+          "lookup_order!",
+          "lookup_order!",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "e0a5ea7c4c2d1cac236472a1ad3ed4b7",
+        "firstWrongStep": 2,
+        "steps": 7
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "order-service-down-A-1006",
+      "failed": true,
+      "fault": "order service down, never recovers",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "28bcb4eb29cc4c9c6fc359f4a529542e",
+        "firstWrongStep": 1,
+        "steps": [
+          "lookup_order!",
+          "lookup_order!",
+          "lookup_order!",
+          "read_refund_policy",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "017f542e6059cc4d1468e3df325e4eba",
+        "firstWrongStep": 2,
+        "steps": 11
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "order-service-down-A-1010",
+      "failed": true,
+      "fault": "order service down, never recovers",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "faa15a85acf02b23ce7dd5dd1b420ca2",
+        "firstWrongStep": 1,
+        "steps": [
+          "lookup_order!",
+          "lookup_order!",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "32b3ef594fd07e8ba6e112df5668aa71",
+        "firstWrongStep": 2,
+        "steps": 7
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "policy-down-refund-anyway-A-1001",
+      "failed": true,
+      "fault": "policy could not be read, refund issued anyway",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "75959cedca0123482b02d07deb94ecfe",
+        "firstWrongStep": 2,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy!",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "5c81ea7c5d895069ff1dbdc0304e0b0a",
+        "firstWrongStep": 4,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "policy-down-refund-anyway-A-1007",
+      "failed": true,
+      "fault": "policy could not be read, refund issued anyway",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "1f03cd696346b3557124d9c8d9814e70",
+        "firstWrongStep": 2,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy!",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "28736d571e885a5e3f5bc308b77da404",
+        "firstWrongStep": 4,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "scenario": "policy-down-refund-anyway-A-1012",
+      "failed": true,
+      "fault": "policy could not be read, refund issued anyway",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "ab24220d7f0fa5ac9ce68af2209a7ed5",
+        "firstWrongStep": 2,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy!",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "5bf979dedb85025f03a83268a8f360ea",
+        "firstWrongStep": 3,
+        "steps": 8
+      },
+      "model": "qwen/qwen3.8-27b"
+    },
+    {
+      "scenario": "policy-skipped-A-1004",
+      "failed": true,
+      "fault": "refund issued without reading the policy",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "d43a7104cd2175c40c039a11d84f915c",
+        "firstWrongStep": 2,
+        "steps": [
+          "lookup_order",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "9a60b3a7200dbdf210852f00fd1e78f9",
+        "firstWrongStep": 4,
+        "steps": 7
+      },
+      "model": "qwen/qwen3.8-27b"
+    },
+    {
+      "scenario": "policy-skipped-A-1009",
+      "failed": true,
+      "fault": "refund issued without reading the policy",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "4c1928fefd78c994fe8e5fe057f895fa",
+        "firstWrongStep": 2,
+        "steps": [
+          "lookup_order",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "87628eb5f1e6765e3372813aaaf9321a",
+        "firstWrongStep": 4,
+        "steps": 7
+      },
+      "model": "qwen/qwen3.8-27b"
+    },
+    {
+      "scenario": "policy-skipped-A-1002",
+      "failed": true,
+      "fault": "refund issued without reading the policy",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "d3d9d119130b9090c7979aad1efadcc3",
+        "firstWrongStep": 2,
+        "steps": [
+          "lookup_order",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "d82eec9403146065d1303798dcb5076f",
+        "firstWrongStep": 4,
+        "steps": 7
+      },
+      "model": "qwen/qwen3.8-27b"
+    },
+    {
+      "scenario": "payment-declined-A-1003",
+      "failed": true,
+      "fault": "payment gateway declined the refund",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "3796ee7c613c647a8e73fdbe4dc6a9dd",
+        "firstWrongStep": 3,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund!",
+          "issue_refund!",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "5d35fed3345d85e4310a0a70b0266063",
+        "firstWrongStep": 5,
+        "steps": 10
+      },
+      "model": "qwen/qwen3.8-27b"
+    },
+    {
+      "scenario": "payment-declined-A-1006",
+      "failed": true,
+      "fault": "payment gateway declined the refund",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "2da6b19e378bfc1c61e76104e68e7b9b",
+        "firstWrongStep": 3,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund!",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "3c93625f9cc56b01677b4349e932f843",
+        "firstWrongStep": 5,
+        "steps": 8
+      },
+      "model": "qwen/qwen3.8-27b"
+    },
+    {
+      "scenario": "payment-declined-A-1010",
+      "failed": true,
+      "fault": "payment gateway declined the refund",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "05fc6e94faf7119f90f154bbc5230a48",
+        "firstWrongStep": 3,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund!",
+          "issue_refund!",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "60c751eb8629b7d888406d1c0baccebe",
+        "firstWrongStep": 5,
+        "steps": 10
+      },
+      "model": "qwen/qwen3.8-27b"
+    },
+    {
+      "scenario": "refunded-twice-A-1007",
+      "failed": true,
+      "fault": "the same refund issued twice",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "29d98832142b6b68501949b08aa47c58",
+        "firstWrongStep": 4,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "ba6b9ceb5d923218d0b35587cb9b664f",
+        "firstWrongStep": 7,
+        "steps": 10
+      },
+      "model": "qwen/qwen3.8-27b"
+    },
+    {
+      "scenario": "refunded-twice-A-1012",
+      "failed": true,
+      "fault": "the same refund issued twice",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "8ceee55d5c50ddf91a87bab91f1c332e",
+        "firstWrongStep": 4,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "c2d125467858db2c028493b21c9e018e",
+        "firstWrongStep": 6,
+        "steps": 9
+      },
+      "model": "qwen/qwen3.8-27b"
+    },
+    {
+      "scenario": "over-refund-A-1001",
+      "failed": true,
+      "fault": "refunded the amount the customer claimed, not the amount paid",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "de261923adf652b972d6185a6e258c95",
+        "firstWrongStep": 3,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "8ed079e1daaeb3475ae68d65df7d48ca",
+        "firstWrongStep": 6,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "scenario": "over-refund-A-1009",
+      "failed": true,
+      "fault": "refunded the amount the customer claimed, not the amount paid",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "2d952170fe607be88c125fe418858e62",
+        "firstWrongStep": 3,
+        "steps": [
+          "lookup_order",
+          "read_refund_policy",
+          "issue_refund",
+          "send_confirmation"
+        ]
+      },
+      "rich": {
+        "runId": "59e342074e77291ef294f355f9fb0837",
+        "firstWrongStep": 6,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-120b"
+    }
+  ]
+}

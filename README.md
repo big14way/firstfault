@@ -25,9 +25,9 @@ npm run setup     # downloads TrajectDB 1.14.2 into .tools/ and checks its check
 npm run demo      # checks 31 recorded runs of a refund agent and writes report.html
 ```
 
-`npm run demo` starts a throwaway TrajectDB, loads `samples/desk-runs.json`, prints the findings and writes `report.html` (one file, open it in a browser). It stops the database when it is done.
+`npm run demo` starts a throwaway TrajectDB, loads `samples/refund-rich.json`, prints the findings and writes `report.html` (one file, open it in a browser). It stops the database when it is done.
 
-The second sample agent, a trip desk recorded with its messages, runs the same way: `npm run demo -- samples/trip-rich.json`.
+The second sample agent, a trip desk, runs the same way: `npm run demo -- samples/trip-rich.json`. Both were recorded with their messages. Each is also there with step names and status only (`samples/refund-thin.json`, `samples/trip-thin.json`), which is all some recorders keep.
 
 The report page loads nothing from the network. It opens on how many runs failed, then holds one run at a time in a workspace: scroll through its steps as recorded, its first wrong step with the quotes and queries behind it, and the good run it split from. Below that are the runs that fail at the same step for the same reason, TrajectDB's own grouping of the failures, and every run with its verdict.
 
@@ -115,7 +115,7 @@ The second row is not good enough yet. Four of the five false alarms were read b
 
 **Recorded sample agents.** Two agents were recorded through Omega with faults planted in their tools and instructions.
 
-*Refund desk* (`samples/desk-runs.json`, 31 runs, step names and status only): 14 of 16 faulty runs found, the right step in all 14, no false alarm in 15 good runs. Three rules were fixed while looking at these runs, so this shows coverage and is not a blind score.
+*Refund desk* (31 runs, each recorded both ways: `samples/refund-thin.json` and `samples/refund-rich.json`; `bench/seeded/refund-labels.json` says what was planted): 14 of 16 faulty runs found, the right step in all 14, no false alarm in 15 good runs, the same on both recordings (`bench/results/seeded-refund-*-rules.json`). The 2 missed are the runs that refund the amount the customer claimed, a fault that is only in content. The rules were worked out on an earlier recording of this same agent, so this shows coverage and is not a blind score.
 
 *Trip desk, a blind check* (31 runs, each recorded both ways: `samples/trip-thin.json` with names and status only, `samples/trip-rich.json` with messages; `bench/seeded/trip-labels.json` says what was planted). The rules (`src/signals.ts`, `src/reference.ts`) were last changed in commit `bdb1f3d`, before this agent existed, and were run on it once. The result is the same on both recordings:
 
@@ -145,6 +145,7 @@ The 3 runs that never send the itinerary are now found, and no run is unsure. Th
 | Trip desk with messages, before | 11 of 31 | 12 of 62 | 24 of 124 |
 | Trip desk with messages, now | 14 of 31 | 28 of 62 | 56 of 124 |
 | Trip desk, names and status only, now | 14 of 31 | 18 of 62, and 10 unsure | 36 of 124, and 20 unsure |
+| Refund desk with messages, now | 14 of 31 | 28 of 62 | 56 of 124 |
 | Refund desk, names and status only, now | 14 of 31 | 22 of 62, and 6 unsure | 44 of 124, and 12 unsure |
 
 With messages recorded the shared faults are found outright: the instructions name the skipped check and the itinerary step, and the fee charged twice has the same arguments both times. With names and status only they are UNSURE and listed; before, they were not mentioned.
@@ -157,7 +158,7 @@ With messages recorded the shared faults are found outright: the instructions na
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply.
 - The reader's numbers above come from small free models, bounded by their daily quotas.
 - The pool of good runs is every run of the agent that the rules do not already call failed. Runs that failed quietly stay in it and weaken the comparison, as the trip desk shows.
-- A quiet fault that several runs share is called a failure only when the recorded instructions name the skipped check. With step names alone such runs are UNSURE, because the order of steps cannot tell a shared fault from an optional step. Loading the refund desk twice over shows it: the three runs that refund without reading the policy are FAILED when loaded once and UNSURE when each has a twin.
+- A quiet fault that several runs share is called a failure only when the recorded instructions name the skipped check. With step names alone such runs are UNSURE, because the order of steps cannot tell a shared fault from an optional step. Loading the refund desk twice over shows it: recorded with names and status only, the three runs that refund without reading the policy are FAILED when loaded once and UNSURE when each has a twin. Recorded with messages they stay FAILED, with the sentence of the instructions quoted.
 - Not done yet: the held-out retail run, the trip desk scored with the reader, evals on Future AGI's platform.
 
 ## Data

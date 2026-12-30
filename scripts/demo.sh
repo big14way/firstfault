@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-RUNS="${1:-samples/desk-runs.json}"
+RUNS="${1:-samples/refund-rich.json}"
 PORT="${FIRSTFAULT_DEMO_PORT:-47411}"
 [ -x .tools/tdb/trajectdb ] || ./scripts/setup.sh
 
