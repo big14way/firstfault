@@ -1,4 +1,5 @@
 import { investigate } from "./investigate.ts";
+import { applyMemory, loadConfirmed } from "./memory.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
 import { failedOnItsOwn, structuralSignals } from "./signals.ts";
@@ -8,6 +9,8 @@ import type { Finding, Run, Signal, Step, Verdict } from "./types.ts";
 export interface CheckOptions {
   /** Also compare with error-free runs of the same agent already in TrajectDB. Default true. */
   useStoredRuns?: boolean;
+  /** Use the faults confirmed earlier with promote. Default true. */
+  useMemory?: boolean;
   /** A vendor:model string. When set, runs that recorded content are also read by the investigator. */
   model?: string;
   /** Every run in the batch is already known to have failed; only the place is in question. */
@@ -68,10 +71,13 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     pools.set(agent, pool);
   }
 
+  // Faults an engineer confirmed earlier with `promote`, read back from TrajectDB.
+  const confirmed = options.useMemory === false ? [] : await loadConfirmed(db);
+
   const findings: Finding[] = [];
   for (const run of runs) {
     const pool = pools.get(run.agent)!;
-    const signals = structuralSignals(run, pool.statsWithout(run.id));
+    const signals = applyMemory(run, structuralSignals(run, pool.statsWithout(run.id)), confirmed);
     const decision = decide(run, signals);
     let split: Finding["split"] = null;
     if (decision.verdict !== "CLEAN") {

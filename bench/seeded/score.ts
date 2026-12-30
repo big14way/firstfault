@@ -21,7 +21,7 @@ if (!(await db.healthy())) throw new Error(`No TrajectDB at ${db.baseUrl}.`);
 
 const converted = convert(parseInput(await readFile("samples/desk-runs.json", "utf8")));
 await db.ingest(converted.spans);
-const findings = await checkRuns(db, converted.runIds, { useStoredRuns: false });
+const findings = await checkRuns(db, converted.runIds, { useStoredRuns: false, useMemory: false });
 const labels = (JSON.parse(await readFile("bench/seeded/labels.json", "utf8")) as { runs: LabelRun[] }).runs;
 const byId = new Map(findings.map((finding) => [finding.runId, finding]));
 

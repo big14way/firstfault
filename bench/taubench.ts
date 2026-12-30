@@ -82,6 +82,7 @@ const run = async (): Promise<void> => {
     const started = Date.now();
     const [finding] = await checkRuns(db, [runId], {
       useStoredRuns: true,
+      useMemory: false,
       ...(model !== "" ? { model } : {}),
       onProgress: (note) => { if (/retry|could not/.test(note)) console.log(`     ${note}`); }
     });

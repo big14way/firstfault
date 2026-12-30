@@ -118,24 +118,41 @@ const run = async (): Promise<void> => {
 
 const pct = (hit: number, total: number): string => (total === 0 ? "n/a" : `${((100 * hit) / total).toFixed(1)}% (${hit} of ${total})`);
 
+/** The first ten logs of each subset were read while the instructions were written. */
+const DEV_PER_SUBSET = 10;
+const isDev = (line: ResultLine): boolean => Number(line.runId.split("-").pop()) <= DEV_PER_SUBSET;
+
 const score = async (): Promise<void> => {
   const model = flag("--model");
   const latest = new Map<string, ResultLine>();
   for (const line of await readResults(resultsPath(model))) if (line.error === "") latest.set(line.runId, line);
-  const lines = [...latest.values()];
-  console.log(`Who&When, ${model}: ${lines.length} runs answered`);
-  for (const [name, subset] of [["All", ""], ["Hand-crafted systems", "hc"], ["Algorithm-generated systems", "ag"]] as const) {
-    const rows = lines.filter((line) => subset === "" || line.subset === subset);
-    if (rows.length === 0) continue;
+  const all = [...latest.values()];
+  console.log(`Who&When, ${model}: ${all.length} runs answered`);
+  console.log(`The first ${DEV_PER_SUBSET} logs of each subset were read while the instructions were written; "held out" leaves them out.`);
+
+  const report = (name: string, rows: ResultLine[], withTolerance: boolean): void => {
+    if (rows.length === 0) return;
     const stepHits = rows.filter((line) => line.predictedIndex === line.labelIndex).length;
     const actorHits = rows.filter((line) => sameActor(line.labelActor, line.predictedActor)).length;
     const verified = rows.filter((line) => line.verified);
     const verifiedHits = verified.filter((line) => line.predictedIndex === line.labelIndex).length;
-    console.log(`\n${name}`);
+    console.log(`\n${name} (${rows.length} runs)`);
     console.log(`  exact step:        ${pct(stepHits, rows.length)}`);
     console.log(`  responsible agent: ${pct(actorHits, rows.length)}`);
     console.log(`  quote checked out: ${pct(verified.length, rows.length)}; exact step among those: ${pct(verifiedHits, verified.length)}`);
-  }
+    if (withTolerance) {
+      const within = (k: number): number => rows.filter((line) => line.predictedIndex !== null && Math.abs(line.predictedIndex - line.labelIndex) <= k).length;
+      console.log(`  within 1 / 2 / 5 steps: ${pct(within(1), rows.length)} / ${pct(within(2), rows.length)} / ${pct(within(5), rows.length)}`);
+    }
+  };
+
+  const heldOut = all.filter((line) => !isDev(line));
+  report("Held out, algorithm-generated systems", heldOut.filter((line) => line.subset === "ag"), false);
+  report("Held out, hand-crafted systems", heldOut.filter((line) => line.subset === "hc"), true);
+  report("Held out, both", heldOut, false);
+  report("All runs, algorithm-generated systems", all.filter((line) => line.subset === "ag"), false);
+  report("All runs, hand-crafted systems", all.filter((line) => line.subset === "hc"), true);
+  report("All runs, both", all, false);
 };
 
 const command = process.argv[2];

@@ -22,6 +22,7 @@ Options
   --json <file>        also write the findings as JSON
   --show-uncertain     list runs Firstfault is unsure about, not only the failed ones
   --no-stored          compare only with good runs from this batch, not ones already stored
+  --no-memory          ignore the faults confirmed earlier with promote
   --model <name>       also read step content with this model, e.g. google:gemini-3.5-flash
                        (default: $FIRSTFAULT_MODEL; without one, only the rules run)
   --all-failed         every run in the batch is known to have failed; find where
@@ -122,6 +123,7 @@ const main = async (): Promise<void> => {
   const model = (args.flags.get("--model") as string | undefined) ?? process.env["FIRSTFAULT_MODEL"] ?? "";
   const findings = await checkRuns(db, runIds, {
     useStoredRuns: !args.flags.has("--no-stored"),
+    useMemory: !args.flags.has("--no-memory"),
     allFailed: args.flags.has("--all-failed"),
     ...(model !== "" ? { model } : {}),
     onProgress: (note) => console.error(`  ${note}`)

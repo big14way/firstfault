@@ -80,6 +80,8 @@ export interface Signal {
   evidence: Evidence[];
   /** The TrajectDB query that shows the same thing, for the engineer to rerun. */
   query: string;
+  /** Set when an engineer confirmed the same fault (agent, rule, step) on another run. */
+  confirmedBefore?: { times: number; firstRunId: string };
 }
 
 export interface Split {
