@@ -44,6 +44,15 @@ const stepRef = (step: Step): NonNullable<Finding["firstWrongStep"]> => ({
 });
 
 /**
+ * Whether a finding that rests on the reader alone is still called a failure after the second check.
+ * It is not when the second check knocked it down, nor when the mistake is one of process alone: a
+ * question or a check left out, while what was changed and what the user was told are as asked.
+ * Such a run is listed as unsure. Chosen on the tau-bench airline tuning runs.
+ */
+export const heldUp = (second: { stands: "yes" | "no"; effect: string | null }): boolean =>
+  second.stands === "yes" && second.effect !== "process_only";
+
+/**
  * Whether an agent's good runs should be topped up from the ones stored earlier.
  * Asked for or refused: as told. Otherwise only when the batch has too few of its own.
  */
@@ -202,7 +211,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
           if (second.error !== "") finding.modelError = second.error;
           else {
             finding.challenge = { stands: second.stands, effect: second.effect, reason: second.reason, evidence: second.evidence };
-            if (second.stands === "no") finding.verdict = "UNSURE";
+            if (!heldUp(second)) finding.verdict = "UNSURE";
           }
         }
       } else if (proposal !== null && proposal.failed === "yes" && finding.verdict === "CLEAN") {

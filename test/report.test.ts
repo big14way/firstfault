@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { modelUseLine, terminalReport } from "../src/report.ts";
+import { heldUp } from "../src/check.ts";
+import { findingLines, modelUseLine, terminalReport } from "../src/report.ts";
 import type { Finding } from "../src/types.ts";
 
 const finding = (runId: string, verdict: Finding["verdict"], cause = ""): Finding => ({
@@ -48,4 +49,23 @@ test("the model's use is one line, and nothing when no model was asked", () => {
   assert.equal(modelUseLine([finding("c", "CLEAN")]), "");
   const quiet = { ...finding("d", "CLEAN"), modelUse: { requests: 1, input: 0, output: 0, cached: 0 } };
   assert.equal(modelUseLine([quiet]), "Model use: 1 request for 1 run. The model did not report token counts.");
+});
+
+test("a mistake of process alone is listed as unsure and said so", () => {
+  assert.equal(heldUp({ stands: "yes", effect: "wrong_change" }), true);
+  assert.equal(heldUp({ stands: "yes", effect: null }), true);
+  assert.equal(heldUp({ stands: "yes", effect: "process_only" }), false);
+  assert.equal(heldUp({ stands: "no", effect: null }), false);
+
+  const skipped: Finding = {
+    ...finding("run-process", "UNSURE", "The agent booked without asking the customer to confirm, which its rules require."),
+    decidedBy: "test:model",
+    confidence: 0.8,
+    challenge: { stands: "yes", effect: "process_only", reason: "The booking is the one the customer asked for.", evidence: [] }
+  };
+  const text = findingLines(skipped).join("\n");
+  assert.match(text, /only of process: a required question, check or confirmation was skipped/);
+  assert.doesNotMatch(text, /could not/);
+  const real: Finding = { ...skipped, verdict: "FAILED", challenge: { stands: "yes", effect: "wrong_change", reason: "", evidence: [] } };
+  assert.match(findingLines(real).join("\n"), /tried to knock this down against the record and could not\.\n  What it led to: a change was made/);
 });

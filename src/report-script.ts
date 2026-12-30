@@ -64,11 +64,12 @@ const locate = (box, view) => {
   box.append(prop("step", step ? step.position + " of " + f.stepCount : "not located"), prop("found by", byRules ? (lead ? RULES[lead.rule] || lead.rule : "rules") : f.decidedBy));
   if (f.confidence !== null) box.append(prop("confidence", f.confidence.toFixed(2)));
   box.append(el("p", "say", f.cause));
-  if (f.verdict === "UNSURE") box.append(el("p", "note", "Not reported as a failure: the evidence is not strong enough to call it."));
+  const processOnly = f.challenge && f.challenge.stands === "yes" && f.challenge.effect === "process_only";
+  if (f.verdict === "UNSURE") box.append(el("p", "note", processOnly ? "Not reported as a failure: a second check agreed the step was a mistake, but only of process. A required question, check or confirmation was skipped, and the changes made were the ones asked for." : "Not reported as a failure: the evidence is not strong enough to call it."));
   for (const item of f.evidence) { const quote = el("blockquote", "", item.quote); const wrap = el("div", "record"); wrap.append(el("small", "", "step " + item.position + " · " + item.field), quote); box.append(wrap); }
   if (!byRules) box.append(el("p", "note", "Read by " + f.decidedBy + ". Every quote was found in the step it names."));
   if (lead && lead.confirmedBefore) box.append(el("p", "note", "Seen before: an engineer confirmed this same fault on " + lead.confirmedBefore.times + " earlier run(s) of this agent."));
-  if (f.challenge && f.challenge.stands === "yes") box.append(el("p", "note", "A second check tried to knock this down against the record and could not." + (LED[f.challenge.effect] ? " What it led to: " + LED[f.challenge.effect] : "")));
+  if (f.challenge && f.challenge.stands === "yes" && !processOnly) box.append(el("p", "note", "A second check tried to knock this down against the record and could not." + (LED[f.challenge.effect] ? " What it led to: " + LED[f.challenge.effect] : "")));
   if (f.challenge && f.challenge.stands === "no") { box.append(el("p", "note", "A second check found the record does not support it: " + f.challenge.reason)); for (const item of f.challenge.evidence) box.append(el("blockquote", "counter", item.quote)); }
   if (f.modelError) box.append(el("p", "note", "The model could not be reached for this run, so this rests on the rules alone."));
   if (f.surfacedAt) box.append(el("p", "note", "It showed later, at step " + f.surfacedAt.position + ": " + f.surfacedAt.summary));

@@ -138,14 +138,18 @@ const score = async (): Promise<void> => {
   const lines = await readResults(resultsPath(domain, `${model}${tag === "" ? "" : `-${tag}`}`));
   const failed = lines.filter((line) => line.failed);
   const passed = lines.filter((line) => !line.failed);
-  const caught = failed.filter((line) => line.verdict === "FAILED").length;
-  const alarms = passed.filter((line) => line.verdict === "FAILED").length;
+  // A finding the second check calls a mistake of process alone is listed as unsure. Lines written
+  // before that was so still say FAILED, so they are read the way they would be reported now.
+  const processOnly = (line: ResultLine): boolean => line.challenge === "yes" && line.effect === "process_only";
+  const reported = (line: ResultLine): string => (line.verdict === "FAILED" && processOnly(line) ? "UNSURE" : line.verdict);
+  const caught = failed.filter((line) => reported(line) === "FAILED").length;
+  const alarms = passed.filter((line) => reported(line) === "FAILED").length;
   const called = caught + alarms;
   console.log(`tau-bench ${domain}, ${model}: ${lines.length} runs (${failed.length} really failed, ${passed.length} really passed)`);
   console.log(`  failures caught:        ${caught} of ${failed.length}`);
   console.log(`  false alarms:           ${alarms} of ${passed.length} passing runs`);
   console.log(`  when it says FAILED it is right: ${called === 0 ? "n/a" : `${caught} of ${called}`}`);
-  console.log(`  unsure (not reported):  ${lines.filter((line) => line.verdict === "UNSURE").length}`);
+  console.log(`  unsure (not reported):  ${lines.filter((line) => reported(line) === "UNSURE").length}`);
   const counted = lines.filter((line) => (line.tokensIn ?? 0) + (line.tokensOut ?? 0) > 0);
   if (counted.length > 0) {
     const sum = (pick: (line: ResultLine) => number | undefined): number => counted.reduce((total, line) => total + (pick(line) ?? 0), 0);
@@ -161,9 +165,9 @@ const score = async (): Promise<void> => {
       console.log(`  ${name.padEnd(46)} caught ${hit} of ${failed.length}, false alarms ${alarm} of ${passed.length}, right when it says FAILED ${hit + alarm === 0 ? "n/a" : `${hit} of ${hit + alarm}`}`);
     };
     console.log("  read three ways");
-    point("rules + reader, no second check", (line) => line.verdict === "FAILED" || line.challenge === "no");
-    point("rules + reader + second check (as reported)", (line) => line.verdict === "FAILED");
-    point("the same, without skipped-check-only findings", (line) => line.verdict === "FAILED" && line.effect !== "process_only");
+    point("rules + reader, no second check", (line) => line.verdict === "FAILED" || line.challenge === "no" || processOnly(line));
+    point("with the second check, process-only counted", (line) => line.verdict === "FAILED" || processOnly(line));
+    point("with the second check, as reported", (line) => reported(line) === "FAILED");
     console.log(`  second check: knocked down ${knocked.length} findings (${knocked.filter((line) => !line.failed).length} on passing runs, ${knocked.filter((line) => line.failed).length} on runs that really failed), let ${lines.filter((line) => line.challenge === "yes").length} stand`);
   }
 };
