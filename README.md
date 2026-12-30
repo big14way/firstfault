@@ -95,14 +95,31 @@ For scale, the best figures in the dataset's own paper for methods that are not 
 
 The second row is not good enough yet. Four of the five false alarms were read by hand: in each, what Firstfault reports is in the record (the agent called a regular member "Gold", or skipped a question its rules require), but the final database state was right, and that is all the benchmark grades. The same benchmark cannot confirm that a caught failure was caught for the right reason.
 
-**Recorded sample agent** (`samples/desk-runs.json`, 31 runs of a refund agent recorded through Omega's TrajectDB sink, with faults planted by failing its tools): 14 of 16 faulty runs found, the right step in all 14, no false alarm in 15 good runs. Three rules were fixed while looking at these runs, so this shows coverage and is not a blind score. A second agent with different tools is being recorded for a blind check.
+**Recorded sample agents.** Two agents were recorded through Omega with faults planted in their tools and instructions.
+
+*Refund desk* (`samples/desk-runs.json`, 31 runs, step names and status only): 14 of 16 faulty runs found, the right step in all 14, no false alarm in 15 good runs. Three rules were fixed while looking at these runs, so this shows coverage and is not a blind score.
+
+*Trip desk, a blind check* (31 runs, each recorded both ways: `samples/trip-thin.json` with names and status only, `samples/trip-rich.json` with messages; `bench/seeded/trip-labels.json` says what was planted). The rules (`src/signals.ts`, `src/reference.ts`) were last changed in commit `bdb1f3d`, before this agent existed, and were run on it once. The result is the same on both recordings:
+
+| Rules only | Faults found | Right step | False alarms |
+|---|---|---|---|
+| Trip desk, 31 runs | 11 of 18 | 8 of the 11 | 0 of 13 |
+
+What the 7 misses and the 3 other steps were:
+
+- 4 faults are only in content (a booking moved to the wrong date, a fee charged on a fare that allows free changes). Rules cannot see these; they are for the reader, which has not been scored on this agent yet.
+- 3 runs stop before sending the customer the new itinerary. The "stopped early" rule needs 90% of good runs to end on the same action. The other faulty runs were still in the pool of good runs, so the figure was 17 of 19 (89.5%) and the rule stayed silent.
+- In the 3 runs that skip the fare-rules check, Firstfault names the flight search that ran without the check. The planted label marks the rebooking one step later.
+
+Nothing has been changed in the rules since. The trip desk is still to be scored once with the reader, and the rules stay as they are until then.
 
 ## Limits
 
 - With only step names and status recorded, Firstfault finds faults that show in structure. A wrong value inside a correct-looking call needs recorded content and a model.
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply.
 - The reader's numbers above come from small free models, bounded by their daily quotas.
-- Not done yet: the held-out retail run, the blind score on the second sample agent, tracing and evals on Future AGI's platform, the final report design.
+- The pool of good runs is every run of the agent that the rules do not already call failed. Runs that failed quietly stay in it and weaken the comparison, as the trip desk shows.
+- Not done yet: the held-out retail run, the trip desk scored with the reader, tracing and evals on Future AGI's platform, the final report design.
 
 ## Data
 
