@@ -250,3 +250,57 @@ test("stored runs are used when asked, never when refused, and otherwise only fo
   assert.equal(wantsStored(undefined, 4), true);
   assert.equal(wantsStored(undefined, 1), true);
 });
+
+const TRIP_STEPS = ["get_booking", "rebook_flight", "send_itinerary"];
+const TRIP_RULES = `You are a trip desk. For every request:
+1. get_booking to read the booking.
+2. rebook_flight onto the new date.
+3. send_itinerary to the customer.`;
+
+test("a change that is never followed by the step good runs take next is found where the run ends", () => {
+  const trips = new ReferencePool(Array.from({ length: 8 }, (_, i) => run(`g${i}`, TRIP_STEPS)));
+  const stopped = run("x", ["get_booking", "rebook_flight"]);
+  const signals = structuralSignals(stopped, trips.statsWithout("x"));
+  assert.deepEqual(signals.map((signal) => signal.rule), ["follow_up_missing"]);
+  assert.equal(signals[0]?.position, 2);
+  assert.equal(signals[0]?.strength, "hard");
+  assert.match(signals[0]!.summary, /^send_itinerary never ran after rebook_flight succeeded at step 2; the run ends at step 2\. In 8 of 8 good runs send_itinerary follows rebook_flight\.$/);
+  assert.equal(decide(stopped, signals).verdict, "FAILED");
+});
+
+test("a run that changed nothing is not told off for stopping, and one that did the step later or in the same turn is clean", () => {
+  const trips = new ReferencePool(Array.from({ length: 8 }, (_, i) => run(`g${i}`, TRIP_STEPS)));
+  // Nothing was rebooked, so nothing is owed. Stopping short is still worth a look, as before.
+  const lookedOnly = structuralSignals(run("a", ["get_booking"]), trips.statsWithout("a"));
+  assert.deepEqual(lookedOnly.map((signal) => `${signal.rule}:${signal.strength}`), ["ended_early:soft"]);
+  assert.deepEqual(structuralSignals(run("b", ["get_booking", "rebook_flight", "charge_fee", "send_itinerary"]), trips.statsWithout("b")), []);
+  assert.deepEqual(structuralSignals(run("c", ["get_booking", "rebook_flight", "+send_itinerary"]), trips.statsWithout("c")), []);
+  // The rebooking failed: the error is the finding, not the itinerary that was rightly not sent.
+  const failed = structuralSignals(run("d", ["get_booking", "rebook_flight!"]), trips.statsWithout("d"));
+  assert.ok(!failed.some((signal) => signal.rule === "follow_up_missing"));
+});
+
+test("a missing follow-up that several runs share is unsure, and a failure when the instructions name the step", () => {
+  const build = (instructions?: string) => {
+    const extra = instructions === undefined ? {} : { instructions };
+    const senders = Array.from({ length: 10 }, (_, i) => run(`g${i}`, TRIP_STEPS, extra));
+    const stoppers = ["s1", "s2", "s3"].map((id) => run(id, ["get_booking", "rebook_flight"], extra));
+    return { pool: new ReferencePool([...senders, ...stoppers]), stopper: stoppers[0]! };
+  };
+  const plain = build();
+  const unsure = structuralSignals(plain.stopper, plain.pool.statsWithout("s1"));
+  assert.equal(unsure[0]?.rule, "follow_up_missing");
+  assert.equal(unsure[0]?.strength, "soft");
+  assert.match(unsure[0]!.summary, /In 10 of 12 good runs send_itinerary follows rebook_flight\.$/);
+  assert.equal(decide(plain.stopper, unsure).verdict, "UNSURE");
+
+  const told = build(TRIP_RULES);
+  const found = structuralSignals(told.stopper, told.pool.statsWithout("s1"));
+  assert.equal(found[0]?.strength, "hard");
+  assert.match(found[0]!.summary, /The instructions good runs of this agent ran under say: "3\. send_itinerary to the customer\."$/);
+  assert.equal(decide(told.stopper, found).verdict, "FAILED");
+
+  // Asked for only in some cases: the instructions settle nothing.
+  const sometimes = build("You are a trip desk. get_booking, then rebook_flight. If the customer asks for it, send_itinerary.");
+  assert.equal(structuralSignals(sometimes.stopper, sometimes.pool.statsWithout("s1"))[0]?.strength, "soft");
+});

@@ -26,6 +26,8 @@ export interface ReferenceStats {
    * nearly all of them do (9 in 10); false when most do (USUAL_SHARE) but not nearly all.
    */
   prerequisites: Map<string, { tool: string; support: number; total: number; always: boolean }[]>;
+  /** For an action that succeeded, the actions good runs go on to call after it. Same shares as above. */
+  followUps: Map<string, { tool: string; support: number; total: number; always: boolean }[]>;
   /** The action most good runs end on, with the share that do. */
   usualLast: { tool: string; share: number } | null;
   /** For an action: how many good runs use it, and how many of those do it successfully exactly once. */
@@ -64,7 +66,7 @@ export const toldToUse = (instructions: string, tool: string): string | null => 
 const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify)/i;
 
 /** Names that suggest a step changes something outside the agent: money, messages, records. */
-const CHANGES_SOMETHING = /^(issue|send|create|pay|refund|charge|transfer|book|cancel|delete|remove|update|submit|post|place|purchase|withdraw|deposit|email|notify|write|approve|grant|close|merge|deploy)/i;
+const CHANGES_SOMETHING = /^(re)?(issue|send|create|pay|refund|charge|transfer|book|cancel|delete|remove|update|submit|post|place|purchase|withdraw|deposit|email|notify|write|approve|grant|close|merge|deploy)/i;
 
 export const MIN_POOL_HARD = 5;
 export const MIN_POOL_SOFT = 3;
@@ -229,10 +231,37 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       });
     }
 
-    // 5. The run stopped without the action nearly every good run ends on.
+    // 4c. Something was changed, and the step good runs take afterwards never came.
     const last = actions.at(-1);
+    const neverCame = new Set<string>();
+    const firstOk = new Map<string, Step>();
+    for (const step of actions) if (step.status !== "ERROR" && !firstOk.has(step.name)) firstOk.set(step.name, step);
+    for (const [name, done] of firstOk) {
+      if (!last || !CHANGES_SOMETHING.test(name)) continue;
+      for (const next of reference.followUps.get(name) ?? []) {
+        if (neverCame.has(next.tool)) continue;
+        if (actions.some((other) => other.name === next.tool && (other.position > done.position || other.batch === done.batch))) continue;
+        neverCame.add(next.tool);
+        // As with a skipped check: nearly all good runs settle it, and so do the agent's instructions
+        // when they name the step. What most good runs do, with nothing else, only makes the run unsure.
+        const nearlyAll = next.always && next.total >= MIN_POOL_HARD;
+        const told = reference.instructions ? toldToUse(reference.instructions, next.tool) : null;
+        const said = told === null ? "" : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
+          (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
+        signals.push({
+          rule: "follow_up_missing",
+          position: last.position,
+          strength: nearlyAll || told !== null ? "hard" : "soft",
+          summary: `${next.tool} never ran after ${name} succeeded at step ${done.position}; the run ends at step ${last.position}. In ${next.support} of ${next.total} good runs ${next.tool} follows ${name}.` + said,
+          evidence: [{ position: done.position, field: "name", quote: name }],
+          query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${name}) >> TOOL(${next.tool})' GROUP BY trace_id`
+        });
+      }
+    }
+
+    // 5. The run stopped without the action nearly every good run ends on.
     const usual = reference.usualLast;
-    if (last && usual && reference.poolSize >= MIN_POOL_HARD && usual.share >= 0.9 && !actions.some((step) => step.name === usual.tool)) {
+    if (last && usual && !neverCame.has(usual.tool) && reference.poolSize >= MIN_POOL_HARD && usual.share >= 0.9 && !actions.some((step) => step.name === usual.tool)) {
       signals.push({
         rule: "ended_early",
         position: last.position,

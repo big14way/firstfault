@@ -34,6 +34,7 @@ const KIND_WORDS: Record<string, string> = {
   prerequisite_skipped: "ran without the step good runs do first",
   repeated_action: "was done more than once",
   no_progress_loop: "was repeated without getting anywhere",
+  follow_up_missing: "is where the run stopped short",
   ended_early: "is where the run stopped short",
   content: "was wrong in what it said or did"
 };

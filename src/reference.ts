@@ -10,6 +10,8 @@ interface Contribution {
   before: Set<string>;
   /** Successful calls per action. */
   okCalls: Map<string, number>;
+  /** "A>F": F was called at some point after A first succeeded. */
+  after: Set<string>;
   last: string;
 }
 
@@ -18,8 +20,10 @@ const contributionOf = (run: Run): Contribution => {
   const before = new Set<string>();
   const doneOk = new Set<string>();
   const okCalls = new Map<string, number>();
+  const after = new Set<string>();
   let last = "";
   for (const step of run.steps.filter(isAction)) {
+    for (const done of doneOk) if (done !== step.name) after.add(`${done}>${step.name}`);
     if (!actions.has(step.name)) {
       for (const tool of doneOk) if (tool !== step.name) before.add(`${step.name}<${tool}`);
       actions.add(step.name);
@@ -30,7 +34,7 @@ const contributionOf = (run: Run): Contribution => {
     }
     last = step.name;
   }
-  return { actions, before, okCalls, last };
+  return { actions, before, okCalls, after, last };
 };
 
 /**
@@ -43,6 +47,8 @@ export class ReferencePool {
   private readonly actionCount = new Map<string, number>();
   private readonly beforeCount = new Map<string, number>();
   private readonly lastCount = new Map<string, number>();
+  private readonly okCount = new Map<string, number>();
+  private readonly afterCount = new Map<string, number>();
   private readonly instructionCount = new Map<string, number>();
 
   constructor(goodRuns: Run[]) {
@@ -52,6 +58,8 @@ export class ReferencePool {
       this.contributions.set(run.id, c);
       for (const action of c.actions) this.actionCount.set(action, (this.actionCount.get(action) ?? 0) + 1);
       for (const pair of c.before) this.beforeCount.set(pair, (this.beforeCount.get(pair) ?? 0) + 1);
+      for (const action of c.okCalls.keys()) this.okCount.set(action, (this.okCount.get(action) ?? 0) + 1);
+      for (const pair of c.after) this.afterCount.set(pair, (this.afterCount.get(pair) ?? 0) + 1);
       if (c.last !== "") this.lastCount.set(c.last, (this.lastCount.get(c.last) ?? 0) + 1);
       if (run.instructions) this.instructionCount.set(run.instructions, (this.instructionCount.get(run.instructions) ?? 0) + 1);
     }
@@ -89,6 +97,20 @@ export class ReferencePool {
       if (!prerequisites.has(action)) prerequisites.set(action, []);
       prerequisites.get(action)!.push({ tool, support: count, total: withAction, always });
     }
+    // The same figures the other way round: what good runs go on to do once an action has succeeded.
+    const followUps: ReferenceStats["followUps"] = new Map();
+    for (const [pair, rawCount] of this.afterCount) {
+      const [action, tool] = pair.split(">") as [string, string];
+      const withAction = (this.okCount.get(action) ?? 0) - (own?.okCalls.has(action) ? 1 : 0);
+      const count = rawCount - (own?.after.has(pair) ? 1 : 0);
+      if (withAction < MIN_POOL_SOFT) continue;
+      const share = count / withAction;
+      const always = withAction >= MIN_POOL_HARD ? share >= 0.9 : share === 1;
+      const usually = !always && withAction >= MIN_POOL_HARD && share >= USUAL_SHARE;
+      if (!always && !usually) continue;
+      if (!followUps.has(action)) followUps.set(action, []);
+      followUps.get(action)!.push({ tool, support: count, total: withAction, always });
+    }
     let usualLast: ReferenceStats["usualLast"] = null;
     const withLast = [...this.lastCount.values()].reduce((sum, n) => sum + n, 0) - (own && own.last !== "" ? 1 : 0);
     for (const [tool, rawCount] of this.lastCount) {
@@ -104,7 +126,7 @@ export class ReferencePool {
       }
     }
     const instructions = this.instructionsWithout(runId);
-    return { poolSize, prerequisites, usualLast, callsOnce, ...(instructions !== undefined ? { instructions } : {}) };
+    return { poolSize, prerequisites, followUps, usualLast, callsOnce, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 
