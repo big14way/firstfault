@@ -69,12 +69,20 @@ export const summaryLine = (findings: Finding[]): string => {
   return `${findings.length} runs checked: ${count("FAILED")} failed, ${count("UNSURE")} unsure, ${count("CLEAN")} clean`;
 };
 
+const UNSURE_SHOWN = 20;
+
 export const terminalReport = (findings: Finding[], showUncertain: boolean): string => {
   const shown = findings.filter((finding) => finding.verdict === "FAILED" || (showUncertain && finding.verdict === "UNSURE"));
   const blocks = shown.map((finding) => findingLines(finding).join("\n"));
-  const hidden = findings.filter((finding) => finding.verdict === "UNSURE").length;
-  const tail = !showUncertain && hidden > 0 ? `\n(${hidden} unsure runs are not listed; add --show-uncertain to see them.)` : "";
-  return [summaryLine(findings), ...blocks].join("\n\n") + tail;
+  // An unsure run is never dropped from view: one line each, the full finding on request.
+  const unsure = showUncertain ? [] : findings.filter((finding) => finding.verdict === "UNSURE");
+  const lines = unsure.slice(0, UNSURE_SHOWN).map((finding) => {
+    const step = finding.firstWrongStep;
+    return `  ${short(finding.runId)}  ${step ? `step ${step.position}, ${step.name}: ` : ""}${finding.cause}`;
+  });
+  if (unsure.length > UNSURE_SHOWN) lines.push(`  and ${unsure.length - UNSURE_SHOWN} more`);
+  const tail = unsure.length === 0 ? [] : [`Unsure, worth a look (--show-uncertain gives the full findings):\n${lines.join("\n")}`];
+  return [summaryLine(findings), ...blocks, ...tail].join("\n\n");
 };
 
 /** The same findings in a shape a script can score. */

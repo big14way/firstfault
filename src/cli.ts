@@ -28,7 +28,9 @@ Options
   --json <file>        also write the findings as JSON
   --html <file>        also write the report as one HTML page to open in a browser
   --show-uncertain     list runs Firstfault is unsure about, not only the failed ones
-  --no-stored          compare only with good runs from this batch, not ones already stored
+  --with-stored        also compare with good runs of the same agent stored earlier (by default
+                       only when the batch has fewer than 5 good runs of that agent to compare)
+  --no-stored          never compare with stored runs
   --no-memory          ignore the faults confirmed earlier with promote
   --model <name>       also read step content with this model, e.g. google:gemini-3.5-flash
                        (default: $FIRSTFAULT_MODEL; without one, only the rules run)
@@ -48,7 +50,7 @@ interface Args {
 }
 
 const VALUE_FLAGS = new Set(["--db", "--json", "--html", "--project", "--model", "--run", "--dataset"]);
-const SWITCHES = new Set(["--help", "--all", "--all-failed", "--no-stored", "--no-memory", "--show-uncertain", "--yes"]);
+const SWITCHES = new Set(["--help", "--all", "--all-failed", "--with-stored", "--no-stored", "--no-memory", "--show-uncertain", "--yes"]);
 
 const parseArgs = (argv: string[]): Args => {
   const flags = new Map<string, string | true>();
@@ -165,14 +167,21 @@ const main = async (): Promise<void> => {
   if (runIds.length === 0) fail(`No runs found in ${source}.`);
 
   const model = (args.flags.get("--model") as string | undefined) ?? process.env["FIRSTFAULT_MODEL"] ?? "";
+  if (args.flags.has("--with-stored") && args.flags.has("--no-stored")) fail("Give --with-stored or --no-stored, not both.");
+  const storedNotes: string[] = [];
   const findings = await checkRuns(db, runIds, {
-    useStoredRuns: !args.flags.has("--no-stored"),
+    ...(args.flags.has("--with-stored") ? { useStoredRuns: true } : args.flags.has("--no-stored") ? { useStoredRuns: false } : {}),
+    onPool: (agent, from) => {
+      if (from.stored > 0) storedNotes.push(`${agent}: ${from.batch} good ${from.batch === 1 ? "run" : "runs"} in this batch and ${from.stored} stored earlier`);
+    },
     useMemory: !args.flags.has("--no-memory"),
     allFailed: args.flags.has("--all-failed"),
     ...(model !== "" ? { model } : {}),
     onProgress: (note) => console.error(`  ${note}`)
   });
-  console.log(`Firstfault · ${source} · TrajectDB at ${url} · ${model !== "" ? `rules + ${model}` : "rules only"}\n`);
+  console.log(`Firstfault · ${source} · TrajectDB at ${url} · ${model !== "" ? `rules + ${model}` : "rules only"}`);
+  if (storedNotes.length > 0) console.log(`Compared with ${storedNotes.join("; ")}.`);
+  console.log("");
   console.log(terminalReport(findings, args.flags.has("--show-uncertain")));
   const groups = groupFindings(findings);
   if (groups.length > 0) console.log(`\n${groupLines(groups, await errorClusters(db, findings)).join("\n")}`);

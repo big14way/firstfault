@@ -50,7 +50,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 83 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 89 unit tests.
 
 ## What it reads
 
@@ -66,11 +66,11 @@ Runs already in TrajectDB, or a file it loads into TrajectDB first. A file can b
 
 ## How it decides
 
-1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A tool that fails and never recovers, a retry loop that makes no progress, the same action done twice, an action taken before the checks that good runs of the same agent always make first, a run that stops early. Tool calls issued in one model turn are treated as one batch. "Always" means at least 9 in 10 good runs. When several runs share the same quiet fault that share drops, so a step that changes something and ran without a check that most good runs (6 in 10) make first is reported as UNSURE, not passed as clean. With recorded arguments, the same action done twice with exactly the same arguments is a failure whatever the other runs do.
-2. **The nearest good run.** Good runs of the same agent form a pool. Firstfault picks the closest one and shows where the two runs split, with TrajectDB's `DIFF TRAJECTORIES`.
+1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A tool that fails and never recovers, a retry loop that makes no progress, the same action done twice, an action taken before the checks that good runs of the same agent always make first, a run that stops early. Tool calls issued in one model turn are treated as one batch. "Always" means at least 9 in 10 good runs. When several runs share the same quiet fault that share drops, so the rules also look at what most good runs do (6 in 10): a step that changes something and ran without a check most of them make first. If the instructions those good runs ran under name the check as a step, the run is FAILED and the sentence is quoted. If they do not, or none were recorded, it is UNSURE. With recorded arguments, the same payment, message or booking made twice with exactly the same arguments is a failure whatever the other runs do.
+2. **The nearest good run.** Good runs of the same agent form a pool, built from the runs being checked. Runs stored earlier join it only when the batch has fewer than five good runs of its own, or when you pass `--with-stored`, so a file gives the same result whatever else the database holds. A run an engineer has confirmed as failed is never used as a good run. Firstfault picks the closest good run and shows where the two runs split, with TrajectDB's `DIFF TRAJECTORIES`.
 3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made.
 4. **A second check.** When nothing but the reader says a run failed, a second Omega agent tries to knock the finding down. It can only do that with a quote that is really in the record. If it succeeds the run is reported as UNSURE, with both sides shown.
-5. **Three verdicts.** FAILED, UNSURE or CLEAN. A run with weak evidence is UNSURE and is not listed unless you ask (`--show-uncertain`).
+5. **Three verdicts.** FAILED, UNSURE or CLEAN. A run with weak evidence is UNSURE: it gets one line in the terminal, and the full finding with `--show-uncertain`.
 
 Nothing is written back to TrajectDB unless you say so. `promote` asks first, then stores each confirmed fault as a score on its span and adds the runs to a dataset. The next check reads those scores back and says "seen before" when the same fault returns.
 
@@ -136,7 +136,8 @@ Nothing has been changed in the rules since. The trip desk is still to be scored
 - With only step names and status recorded, Firstfault finds faults that show in structure. A wrong value inside a correct-looking call needs recorded content and a model.
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply.
 - The reader's numbers above come from small free models, bounded by their daily quotas.
-- The pool of good runs is every run of the agent that the rules do not already call failed. Runs that failed quietly stay in it and weaken the comparison, as the trip desk shows. Checked by loading the refund desk two and four times over: the three runs that refund without reading the policy are FAILED once and UNSURE when each has a twin, because the record alone cannot tell a shared fault from an optional step.
+- The pool of good runs is every run of the agent that the rules do not already call failed. Runs that failed quietly stay in it and weaken the comparison, as the trip desk shows.
+- A quiet fault that several runs share is called a failure only when the recorded instructions name the skipped check. With step names alone such runs are UNSURE, because the order of steps cannot tell a shared fault from an optional step. Loading the refund desk twice over shows it: the three runs that refund without reading the policy are FAILED when loaded once and UNSURE when each has a twin.
 - Not done yet: the held-out retail run, the trip desk scored with the reader, evals on Future AGI's platform.
 
 ## Data

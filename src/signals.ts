@@ -30,7 +30,38 @@ export interface ReferenceStats {
   usualLast: { tool: string; share: number } | null;
   /** For an action: how many good runs use it, and how many of those do it successfully exactly once. */
   callsOnce: Map<string, { once: number; total: number }>;
+  /** The instructions most good runs ran under, when the traces recorded them. */
+  instructions?: string;
 }
+
+const NEGATION = /\b(do not|don't|dont|never|avoid|skip|no need to|instead of|rather than|not)\b/g;
+
+const CONDITION = /\b(if|when|whenever|unless|in case|only for|only when|where)\b/;
+
+/**
+ * The sentence in an agent's instructions that tells it to use a tool, by the tool's own name.
+ * A sentence that tells it not to use the tool does not count, and neither does one that asks
+ * for it only in some cases ("if the order is over 100, ...").
+ */
+export const toldToUse = (instructions: string, tool: string): string | null => {
+  if (instructions === "" || tool.length < 3) return null;
+  const name = new RegExp(`(?<![A-Za-z0-9_])${tool.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_])`);
+  // Split into sentences, keeping a list number ("2. ") with the line it starts.
+  for (const sentence of instructions.split(/(?<=[.!?])(?<!(?:^|\s)\d{1,2}\.)\s+|\n+/)) {
+    const at = sentence.search(name);
+    if (at === -1) continue;
+    const lead = sentence.slice(0, at).toLowerCase();
+    const last = [...lead.matchAll(NEGATION)].at(-1);
+    // "Never refund before read_policy" asks for the tool; "do not call read_policy" forbids it.
+    if (last && !/\b(before|without|until|unless|after)\b/.test(lead.slice(last.index))) continue;
+    if (CONDITION.test(lead)) continue;
+    return sentence.trim();
+  }
+  return null;
+};
+
+/** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
+const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify)/i;
 
 /** Names that suggest a step changes something outside the agent: money, messages, records. */
 const CHANGES_SOMETHING = /^(issue|send|create|pay|refund|charge|transfer|book|cancel|delete|remove|update|submit|post|place|purchase|withdraw|deposit|email|notify|write|approve|grant|close|merge|deploy)/i;
@@ -131,7 +162,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     signals.push({
       rule: "repeated_action",
       position: step.position,
-      strength: "hard",
+      strength: ADDS_EACH_TIME.test(step.name) ? "hard" : "soft",
       summary: `${step.name} succeeded at step ${earlier.position} and was done again at step ${step.position} with exactly the same arguments.`,
       evidence: [earlier, step].map((one) => ({ position: one.position, field: "args" as const, quote: clip(one.args) })),
       query: stepsQuery(run, step.name)
@@ -153,15 +184,20 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         if (actions.some((other) => other.batch === step.batch && other.name === need.tool)) continue;
         reported.add(`${step.name}<${need.tool}`);
         const attempted = actions.some((other) => other.position < step.position && other.name === need.tool);
+        // A fault several runs share lowers the share just as an optional step would, and the order
+        // of steps cannot tell the two apart. What settles it is the agent's own instructions: when
+        // the ones good runs ran under tell it to use the check, leaving it out is a fault.
+        const nearlyAll = need.always && need.total >= MIN_POOL_HARD;
+        const told = reference.instructions ? toldToUse(reference.instructions, need.tool) : null;
+        const said = told === null ? "" : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
+          (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
         signals.push({
           rule: "prerequisite_skipped",
           position: step.position,
-          // A fault several runs share lowers the share just as an optional step would, and the
-          // structure cannot tell the two apart. So "most" only ever makes a run unsure.
-          strength: need.always && need.total >= MIN_POOL_HARD ? "hard" : "soft",
-          summary: attempted
+          strength: nearlyAll || told !== null ? "hard" : "soft",
+          summary: (attempted
             ? `${step.name} ran at step ${step.position} although ${need.tool} had not succeeded. In ${need.support} of ${need.total} good runs ${need.tool} succeeds first.`
-            : `${step.name} ran at step ${step.position} without ${need.tool} before it. In ${need.support} of ${need.total} good runs ${need.tool} comes first.`,
+            : `${step.name} ran at step ${step.position} without ${need.tool} before it. In ${need.support} of ${need.total} good runs ${need.tool} comes first.`) + said,
           evidence: [{ position: step.position, field: "name", quote: step.name }],
           query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${need.tool}) >> TOOL(${step.name})' GROUP BY trace_id`
         });

@@ -1,7 +1,9 @@
 // Score Firstfault on the seeded runs of one agent pack, in one of the two recordings.
 // What was seeded (bench/seeded/<pack>-labels.json) is read only after the check has run.
 //
-//   node bench/seeded/score.ts --pack refund|trip --shape thin|rich [--model <vendor:model>]
+//   node bench/seeded/score.ts --pack refund|trip --shape thin|rich [--model <vendor:model>] [--tag <word>]
+//
+// --tag adds a word to the result file's name, so a later run does not replace an earlier one.
 import { readFile, writeFile } from "node:fs/promises";
 import { checkRuns } from "../../src/check.ts";
 import { convert, parseInput } from "../../src/formats.ts";
@@ -29,6 +31,7 @@ const flag = (name: string, fallback: string): string => {
 const pack = flag("--pack", "refund");
 const shape = flag("--shape", "thin") as "thin" | "rich";
 const model = flag("--model", "");
+const tag = flag("--tag", "");
 
 const db = new TrajectDb(process.env["TRAJECTDB_URL"] ?? "http://127.0.0.1:4318");
 if (!(await db.healthy())) throw new Error(`No TrajectDB at ${db.baseUrl}.`);
@@ -85,6 +88,6 @@ console.log(`Faults caught: ${caught} of ${faulty.length}.`);
 console.log(`Right step among those caught that have a step to match: ${exact} of ${withStep}.`);
 console.log(`False alarms on runs with no fault: ${falseAlarms} of ${clean.length}.`);
 
-const out = `bench/results/seeded-${pack}-${shape}-${model === "" ? "rules" : model.replace(/[^A-Za-z0-9.-]+/g, "_")}.json`;
+const out = `bench/results/seeded-${pack}-${shape}-${model === "" ? "rules" : model.replace(/[^A-Za-z0-9.-]+/g, "_")}${tag === "" ? "" : `-${tag.replace(/[^A-Za-z0-9.-]+/g, "_")}`}.json`;
 await writeFile(out, `${JSON.stringify({ pack, shape, model: model || "rules", runs: labels.length, faulty: faulty.length, caught, rightStep: exact, withStep, clean: clean.length, falseAlarms, lines }, null, 2)}\n`);
 console.log(`\nWritten to ${out}`);

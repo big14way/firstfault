@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { decide } from "../src/check.ts";
+import { decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { structuralSignals } from "../src/signals.ts";
+import { structuralSignals, toldToUse } from "../src/signals.ts";
 import { run } from "./helpers.ts";
 
 const good = (id: string) => run(id, ["lookup_order", "read_policy", "issue_refund"]);
@@ -175,6 +175,11 @@ test("the same action done twice with exactly the same arguments is found with n
   const lookedUpTwice = run("z", ["lookup_order", "lookup_order", "issue_refund"]);
   lookedUpTwice.steps[0]!.args = lookedUpTwice.steps[1]!.args = '{"order":"A-1"}';
   assert.deepEqual(structuralSignals(lookedUpTwice, null), []);
+  // Setting the same thing twice changes nothing more: worth a look, not a failure.
+  const updatedTwice = run("u", ["lookup_order", "update_address", "update_address"]);
+  updatedTwice.steps[1]!.args = updatedTwice.steps[2]!.args = '{"order":"A-1","city":"Leeds"}';
+  assert.equal(structuralSignals(updatedTwice, null)[0]?.strength, "soft");
+  assert.equal(decide(updatedTwice, structuralSignals(updatedTwice, null)).verdict, "UNSURE");
 });
 
 test("an action most good runs take once, taken twice, makes a run unsure when several runs share it", () => {
@@ -187,4 +192,61 @@ test("an action most good runs take once, taken twice, makes a run unsure when s
     assert.equal(signals[0]?.strength, "soft");
     assert.equal(decide(one, signals).verdict, "UNSURE");
   }
+});
+
+const DESK_RULES = `You are the refund desk. For every request do these steps in order:
+1. lookup_order to get the order.
+2. read_policy to get the current policy.
+3. If the policy allows it, issue_refund for the amount paid.`;
+
+test("a skipped check that several runs share is a failure when the agent's instructions name the check", () => {
+  const told = (id: string, calls: string[], instructions = DESK_RULES) => run(id, calls, { instructions });
+  const readers = Array.from({ length: 10 }, (_, i) => told(`g${i}`, ["lookup_order", "read_policy", "issue_refund"]));
+  const skippers = ["s1", "s2"].map((id) => told(id, ["lookup_order", "issue_refund"]));
+  // A third skipper ran under other instructions, as a run does after someone edits the prompt.
+  const edited = told("s3", ["lookup_order", "issue_refund"], "You are the refund desk. Be fast: lookup_order, then issue_refund.");
+  const shared = new ReferencePool([...readers, ...skippers, edited]);
+  for (const skipper of [...skippers, edited]) {
+    const signals = structuralSignals(skipper, shared.statsWithout(skipper.id));
+    assert.equal(signals[0]?.rule, "prerequisite_skipped");
+    assert.equal(signals[0]?.strength, "hard");
+    assert.match(signals[0]!.summary, /In 10 of 12 good runs read_policy comes first\. The instructions good runs of this agent ran under say: "2\. read_policy to get the current policy\."/);
+    assert.equal(decide(skipper, signals).verdict, "FAILED");
+  }
+  assert.doesNotMatch(structuralSignals(skippers[0]!, shared.statsWithout("s1"))[0]!.summary, /different instructions/);
+  assert.match(structuralSignals(edited, shared.statsWithout("s3"))[0]!.summary, /This run was given different instructions\.$/);
+  // The instructions decide nothing alone: a run that read the policy is clean whatever it was told.
+  assert.deepEqual(structuralSignals(readers[0]!, shared.statsWithout("g0")), []);
+});
+
+test("instructions that do not name the check, or forbid it, leave the run unsure", () => {
+  for (const instructions of ["You are the refund desk. Look the order up and refund what is due.", "You are the refund desk. lookup_order first. Do not call read_policy, it is slow."]) {
+    const readers = Array.from({ length: 10 }, (_, i) => run(`g${i}`, ["lookup_order", "read_policy", "issue_refund"], { instructions }));
+    const skippers = ["s1", "s2", "s3"].map((id) => run(id, ["lookup_order", "issue_refund"], { instructions }));
+    const shared = new ReferencePool([...readers, ...skippers]);
+    const signals = structuralSignals(skippers[0]!, shared.statsWithout("s1"));
+    assert.equal(signals[0]?.strength, "soft", instructions);
+    assert.equal(decide(skippers[0]!, signals).verdict, "UNSURE");
+  }
+});
+
+test("the sentence that tells an agent to use a tool is found by the tool's own name", () => {
+  assert.equal(toldToUse(DESK_RULES, "read_policy"), "2. read_policy to get the current policy.");
+  // Asked for only in some cases: not a fixed step.
+  assert.equal(toldToUse(DESK_RULES, "issue_refund"), null);
+  assert.equal(toldToUse("When the order is over 100, call ask_manager before issue_refund.", "ask_manager"), null);
+  assert.equal(toldToUse(DESK_RULES, "check_stock"), null);
+  assert.equal(toldToUse("Use read_policy_v2 first.", "read_policy"), null);
+  assert.equal(toldToUse("Be fast. Do not call read_policy.", "read_policy"), null);
+  assert.equal(toldToUse("Never call issue_refund before read_policy has answered.", "read_policy"), "Never call issue_refund before read_policy has answered.");
+  assert.equal(toldToUse("Always call `read_policy` first.", "read_policy"), "Always call `read_policy` first.");
+});
+
+test("stored runs are used when asked, never when refused, and otherwise only for a batch too small to compare", () => {
+  assert.equal(wantsStored(true, 30), true);
+  assert.equal(wantsStored(false, 0), false);
+  assert.equal(wantsStored(undefined, 30), false);
+  assert.equal(wantsStored(undefined, 5), false);
+  assert.equal(wantsStored(undefined, 4), true);
+  assert.equal(wantsStored(undefined, 1), true);
 });

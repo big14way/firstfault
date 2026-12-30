@@ -4,13 +4,19 @@ import { pacedFromEnv } from "./pace.ts";
 import { applyMemory, loadConfirmed } from "./memory.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
-import { failedOnItsOwn, structuralSignals } from "./signals.ts";
+import { failedOnItsOwn, MIN_POOL_HARD, structuralSignals } from "./signals.ts";
 import type { TrajectDb } from "./trajectdb.ts";
 import type { Finding, Run, Signal, Step, Verdict } from "./types.ts";
 
 export interface CheckOptions {
-  /** Also compare with error-free runs of the same agent already in TrajectDB. Default true. */
+  /**
+   * Also compare with error-free runs of the same agent already in TrajectDB. true: always.
+   * false: never. Left out: only for an agent with too few runs in the batch to compare among
+   * themselves, so that checking a file gives the same answer whatever else the database holds.
+   */
   useStoredRuns?: boolean;
+  /** Told once per agent where its good runs for comparison came from. */
+  onPool?: (agent: string, from: { batch: number; stored: number }) => void;
   /** Use the faults confirmed earlier with promote. Default true. */
   useMemory?: boolean;
   /** A vendor:model string. When set, runs that recorded content are also read by the investigator. */
@@ -37,6 +43,12 @@ const stepRef = (step: Step): NonNullable<Finding["firstWrongStep"]> => ({
   actor: step.actor
 });
 
+/**
+ * Whether an agent's good runs should be topped up from the ones stored earlier.
+ * Asked for or refused: as told. Otherwise only when the batch has too few of its own.
+ */
+export const wantsStored = (asked: boolean | undefined, goodInBatch: number): boolean => asked ?? goodInBatch < MIN_POOL_HARD;
+
 /** Decide one run from its signals: the earliest hard signal wins, soft ones alone only make it UNSURE. */
 export const decide = (run: Run, signals: Signal[]): Pick<Finding, "verdict" | "firstWrongStep" | "cause"> => {
   const hard = signals.filter((signal) => signal.strength === "hard");
@@ -61,14 +73,23 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
   const runs = await loadRuns(db, runIds);
   const inBatch = new Set(runs.map((run) => run.id));
 
+  // Faults an engineer confirmed earlier with `promote`, read back from TrajectDB.
+  const confirmed = options.useMemory === false ? [] : await loadConfirmed(db);
+  const confirmedFailed = new Set(confirmed.flatMap((pattern) => pattern.runIds));
+  // A run with recorded errors, or one an engineer confirmed as failed, is never a reference.
+  const usable = (run: Run): boolean => run.steps.length > 0 && !failedOnItsOwn(run) && !confirmedFailed.has(run.id);
+
   const pools = new Map<string, ReferencePool>();
   for (const agent of new Set(runs.map((run) => run.agent))) {
-    let candidates = runs.filter((run) => run.agent === agent);
-    if (options.useStoredRuns !== false) {
-      const storedIds = (await errorFreeRunIds(db, agent)).filter((id) => !inBatch.has(id));
-      if (storedIds.length > 0) candidates = [...candidates, ...(await loadRuns(db, storedIds))];
+    let errorFree = runs.filter((run) => run.agent === agent && usable(run));
+    const fromBatch = errorFree.length;
+    // Stored runs are the only comparison a small batch has. A batch that can be compared among
+    // itself is, unless asked: stored runs that failed quietly would change what it finds.
+    if (wantsStored(options.useStoredRuns, fromBatch)) {
+      const storedIds = (await errorFreeRunIds(db, agent)).filter((id) => !inBatch.has(id) && !confirmedFailed.has(id));
+      if (storedIds.length > 0) errorFree = [...errorFree, ...(await loadRuns(db, storedIds)).filter(usable)];
     }
-    const errorFree = candidates.filter((run) => run.steps.length > 0 && !failedOnItsOwn(run));
+    options.onPool?.(agent, { batch: fromBatch, stored: errorFree.length - fromBatch });
     let pool = new ReferencePool(errorFree);
     // A run the rules already call failed cannot be a reference for the others.
     // Check the pool once against itself, drop those runs, and build it again.
@@ -76,9 +97,6 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     if (kept.length !== errorFree.length) pool = new ReferencePool(kept);
     pools.set(agent, pool);
   }
-
-  // Faults an engineer confirmed earlier with `promote`, read back from TrajectDB.
-  const confirmed = options.useMemory === false ? [] : await loadConfirmed(db);
 
   const findings: Finding[] = [];
   for (const run of runs) {

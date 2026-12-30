@@ -43,6 +43,7 @@ export class ReferencePool {
   private readonly actionCount = new Map<string, number>();
   private readonly beforeCount = new Map<string, number>();
   private readonly lastCount = new Map<string, number>();
+  private readonly instructionCount = new Map<string, number>();
 
   constructor(goodRuns: Run[]) {
     this.runs = goodRuns;
@@ -52,7 +53,21 @@ export class ReferencePool {
       for (const action of c.actions) this.actionCount.set(action, (this.actionCount.get(action) ?? 0) + 1);
       for (const pair of c.before) this.beforeCount.set(pair, (this.beforeCount.get(pair) ?? 0) + 1);
       if (c.last !== "") this.lastCount.set(c.last, (this.lastCount.get(c.last) ?? 0) + 1);
+      if (run.instructions) this.instructionCount.set(run.instructions, (this.instructionCount.get(run.instructions) ?? 0) + 1);
     }
+  }
+
+  /** The instructions more than half of the other good runs ran under, among those that recorded any. */
+  private instructionsWithout(runId: string): string | undefined {
+    const own = this.runs.find((run) => run.id === runId)?.instructions;
+    let recorded = 0;
+    let best: { text: string; count: number } | null = null;
+    for (const [text, rawCount] of this.instructionCount) {
+      const count = rawCount - (text === own ? 1 : 0);
+      recorded += count;
+      if (count > 0 && (best === null || count > best.count)) best = { text, count };
+    }
+    return best !== null && best.count * 2 > recorded ? best.text : undefined;
   }
 
   /** Figures from every good run except the one named. */
@@ -88,7 +103,8 @@ export class ReferencePool {
         callsOnce.set(action, { once: seen.once + (c.okCalls.get(action) === 1 ? 1 : 0), total: seen.total + 1 });
       }
     }
-    return { poolSize, prerequisites, usualLast, callsOnce };
+    const instructions = this.instructionsWithout(runId);
+    return { poolSize, prerequisites, usualLast, callsOnce, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 
