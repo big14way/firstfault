@@ -76,6 +76,14 @@ const result = await app.evaluate({
 });
 await flushDefaultTrajectDbEgress(true);
 
+// A case the model never answered (quota, outage) is not a wrong answer. Score nothing then.
+const unasked = result.caseResults.filter((item) => typeof item.error === "string" && /Model provider .* failed/.test(item.error));
+if (unasked.length > 0) {
+  console.log(`The model could not be asked for ${unasked.length} of ${result.caseResults.length} cases (quota or outage). Nothing was scored; run this again later.`);
+  console.log(`  ${String(unasked[0]!.error).replace(/\s+/g, " ").slice(0, 200)}`);
+  process.exit(4);
+}
+
 // Score, per case, with Omega's judges and with our own quote check; store both in TrajectDB.
 const scores: Record<string, unknown>[] = [];
 const lines: Record<string, unknown>[] = [];
