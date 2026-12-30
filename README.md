@@ -117,7 +117,7 @@ For scale, the best figures in the dataset's own paper for methods that are not 
 
 - *Airline* is the tuning set.
 - *Retail, first sample* was held out and run once, at commit `a61cddc`.
-- *Retail, second sample* shares no run with the first. It was run once at commit `ae4cc5c`, after the rules had been changed.
+- *Retail, second sample* shares no run with the first. It was run once with the rules alone at commit `ae4cc5c`, after the rules had been changed, and once with the reader at commit `3800013`. The rules were the same in both runs, and the reader and second check had been left alone since `c873054`, before any reader saw this sample.
 
 | Rules alone | Failures caught | False alarms | Unsure |
 |---|---|---|---|
@@ -139,11 +139,22 @@ On the second sample the rules called 8 runs FAILED, and 7 of them had failed. T
 |---|---|---|---|
 | Airline, 80 runs, `claude-haiku-5-5`, rules as they were | 26 of 40 | 8 of 40 | 36 |
 | Retail first sample, held out, `claude-haiku-5-5`, rules as they were | 29 of 40 | 25 of 40 | 17 |
+| Retail first sample, `claude-haiku-5-5`, rules as they are now (no longer held out) | 15 of 40 | 4 of 40 | 43 |
+| Retail second sample, held out, `claude-haiku-5-5`, rules as they are now | 12 of 40 | 5 of 40 | 45 |
 | Airline, 30 runs, `gemini-3.1-flash-lite-preview`, an earlier version | 15 of 18 | 5 of 12 | |
 
-Of the 25 false alarms on retail, 21 came from the rules as they were and 4 from the reader. Where the reader alone called a run failed it was right 18 times in 25 on airline and 8 times in 12 on retail. The second check's rule about mistakes of process was chosen on the airline runs before retail was touched. The reader has not yet been run with the rules as they are now, or on the second retail sample. Reading 80 runs took about 800,000 tokens in and 140,000 out, which is 14 to 16 US cents at that model's list price.
+Of the 25 false alarms on the first retail sample with the rules as they were, 21 came from the rules and 4 from the reader.
 
-Some false alarms are real mistakes that the benchmark does not grade. Of five read by hand in the earlier version, four were in the record (the agent called a regular member "Gold", or left out a question its rules require) while the final database state was right. The same benchmark cannot confirm that a caught failure was caught for the right reason.
+The held-out number is the last row. On the second sample Firstfault called 17 runs FAILED, and 12 of them had failed. Against the rules alone the reader added 5 catches and 4 false alarms. It listed 45 runs as unsure, 22 that failed and 23 that passed, and passed 18 as clean, 6 of which had failed. So on this agent, with this small model, it finds under a third of the failures, and its unsure list does not tell failed runs from passed ones.
+
+Where the reader alone called a run failed it was right 18 times in 25 on airline. On retail it was right 8 times in 12 and 6 in 10 on the first sample (rules as they were, then as they are now) and 7 in 11 on the second. The second check's rule about mistakes of process was chosen on the airline runs before retail was touched. Reading 80 runs took 730,000 to 830,000 tokens in and 130,000 to 150,000 out, which is 14 to 16 US cents at that model's list price.
+
+Some false alarms are real mistakes that the benchmark does not grade. The reader's four false alarms on the held-out sample were read by hand, and two of them are mistakes in the record:
+
+- `tau-retail-3-t3`: the user asks how many T-shirt options are available. The agent answers 12 and marks two of the twelve as unavailable. The benchmark's own expected answer is 10.
+- `tau-retail-36-t0`: the agent prices an order with an umbrella that the product listing marks unavailable. When that change is refused it picks a dearer one and tells the user the order is within their $1131 limit. The prices it lists add up to $1142.27.
+
+The other two are judgement calls in which the agent did what the benchmark expected: it refused to undo a cancellation, and it cancelled a pending order when the user had asked for a return. In the earlier version, four of five false alarms read by hand were in the record (the agent called a regular member "Gold", or left out a question its rules require). The same benchmark cannot confirm that a caught failure was caught for the right reason.
 
 **Recorded sample agents.** A refund desk and a trip desk were recorded through Omega with faults planted in their tools and instructions: 31 runs each, recorded both with messages (`samples/*-rich.json`) and with step names and status only (`samples/*-thin.json`), which is all some recorders keep. `bench/seeded/*-labels.json` say what was planted.
 
@@ -181,11 +192,12 @@ With messages the shared faults are found outright: the instructions name the ch
 
 - With only step names and status recorded, Firstfault finds faults that show in structure. A wrong value inside a correct-looking call needs recorded content and a model.
 - Rules alone find few failures on an agent whose instructions were not recorded: 7 of 40 on the held-out retail sample. They are built to be right when they say FAILED, and to leave the rest unsure or to the reader.
+- With a small model as reader it found 12 of 40 failures on that sample, with 5 false alarms, and listed more than half the runs as unsure. A larger model as reader has not been tried.
 - A step that good runs take and a run leaves out is a failure only when the recorded instructions name it. Without them the run is UNSURE, because the order of steps cannot tell a fault from an optional step.
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply. The pool is every run of the agent with no recorded error that the rules do not call failed, so runs that failed quietly stay in it and weaken the comparison.
 - Whether a step changes something is guessed from the verb its name opens with (`cancel_order`, `issueRefund`). A change named another way is treated as a lookup.
 - The reader's numbers come from small models: `claude-haiku-5-5`, and free Gemini and Groq models bounded by their daily quotas.
-- Not done yet: the reader with the rules as they are now and on the second retail sample; the refund desk and its control runs with the reader; evals on Future AGI's platform.
+- Not done yet: the reader on the airline runs with the rules as they are now; the refund desk and its control runs with the reader; evals on Future AGI's platform.
 
 ## Data
 
