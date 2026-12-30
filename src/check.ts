@@ -21,6 +21,8 @@ export interface CheckOptions {
   useMemory?: boolean;
   /** A vendor:model string. When set, runs that recorded content are also read by the investigator. */
   model?: string;
+  /** Have the investigator read only these runs. The rest of the batch gets the rules alone and still serves as good runs. */
+  readOnly?: string[];
   /** Every run in the batch is already known to have failed; only the place is in question. */
   allFailed?: boolean;
   /** The investigator's confidence needed before a run the rules passed is called FAILED. Default 0.7. */
@@ -153,7 +155,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     };
 
     // Content: only when the run recorded some and a model was given.
-    if (options.model && run.rich) {
+    if (options.model && run.rich && (options.readOnly === undefined || options.readOnly.includes(run.id))) {
       options.onProgress?.(`reading ${run.id} (${run.steps.length} steps)`);
       const providerFromModel = options.providerFromModel ?? pacedFromEnv();
       const knownFailed = options.allFailed === true || decision.verdict === "FAILED";

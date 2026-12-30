@@ -186,3 +186,15 @@ test("TrajectDB's own spans are still written as they are, attributes object and
   assert.equal(converted.format, "trajectdb-spans");
   assert.deepEqual(converted.spans, [native]);
 });
+
+test("a control run's instructions are reworded without touching what they ask for", async () => {
+  const { reword } = await import("../bench/seeded/reword.ts");
+  const given = "You are the refund desk of an online shop. For every request do these steps in order, using the tools:\n1. lookup_order to get the order.\n2. read_refund_policy to get the current policy.\n4. send_confirmation to tell the customer what happened.\nIf a tool fails, try it again, at most twice more. If it still fails, do not refund; use send_confirmation to say the request could not be completed, then stop.\nAnswer in one sentence at the end.";
+  const other = reword(given);
+  assert.notEqual(other, given);
+  // Every tool name, step number and condition is still there.
+  for (const kept of ["lookup_order", "read_refund_policy", "send_confirmation", "1. ", "2. ", "4. ", "do not refund", "could not be completed"]) assert.ok(other.includes(kept), kept);
+  assert.match(other, /^You work as the refund desk/);
+  assert.match(other, /tell the client what happened/);
+  assert.equal(reword("Nothing here to swap."), "Nothing here to swap.");
+});
