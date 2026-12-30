@@ -1,3 +1,4 @@
+import { errorClusters, groupFindings, type AgentClusters, type FaultGroup } from "./groups.ts";
 import { loadRuns } from "./runs.ts";
 import type { TrajectDb } from "./trajectdb.ts";
 import type { Finding, Run, Step } from "./types.ts";
@@ -38,6 +39,10 @@ export interface PageData {
   /** "rules only", or the model that read the content. */
   readBy: string;
   counts: { runs: number; failed: number; unsure: number; clean: number };
+  /** Failed runs that share an agent, a first wrong step and a reason. */
+  groups: FaultGroup[];
+  /** TrajectDB's own clustering of each agent's failed steps. */
+  clusters: AgentClusters[];
   runs: RunView[];
 }
 
@@ -70,7 +75,7 @@ export const stepView = (step: Step): StepView => {
 const quoted = (value: string): string => `'${value.replace(/'/g, "''")}'`;
 
 /** Put findings and the runs they are about into the shape the page reads. Runs that failed come first. */
-export const assemble = (findings: Finding[], runs: Run[], meta: { source: string; trajectdb: string; readBy: string; generatedAt: string }): PageData => {
+export const assemble = (findings: Finding[], runs: Run[], meta: { source: string; trajectdb: string; readBy: string; generatedAt: string }, clusters: AgentClusters[] = []): PageData => {
   const byId = new Map(runs.map((run) => [run.id, run]));
   const order: Record<Finding["verdict"], number> = { FAILED: 0, UNSURE: 1, CLEAN: 2 };
   const sorted = [...findings].sort((a, b) => order[a.verdict] - order[b.verdict]);
@@ -94,6 +99,8 @@ export const assemble = (findings: Finding[], runs: Run[], meta: { source: strin
       unsure: findings.filter((finding) => finding.verdict === "UNSURE").length,
       clean: findings.filter((finding) => finding.verdict === "CLEAN").length
     },
+    groups: groupFindings(findings),
+    clusters,
     runs: views
   };
 };
@@ -106,5 +113,5 @@ export const pageData = async (db: TrajectDb, findings: Finding[], meta: { sourc
     if (finding.split) ids.add(finding.split.goodRunId);
   }
   const runs = await loadRuns(db, [...ids]);
-  return assemble(findings, runs, { ...meta, generatedAt: new Date().toISOString() });
+  return assemble(findings, runs, { ...meta, generatedAt: new Date().toISOString() }, await errorClusters(db, findings));
 };

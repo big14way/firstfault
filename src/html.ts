@@ -48,6 +48,8 @@ ol.steps .body { color:#374151; font-family:var(--mono); font-size:12px; white-s
 .split .row { font-family:var(--mono); font-size:12.5px; padding:3px 8px; border-radius:4px; min-height:24px; }
 .split .row.diff { background:var(--bad-bg); } .split .row.gap { color:var(--muted); }
 .note { color:var(--muted); font-size:12.5px; }
+.links { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 2px; }
+.links .link { border:1px solid var(--line); background:var(--panel); border-radius:6px; padding:2px 8px; font:12px var(--mono); cursor:pointer; }
 @media (max-width:820px) { main { grid-template-columns:1fr; } nav { border-right:0; border-bottom:1px solid var(--line); } .runs { max-height:240px; } .split { grid-template-columns:1fr; } }
 `;
 
@@ -99,6 +101,24 @@ const detail = (view) => {
     root.append(el("p", "lead", step ? "First wrong step: step " + step.position + " of " + f.stepCount + ", " + step.name : "First wrong step: not located"));
     root.append(el("p", "why", f.cause));
     if (f.verdict === "UNSURE") root.append(el("p", "note", "Not reported as a failure: the evidence is not strong enough to call it."));
+  }
+
+  const group = f.verdict === "FAILED" ? data.groups.find((g) => g.runIds.includes(f.runId)) : null;
+  if (group) {
+    const card = el("div", "card");
+    card.append(el("h3", "", "Same fault in " + (group.runIds.length - 1) + " other run" + (group.runIds.length === 2 ? "" : "s")));
+    card.append(el("p", "note", group.runIds.length + " runs of " + group.agent + " go wrong at " + group.step + " for the same reason."));
+    const links = el("div", "links");
+    for (const id of group.runIds) if (id !== f.runId) {
+      const link = el("button", "link", id.length > 14 ? id.slice(0, 12) + "…" : id);
+      link.title = id;
+      link.addEventListener("click", () => { state.filter = "FAILED"; state.selected = data.runs.findIndex((v) => v.finding.runId === id); render(); });
+      links.append(link);
+    }
+    card.append(links);
+    const own = data.clusters.find((c) => c.agent === f.agent);
+    if (own) { card.append(el("p", "note", "TrajectDB's own grouping of this agent's failed steps: " + own.clusters.map((c) => (c.tools || c.label) + " (" + c.runs + " runs)").join(", "))); card.append(copyRow(own.query)); }
+    root.append(card);
   }
 
   const byRules = f.decidedBy === "rules";

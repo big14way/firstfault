@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { checkRuns } from "./check.ts";
 import { convert, parseInput } from "./formats.ts";
+import { errorClusters, groupFindings, groupLines } from "./groups.ts";
 import { reportPage } from "./html.ts";
 import { pageData } from "./page.ts";
 import { applyPromotion, askYes, describePlan, planPromotion, SCORE_NAME } from "./promote.ts";
@@ -137,6 +138,8 @@ const main = async (): Promise<void> => {
   });
   console.log(`Firstfault · ${source} · TrajectDB at ${url} · ${model !== "" ? `rules + ${model}` : "rules only"}\n`);
   console.log(terminalReport(findings, args.flags.has("--show-uncertain")));
+  const groups = groupFindings(findings);
+  if (groups.length > 0) console.log(`\n${groupLines(groups, await errorClusters(db, findings)).join("\n")}`);
 
   const jsonPath = args.flags.get("--json");
   if (typeof jsonPath === "string") {
