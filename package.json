@@ -11,6 +11,7 @@
   "scripts": {
     "setup": "./scripts/setup.sh",
     "db": "./scripts/db.sh",
+    "demo": "./scripts/demo.sh",
     "check": "node src/cli.ts check",
     "test": "node --test test/",
     "typecheck": "tsc --noEmit"

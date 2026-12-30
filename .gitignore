@@ -13,3 +13,4 @@ __pycache__/
 bench/results/*.log
 bench/results/*-tune.jsonl
 evals/results/*.log
+report.html
