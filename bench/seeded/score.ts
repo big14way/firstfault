@@ -6,6 +6,7 @@
 // --tag adds a word to the result file's name, so a later run does not replace an earlier one.
 import { readFile, writeFile } from "node:fs/promises";
 import { checkRuns } from "../../src/check.ts";
+import { modelUseLine } from "../../src/report.ts";
 import { convert, parseInput } from "../../src/formats.ts";
 import { TrajectDb } from "../../src/trajectdb.ts";
 
@@ -87,7 +88,11 @@ console.log(`\n${labels.length} runs: ${faulty.length} with a seeded fault (${st
 console.log(`Faults caught: ${caught} of ${faulty.length}.`);
 console.log(`Right step among those caught that have a step to match: ${exact} of ${withStep}.`);
 console.log(`False alarms on runs with no fault: ${falseAlarms} of ${clean.length}.`);
+const use = modelUseLine(findings);
+if (use !== "") console.log(use);
+const unsure = findings.filter((finding) => finding.verdict === "UNSURE").length;
+if (unsure > 0) console.log(`Runs marked unsure, which count neither as caught nor as a false alarm: ${unsure}.`);
 
 const out = `bench/results/seeded-${pack}-${shape}-${model === "" ? "rules" : model.replace(/[^A-Za-z0-9.-]+/g, "_")}${tag === "" ? "" : `-${tag.replace(/[^A-Za-z0-9.-]+/g, "_")}`}.json`;
-await writeFile(out, `${JSON.stringify({ pack, shape, model: model || "rules", runs: labels.length, faulty: faulty.length, caught, rightStep: exact, withStep, clean: clean.length, falseAlarms, lines }, null, 2)}\n`);
+await writeFile(out, `${JSON.stringify({ pack, shape, model: model || "rules", runs: labels.length, faulty: faulty.length, caught, rightStep: exact, withStep, clean: clean.length, falseAlarms, unsure, ...(use !== "" ? { modelUse: use } : {}), lines }, null, 2)}\n`);
 console.log(`\nWritten to ${out}`);
