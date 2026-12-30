@@ -117,5 +117,5 @@ export interface Finding {
   /** Set when a model was asked for but could not be reached; the finding then rests on the rules alone. */
   modelError?: string;
   /** What the second check said about a finding the investigator made, when one was run. */
-  challenge?: { stands: "yes" | "no"; reason: string; evidence: Evidence[] };
+  challenge?: { stands: "yes" | "no"; effect?: "wrong_change" | "not_done" | "wrong_answer" | "process_only" | null; reason: string; evidence: Evidence[] };
 }

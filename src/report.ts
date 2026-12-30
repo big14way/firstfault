@@ -9,6 +9,14 @@ const stepLabel = (finding: Finding): string => {
 };
 
 /** One run's finding as plain lines for a terminal. */
+/** What a mistake led to, in words, as the second check read it. */
+export const effectWords = (effect: string | null | undefined): string =>
+  effect === "wrong_change" ? "a change was made that should not have been, or with wrong values."
+    : effect === "not_done" ? "something the user asked for was never done."
+    : effect === "wrong_answer" ? "the user was left with wrong information."
+    : effect === "process_only" ? "a required question, check or confirmation was skipped; the changes made were the ones asked for."
+    : "";
+
 export const findingLines = (finding: Finding): string[] => {
   const lines: string[] = [];
   lines.push(`${finding.verdict.padEnd(7)} ${finding.runId}  (${finding.agent}, ${finding.stepCount} steps)`);
@@ -31,7 +39,11 @@ export const findingLines = (finding: Finding): string[] => {
     lines.push(`  Seen before: an engineer confirmed this same fault on ${times} earlier ${times === 1 ? "run" : "runs"} of this agent (first: ${firstRunId.slice(0, 12)}…).`);
   }
   if (!byRules) lines.push(`  Read by ${finding.decidedBy}${finding.confidence === null ? "" : `, confidence ${finding.confidence.toFixed(2)}`}; every quote above was found in the step it names.`);
-  if (finding.challenge?.stands === "yes") lines.push("  A second check tried to knock this down against the record and could not.");
+  if (finding.challenge?.stands === "yes") {
+    lines.push("  A second check tried to knock this down against the record and could not.");
+    const led = effectWords(finding.challenge.effect);
+    if (led !== "") lines.push(`  What it led to: ${led}`);
+  }
   if (finding.challenge?.stands === "no") {
     lines.push(`  A second check found the record does not support it: ${finding.challenge.reason}`);
     for (const item of finding.challenge.evidence) lines.push(`    step ${item.position}: "${item.quote}"`);

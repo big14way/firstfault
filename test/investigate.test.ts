@@ -92,3 +92,13 @@ test("a finding stands when the second check agrees", async () => {
   assert.equal(second.stands, "yes");
   assert.equal(second.settled, true);
 });
+
+test("an agreeing second check also says what the mistake led to, and an unknown word is dropped", async () => {
+  const said = scriptedModel({ id: MODEL, turns: [JSON.stringify({ stands: "yes", effect: "wrong_change", reason: "A refund was issued for an order 45 days old.", evidence: [] })] });
+  const first = await challenge(sample(), claim, { ...base, providerFromModel: () => said });
+  assert.equal(first.effect, "wrong_change");
+  const vague = scriptedModel({ id: MODEL, turns: [JSON.stringify({ stands: "yes", effect: "bad_vibes", reason: "It was wrong.", evidence: [] })] });
+  const second = await challenge(sample(), claim, { ...base, providerFromModel: () => vague });
+  assert.equal(second.stands, "yes");
+  assert.equal(second.effect, null);
+});

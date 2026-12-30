@@ -26,6 +26,7 @@ interface ResultLine {
   /** What the second check said, when the finding rested on the investigator alone. */
   challenge?: "yes" | "no" | null;
   challengeReason?: string;
+  effect?: string | null;
 }
 
 const flag = (name: string, fallback?: string): string => {
@@ -115,7 +116,8 @@ const run = async (): Promise<void> => {
       cause: finding.cause,
       model: model || "rules",
       challenge: finding.challenge?.stands ?? null,
-      challengeReason: finding.challenge?.reason ?? ""
+      challengeReason: finding.challenge?.reason ?? "",
+      effect: finding.challenge?.effect ?? null
     };
     await appendFile(path, `${JSON.stringify(line)}\n`);
     const mark = line.verdict === "FAILED" ? (line.failed ? "caught     " : "FALSE ALARM") : line.failed ? "missed     " : "passed ok  ";
@@ -140,6 +142,16 @@ const score = async (): Promise<void> => {
   console.log(`  unsure (not reported):  ${lines.filter((line) => line.verdict === "UNSURE").length}`);
   const knocked = lines.filter((line) => line.challenge === "no");
   if (lines.some((line) => line.challenge)) {
+    // The same run read three ways, so the choice between them can be made on the tuning split.
+    const point = (name: string, calls: (line: ResultLine) => boolean): void => {
+      const hit = failed.filter(calls).length;
+      const alarm = passed.filter(calls).length;
+      console.log(`  ${name.padEnd(46)} caught ${hit} of ${failed.length}, false alarms ${alarm} of ${passed.length}, right when it says FAILED ${hit + alarm === 0 ? "n/a" : `${hit} of ${hit + alarm}`}`);
+    };
+    console.log("  read three ways");
+    point("rules + reader, no second check", (line) => line.verdict === "FAILED" || line.challenge === "no");
+    point("rules + reader + second check (as reported)", (line) => line.verdict === "FAILED");
+    point("the same, without skipped-check-only findings", (line) => line.verdict === "FAILED" && line.effect !== "process_only");
     console.log(`  second check: knocked down ${knocked.length} findings (${knocked.filter((line) => !line.failed).length} on passing runs, ${knocked.filter((line) => line.failed).length} on runs that really failed), let ${lines.filter((line) => line.challenge === "yes").length} stand`);
   }
 };

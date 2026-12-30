@@ -218,6 +218,8 @@ export const investigate = async (run: Run, options: InvestigateOptions): Promis
 export interface Challenge {
   /** "no" only counts when a quote that shows it was found in the record. */
   stands: "yes" | "no";
+  /** What the mistake led to, when the claim stands and the second check could say. */
+  effect: Effect | null;
   reason: string;
   evidence: Evidence[];
   /** The reply was read and, when it said "no", its quote checked out. */
@@ -235,14 +237,24 @@ The claim stands only if all three hold
 
 The claim does not stand when the rule or the data it cites says something else, when the agent did do what the claim says it did not, when the step was corrected before it had any effect, or when it made no difference to how the run ended.
 
+If the claim stands, also say what the mistake led to. Pick one effect
+- "wrong_change": a tool call changed something (booked, updated, cancelled, paid, refunded, sent) that the user did not ask for or the rules do not allow, or made the change with values the record shows are wrong.
+- "not_done": something the user asked for and the rules allow was never done by the end of the run.
+- "wrong_answer": the last information the user was left with says something the record contradicts.
+- "process_only": the agent left out a question, a confirmation or a check it was told to make, but the changes it made and what the user was left with are what this user asked for and the rules allow.
+
 Evidence
 - If you say the claim does not stand, quote the words in the record that show it, copied character for character from one step, at most 200 characters. Use step 0 for the instructions or the task the agent was given.
 - If you cannot find such words, the claim stands.
 
 Reply with one JSON object and nothing else:
-{"stands": "yes" | "no", "reason": "<one or two plain sentences>", "evidence": [{"step": <number>, "quote": "<exact words from that step>"}]}`;
+{"stands": "yes" | "no", "effect": "wrong_change" | "not_done" | "wrong_answer" | "process_only" | null, "reason": "<one or two plain sentences>", "evidence": [{"step": <number>, "quote": "<exact words from that step>"}]}`;
 
-const parseChallenge = (reply: string): { stands: "yes" | "no"; reason: string; evidence: { step: number; quote: string }[] } | null => {
+/** What a mistake led to, as the second check read it. */
+export type Effect = "wrong_change" | "not_done" | "wrong_answer" | "process_only";
+const EFFECTS = new Set<string>(["wrong_change", "not_done", "wrong_answer", "process_only"]);
+
+const parseChallenge = (reply: string): { stands: "yes" | "no"; effect: Effect | null; reason: string; evidence: { step: number; quote: string }[] } | null => {
   const start = reply.indexOf("{");
   const end = reply.lastIndexOf("}");
   if (start === -1 || end <= start) return null;
@@ -265,7 +277,13 @@ const parseChallenge = (reply: string): { stands: "yes" | "no"; reason: string; 
       if (Number.isInteger(step) && typeof e["quote"] === "string") evidence.push({ step, quote: e["quote"] });
     }
   }
-  return { stands: raw === "yes" || raw === "true" ? "yes" : "no", reason: String(o["reason"] ?? "").trim(), evidence };
+  const effect = String(o["effect"] ?? "").toLowerCase();
+  return {
+    stands: raw === "yes" || raw === "true" ? "yes" : "no",
+    effect: EFFECTS.has(effect) ? (effect as Effect) : null,
+    reason: String(o["reason"] ?? "").trim(),
+    evidence
+  };
 };
 
 /**
@@ -273,7 +291,7 @@ const parseChallenge = (reply: string): { stands: "yes" | "no"; reason: string; 
  * with a quote that is really in the record; without one, the finding stands.
  */
 export const challenge = async (run: Run, proposal: Proposal, options: InvestigateOptions): Promise<Challenge> => {
-  const result: Challenge = { stands: "yes", reason: "", evidence: [], settled: false, attempts: 0, error: "" };
+  const result: Challenge = { stands: "yes", effect: null, reason: "", evidence: [], settled: false, attempts: 0, error: "" };
   const rendered = renderRun(run, options.budgetChars);
   const given: Step = {
     position: 0, recordedIndex: null, batch: 0, spanId: "", kind: "CUSTOM", name: "instructions", actor: "", status: "OK", error: "",
@@ -323,6 +341,7 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
     result.reason = parsed.reason;
     if (parsed.stands === "yes") {
       result.stands = "yes";
+      result.effect = parsed.effect;
       result.settled = true;
       return result;
     }

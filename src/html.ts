@@ -56,6 +56,7 @@ ol.steps .body { color:#374151; font-family:var(--mono); font-size:12px; white-s
 // The page script. It is plain text here so that it ships exactly as written.
 const SCRIPT = `
 const data = JSON.parse(document.getElementById("data").textContent);
+const LED = { wrong_change: "a change was made that should not have been, or with wrong values.", not_done: "something the user asked for was never done.", wrong_answer: "the user was left with wrong information.", process_only: "a required question, check or confirmation was skipped; the changes made were the ones asked for." };
 const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className = cls; if (text !== undefined) node.textContent = text; return node; };
 const state = { filter: data.counts.failed > 0 ? "FAILED" : "ALL", selected: 0 };
 const visible = () => data.runs.map((view, index) => ({ view, index })).filter(({ view }) => state.filter === "ALL" || view.finding.verdict === state.filter);
@@ -130,7 +131,7 @@ const detail = (view) => {
     for (const item of f.evidence) { const quote = el("blockquote", "", item.quote); quote.title = "step " + item.position + ", " + item.field; card.append(el("div", "note", "step " + item.position + " · " + item.field), quote); }
     if (!byRules) card.append(el("p", "note", "Read by " + f.decidedBy + (f.confidence === null ? "" : ", confidence " + f.confidence.toFixed(2)) + ". Every quote was found in the step it names."));
     if (lead && lead.confirmedBefore) card.append(el("p", "note", "Seen before: an engineer confirmed this same fault on " + lead.confirmedBefore.times + " earlier run(s) of this agent."));
-    if (f.challenge && f.challenge.stands === "yes") card.append(el("p", "note", "A second check tried to knock this down against the record and could not."));
+    if (f.challenge && f.challenge.stands === "yes") card.append(el("p", "note", "A second check tried to knock this down against the record and could not." + (LED[f.challenge.effect] ? " What it led to: " + LED[f.challenge.effect] : "")));
     if (f.challenge && f.challenge.stands === "no") { card.append(el("p", "note", "A second check found the record does not support it: " + f.challenge.reason)); for (const item of f.challenge.evidence) card.append(el("blockquote", "counter", item.quote)); }
     if (f.modelError) card.append(el("p", "note", "The model could not be reached for this run, so this rests on the rules alone."));
     if (f.surfacedAt) card.append(el("p", "note", "It showed later, at step " + f.surfacedAt.position + ": " + f.surfacedAt.summary));

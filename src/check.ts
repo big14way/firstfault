@@ -176,7 +176,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
           });
           if (second.error !== "") finding.modelError = second.error;
           else {
-            finding.challenge = { stands: second.stands, reason: second.reason, evidence: second.evidence };
+            finding.challenge = { stands: second.stands, effect: second.effect, reason: second.reason, evidence: second.evidence };
             if (second.stands === "no") finding.verdict = "UNSURE";
           }
         }
