@@ -60,12 +60,21 @@ export const groupFindings = (findings: Finding[]): FaultGroup[] => {
   return [...groups.values()].filter((group) => group.runIds.length > 1).sort((a, b) => b.runIds.length - a.runIds.length);
 };
 
-/** Ask TrajectDB to cluster the error steps of each agent that has a failed run. A cross-check the engineer can rerun. */
+/** The most run ids one cross-check query names. */
+const MAX_CLUSTER_RUNS = 200;
+
+/**
+ * Ask TrajectDB to cluster the error steps in each agent's failed runs. A cross-check the engineer can rerun.
+ * The runs are named by id. Recorders disagree on what a step carries as its agent name (Omega's own sink
+ * writes the agent, its OpenTelemetry export writes the service), and a run's id is the same in both.
+ */
 export const errorClusters = async (db: TrajectDb, findings: Finding[]): Promise<AgentClusters[]> => {
-  const agents = [...new Set(findings.filter((finding) => finding.verdict === "FAILED" && finding.agent !== "").map((finding) => finding.agent))];
+  const failed = findings.filter((finding) => finding.verdict === "FAILED" && finding.agent !== "");
+  const agents = [...new Set(failed.map((finding) => finding.agent))];
   const out: AgentClusters[] = [];
   for (const agent of agents.slice(0, 8)) {
-    const query = `CLUSTER FAILURES WHERE agent_name = ${lit(agent)}`;
+    const ids = failed.filter((finding) => finding.agent === agent).map((finding) => finding.runId).slice(0, MAX_CLUSTER_RUNS);
+    const query = `CLUSTER FAILURES WHERE trace_id IN (${ids.map(lit).join(", ")})`;
     try {
       const result = await db.query(query);
       const clusters = result.rows.map((row) => ({
@@ -93,7 +102,7 @@ export const groupLines = (groups: FaultGroup[], clusters: AgentClusters[]): str
     lines.push(`  ${group.runIds.length} runs of ${group.agent}: ${group.step} ${kindWords(group.kind)}  (${group.runIds.slice(0, 4).map(short).join(", ")}${group.runIds.length > 4 ? ", …" : ""})`);
   }
   for (const item of clusters) {
-    lines.push(`  TrajectDB's own grouping of ${item.agent}'s failed steps: ${item.clusters.map((cluster) => `${cluster.tools || cluster.label} (${cluster.runs} runs)`).join(", ")}`);
+    lines.push(`  TrajectDB's own grouping of the error steps in ${item.agent}'s failed runs: ${item.clusters.map((cluster) => `${cluster.tools || cluster.label} (${cluster.runs} runs)`).join(", ")}`);
     lines.push(`  Check it yourself: ${item.query}`);
   }
   return lines;

@@ -118,7 +118,7 @@ const detail = (view) => {
     }
     card.append(links);
     const own = data.clusters.find((c) => c.agent === f.agent);
-    if (own) { card.append(el("p", "note", "TrajectDB's own grouping of this agent's failed steps: " + own.clusters.map((c) => (c.tools || c.label) + " (" + c.runs + " runs)").join(", "))); card.append(copyRow(own.query)); }
+    if (own) { card.append(el("p", "note", "TrajectDB's own grouping of the error steps in this agent's failed runs: " + own.clusters.map((c) => (c.tools || c.label) + " (" + c.runs + " runs)").join(", "))); card.append(copyRow(own.query)); }
     root.append(card);
   }
 
