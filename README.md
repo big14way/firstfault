@@ -130,7 +130,7 @@ Nothing has been changed in the rules since. The trip desk is still to be scored
 
 - Who&When (MIT licence) and tau-bench recorded trajectories (MIT licence) are downloaded by hand into `vendor/` and are not part of this repository.
 - The sample runs in `samples/` were recorded by this project.
-- The report page's typeface is Instrument Sans, under the SIL Open Font Licence (`assets/fonts/OFL.txt`). Its pictures are drawn by `src/report-art.ts`.
+- The report page's typeface is Instrument Sans, under the SIL Open Font Licence (`assets/fonts/OFL.txt`). Its five photographs are from Unsplash, under the Unsplash License; `assets/photos/CREDITS.md` names each one and its photographer.
 
 ## Licence
 

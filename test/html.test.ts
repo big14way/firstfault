@@ -67,7 +67,9 @@ test("a fault group is stated with its step name escaped", () => {
 test("the page asks the network for nothing: typeface and pictures travel inside the file", () => {
   const html = page("ok");
   assert.ok(html.includes("@font-face"));
-  assert.ok(html.includes('src="data:image/svg+xml,'));
+  assert.ok(html.includes("url(data:image/avif;base64,"));
+  assert.equal(html.match(/\.photo-desk \{/g)?.length, 1);
+  assert.equal(html.match(/class="art photo-desk"/g)?.length, 2);
   assert.equal(html.match(/(?:src|href)="https?:/g), null);
   assert.equal(html.match(/url\(https?:/g), null);
 });

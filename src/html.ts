@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { kindWords } from "./groups.ts";
 import type { PageData } from "./page.ts";
-import { artAddress, type ArtName } from "./report-art.ts";
 import { SCRIPT } from "./report-script.ts";
 import { STYLE } from "./report-style.ts";
 
@@ -21,7 +20,19 @@ const fontFace = ((): string => {
   }
 })();
 
-const picture = (name: ArtName): string => `<img class="art" alt="" src="${artAddress(name)}">`;
+/** The page's photographs, carried inside the file. Each is written once, as a background, so one can fill two slots. Without a file its slot stays plain. */
+const PHOTOS = ["track", "switches", "junction", "pair", "desk"] as const;
+type Photo = (typeof PHOTOS)[number];
+const photoStyle = PHOTOS.map((name) => {
+  try {
+    const photo = readFileSync(new URL(`../assets/photos/${name}.avif`, import.meta.url)).toString("base64");
+    return `.photo-${name} { background-image:url(data:image/avif;base64,${photo}); }`;
+  } catch {
+    return "";
+  }
+}).join("\n");
+
+const picture = (name: Photo): string => `<div class="art photo-${name}" role="presentation"></div>`;
 const ARROW = `<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 12 12 2M4.5 2H12v7.5"/></svg>`;
 const plural = (count: number, one: string, many: string): string => `${count} ${count === 1 ? one : many}`;
 
@@ -33,11 +44,11 @@ export const reportPage = (data: PageData): string => {
   const made = data.generatedAt.replace(/\.\d+Z$/, "Z");
   const headline = failed > 0 ? [`${plural(failed, "run", "runs")} failed.`, "Here is where."] : unsure > 0 ? ["No run failed.", `${unsure} left unsure.`] : ["No run failed.", "Nothing to chase."];
   const groups = data.groups.slice(0, 3);
-  const pictures: ArtName[] = ["close", "many", "field"];
+  const pictures: Photo[] = ["switches", "junction", "pair"];
   const counted = data.clusters.find((item) => item.clusters.length > 0);
 
   const entries = groups.map((group, index) => `<a class="entry" href="#workspace" data-run="${escapeHtml(group.runIds[0] ?? "")}">
-${picture(pictures[index] ?? "close")}<div class="entry-shade"></div>
+${picture(pictures[index] ?? "switches")}<div class="entry-shade"></div>
 <div class="entry-info"><div class="entry-text">
 <h3>${escapeHtml(group.step)}</h3>
 <p>${group.runIds.length} runs of ${escapeHtml(group.agent)} went wrong at this step: it ${escapeHtml(kindWords(group.kind))}.</p>
@@ -67,7 +78,7 @@ ${entries}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firstfault report</title>
-<style>${fontFace}${STYLE}</style>
+<style>${fontFace}${STYLE}${photoStyle}</style>
 </head>
 <body>
 <nav class="command" aria-label="Report">
@@ -78,7 +89,7 @@ ${entries}
 <main id="top">
 <section class="scene hero">
 <div class="stage">
-${picture("hero")}<div class="light"></div><div class="shade"></div>
+${picture("track")}<div class="light"></div><div class="shade"></div>
 <svg class="signal" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="base" d="M-40 715C210 700 280 560 430 520S690 430 800 372S1000 268 1100 232S1220 178 1260 150"/><path class="live" pathLength="1" stroke-dasharray="0.6 1" d="M-40 715C210 700 280 560 430 520S690 430 800 372S1000 268 1100 232S1220 178 1260 150"/><circle cx="430" cy="520" r="5"/><circle cx="800" cy="372" r="5" class="fault"/><circle cx="1100" cy="232" r="5"/></svg>
 <div class="opening">
 <h1>${headline[0]}<br>${headline[1]}</h1>
@@ -118,7 +129,7 @@ ${collection}
 
 <section class="scene story">
 <div class="stage">
-${picture("pair")}<div class="light"></div><div class="shade"></div>
+${picture("desk")}<div class="light"></div><div class="shade"></div>
 <div class="story-copy">
 <h2>Check every finding yourself.</h2>
 <p>Each one carries the TrajectDB query it came from. Copy it, run it, and read the same rows this report read.</p>
@@ -144,7 +155,7 @@ ${band}
 </section>
 
 <footer class="console">
-${picture("console")}
+${picture("desk")}
 <div class="console-top"><span>Firstfault / Report</span><span>First wrong step / Evidence / Good run</span></div>
 <div class="console-main">
 <div>

@@ -31,7 +31,7 @@ section[id], main[id] { scroll-margin-top:96px; }
 .scene { position:relative; overflow:hidden; isolation:isolate; background:var(--paper); color:var(--ink-2); container-type:inline-size; }
 .hero { padding-top:100px; }
 .stage { position:relative; overflow:hidden; height:calc(100svh - 104px); min-height:750px; max-height:1050px; }
-.art { position:absolute; inset:-16px 0; width:100%; height:calc(100% + 32px); object-fit:cover; object-position:center; display:block; will-change:transform; }
+.art { position:absolute; inset:-16px 0; width:100%; height:calc(100% + 32px); background-color:var(--paper); background-size:cover; background-position:center; background-repeat:no-repeat; will-change:transform; }
 .light { position:absolute; inset:0; background:linear-gradient(110deg,transparent 35%,var(--accent) 56%,transparent 72%); opacity:.12; pointer-events:none; }
 .shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(19,25,27,.2),transparent 50%,var(--paper) 100%),linear-gradient(90deg,rgba(19,25,27,.95) 0%,rgba(19,25,27,.7) 44%,transparent 80%); }
 .signal { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
@@ -145,7 +145,7 @@ blockquote.counter { border-left-color:var(--bar); }
 
 /* Statement over a picture */
 .story .stage { height:690px; min-height:0; }
-.story .art { object-position:center 48%; }
+.story .art { background-position:center 48%; }
 .story .shade { background:linear-gradient(90deg,rgba(19,25,27,.94),rgba(19,25,27,.27) 65%,rgba(19,25,27,.13)),linear-gradient(180deg,var(--paper),transparent 20%,transparent 70%,var(--paper)); }
 .story-copy { position:absolute; left:clamp(24px,5vw,80px); top:20%; max-width:550px; }
 .story-copy h2 { font-size:clamp(44px,6cqw,82px); line-height:1.06; letter-spacing:-.035em; margin:0 0 24px; }
