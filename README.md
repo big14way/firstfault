@@ -2,29 +2,112 @@
 
 Firstfault tells an engineer the first step where a failed agent run went wrong and the working run it split from. Every finding is a TrajectDB query you can rerun.
 
-Built for Future AGI Hacks, Track 4 (Best use of TrajectDB).
+Built for Future AGI Hacks: Track 4 (Best use of TrajectDB), Problem 02 (Engineering at enterprise scale). All code was written from 30 December 2026 on.
 
-## Status
-
-Work in progress. What runs today:
-
-- Reads recorded runs as TrajectDB spans, OpenTelemetry JSON, or plain lists of steps or chat messages, and loads them into TrajectDB.
-- Checks each run with rules that need only what every recorder keeps (step order, names, status, error text): a tool that fails and never recovers, a retry loop, an action taken before the checks that good runs of the same agent always make first, a run that reports success anyway.
-- Picks the nearest good run and shows where the two split, with the `DIFF TRAJECTORIES` query.
-- Says nothing about a run when the evidence is weak.
+```
+FAILED  816f6595c9db…  (refunddesk, 4 steps)
+  First wrong step: step 2 of 4, read_refund_policy
+  Why: read_refund_policy failed at step 2 and was never called successfully after that. The run still reported success.
+  Evidence: step 2 error: "policy service unavailable (HTTP 503)"
+  Check it yourself: SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '816f…' AND tool_name = 'read_refund_policy' ORDER BY start_ns
+  Also: issue_refund ran at step 3 although read_refund_policy had not succeeded. In 13 of 13 good runs read_refund_policy succeeds first.
+  Nearest good run: 5b7fdf84baec… (of 17 good runs); the two runs match up to step 1 and differ at step 2
+  Check it yourself: DIFF TRAJECTORIES '816f…' VS '5b7f…'
+```
 
 ## Try it
 
-Needs Node 22.18 or newer. macOS on Apple Silicon or Linux.
+Needs Node 22.18 or newer, on macOS (Apple Silicon) or Linux. No model key is needed.
 
 ```bash
 npm ci
-npm run setup        # downloads TrajectDB 1.14.2 into .tools/ and checks its checksum
-npm run db           # starts it on 127.0.0.1:4318, leave it running
-npm run check -- path/to/runs.json
+npm run setup     # downloads TrajectDB 1.14.2 into .tools/ and checks its checksum
+npm run demo      # checks 31 recorded runs of a refund agent and writes report.html
 ```
 
-`npm test` runs the unit tests. No model key is needed for any of this.
+`npm run demo` starts a throwaway TrajectDB, loads `samples/desk-runs.json`, prints the findings and writes `report.html` (one file, open it in a browser). It stops the database when it is done.
+
+To check your own runs:
+
+```bash
+npm run db                                   # TrajectDB on 127.0.0.1:4318, leave it running
+npm run check -- path/to/runs.json           # load a file of runs and check them
+npm run check -- --project my-agent          # or check runs TrajectDB already holds
+npm run check -- --run <trace id> --html report.html
+```
+
+`node src/cli.ts --help` lists every option. `npm test` runs the 60 unit tests.
+
+## What it reads
+
+Runs already in TrajectDB, or a file it loads into TrajectDB first:
+
+| Shape | Where it comes from |
+|---|---|
+| TrajectDB spans (`{"spans": [...]}` or one span per line) | Omega's TrajectDB sink: step names and status only |
+| OpenTelemetry JSON | Omega's OTLP export, with or without message content |
+| The platform's trace shape | What Omega sends to Future AGI's platform (`samples/platform-shape.json`) |
+| A list of runs with `history`, `messages`, `traj`, `trajectory` or `steps` | Chat logs and benchmark files |
+
+## How it decides
+
+1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A tool that fails and never recovers, a retry loop that makes no progress, the same action done twice, an action taken before the checks that good runs of the same agent always make first, a run that stops early. Tool calls issued in one model turn are treated as one batch.
+2. **The nearest good run.** Good runs of the same agent form a pool. Firstfault picks the closest one and shows where the two runs split, with TrajectDB's `DIFF TRAJECTORIES`.
+3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made.
+4. **A second check.** When nothing but the reader says a run failed, a second Omega agent tries to knock the finding down. It can only do that with a quote that is really in the record. If it succeeds the run is reported as UNSURE, with both sides shown.
+5. **Three verdicts.** FAILED, UNSURE or CLEAN. A run with weak evidence is UNSURE and is not listed unless you ask (`--show-uncertain`).
+
+Nothing is written back to TrajectDB unless you say so. `promote` asks first, then stores each confirmed fault as a score on its span and adds the runs to a dataset. The next check reads those scores back and says "seen before" when the same fault returns.
+
+## How it uses TrajectDB and Omega
+
+| Feature | Used for |
+|---|---|
+| `POST /api/v1/spans/batch`, `POST /v1/traces` | Loading runs from a file |
+| `WHERE TRAJECTORY '…'` | The query behind each rule, printed with the finding |
+| `DIFF TRAJECTORIES 'a' VS 'b'` | The split against the nearest good run |
+| `CLUSTER FAILURES` | Cross-check for runs that fail at the same step for the same reason |
+| `POST /api/v1/scores`, scores joined to spans | Memory of faults an engineer confirmed |
+| `PROMOTE TO DATASET` | Confirmed failures kept as regression cases |
+| Omega `runAgent` | The reader and the second check |
+| Omega `evaluate` | An eval suite for the reader (`evals/investigator.ts`), judge results stored as TrajectDB scores |
+| Omega's TrajectDB sink and OTLP export | Recording the sample agents (`bench/seeded/`) |
+
+## Measured so far
+
+All numbers come from scripts in `bench/`, with result files in `bench/results/`. The model was never shown the answer.
+
+**Finding the wrong step: Who&When** (184 failed multi-agent runs, each with the wrong step labelled by people). Reader: `gemini-3.5-flash-lite` on a free key, at commit `2e7f452`. The first 10 logs of each subset were read while the instructions were written, so they are left out below.
+
+| Held-out logs | Exact step | Responsible agent |
+|---|---|---|
+| Algorithm-generated systems (116) | 44.8% (52) | 60.3% (70) |
+| Hand-crafted systems (48) | 16.7% (8) | 35.4% (17) |
+
+For scale, the best figures in the dataset's own paper for methods that are not given the answer are 16.6% and 8.8% on the exact step, and 51.1% and 53.4% on the agent. Those were measured on all logs with other models, so the comparison is rough. On hand-crafted systems Firstfault names the right agent less often than the paper's best method. In 93% of runs every quote was found in the record.
+
+**Telling failed runs from passed ones: tau-bench airline** (recorded customer-service runs, pass or fail known). Airline is the tuning set; retail is held out and has not been run yet.
+
+| | Failures caught | False alarms |
+|---|---|---|
+| Rules only, 80 runs | 9 of 40 | 1 of 40 |
+| Rules + reader + second check, 30 runs, `gemini-3.1-flash-lite-preview` | 15 of 18 | 5 of 12 |
+
+The second row is not good enough yet. Four of the five false alarms were read by hand: in each, what Firstfault reports is in the record (the agent called a regular member "Gold", or skipped a question its rules require), but the final database state was right, and that is all the benchmark grades. The same benchmark cannot confirm that a caught failure was caught for the right reason.
+
+**Recorded sample agent** (`samples/desk-runs.json`, 31 runs of a refund agent recorded through Omega's TrajectDB sink, with faults planted by failing its tools): 14 of 16 faulty runs found, the right step in all 14, no false alarm in 15 good runs. Three rules were fixed while looking at these runs, so this shows coverage and is not a blind score. A second agent with different tools is being recorded for a blind check.
+
+## Limits
+
+- With only step names and status recorded, Firstfault finds faults that show in structure. A wrong value inside a correct-looking call needs recorded content and a model.
+- The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply.
+- The reader's numbers above come from small free models, bounded by their daily quotas.
+- Not done yet: the held-out retail run, the blind score on the second sample agent, tracing and evals on Future AGI's platform, the final report design.
+
+## Data
+
+- Who&When (MIT licence) and tau-bench recorded trajectories (MIT licence) are downloaded by hand into `vendor/` and are not part of this repository.
+- The sample runs in `samples/` were recorded by this project.
 
 ## Licence
 
