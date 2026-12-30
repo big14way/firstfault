@@ -110,7 +110,12 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
   const findings: Finding[] = [];
   for (const run of runs) {
     const pool = pools.get(run.agent)!;
-    const signals = applyMemory(run, structuralSignals(run, pool.statsWithout(run.id)), confirmed);
+    const stats = pool.statsWithout(run.id);
+    const signals = applyMemory(run, structuralSignals(run, stats), confirmed);
+    // Different instructions are never a finding by themselves. The reader is shown both sets, since
+    // a run can do exactly what it was told and still be wrong when what it was told had changed.
+    const squash = (text: string): string => text.replace(/\s+/g, " ").trim();
+    const usualInstructions = stats.instructions !== undefined && run.instructions && squash(stats.instructions) !== squash(run.instructions) ? stats.instructions : undefined;
     const decision = decide(run, signals);
     let split: Finding["split"] = null;
     if (decision.verdict !== "CLEAN") {
@@ -143,7 +148,8 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
       decidedBy: "rules",
       evidence: lead?.evidence ?? [],
       surfacedAt: null,
-      confidence: null
+      confidence: null,
+      ...(usualInstructions !== undefined ? { instructionsDiffer: true as const } : {})
     };
 
     // Content: only when the run recorded some and a model was given.
@@ -158,6 +164,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
         budgetChars: options.budgetChars ?? 200_000,
         signals,
         split,
+        ...(usualInstructions !== undefined ? { usualInstructions } : {}),
         onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`),
         ...(providerFromModel ? { providerFromModel } : {})
       });
@@ -199,6 +206,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
             budgetChars: options.budgetChars ?? 200_000,
             signals,
             split,
+            ...(usualInstructions !== undefined ? { usualInstructions } : {}),
             onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`),
             ...(providerFromModel ? { providerFromModel } : {})
           });

@@ -69,3 +69,11 @@ test("a mistake of process alone is listed as unsure and said so", () => {
   const real: Finding = { ...skipped, verdict: "FAILED", challenge: { stands: "yes", effect: "wrong_change", reason: "", evidence: [] } };
   assert.match(findingLines(real).join("\n"), /tried to knock this down against the record and could not\.\n  What it led to: a change was made/);
 });
+
+test("different instructions are noted once", () => {
+  const told = { ...finding("run-a", "FAILED", "The agent refunded an order outside the window."), instructionsDiffer: true as const };
+  assert.match(findingLines(told).join("\n"), /\n  This run was given different instructions from the good runs of this agent\./);
+  const said = { ...finding("run-b", "FAILED", "issue_refund ran at step 2 without read_policy before it. This run was given different instructions."), instructionsDiffer: true as const };
+  assert.doesNotMatch(findingLines(said).join("\n"), /from the good runs of this agent/);
+  assert.doesNotMatch(findingLines(finding("run-c", "FAILED", "x")).join("\n"), /different instructions/);
+});

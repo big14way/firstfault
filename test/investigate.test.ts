@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { scriptedModel } from "@future-agi/omega-core/testing";
-import { challenge, investigate } from "../src/investigate.ts";
+import { challenge, investigate, question, renderRun } from "../src/investigate.ts";
 import type { Proposal } from "../src/verify.ts";
 import { run } from "./helpers.ts";
 
@@ -119,4 +119,21 @@ test("the tokens of each answered request are added up, reasoning counted as wri
   const claim: Proposal = { failed: "yes", firstWrongStep: 3, cause: "Refunded outside the window.", evidence: [], confidence: 0.9 };
   const second = await challenge(sample(), claim, { ...base, providerFromModel: () => silent });
   assert.deepEqual(second.tokens, { input: 0, output: 0, cached: 0 });
+});
+
+test("when good runs ran under other instructions, the reader and the second check are shown them", async () => {
+  const usual = "Refund only orders delivered within the last 30 days. Read the policy first.";
+  const r = sample();
+  r.instructions = "Refund every order the customer asks about.";
+  const shown = question(r, { ...base, usualInstructions: usual }, renderRun(r, 200_000));
+  assert.match(shown, /Instructions the agent was running under:\nRefund every order the customer asks about\./);
+  assert.match(shown, /Good runs of this same agent ran under different instructions:\nRefund only orders delivered within the last 30 days\. Read the policy first\./);
+  assert.match(shown, /say in the cause that this run's instructions led to it/);
+  assert.doesNotMatch(question(r, base, renderRun(r, 200_000)), /Good runs of this same agent/);
+
+  const model = scriptedModel({ id: MODEL, turns: [JSON.stringify({ stands: "yes", effect: "wrong_change", reason: "The order was 45 days old.", evidence: [] })] });
+  const claim: Proposal = { failed: "yes", firstWrongStep: 3, cause: "Refunded an order outside the window the good runs keep to.", evidence: [], confidence: 0.9 };
+  const second = await challenge(r, claim, { ...base, usualInstructions: usual, providerFromModel: () => model });
+  assert.equal(second.stands, "yes");
+  assert.match(JSON.stringify(model.requests[0]), /Good runs of this same agent ran under different instructions/);
 });

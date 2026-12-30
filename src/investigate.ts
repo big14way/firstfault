@@ -13,6 +13,8 @@ export interface InvestigateOptions {
   budgetChars: number;
   signals: Signal[];
   split: Split | null;
+  /** The instructions most good runs of this agent ran under, given only when this run's are different. */
+  usualInstructions?: string;
   /** Give up on one model turn after this long. Default four minutes. */
   timeoutMs?: number;
   /** Called with a short note each time a model turn fails and is retried. */
@@ -107,13 +109,20 @@ Evidence
 Reply with one JSON object and nothing else:
 {"failed": "yes" | "no" | "unsure", "first_wrong_step": <step number or null>, "cause": "<one or two plain sentences: what went wrong at that step and why it mattered>", "evidence": [{"step": <number>, "quote": "<exact words from that step>"}], "confidence": <0 to 1>}`;
 
-export const question = (run: Run, options: Pick<InvestigateOptions, "knownFailed" | "mustLocate" | "signals" | "split">, rendered: { text: string; cut: boolean }): string => {
+/** What the reader and the second check are told when this run's instructions are not the good runs'. */
+const otherInstructions = (usual: string): string =>
+  `\nGood runs of this same agent ran under different instructions:\n${usual.slice(0, 6000)}\n` +
+  "The good runs are the ones known to work, so where the two sets disagree theirs say what was meant to happen. " +
+  "A step that follows this run's own instructions but goes against the good runs' instructions, or against what the user asked for, is a mistake.";
+
+export const question = (run: Run, options: Pick<InvestigateOptions, "knownFailed" | "mustLocate" | "signals" | "split" | "usualInstructions">, rendered: { text: string; cut: boolean }): string => {
   const lines: string[] = [];
   lines.push(`Run ${run.id}, ${run.steps.length} steps.`);
   if (options.knownFailed) lines.push("This run is known to have failed: its final result was wrong. Find the first wrong step.");
   else lines.push("It is not known whether this run failed. Decide that first, then find the first wrong step if it did.");
   if (options.mustLocate) lines.push('Name the most likely step even if you are not certain, and say so with "confidence". Do not answer "unsure".');
   if (run.instructions) lines.push(`\nInstructions the agent was running under:\n${run.instructions.slice(0, 6000)}`);
+  if (options.usualInstructions) lines.push(`${otherInstructions(options.usualInstructions)} If you name such a step, say in the cause that this run's instructions led to it.`);
   if (run.task !== "") lines.push(`\nTask given to the agent:\n${run.task.slice(0, 4000)}`);
   if (options.signals.length > 0) {
     lines.push("\nChecks on the recorded structure already found:");
@@ -322,6 +331,7 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
   lines.push(`\nThe claim: the run failed, and step ${proposal.firstWrongStep} is the first wrong step. ${proposal.cause}`);
   for (const item of proposal.evidence) lines.push(`Quoted from step ${item.step}: "${item.quote.slice(0, 300)}"`);
   if (run.instructions) lines.push(`\nInstructions the agent was running under (step 0):\n${run.instructions.slice(0, 6000)}`);
+  if (options.usualInstructions) lines.push(otherInstructions(options.usualInstructions));
   if (run.task !== "") lines.push(`\nTask given to the agent (step 0):\n${run.task.slice(0, 4000)}`);
   lines.push(rendered.cut ? "\nThe steps, with long ones shortened:\n" : "\nThe steps in full:\n");
   lines.push(rendered.text);

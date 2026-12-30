@@ -39,6 +39,7 @@ export const findingLines = (finding: Finding): string[] => {
     lines.push(`  Seen before: an engineer confirmed this same fault on ${times} earlier ${times === 1 ? "run" : "runs"} of this agent (first: ${firstRunId.slice(0, 12)}…).`);
   }
   if (!byRules) lines.push(`  Read by ${finding.decidedBy}${finding.confidence === null ? "" : `, confidence ${finding.confidence.toFixed(2)}`}; every quote above was found in the step it names.`);
+  if (finding.instructionsDiffer && !/given different instructions/.test(finding.cause)) lines.push("  This run was given different instructions from the good runs of this agent.");
   if (finding.challenge?.stands === "yes" && finding.challenge.effect === "process_only") {
     lines.push("  A second check agreed the step was a mistake, but only of process: a required question, check or confirmation was skipped, and the changes made were the ones asked for. So it is listed as unsure, not as a failure.");
   } else if (finding.challenge?.stands === "yes") {

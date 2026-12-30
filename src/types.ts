@@ -116,6 +116,8 @@ export interface Finding {
   confidence: number | null;
   /** Set when a model was asked for but could not be reached; the finding then rests on the rules alone. */
   modelError?: string;
+  /** This run's recorded instructions are not the ones most good runs of the agent ran under. */
+  instructionsDiffer?: true;
   /** What reading this run cost, when a model was used: requests made, tokens read (some from cache) and written. */
   modelUse?: { requests: number; input: number; output: number; cached: number };
   /** What the second check said about a finding the investigator made, when one was run. */
