@@ -72,6 +72,7 @@ if (process.argv.includes("--resume")) {
   }
 }
 const recorded = new Set(labels.map((label) => String(label["scenario"])));
+const alreadyRecorded = labels.length;
 /** The model that answered in a run, read from the run's own recorded spans. */
 const modelOf = (richId: string): string => {
   const span = richSpans.find((row) => row["trace_id"] === richId && typeof row["model"] === "string" && row["model"] !== "");
@@ -168,6 +169,7 @@ for (const scenario of pack.scenarios) {
   await save();
 }
 
-await save();
+// A sitting that recorded nothing new leaves the saved files as they are.
+if (labels.length !== alreadyRecorded || alreadyRecorded === 0) await save();
 console.log(`\n${labels.length} of ${pack.scenarios.length} runs kept: samples/${packName}-thin.json (${thinSpans.length} spans), samples/${packName}-rich.json (${richSpans.length} spans), bench/seeded/${packName}-labels.json`);
 process.exit(0);
