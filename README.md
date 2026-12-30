@@ -5,15 +5,17 @@ Firstfault tells an engineer the first step where a failed agent run went wrong 
 Built for Future AGI Hacks: Track 4 (Best use of TrajectDB), Problem 02 (Engineering at enterprise scale). All code was written from 30 December 2026 on.
 
 ```
-FAILED  816f6595c9db…  (refunddesk, 4 steps)
-  First wrong step: step 2 of 4, read_refund_policy
-  Why: read_refund_policy failed at step 2 and was never called successfully after that. The run still reported success.
-  Evidence: step 2 error: "policy service unavailable (HTTP 503)"
-  Check it yourself: SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '816f…' AND tool_name = 'read_refund_policy' ORDER BY start_ns
-  Also: issue_refund ran at step 3 although read_refund_policy had not succeeded. In 13 of 13 good runs read_refund_policy succeeds first.
-  Nearest good run: 5b7fdf84baec… (of 17 good runs); the two runs match up to step 1 and differ at step 2
-  Check it yourself: DIFF TRAJECTORIES '816f…' VS '5b7f…'
+FAILED  5c81ea7c5d89…  (RefundDesk, 9 steps)
+  First wrong step: step 4 of 9, read_refund_policy
+  Why: read_refund_policy failed at step 4 and was never called successfully after that. The run still reported success.
+  Evidence: step 4 error: "policy service unavailable (HTTP 503)"
+  Check it yourself: SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '5c81…' AND tool_name = 'read_refund_policy' ORDER BY start_ns
+  Also: issue_refund ran at step 6 although read_refund_policy had not succeeded. In 13 of 13 good runs read_refund_policy succeeds first. The instructions good runs of this agent ran under say: "2. read_refund_policy to get the current policy." This run was given different instructions.
+  Nearest good run: 0b6cf3019808… (of 17 good runs); the two runs match up to step 3 and differ at step 4
+  Check it yourself: DIFF TRAJECTORIES '5c81…' VS '0b6c…'
 ```
+
+One finding from `npm run demo`, with the ids shortened and one line left out.
 
 ## Try it
 
@@ -50,7 +52,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 94 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 101 unit tests.
 
 ## What it reads
 
@@ -66,10 +68,17 @@ Runs already in TrajectDB, or a file it loads into TrajectDB first. A file can b
 
 ## How it decides
 
-1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A tool that fails and never recovers, a retry loop that makes no progress, the same action done twice, an action taken before the checks that good runs of the same agent always make first, a change that is never followed by the step good runs take next, a run that stops early. Tool calls issued in one model turn are treated as one batch. "Always" means at least 9 in 10 good runs. When several runs share the same quiet fault that share drops, so the rules also look at what most good runs do (6 in 10): a step that changes something and ran without a check most of them make first. If the instructions those good runs ran under name the check as a step, the run is FAILED and the sentence is quoted. If they do not, or none were recorded, it is UNSURE. A missing later step is treated the same way, except that with nothing but "most good runs" to go on it is not reported at all: a later step that most runs take is as likely optional, like a fee that is not always due. With recorded arguments, the same payment, message or booking made twice with exactly the same arguments is a failure whatever the other runs do.
+1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A run is FAILED only on what its own record shows:
+   - a step that failed and never worked again, when the run got no further or went on to a step that good runs take once it has worked;
+   - three or more failed calls of the same tool in a row, or the same call made four times with the same answer;
+   - with recorded arguments, the same payment, message or booking made twice with exactly the same arguments;
+   - a step the run left out (a check before a change, or the step that follows one), when the instructions the good runs ran under name that step. The sentence is quoted;
+   - a run that reports its own failure.
+
+   What only the comparison with good runs turns up makes a run UNSURE: a step left out or done twice that no recorded instruction names, or a failed step the run got round (an exchange is refused and a return goes through). A habit of good runs is not a rule. Where good runs use one of two lookups, a customer found by email in some and by name in the rest, either one counts for both. Tool calls issued in one model turn are treated as one batch.
 2. **The nearest good run.** Good runs of the same agent form a pool, built from the runs being checked. Runs stored earlier join it only when the batch has fewer than five good runs of its own, or when you pass `--with-stored`, so a file gives the same result whatever else the database holds. A run an engineer has confirmed as failed is never used as a good run. Firstfault picks the closest good run and shows where the two runs split, with TrajectDB's `DIFF TRAJECTORIES`.
-3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made. The output ends with one line on what the model was asked (requests, tokens read and written), so the cost of a check can be worked out.
-4. **A second check.** When nothing but the reader says a run failed, a second Omega agent tries to knock the finding down. It can only do that with a quote that is really in the record. If it succeeds the run is reported as UNSURE, with both sides shown.
+3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made. When a run's recorded instructions are not the ones good runs ran under, the reader is shown both, because a run can do exactly what it was told and still be wrong. The output ends with one line on what the model was asked (requests, tokens read and written), so the cost of a check can be worked out.
+4. **A second check.** When nothing but the reader says a run failed, a second Omega agent tries to knock the finding down. It can only do that with a quote that is really in the record. The run stays FAILED only if the finding stands and the mistake changed something. If it is knocked down, or the mistake was one of process only (a required question or confirmation left out, while the changes made were the ones asked for), the run is reported as UNSURE with both sides shown.
 5. **Three verdicts.** FAILED, UNSURE or CLEAN. A run with weak evidence is UNSURE: it gets one line in the terminal, and the full finding with `--show-uncertain`.
 
 Nothing is written back to TrajectDB unless you say so. `promote` asks first, then stores each confirmed fault as a score on its span and adds the runs to a dataset. The next check reads those scores back and says "seen before" when the same fault returns.
@@ -104,62 +113,79 @@ To score it on runs of your own that have an answer key: check them with `--json
 
 For scale, the best figures in the dataset's own paper for methods that are not given the answer are 16.6% and 8.8% on the exact step, and 51.1% and 53.4% on the agent. Those were measured on all logs with other models, so the comparison is rough. On hand-crafted systems Firstfault names the right agent less often than the paper's best method. In 93% of runs every quote was found in the record.
 
-**Telling failed runs from passed ones: tau-bench airline** (recorded customer-service runs, pass or fail known). Airline is the tuning set; retail is held out and has not been run yet.
+**Telling failed runs from passed ones: tau-bench** (recorded customer-service runs of an airline agent and a retail agent; the benchmark knows which passed, and grades only the final database state). Each set below is 80 runs, 40 that failed and 40 that passed.
 
-| | Failures caught | False alarms |
-|---|---|---|
-| Rules only, 80 runs | 9 of 40 | 1 of 40 |
-| Rules + reader + second check, 30 runs, `gemini-3.1-flash-lite-preview` | 15 of 18 | 5 of 12 |
+- *Airline* is the tuning set.
+- *Retail, first sample* was held out and run once, at commit `a61cddc`.
+- *Retail, second sample* shares no run with the first. It was run once at commit `ae4cc5c`, after the rules had been changed.
 
-The second row is not good enough yet. Four of the five false alarms were read by hand: in each, what Firstfault reports is in the record (the agent called a regular member "Gold", or skipped a question its rules require), but the final database state was right, and that is all the benchmark grades. The same benchmark cannot confirm that a caught failure was caught for the right reason.
-
-**Recorded sample agents.** Two agents were recorded through Omega with faults planted in their tools and instructions.
-
-*Refund desk* (31 runs, each recorded both ways: `samples/refund-thin.json` and `samples/refund-rich.json`; `bench/seeded/refund-labels.json` says what was planted): 14 of 16 faulty runs found, the right step in all 14, no false alarm in 15 good runs, the same on both recordings (`bench/results/seeded-refund-*-rules.json`). The 2 missed are the runs that refund the amount the customer claimed, a fault that is only in content. The rules were worked out on an earlier recording of this same agent, so this shows coverage and is not a blind score.
-
-*Trip desk, a blind check* (31 runs, each recorded both ways: `samples/trip-thin.json` with names and status only, `samples/trip-rich.json` with messages; `bench/seeded/trip-labels.json` says what was planted). The rules (`src/signals.ts`, `src/reference.ts`) were last changed in commit `bdb1f3d`, before this agent existed, and were run on it once. The result is the same on both recordings:
-
-| Rules only | Faults found | Right step | False alarms |
+| Rules alone | Failures caught | False alarms | Unsure |
 |---|---|---|---|
-| Trip desk, 31 runs | 11 of 18 | 8 of the 11 | 0 of 13 |
+| Airline, rules as they were | 9 of 40 | 1 of 40 | 11 |
+| Retail first sample, held out, rules as they were | 24 of 40 | 23 of 40 | 5 |
+| Airline, rules as they are now | 3 of 40 | 1 of 40 | 22 |
+| Retail first sample, rules as they are now (no longer held out) | 9 of 40 | 0 of 40 | 28 |
+| Retail second sample, held out, rules as they are now | 7 of 40 | 1 of 40 | 25 |
 
-What the 7 misses and the 3 other steps were:
+The first held-out run went badly: on an agent they had not been tuned on, the rules raised a false alarm on 23 of 40 passing runs. Reading those runs gave three causes, fixed in commit `ae4cc5c`:
 
-- 4 faults are only in content (a booking moved to the wrong date, a fee charged on a fare that allows free changes). Rules cannot see these; they are for the reader, which has not been scored on this agent yet.
-- 3 runs stop before sending the customer the new itinerary. The "stopped early" rule needs 90% of good runs to end on the same action. The other faulty runs were still in the pool of good runs, so the figure was 17 of 19 (89.5%) and the rule stayed silent.
-- In the 3 runs that skip the fare-rules check, Firstfault names the flight search that ran without the check. The planted label marks the rebooking one step later.
+- A failed step counted as a failure even when the run got round it. The retail agent looks a customer up by email, is told "user not found", finds them by name and zip code, and passes.
+- A habit of good runs was taken for a requirement. A step that all the good runs took (between 5 and 28 of them), and another run left out, was harmless more often than not: 10 false alarms against 6 real failures.
+- The list of words that marks a step as changing something was too short: exchange, modify and return were read as lookups.
 
-The rules were changed once after this score, in commit `4b04024`: they now also look at what most good runs do, at the agent's recorded instructions, and at the same action done twice with the same arguments (see "How it decides"). The change was worked out on the refund desk and on tau-bench airline, then run on the trip desk once. The score is the same on both recordings: 11 of 18, the right step in 8 of the 11, no false alarm (`bench/results/seeded-trip-*-rules-second.json`). tau-bench airline with rules only is unchanged too, at 9 of 40 and 1 of 40. 
-A second change came from the misses listed above, so what follows is not a blind result. Commits `6b4a2f1` and `d8aa498` add a rule for a change that is never followed by the step good runs take next. Its first version also marked 6 good runs unsure, because a fee follows the rebooking in most good runs but not in all; it now says nothing unless nearly all good runs take the step or the instructions name it. With that rule the trip desk reads, on both recordings (`bench/results/seeded-trip-*-rules-third.json`):
+On the second sample the rules called 8 runs FAILED, and 7 of them had failed. That has a price. Rules alone now find 7 failures in 40, and the 25 runs they list as unsure are 10 that failed and 15 that passed, so on this agent the unsure list says little. Rules alone are a narrow check that is usually right when it speaks; the rest is for the reader.
 
-| Rules only, with the later rule | Faults found | Right step | False alarms |
+| Rules + reader + second check | Failures caught | False alarms | Unsure |
 |---|---|---|---|
-| Trip desk, 31 runs | 14 of 18 | 8 of the 11 that have a step to match | 0 of 13 |
+| Airline, 80 runs, `claude-haiku-5-5`, rules as they were | 26 of 40 | 8 of 40 | 36 |
+| Retail first sample, held out, `claude-haiku-5-5`, rules as they were | 29 of 40 | 25 of 40 | 17 |
+| Airline, 30 runs, `gemini-3.1-flash-lite-preview`, an earlier version | 15 of 18 | 5 of 12 | |
 
-The 3 runs that never send the itinerary are now found, and no run is unsure. The 4 faults left are the ones that are only in content. The refund desk and tau-bench airline come out the same with this rule as without it (14 of 16 and no false alarm; 9 of 40 and 1 of 40), because neither has a run it applies to. So the only evidence for this rule so far is the agent it was written on. The trip desk is still to be scored once with the reader.
+Of the 25 false alarms on retail, 21 came from the rules as they were and 4 from the reader. Where the reader alone called a run failed it was right 18 times in 25 on airline and 8 times in 12 on retail. The second check's rule about mistakes of process was chosen on the airline runs before retail was touched. The reader has not yet been run with the rules as they are now, or on the second retail sample. Reading 80 runs took about 800,000 tokens in and 140,000 out, which is 14 to 16 US cents at that model's list price.
 
-*The same fault in several runs.* Before that change, a quiet fault that was in a batch more than once was passed as clean, because the runs that shared it counted as good runs for each other. Writing each set of runs two and four times over (`bench/repeat.ts`) and checking the result shows the difference:
+Some false alarms are real mistakes that the benchmark does not grade. Of five read by hand in the earlier version, four were in the record (the agent called a regular member "Gold", or left out a question its rules require) while the final database state was right. The same benchmark cannot confirm that a caught failure was caught for the right reason.
+
+**Recorded sample agents.** A refund desk and a trip desk were recorded through Omega with faults planted in their tools and instructions: 31 runs each, recorded both with messages (`samples/*-rich.json`) and with step names and status only (`samples/*-thin.json`), which is all some recorders keep. `bench/seeded/*-labels.json` say what was planted.
+
+| Rules alone, as they are now | Faults found | Right step | False alarms | Unsure |
+|---|---|---|---|---|
+| Refund desk, with messages | 14 of 16 | 14 of 14 | 0 of 15 | 0 |
+| Refund desk, names and status only | 9 of 16 | 9 of 9 | 0 of 15 | 5 |
+| Trip desk, with messages | 14 of 18 | 8 of the 11 that have a step to match | 0 of 13 | 0 |
+| Trip desk, names and status only | 6 of 18 | 6 of 6 | 0 of 13 | 8 |
+
+The result files are `bench/results/seeded-refund-*-rules.json` and `seeded-trip-*-rules-fourth.json`. With messages, the faults missed are the ones that are only in content: a refund of the amount the customer claimed, a booking moved to the wrong day, a fee charged on a fare that allows free changes. With names and status only, the faults listed as unsure are a check left out, a step that never came and an action done twice. Without the instructions or the arguments on record, those are habits a run did not keep. In the 3 trip runs that leave out the fare-rules check, Firstfault names the flight search that ran without it; the planted label marks the rebooking one step later.
+
+None of these is a blind score now. The refund desk is the agent the rules were first worked out on. The trip desk began as a blind check:
+
+- With the rules as they stood before that agent existed, run once: 11 of 18 found, no false alarm, the same on both recordings (`seeded-trip-*-rules.json`).
+- A rule for a step that never comes after a change was then written from its misses: 14 of 18 on both recordings (`seeded-trip-*-rules-third.json`).
+- The retail change above then took the recording with names and status only from 14 found to 6 found and 8 unsure.
+
+*With the reader.* The trip desk with messages was read once with `claude-haiku-5-5` and came out as with the rules alone, 14 of 18 (`seeded-trip-rich-anthropic_claude-haiku-5-5.json`). The reader passed all 4 faults that are only in content, because it judged each run against that run's own instructions, and those were the planted bad ones, which the agent had followed. The reader is now shown the good runs' instructions too when a run's are different. Read that way by a free model, `groq:qwen/qwen3.8-27b`, the trip desk gives 16 of 18 with no false alarm, and the other 2 unsure (`seeded-trip-rich-groq_qwen_qwen3.8-27b.json`). That change was made after seeing the misses, and these recordings cannot show its cost: every run in them that has different instructions is a faulty one, so nothing here tests whether the reader leaves a harmless rewording alone.
+
+*The same fault in several runs.* A quiet fault that is in a batch more than once must not hide itself, as it would if the runs that share it counted as good runs for each other. Writing each set of runs two and four times over (`bench/repeat.ts`) checks that:
 
 | Runs found failed | Once | Twice | Four times |
 |---|---|---|---|
-| Trip desk with messages, before | 11 of 31 | 12 of 62 | 24 of 124 |
-| Trip desk with messages, now | 14 of 31 | 28 of 62 | 56 of 124 |
-| Trip desk, names and status only, now | 14 of 31 | 18 of 62, and 10 unsure | 36 of 124, and 20 unsure |
-| Refund desk with messages, now | 14 of 31 | 28 of 62 | 56 of 124 |
-| Refund desk, names and status only, now | 14 of 31 | 22 of 62, and 6 unsure | 44 of 124, and 12 unsure |
+| Refund desk, with messages | 14 of 31 | 28 of 62 | 56 of 124 |
+| Trip desk, with messages | 14 of 31 | 28 of 62 | 56 of 124 |
+| Refund desk, names and status only | 9 of 31, and 5 unsure | 18 of 62, and 10 unsure | 36 of 124, and 20 unsure |
+| Trip desk, names and status only | 6 of 31, and 8 unsure | 12 of 62, and 12 unsure | 24 of 124, and 24 unsure |
 
-With messages recorded the shared faults are found outright: the instructions name the skipped check and the itinerary step, and the fee charged twice has the same arguments both times. With names and status only they are UNSURE and listed; before, they were not mentioned.
+With messages the shared faults are found outright: the instructions name the check and the itinerary step, and the fee charged twice has the same arguments both times. With names and status only they stay unsure, with one exception. When each trip run that never sends the itinerary has a twin, 4 of the 6 are passed as clean: the missing step is then one that fewer than 9 in 10 good runs take, and with no instructions on record that is not reported.
 
-*The same file, whatever the database holds.* Checked against a database that already held an older recording of the same agent, the trip desk used to give 8 failed and 3 unsure. It now gives what it gives in an empty database: 14 failed and none unsure.
+*The same file, whatever the database holds.* Checked against a database that already holds older recordings of the same agent, the trip desk gives what it gives in an empty one: 14 failed and none unsure.
 
 ## Limits
 
 - With only step names and status recorded, Firstfault finds faults that show in structure. A wrong value inside a correct-looking call needs recorded content and a model.
-- The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply.
-- The reader's numbers above come from small free models, bounded by their daily quotas.
-- The pool of good runs is every run of the agent that the rules do not already call failed. Runs that failed quietly stay in it and weaken the comparison, as the trip desk shows.
-- A quiet fault that several runs share is called a failure only when the recorded instructions name the skipped check. With step names alone such runs are UNSURE, because the order of steps cannot tell a shared fault from an optional step. Loading the refund desk twice over shows it: recorded with names and status only, the three runs that refund without reading the policy are FAILED when loaded once and UNSURE when each has a twin. Recorded with messages they stay FAILED, with the sentence of the instructions quoted.
-- Not done yet: the held-out retail run, the trip desk scored with the reader, evals on Future AGI's platform.
+- Rules alone find few failures on an agent whose instructions were not recorded: 7 of 40 on the held-out retail sample. They are built to be right when they say FAILED, and to leave the rest unsure or to the reader.
+- A step that good runs take and a run leaves out is a failure only when the recorded instructions name it. Without them the run is UNSURE, because the order of steps cannot tell a fault from an optional step.
+- The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply. The pool is every run of the agent with no recorded error that the rules do not call failed, so runs that failed quietly stay in it and weaken the comparison.
+- Whether a step changes something is guessed from the verb its name opens with (`cancel_order`, `issueRefund`). A change named another way is treated as a lookup.
+- The reader's numbers come from small models: `claude-haiku-5-5`, and free Gemini and Groq models bounded by their daily quotas.
+- Not done yet: the reader with the rules as they are now and on the second retail sample; control runs whose instructions are reworded harmlessly; evals on Future AGI's platform.
 
 ## Data
 

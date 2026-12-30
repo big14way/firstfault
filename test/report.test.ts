@@ -76,4 +76,7 @@ test("different instructions are noted once", () => {
   const said = { ...finding("run-b", "FAILED", "issue_refund ran at step 2 without read_policy before it. This run was given different instructions."), instructionsDiffer: true as const };
   assert.doesNotMatch(findingLines(said).join("\n"), /from the good runs of this agent/);
   assert.doesNotMatch(findingLines(finding("run-c", "FAILED", "x")).join("\n"), /different instructions/);
+  // Said by one of the other findings on the run: not said again on a line of its own.
+  const also = { ...told, signals: [...told.signals, { rule: "prerequisite_skipped" as const, position: 3, strength: "hard" as const, summary: "issue_refund ran at step 3 although read_policy had not succeeded. This run was given different instructions.", evidence: [], query: "" }] };
+  assert.doesNotMatch(findingLines(also).join("\n"), /from the good runs of this agent/);
 });
