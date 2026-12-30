@@ -41,7 +41,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 74 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 79 unit tests.
 
 ## What it reads
 
@@ -83,6 +83,8 @@ Nothing is written back to TrajectDB unless you say so. `promote` asks first, th
 ## Measured so far
 
 All numbers come from scripts in `bench/`, with result files in `bench/results/`. The model was never shown the answer.
+
+To score it on runs of your own that have an answer key: check them with `--json findings.json`, then `node bench/answers.ts findings.json <answer key>`. The key can be JSON, one JSON object per line or a table with a header row, and needs a run id with either a pass/fail field or the failing step. It prints failures found, false alarms and how often the step was right. The key is read only by that script, after the check.
 
 **Finding the wrong step: Who&When** (184 failed multi-agent runs, each with the wrong step labelled by people). Reader: `gemini-3.5-flash-lite` on a free key, at commit `2e7f452`. The first 10 logs of each subset were read while the instructions were written, so they are left out below.
 
