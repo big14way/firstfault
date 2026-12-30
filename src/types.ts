@@ -1,0 +1,105 @@
+/** One recorded step of a run, in the order it happened. */
+export interface Step {
+  /** Place in the run, counted from 1. */
+  position: number;
+  /** The step number the recorder wrote (step_index or omega.step_index), when it wrote one. */
+  recordedIndex: number | null;
+  spanId: string;
+  /** TOOL, LLM, AGENT, RETRIEVER, GUARDRAIL, HANDOFF ... as recorded. */
+  kind: string;
+  /** Tool name for a tool step, otherwise the span name. */
+  name: string;
+  /** Who acted: the agent or speaker recorded on the step. */
+  actor: string;
+  status: "OK" | "ERROR" | "UNSET";
+  /** Error text, when the recorder kept it. */
+  error: string;
+  /** Recorded payloads. Empty strings when the recorder kept none. */
+  args: string;
+  result: string;
+  text: string;
+}
+
+export interface Run {
+  id: string;
+  agent: string;
+  /** What the run itself said about how it ended. */
+  declared: "succeeded" | "failed" | "unknown";
+  /** The task or question, when recorded. */
+  task: string;
+  steps: Step[];
+  /** Anomaly names TrajectDB attached to the run. */
+  anomalies: string[];
+  /** True when at least one step carries arguments, results or text. */
+  rich: boolean;
+}
+
+/** A span as TrajectDB's batch endpoint accepts it. Only the fields Firstfault writes. */
+export interface SpanInput {
+  trace_id: string;
+  span_id: string;
+  parent_span_id?: string;
+  project_id?: string;
+  agent_name?: string;
+  name: string;
+  kind: string;
+  status?: string;
+  status_message?: string;
+  step_index?: number;
+  start_ns?: number;
+  end_ns?: number;
+  tool_name?: string;
+  tool_args?: string;
+  tool_result?: string;
+  output_text?: string;
+  input_messages?: { role: string; content: string }[];
+  model?: string;
+  attributes?: Record<string, string | number | boolean>;
+}
+
+export type Verdict = "FAILED" | "UNSURE" | "CLEAN";
+
+export interface Evidence {
+  /** Position of the step the evidence comes from. */
+  position: number;
+  /** Words copied from the step, or a fact about its recorded fields. */
+  quote: string;
+  /** Which recorded field the quote is in. */
+  field: "error" | "result" | "args" | "text" | "status" | "name";
+}
+
+export interface Signal {
+  rule: string;
+  /** Position of the first step this rule points at. */
+  position: number;
+  /** Hard signals make a run FAILED alone; soft ones only UNSURE. */
+  strength: "hard" | "soft";
+  summary: string;
+  evidence: Evidence[];
+  /** The TrajectDB query that shows the same thing, for the engineer to rerun. */
+  query: string;
+}
+
+export interface Split {
+  goodRunId: string;
+  /** Position in the failed run where it stops matching the good run. */
+  position: number | null;
+  /** How many good runs of this agent were compared. */
+  poolSize: number;
+  rows: { op: string; a: string; b: string; stepA: number | null; stepB: number | null; detail: string }[];
+  query: string;
+}
+
+export interface Finding {
+  runId: string;
+  agent: string;
+  verdict: Verdict;
+  /** Null when the run is clean. */
+  firstWrongStep: { position: number; recordedIndex: number | null; spanId: string; name: string; actor: string } | null;
+  cause: string;
+  signals: Signal[];
+  split: Split | null;
+  stepCount: number;
+  /** "rules" or the model that wrote the explanation. */
+  decidedBy: string;
+}

@@ -1,0 +1,337 @@
+import { createHash } from "node:crypto";
+import type { SpanInput } from "./types.ts";
+
+/**
+ * Answer fields found beside a run in the input (which step was wrong, did it pass).
+ * They are kept out of TrajectDB and out of everything the checker reads. Only the
+ * benchmarks use them, to score the checker afterwards.
+ */
+export interface Label {
+  failed?: boolean;
+  /** The labelled wrong step, as an index into the run's own list, counted from 0. */
+  stepIndex?: number;
+  actor?: string;
+  reason?: string;
+}
+
+export interface Converted {
+  /** What the input was recognised as. */
+  format: "trajectdb-spans" | "otlp" | "run-list";
+  /** Spans to write through TrajectDB's batch endpoint. */
+  spans: SpanInput[];
+  /** OpenTelemetry bodies to forward unchanged. */
+  otlp: unknown[];
+  runIds: string[];
+  labels: Map<string, Label>;
+}
+
+type Json = Record<string, unknown>;
+
+const isObject = (value: unknown): value is Json =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const text = (value: unknown): string => {
+  if (value === undefined || value === null) return "";
+  if (typeof value === "string") return value;
+  return JSON.stringify(value);
+};
+
+const firstText = (item: Json, keys: string[]): string => {
+  for (const key of keys) {
+    const value = item[key];
+    if (typeof value === "string" && value.trim() !== "") return value;
+    if (typeof value === "number") return String(value);
+  }
+  return "";
+};
+
+const shortHash = (value: string, length = 16): string =>
+  createHash("sha1").update(value).digest("hex").slice(0, length);
+
+/** A fixed start time, so loading the same file twice writes the same spans. */
+const BASE_NS = 1_760_000_000_000_000_000;
+const STEP_NS = 1_000_000_000;
+
+const LIST_KEYS = ["history", "messages", "traj", "trajectory", "steps", "events", "turns", "log"];
+const WRAPPER_KEYS = ["runs", "traces", "trajectories", "episodes", "data", "items", "records"];
+const ID_KEYS = ["trace_id", "run_id", "id", "question_ID", "question_id", "task_id", "episode_id", "name"];
+const TASK_KEYS = ["question", "task", "instruction", "prompt", "query", "goal", "input"];
+const AGENT_KEYS = ["agent_name", "agent", "system_name", "app"];
+
+/** Fields that hold the answer. Never written to TrajectDB. */
+const LABEL_KEYS = new Set([
+  "mistake_step", "mistake_agent", "mistake_reason", "ground_truth", "is_correct", "is_corrected",
+  "reward", "info", "label", "labels", "expected", "expected_failure", "failure_step", "failed_step",
+  "answer_key", "annotation", "annotations", "score", "passed"
+]);
+
+const looksLikeSpan = (value: unknown): boolean =>
+  isObject(value) && typeof value["trace_id"] === "string" && typeof value["span_id"] === "string";
+
+const hasStepList = (value: unknown): value is Json =>
+  isObject(value) && LIST_KEYS.some((key) => Array.isArray(value[key]));
+
+/** Parse a file's text as JSON, or as one JSON value per line. */
+export const parseInput = (raw: string): unknown => {
+  const trimmed = raw.trim();
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    const lines = trimmed.split(/\r?\n/).filter((line) => line.trim() !== "");
+    return lines.map((line, i) => {
+      try {
+        return JSON.parse(line);
+      } catch {
+        throw new Error(`Line ${i + 1} is not JSON, and the file as a whole is not JSON either.`);
+      }
+    });
+  }
+};
+
+const ERROR_STARTS = [/^\s*error\b/i, /^\s*traceback \(most recent call last\)/i, /^\s*exception\b/i, /^\s*fatal\b/i];
+
+/** Does a recorded tool result say the call failed? Deliberately narrow. */
+export const resultLooksFailed = (result: string): boolean => {
+  const head = result.slice(0, 400);
+  const exit = /^\s*exitcode:\s*(-?\d+)/i.exec(head);
+  if (exit) return exit[1] !== "0";
+  if (ERROR_STARTS.some((pattern) => pattern.test(head))) return true;
+  if (head.trimStart().startsWith("{")) {
+    try {
+      const parsed = JSON.parse(result) as unknown;
+      if (isObject(parsed)) {
+        const error = parsed["error"];
+        if (typeof error === "string" && error.trim() !== "") return true;
+        if (isObject(error)) return true;
+        if (parsed["ok"] === false || parsed["success"] === false || parsed["isError"] === true) return true;
+      }
+    } catch {
+      return false;
+    }
+  }
+  return false;
+};
+
+interface ToolCall {
+  id: string;
+  name: string;
+  args: string;
+}
+
+const toolCallsOf = (message: Json): ToolCall[] => {
+  const calls = message["tool_calls"];
+  if (!Array.isArray(calls)) return [];
+  const out: ToolCall[] = [];
+  for (const call of calls) {
+    if (!isObject(call)) continue;
+    const fn = isObject(call["function"]) ? call["function"] : call;
+    const name = firstText(fn, ["name", "tool", "tool_name"]);
+    if (name === "") continue;
+    out.push({ id: text(call["id"]), name, args: text(fn["arguments"] ?? fn["args"] ?? fn["input"]) });
+  }
+  return out;
+};
+
+const TOOL_ROLES = new Set(["tool", "function", "tool_result", "observation", "ipython"]);
+const TOOL_SPEAKERS = /^(computer_?terminal|code_?executor|terminal|shell|executor)$/i;
+
+const safeId = (value: string): string => value.replace(/[^A-Za-z0-9_.:-]+/g, "-").slice(0, 96);
+
+interface RunSpans {
+  runId: string;
+  spans: SpanInput[];
+  label: Label | null;
+}
+
+const labelOf = (run: Json): Label | null => {
+  const label: Label = {};
+  const step = run["mistake_step"] ?? run["failure_step"] ?? run["failed_step"];
+  if (typeof step === "number" || (typeof step === "string" && /^\d+$/.test(step.trim()))) {
+    label.stepIndex = Number(step);
+    label.failed = true;
+  }
+  if (typeof run["mistake_agent"] === "string") label.actor = run["mistake_agent"];
+  if (typeof run["mistake_reason"] === "string") label.reason = run["mistake_reason"];
+  if (typeof run["reward"] === "number") label.failed = run["reward"] < 1;
+  if (typeof run["is_correct"] === "boolean") label.failed = !run["is_correct"];
+  if (typeof run["passed"] === "boolean") label.failed = !run["passed"];
+  return Object.keys(label).length > 0 ? label : null;
+};
+
+/** What the run itself reported about how it ended. Answer fields are not read here. */
+const declaredOf = (run: Json): "succeeded" | "failed" | "unknown" => {
+  const status = firstText(run, ["status", "outcome", "state", "declared"]).toLowerCase();
+  if (/^(ok|success|succeeded|completed|done|passed)$/.test(status)) return "succeeded";
+  if (/^(error|failed|failure|crashed|aborted|timeout|timed_out)$/.test(status)) return "failed";
+  return "unknown";
+};
+
+/** Turn one run written as a list of messages or steps into spans: one list item, one step. */
+const runToSpans = (run: Json, ordinal: number, usedIds: Set<string>, projectId: string): RunSpans => {
+  const listKey = LIST_KEYS.find((key) => Array.isArray(run[key])) as string;
+  const items = run[listKey] as unknown[];
+
+  let runId = safeId(firstText(run, ID_KEYS));
+  if (runId !== "" && run["trial"] !== undefined) runId = `${runId}-t${text(run["trial"])}`;
+  if (runId === "") runId = `run-${shortHash(JSON.stringify(items).slice(0, 4000) + ordinal, 12)}`;
+  while (usedIds.has(runId)) runId = `${runId}-${ordinal}`;
+  usedIds.add(runId);
+
+  const agent = firstText(run, AGENT_KEYS) || "agent";
+  const declared = declaredOf(run);
+  const rootId = shortHash(`${runId}:root`);
+  const start = BASE_NS + ordinal * 1000 * STEP_NS;
+  let task = firstText(run, TASK_KEYS);
+
+  const pending = new Map<string, ToolCall>();
+  let lastCalls: ToolCall[] = [];
+  const steps: SpanInput[] = [];
+
+  items.forEach((raw, i) => {
+    const item: Json = isObject(raw) ? raw : { content: text(raw) };
+    const role = firstText(item, ["role", "type", "kind"]).toLowerCase();
+    const speaker = firstText(item, ["name", "agent", "speaker", "role"]) || "unknown";
+    const content = text(item["content"] ?? item["text"] ?? item["message"] ?? item["thought"] ?? "");
+    const base: SpanInput = {
+      trace_id: runId,
+      span_id: shortHash(`${runId}:${i}`),
+      parent_span_id: rootId,
+      project_id: projectId,
+      agent_name: speaker,
+      name: speaker,
+      kind: "LLM",
+      status: "OK",
+      step_index: i,
+      start_ns: start + (i + 1) * STEP_NS,
+      end_ns: start + (i + 1) * STEP_NS + STEP_NS / 2
+    };
+
+    const explicitTool = firstText(item, ["tool_name", "tool", "action"]);
+    const callId = text(item["tool_call_id"]);
+    const isToolResult =
+      TOOL_ROLES.has(role) || callId !== "" || TOOL_SPEAKERS.test(speaker) || /^\s*exitcode:\s*-?\d+/i.test(content);
+
+    if (isToolResult || (explicitTool !== "" && (item["result"] !== undefined || item["output"] !== undefined || item["observation"] !== undefined))) {
+      const call = (callId !== "" ? pending.get(callId) : undefined) ?? lastCalls.shift();
+      const toolName = explicitTool || call?.name || (TOOL_ROLES.has(role) ? firstText(item, ["name"]) : "") || speaker;
+      const result = content || text(item["result"] ?? item["output"] ?? item["observation"]);
+      const args = text(item["args"] ?? item["arguments"] ?? item["input"]) || call?.args || "";
+      const recordedStatus = firstText(item, ["status"]).toLowerCase();
+      const recordedError = text(item["error"]);
+      const failed = recordedStatus === "error" || recordedStatus === "failed" || recordedError !== "" ||
+        item["ok"] === false || resultLooksFailed(result);
+      steps.push({
+        ...base,
+        kind: "TOOL",
+        name: toolName,
+        tool_name: toolName,
+        tool_args: args,
+        tool_result: result,
+        status: failed ? "ERROR" : "OK",
+        ...(failed ? { status_message: (recordedError || result).slice(0, 300) } : {})
+      });
+      return;
+    }
+
+    if (role === "system") {
+      steps.push({ ...base, kind: "CUSTOM", name: "system", agent_name: "system", output_text: content });
+      return;
+    }
+    if (role === "user" || role === "human") {
+      if (task === "") task = content;
+      steps.push({ ...base, kind: "CUSTOM", name: "user", agent_name: speaker === "user" || speaker === "human" ? "user" : speaker, output_text: content });
+      return;
+    }
+
+    const calls = toolCallsOf(item);
+    for (const call of calls) if (call.id !== "") pending.set(call.id, call);
+    lastCalls = calls.filter((call) => call.id === "");
+    steps.push({
+      ...base,
+      output_text: content,
+      ...(calls.length > 0 ? { tool_args: JSON.stringify(calls.map((call) => ({ name: call.name, arguments: call.args }))) } : {}),
+      ...(explicitTool !== "" ? { kind: "TOOL", name: explicitTool, tool_name: explicitTool, tool_args: text(item["args"] ?? item["arguments"] ?? item["input"]) } : {})
+    });
+  });
+
+  const root: SpanInput = {
+    trace_id: runId,
+    span_id: rootId,
+    project_id: projectId,
+    agent_name: agent,
+    name: `${agent}.run`,
+    kind: "AGENT",
+    status: declared === "failed" ? "ERROR" : declared === "succeeded" ? "OK" : "UNSET",
+    start_ns: start,
+    end_ns: start + (items.length + 1) * STEP_NS,
+    ...(task !== "" ? { input_messages: [{ role: "user", content: task }] } : {}),
+    attributes: { "firstfault.declared": declared, "firstfault.converted_from": listKey }
+  };
+
+  return { runId, spans: [root, ...steps], label: labelOf(run) };
+};
+
+/**
+ * Recognise recorded runs in any of the shapes Firstfault reads and turn them into
+ * something TrajectDB can ingest. Spans that are already TrajectDB or OpenTelemetry
+ * spans go through unchanged.
+ */
+export const convert = (input: unknown, projectId = "firstfault"): Converted => {
+  const labels = new Map<string, Label>();
+
+  if (isObject(input) && Array.isArray(input["resourceSpans"])) {
+    const runIds = new Set<string>();
+    for (const resource of input["resourceSpans"] as unknown[]) {
+      if (!isObject(resource)) continue;
+      for (const scope of (resource["scopeSpans"] as unknown[] | undefined) ?? []) {
+        if (!isObject(scope)) continue;
+        for (const span of (scope["spans"] as unknown[] | undefined) ?? []) {
+          if (isObject(span) && typeof span["traceId"] === "string") runIds.add(span["traceId"]);
+        }
+      }
+    }
+    return { format: "otlp", spans: [], otlp: [input], runIds: [...runIds], labels };
+  }
+
+  let list: unknown[] | null = null;
+  if (Array.isArray(input)) list = input;
+  else if (isObject(input)) {
+    if (Array.isArray(input["spans"])) list = input["spans"] as unknown[];
+    else if (Array.isArray(input["rows"]) && (input["rows"] as unknown[]).some(looksLikeSpan)) list = input["rows"] as unknown[];
+    else {
+      const wrapper = WRAPPER_KEYS.find((key) => Array.isArray(input[key]));
+      if (wrapper) list = input[wrapper] as unknown[];
+      else if (hasStepList(input)) list = [input];
+    }
+  }
+  if (list === null || list.length === 0) {
+    throw new Error(
+      "No runs recognised. Firstfault reads TrajectDB spans ({\"spans\": [...]} or one span per line), " +
+        "OpenTelemetry JSON ({\"resourceSpans\": [...]}), or a list of runs where each run has a list of " +
+        `steps under one of: ${LIST_KEYS.join(", ")}.`
+    );
+  }
+
+  if (list.every(looksLikeSpan)) {
+    const spans = list as SpanInput[];
+    return { format: "trajectdb-spans", spans, otlp: [], runIds: [...new Set(spans.map((span) => span.trace_id))], labels };
+  }
+
+  const runs = list.filter(hasStepList);
+  if (runs.length === 0) {
+    throw new Error(`The file is a list, but its items are neither spans nor runs with one of: ${LIST_KEYS.join(", ")}.`);
+  }
+  const used = new Set<string>();
+  const spans: SpanInput[] = [];
+  const runIds: string[] = [];
+  runs.forEach((run, i) => {
+    const converted = runToSpans(run, i, used, projectId);
+    spans.push(...converted.spans);
+    runIds.push(converted.runId);
+    if (converted.label) labels.set(converted.runId, converted.label);
+  });
+  return { format: "run-list", spans, otlp: [], runIds, labels };
+};
+
+/** Field names that hold answers, for tests that check none of them reach TrajectDB. */
+export const labelFieldNames = (): string[] => [...LABEL_KEYS];

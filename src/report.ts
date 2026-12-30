@@ -1,0 +1,67 @@
+import type { Finding } from "./types.ts";
+
+const short = (id: string): string => (id.length > 14 ? `${id.slice(0, 12)}…` : id);
+
+const stepLabel = (finding: Finding): string => {
+  const step = finding.firstWrongStep!;
+  const recorded = step.recordedIndex !== null && step.recordedIndex !== step.position ? ` (recorded as step ${step.recordedIndex})` : "";
+  return `step ${step.position} of ${finding.stepCount}, ${step.name}${recorded}`;
+};
+
+/** One run's finding as plain lines for a terminal. */
+export const findingLines = (finding: Finding): string[] => {
+  const lines: string[] = [];
+  lines.push(`${finding.verdict.padEnd(7)} ${finding.runId}  (${finding.agent}, ${finding.stepCount} steps)`);
+  if (finding.verdict === "CLEAN") return lines;
+  lines.push(`  First wrong step: ${finding.firstWrongStep === null ? "not located" : stepLabel(finding)}`);
+  lines.push(`  Why: ${finding.cause}`);
+  const at = finding.firstWrongStep?.position;
+  const lead = finding.signals.find((signal) => signal.position === at && signal.rule !== "declared_failed") ??
+    finding.signals.find((signal) => signal.rule !== "declared_failed");
+  if (lead) {
+    for (const item of lead.evidence) lines.push(`  Evidence: step ${item.position} ${item.field}: "${item.quote}"`);
+    lines.push(`  Check it yourself: ${lead.query}`);
+  }
+  const others = finding.signals.filter((signal) => signal !== lead && signal.rule !== "declared_failed");
+  for (const signal of others) lines.push(`  Also: ${signal.summary}`);
+  if (finding.split) {
+    const where = finding.split.position === null
+      ? "this run does the same steps and then stops early"
+      : finding.split.position === 1
+        ? "the two runs differ from the first step"
+        : `the two runs match up to step ${finding.split.position - 1} and differ at step ${finding.split.position}`;
+    lines.push(`  Nearest good run: ${short(finding.split.goodRunId)} (of ${finding.split.poolSize} good runs); ${where}`);
+    lines.push(`  Check it yourself: ${finding.split.query}`);
+  }
+  return lines;
+};
+
+export const summaryLine = (findings: Finding[]): string => {
+  const count = (verdict: string): number => findings.filter((finding) => finding.verdict === verdict).length;
+  return `${findings.length} runs checked: ${count("FAILED")} failed, ${count("UNSURE")} unsure, ${count("CLEAN")} clean`;
+};
+
+export const terminalReport = (findings: Finding[], showUncertain: boolean): string => {
+  const shown = findings.filter((finding) => finding.verdict === "FAILED" || (showUncertain && finding.verdict === "UNSURE"));
+  const blocks = shown.map((finding) => findingLines(finding).join("\n"));
+  const hidden = findings.filter((finding) => finding.verdict === "UNSURE").length;
+  const tail = !showUncertain && hidden > 0 ? `\n(${hidden} unsure runs are not listed; add --show-uncertain to see them.)` : "";
+  return [summaryLine(findings), ...blocks].join("\n\n") + tail;
+};
+
+/** The same findings in a shape a script can score. */
+export const jsonReport = (findings: Finding[], meta: Record<string, unknown>): string =>
+  JSON.stringify(
+    {
+      ...meta,
+      summary: {
+        runs: findings.length,
+        failed: findings.filter((finding) => finding.verdict === "FAILED").length,
+        unsure: findings.filter((finding) => finding.verdict === "UNSURE").length,
+        clean: findings.filter((finding) => finding.verdict === "CLEAN").length
+      },
+      runs: findings
+    },
+    null,
+    2
+  );

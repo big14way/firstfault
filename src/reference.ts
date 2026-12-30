@@ -1,0 +1,147 @@
+import { lit, type TrajectDb } from "./trajectdb.ts";
+import { isAction, MIN_POOL_HARD, MIN_POOL_SOFT, type ReferenceStats } from "./signals.ts";
+import type { Run, Split, Step } from "./types.ts";
+
+/** What one good run contributes to the pool's figures. */
+interface Contribution {
+  /** Actions the run takes at least once. */
+  actions: Set<string>;
+  /** "A<T": T succeeded before the run's first call of A. */
+  before: Set<string>;
+  last: string;
+}
+
+const contributionOf = (run: Run): Contribution => {
+  const actions = new Set<string>();
+  const before = new Set<string>();
+  const doneOk = new Set<string>();
+  let last = "";
+  for (const step of run.steps.filter(isAction)) {
+    if (!actions.has(step.name)) {
+      for (const tool of doneOk) if (tool !== step.name) before.add(`${step.name}<${tool}`);
+      actions.add(step.name);
+    }
+    if (step.status !== "ERROR") doneOk.add(step.name);
+    last = step.name;
+  }
+  return { actions, before, last };
+};
+
+/**
+ * The pool of good runs of one agent, with figures that can be read with any one
+ * run left out, so a run is never compared with itself.
+ */
+export class ReferencePool {
+  readonly runs: Run[];
+  private readonly contributions = new Map<string, Contribution>();
+  private readonly actionCount = new Map<string, number>();
+  private readonly beforeCount = new Map<string, number>();
+  private readonly lastCount = new Map<string, number>();
+
+  constructor(goodRuns: Run[]) {
+    this.runs = goodRuns;
+    for (const run of goodRuns) {
+      const c = contributionOf(run);
+      this.contributions.set(run.id, c);
+      for (const action of c.actions) this.actionCount.set(action, (this.actionCount.get(action) ?? 0) + 1);
+      for (const pair of c.before) this.beforeCount.set(pair, (this.beforeCount.get(pair) ?? 0) + 1);
+      if (c.last !== "") this.lastCount.set(c.last, (this.lastCount.get(c.last) ?? 0) + 1);
+    }
+  }
+
+  /** Figures from every good run except the one named. */
+  statsWithout(runId: string): ReferenceStats {
+    const own = this.contributions.get(runId);
+    const poolSize = this.runs.length - (own ? 1 : 0);
+    const prerequisites = new Map<string, { tool: string; support: number; total: number }[]>();
+    for (const [pair, rawCount] of this.beforeCount) {
+      const [action, tool] = pair.split("<") as [string, string];
+      const withAction = (this.actionCount.get(action) ?? 0) - (own?.actions.has(action) ? 1 : 0);
+      const count = rawCount - (own?.before.has(pair) ? 1 : 0);
+      if (withAction < MIN_POOL_SOFT) continue;
+      const share = count / withAction;
+      const enough = withAction >= MIN_POOL_HARD ? share >= 0.9 : share === 1;
+      if (!enough) continue;
+      if (!prerequisites.has(action)) prerequisites.set(action, []);
+      prerequisites.get(action)!.push({ tool, support: count, total: withAction });
+    }
+    let usualLast: ReferenceStats["usualLast"] = null;
+    const withLast = [...this.lastCount.values()].reduce((sum, n) => sum + n, 0) - (own && own.last !== "" ? 1 : 0);
+    for (const [tool, rawCount] of this.lastCount) {
+      const count = rawCount - (own?.last === tool ? 1 : 0);
+      if (withLast > 0 && (usualLast === null || count / withLast > usualLast.share)) usualLast = { tool, share: count / withLast };
+    }
+    return { poolSize, prerequisites, usualLast };
+  }
+}
+
+const key = (step: Step): string => `${step.kind}:${step.name}:${step.status === "ERROR" ? "ERROR" : "OK"}`;
+
+const sequenceOf = (run: Run): Step[] => {
+  const actions = run.steps.filter(isAction);
+  return actions.length > 0 ? actions : run.steps;
+};
+
+/** Length of the longest common subsequence of two key lists. */
+const lcs = (a: string[], b: string[]): number => {
+  const row = new Array<number>(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    let diagonal = 0;
+    for (let j = 1; j <= b.length; j++) {
+      const above = row[j]!;
+      row[j] = a[i - 1] === b[j - 1] ? diagonal + 1 : Math.max(above, row[j - 1]!);
+      diagonal = above;
+    }
+  }
+  return row[b.length]!;
+};
+
+/** The good run whose steps overlap most with this run's. */
+export const nearestGood = (run: Run, pool: Run[]): Run | null => {
+  const mine = sequenceOf(run).map((step) => `${step.kind}:${step.name}`);
+  let best: Run | null = null;
+  let bestScore = -1;
+  for (const good of pool) {
+    if (good.id === run.id) continue;
+    const theirs = sequenceOf(good).map((step) => `${step.kind}:${step.name}`);
+    if (theirs.length === 0) continue;
+    const score = lcs(mine, theirs) / Math.max(mine.length, theirs.length, 1);
+    if (score > bestScore) {
+      best = good;
+      bestScore = score;
+    }
+  }
+  return bestScore > 0 ? best : null;
+};
+
+/** Where the run stops doing what the good run did, with TrajectDB's own diff as the record. */
+export const splitAgainst = async (db: TrajectDb, run: Run, good: Run, poolSize: number): Promise<Split> => {
+  const query = `DIFF TRAJECTORIES ${lit(run.id)} VS ${lit(good.id)}`;
+  const diff = await db.query(query);
+  const mine = sequenceOf(run);
+  const theirs = sequenceOf(good);
+  let same = 0;
+  while (same < mine.length && same < theirs.length && key(mine[same]!) === key(theirs[same]!)) same++;
+  return {
+    goodRunId: good.id,
+    position: same < mine.length ? mine[same]!.position : null,
+    poolSize,
+    rows: diff.rows.map((row) => ({
+      op: String(row["op"] ?? ""),
+      a: String(row["label_a"] ?? ""),
+      b: String(row["label_b"] ?? ""),
+      stepA: typeof row["step_a"] === "number" ? row["step_a"] : null,
+      stepB: typeof row["step_b"] === "number" ? row["step_b"] : null,
+      detail: String(row["detail"] ?? "")
+    })),
+    query
+  };
+};
+
+/** Ids of error-free runs of an agent that TrajectDB already holds. */
+export const errorFreeRunIds = async (db: TrajectDb, agent: string, limit = 200): Promise<string[]> => {
+  const result = await db.query(
+    `SELECT trace_id FROM traces WHERE agent_name = ${lit(agent)} AND error_count = 0 ORDER BY start_ns DESC LIMIT ${limit}`
+  );
+  return result.rows.map((row) => String(row["trace_id"] ?? "")).filter((id) => id !== "");
+};

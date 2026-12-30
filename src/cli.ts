@@ -1,0 +1,106 @@
+import { createHash } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+import { basename } from "node:path";
+import { checkRuns } from "./check.ts";
+import { convert, parseInput } from "./formats.ts";
+import { jsonReport, terminalReport } from "./report.ts";
+import { listRunIds } from "./runs.ts";
+import { TrajectDb } from "./trajectdb.ts";
+
+const USAGE = `Firstfault: find the first step where a recorded agent run went wrong.
+
+  node src/cli.ts check <runs file>         load the runs into TrajectDB and check them
+  node src/cli.ts check --project <name>    check runs TrajectDB already holds for a project
+  node src/cli.ts check --all               check every run TrajectDB holds
+
+Options
+  --db <url>           TrajectDB address (default: $TRAJECTDB_URL or http://127.0.0.1:4318)
+  --json <file>        also write the findings as JSON
+  --show-uncertain     list runs Firstfault is unsure about, not only the failed ones
+  --no-stored          compare only with good runs from this batch, not ones already stored
+
+Runs file: TrajectDB spans ({"spans": [...]} or one span per line), OpenTelemetry JSON,
+or a list of runs, each with its steps under history, messages, traj, trajectory or steps.`;
+
+interface Args {
+  command: string;
+  file: string | null;
+  flags: Map<string, string | true>;
+}
+
+const VALUE_FLAGS = new Set(["--db", "--json", "--project"]);
+
+const parseArgs = (argv: string[]): Args => {
+  const flags = new Map<string, string | true>();
+  const rest: string[] = [];
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i]!;
+    if (!arg.startsWith("--")) {
+      rest.push(arg);
+      continue;
+    }
+    if (VALUE_FLAGS.has(arg)) {
+      const value = argv[++i];
+      if (value === undefined) throw new Error(`${arg} needs a value.`);
+      flags.set(arg, value);
+    } else flags.set(arg, true);
+  }
+  return { command: rest[0] ?? "", file: rest[1] ?? null, flags };
+};
+
+const fail = (message: string): never => {
+  console.error(message);
+  process.exit(2);
+};
+
+const main = async (): Promise<void> => {
+  const args = parseArgs(process.argv.slice(2));
+  if (args.command !== "check" || args.flags.has("--help")) {
+    console.log(USAGE);
+    process.exit(args.command === "" || args.flags.has("--help") ? 0 : 2);
+  }
+
+  const url = (args.flags.get("--db") as string | undefined) ?? process.env["TRAJECTDB_URL"] ?? "http://127.0.0.1:4318";
+  const db = new TrajectDb(url, process.env["TRAJECTDB_API_KEY"]);
+  if (!(await db.healthy())) {
+    fail(`No TrajectDB answering at ${url}. Start one with "npm run db" or pass --db <url>.`);
+  }
+
+  let runIds: string[];
+  let source: string;
+  if (args.file !== null) {
+    const raw = await readFile(args.file, "utf8").catch(() => fail(`Cannot read ${args.file}.`));
+    const project = (args.flags.get("--project") as string | undefined) ??
+      `ff-${basename(args.file).replace(/[^A-Za-z0-9]+/g, "-").slice(0, 24)}-${createHash("sha1").update(raw as string).digest("hex").slice(0, 6)}`;
+    const converted = convert(parseInput(raw as string), project);
+    if (converted.spans.length > 0) await db.ingest(converted.spans);
+    for (const body of converted.otlp) await db.ingestOtlp(body);
+    runIds = converted.runIds;
+    source = `${args.file} (${converted.format}, ${runIds.length} runs)`;
+  } else if (typeof args.flags.get("--project") === "string") {
+    runIds = await listRunIds(db, args.flags.get("--project") as string);
+    source = `project ${args.flags.get("--project") as string}`;
+  } else if (args.flags.has("--all")) {
+    runIds = await listRunIds(db);
+    source = "every run stored";
+  } else {
+    return fail(USAGE);
+  }
+  if (runIds.length === 0) fail(`No runs found in ${source}.`);
+
+  const findings = await checkRuns(db, runIds, { useStoredRuns: !args.flags.has("--no-stored") });
+  console.log(`Firstfault · ${source} · TrajectDB at ${url}\n`);
+  console.log(terminalReport(findings, args.flags.has("--show-uncertain")));
+
+  const jsonPath = args.flags.get("--json");
+  if (typeof jsonPath === "string") {
+    await writeFile(jsonPath, jsonReport(findings, { source, trajectdb: url, checkedAt: new Date().toISOString() }));
+    console.log(`\nFindings written to ${jsonPath}`);
+  }
+  process.exit(findings.some((finding) => finding.verdict === "FAILED") ? 1 : 0);
+};
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exit(2);
+});

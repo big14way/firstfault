@@ -1,0 +1,166 @@
+import { lit } from "./trajectdb.ts";
+import type { Evidence, Run, Signal, Step } from "./types.ts";
+
+/** Steps that do something outside the model: tool calls, MCP calls, retrievals. */
+export const isAction = (step: Step): boolean => step.kind === "TOOL" || step.kind === "MCP" || step.kind === "RETRIEVER";
+
+const clip = (value: string, max = 220): string => {
+  const flat = value.replace(/\s+/g, " ").trim();
+  return flat.length > max ? `${flat.slice(0, max)}…` : flat;
+};
+
+const errorEvidence = (step: Step): Evidence =>
+  step.error !== ""
+    ? { position: step.position, field: "error", quote: clip(step.error) }
+    : { position: step.position, field: "status", quote: "ERROR" };
+
+const stepsQuery = (run: Run, tool: string): string =>
+  `SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name = ${lit(tool)} ORDER BY start_ns`;
+
+/** What good runs of the same agent have in common. Built by reference.ts. */
+export interface ReferenceStats {
+  /** How many good runs the figures come from. */
+  poolSize: number;
+  /** For an action, the actions that good runs complete before it. */
+  prerequisites: Map<string, { tool: string; support: number; total: number }[]>;
+  /** The action most good runs end on, with the share that do. */
+  usualLast: { tool: string; share: number } | null;
+}
+
+export const MIN_POOL_HARD = 5;
+export const MIN_POOL_SOFT = 3;
+
+/**
+ * Rules that need only what every recorder keeps: order, names, status, error text.
+ * Each returns the earliest step it points at.
+ */
+export const structuralSignals = (run: Run, reference: ReferenceStats | null): Signal[] => {
+  const signals: Signal[] = [];
+  const actions = run.steps.filter(isAction);
+
+  // 1. A tool that fails and never works again in this run.
+  const byTool = new Map<string, Step[]>();
+  for (const step of actions) {
+    if (!byTool.has(step.name)) byTool.set(step.name, []);
+    byTool.get(step.name)!.push(step);
+  }
+  for (const [tool, calls] of byTool) {
+    let streakStart = -1;
+    for (let i = calls.length - 1; i >= 0 && calls[i]!.status === "ERROR"; i--) streakStart = i;
+    if (streakStart === -1) continue;
+    const streak = calls.slice(streakStart);
+    const first = streak[0]!;
+    const looped = streak.length >= 3;
+    signals.push({
+      rule: looped ? "retry_loop" : "unrecovered_error",
+      position: first.position,
+      strength: "hard",
+      summary: looped
+        ? `${tool} was called ${streak.length} times from step ${first.position} on and failed every time.`
+        : streak.length === 1
+          ? `${tool} failed at step ${first.position} and was never called successfully after that.`
+          : `${tool} failed at step ${first.position}, failed again on the retry, and never succeeded.`,
+      evidence: streak.slice(0, 3).map(errorEvidence),
+      query: looped
+        ? `SELECT DISTINCT trace_id FROM spans WHERE trace_id = ${lit(run.id)} AND TRAJECTORY 'TOOL(${tool}, ERROR) >> TOOL(${tool}, ERROR){>=2}'`
+        : stepsQuery(run, tool)
+    });
+  }
+
+  // 2. A model or guardrail step that errored and was not followed by a working one.
+  const others = run.steps.filter((step) => !isAction(step) && step.status === "ERROR");
+  for (const step of others) {
+    const recovered = run.steps.some(
+      (later) => later.position > step.position && later.kind === step.kind && later.name === step.name && later.status !== "ERROR"
+    );
+    if (recovered) continue;
+    signals.push({
+      rule: "step_error",
+      position: step.position,
+      strength: "hard",
+      summary: `Step ${step.position} (${step.name}) ended in an error and nothing after it repeated the step successfully.`,
+      evidence: [errorEvidence(step)],
+      query: `SELECT step_index, kind, name, status, status_message FROM spans WHERE trace_id = ${lit(run.id)} AND status = 'ERROR' ORDER BY start_ns`
+    });
+  }
+
+  // 3. The same call with the same arguments and the same answer, over and over (needs recorded payloads).
+  for (let i = 0; i < actions.length; ) {
+    const first = actions[i]!;
+    let j = i + 1;
+    while (
+      j < actions.length && first.args !== "" && actions[j]!.name === first.name &&
+      actions[j]!.args === first.args && actions[j]!.result === first.result
+    ) j++;
+    const repeats = j - i;
+    if (repeats >= 3 && first.status !== "ERROR") {
+      signals.push({
+        rule: "no_progress_loop",
+        position: first.position,
+        strength: repeats >= 4 ? "hard" : "soft",
+        summary: `${first.name} was called ${repeats} times in a row from step ${first.position} with the same arguments and got the same answer each time.`,
+        evidence: [{ position: first.position, field: "args", quote: clip(first.args) }],
+        query: stepsQuery(run, first.name)
+      });
+    }
+    i = j;
+  }
+
+  // 4. Compared with good runs of the same agent: an action taken before the checks they always make first.
+  if (reference !== null && reference.poolSize >= MIN_POOL_SOFT) {
+    const doneOk = new Set<string>();
+    const reported = new Set<string>();
+    for (const step of actions) {
+      const needed = reference.prerequisites.get(step.name) ?? [];
+      for (const need of needed) {
+        if (doneOk.has(need.tool) || reported.has(`${step.name}<${need.tool}`)) continue;
+        reported.add(`${step.name}<${need.tool}`);
+        const attempted = actions.some((other) => other.position < step.position && other.name === need.tool);
+        signals.push({
+          rule: "prerequisite_skipped",
+          position: step.position,
+          strength: need.total >= MIN_POOL_HARD ? "hard" : "soft",
+          summary: attempted
+            ? `${step.name} ran at step ${step.position} although ${need.tool} had not succeeded. In ${need.support} of ${need.total} good runs ${need.tool} succeeds first.`
+            : `${step.name} ran at step ${step.position} without ${need.tool} before it. In ${need.support} of ${need.total} good runs ${need.tool} comes first.`,
+          evidence: [{ position: step.position, field: "name", quote: step.name }],
+          query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${need.tool}) >> TOOL(${step.name})' GROUP BY trace_id`
+        });
+      }
+      if (step.status !== "ERROR") doneOk.add(step.name);
+    }
+
+    // 5. The run stopped without the action nearly every good run ends on.
+    const last = actions.at(-1);
+    const usual = reference.usualLast;
+    if (last && usual && reference.poolSize >= MIN_POOL_HARD && usual.share >= 0.9 && !actions.some((step) => step.name === usual.tool)) {
+      signals.push({
+        rule: "ended_early",
+        position: last.position,
+        strength: "soft",
+        summary: `The run stopped after ${last.name} at step ${last.position}. ${Math.round(usual.share * 100)}% of good runs go on to ${usual.tool}.`,
+        evidence: [{ position: last.position, field: "name", quote: last.name }],
+        query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND tool_name = ${lit(usual.tool)} GROUP BY trace_id`
+      });
+    }
+  }
+
+  // 6. The run itself reported failure but no step recorded why.
+  if (run.declared === "failed" && !signals.some((signal) => signal.strength === "hard") && run.steps.length > 0) {
+    const last = run.steps.at(-1)!;
+    signals.push({
+      rule: "declared_failed",
+      position: last.position,
+      strength: "hard",
+      summary: `The run reported that it failed. No step recorded an error; step ${last.position} (${last.name}) is the last one it ran.`,
+      evidence: [{ position: last.position, field: "name", quote: last.name }],
+      query: `SELECT trace_id, status, error_count, anomalies FROM traces WHERE trace_id = ${lit(run.id)}`
+    });
+  }
+
+  return signals.sort((a, b) => a.position - b.position || (a.strength === b.strength ? 0 : a.strength === "hard" ? -1 : 1));
+};
+
+/** True when the rules that need no reference already show the run failed. */
+export const failedOnItsOwn = (run: Run): boolean =>
+  run.declared === "failed" || structuralSignals(run, null).some((signal) => signal.strength === "hard");

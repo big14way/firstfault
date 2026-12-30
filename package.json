@@ -1,0 +1,25 @@
+{
+  "name": "firstfault",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finds the first step where a failed agent run went wrong, and the working run it split from, on TrajectDB",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup": "./scripts/setup.sh",
+    "db": "./scripts/db.sh",
+    "check": "node src/cli.ts check",
+    "test": "node --test test/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}
