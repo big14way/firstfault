@@ -52,7 +52,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 101 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 102 unit tests.
 
 ## What it reads
 
@@ -162,7 +162,7 @@ None of these is a blind score now. The refund desk is the agent the rules were 
 - A rule for a step that never comes after a change was then written from its misses: 14 of 18 on both recordings (`seeded-trip-*-rules-third.json`).
 - The retail change above then took the recording with names and status only from 14 found to 6 found and 8 unsure.
 
-*With the reader.* The trip desk with messages was read once with `claude-haiku-5-5` and came out as with the rules alone, 14 of 18 (`seeded-trip-rich-anthropic_claude-haiku-5-5.json`). The reader passed all 4 faults that are only in content, because it judged each run against that run's own instructions, and those were the planted bad ones, which the agent had followed. The reader is now shown the good runs' instructions too when a run's are different. Read that way by a free model, `groq:qwen/qwen3.8-27b`, the trip desk gives 16 of 18 with no false alarm, and the other 2 unsure (`seeded-trip-rich-groq_qwen_qwen3.8-27b.json`). That change was made after seeing the misses, and these recordings cannot show its cost: every run in them that has different instructions is a faulty one, so nothing here tests whether the reader leaves a harmless rewording alone.
+*With the reader.* The trip desk with messages was read once with `claude-haiku-5-5` and came out as with the rules alone, 14 of 18 (`seeded-trip-rich-anthropic_claude-haiku-5-5.json`). The reader passed all 4 faults that are only in content, because it judged each run against that run's own instructions, and those were the planted bad ones, which the agent had followed. The reader is now shown the good runs' instructions too when a run's are different. Read that way by a free model, `groq:qwen/qwen3.8-27b`, the trip desk gives 16 of 18 with no false alarm, and the other 2 unsure (`seeded-trip-rich-groq_qwen_qwen3.8-27b.json`). That change was made after seeing the misses, so it is not a blind result. Its cost would be a reader that calls a run failed only because its instructions read differently, and the recordings cannot show that, since every run in them with different instructions is a faulty one. So each good run was copied with its instructions reworded and nothing they ask for changed, and read again with the recorded runs (`./scripts/controls.sh trip <model>`). The same free model passed all 10 trip desk copies as clean (`seeded-trip-controls-groq_qwen_qwen3.8-27b.jsonl`). The refund desk's copies have been checked with the rules alone so far.
 
 *The same fault in several runs.* A quiet fault that is in a batch more than once must not hide itself, as it would if the runs that share it counted as good runs for each other. Writing each set of runs two and four times over (`bench/repeat.ts`) checks that:
 
@@ -185,7 +185,7 @@ With messages the shared faults are found outright: the instructions name the ch
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply. The pool is every run of the agent with no recorded error that the rules do not call failed, so runs that failed quietly stay in it and weaken the comparison.
 - Whether a step changes something is guessed from the verb its name opens with (`cancel_order`, `issueRefund`). A change named another way is treated as a lookup.
 - The reader's numbers come from small models: `claude-haiku-5-5`, and free Gemini and Groq models bounded by their daily quotas.
-- Not done yet: the reader with the rules as they are now and on the second retail sample; control runs whose instructions are reworded harmlessly; evals on Future AGI's platform.
+- Not done yet: the reader with the rules as they are now and on the second retail sample; the refund desk and its control runs with the reader; evals on Future AGI's platform.
 
 ## Data
 
