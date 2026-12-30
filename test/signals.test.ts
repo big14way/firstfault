@@ -280,27 +280,26 @@ test("a run that changed nothing is not told off for stopping, and one that did 
   assert.ok(!failed.some((signal) => signal.rule === "follow_up_missing"));
 });
 
-test("a missing follow-up that several runs share is unsure, and a failure when the instructions name the step", () => {
+test("a missing follow-up that several runs share is a failure when the instructions name the step, and is left alone otherwise", () => {
   const build = (instructions?: string) => {
     const extra = instructions === undefined ? {} : { instructions };
     const senders = Array.from({ length: 10 }, (_, i) => run(`g${i}`, TRIP_STEPS, extra));
     const stoppers = ["s1", "s2", "s3"].map((id) => run(id, ["get_booking", "rebook_flight"], extra));
     return { pool: new ReferencePool([...senders, ...stoppers]), stopper: stoppers[0]! };
   };
+  // 10 of the 12 other runs send the itinerary. Nothing recorded says whether the step is required
+  // or optional, like a fee that is not always due, so the rule says nothing.
   const plain = build();
-  const unsure = structuralSignals(plain.stopper, plain.pool.statsWithout("s1"));
-  assert.equal(unsure[0]?.rule, "follow_up_missing");
-  assert.equal(unsure[0]?.strength, "soft");
-  assert.match(unsure[0]!.summary, /In 10 of 12 good runs send_itinerary follows rebook_flight\.$/);
-  assert.equal(decide(plain.stopper, unsure).verdict, "UNSURE");
+  assert.deepEqual(structuralSignals(plain.stopper, plain.pool.statsWithout("s1")), []);
 
   const told = build(TRIP_RULES);
   const found = structuralSignals(told.stopper, told.pool.statsWithout("s1"));
+  assert.equal(found[0]?.rule, "follow_up_missing");
   assert.equal(found[0]?.strength, "hard");
-  assert.match(found[0]!.summary, /The instructions good runs of this agent ran under say: "3\. send_itinerary to the customer\."$/);
+  assert.match(found[0]!.summary, /In 10 of 12 good runs send_itinerary follows rebook_flight\. The instructions good runs of this agent ran under say: "3\. send_itinerary to the customer\."$/);
   assert.equal(decide(told.stopper, found).verdict, "FAILED");
 
   // Asked for only in some cases: the instructions settle nothing.
   const sometimes = build("You are a trip desk. get_booking, then rebook_flight. If the customer asks for it, send_itinerary.");
-  assert.equal(structuralSignals(sometimes.stopper, sometimes.pool.statsWithout("s1"))[0]?.strength, "soft");
+  assert.deepEqual(structuralSignals(sometimes.stopper, sometimes.pool.statsWithout("s1")), []);
 });

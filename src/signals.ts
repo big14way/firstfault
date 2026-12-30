@@ -241,11 +241,13 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       for (const next of reference.followUps.get(name) ?? []) {
         if (neverCame.has(next.tool)) continue;
         if (actions.some((other) => other.name === next.tool && (other.position > done.position || other.batch === done.batch))) continue;
-        neverCame.add(next.tool);
         // As with a skipped check: nearly all good runs settle it, and so do the agent's instructions
-        // when they name the step. What most good runs do, with nothing else, only makes the run unsure.
+        // when they name the step. A step that only most good runs take afterwards, with nothing
+        // else to go on, is as likely an optional one (a fee that is not always due), so it is left alone.
         const nearlyAll = next.always && next.total >= MIN_POOL_HARD;
         const told = reference.instructions ? toldToUse(reference.instructions, next.tool) : null;
+        if (!next.always && told === null) continue;
+        neverCame.add(next.tool);
         const said = told === null ? "" : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
           (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
         signals.push({
