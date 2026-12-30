@@ -120,3 +120,71 @@ test("one bad run in the pool does not hide a repeated action", () => {
   const repeated = structuralSignals(r, mixed.statsWithout(r.id)).find((signal) => signal.rule === "repeated_action");
   assert.equal(repeated?.position, 4);
 });
+
+test("a skipped check that several runs share makes each of them unsure, not clean", () => {
+  // 10 runs read the policy before refunding and 3 skip it. Set against the other 12 runs, each
+  // skipper sees the policy read first in 10 of them: most, but not the 9 in 10 that "always" needs.
+  const readers = Array.from({ length: 10 }, (_, i) => good(`g${i}`));
+  const skippers = ["s1", "s2", "s3"].map((id) => run(id, ["lookup_order", "issue_refund"]));
+  const shared = new ReferencePool([...readers, ...skippers]);
+  for (const skipper of skippers) {
+    const signals = structuralSignals(skipper, shared.statsWithout(skipper.id));
+    assert.equal(signals[0]?.rule, "prerequisite_skipped");
+    assert.equal(signals[0]?.strength, "soft");
+    assert.match(signals[0]!.summary, /In 10 of 12 good runs read_policy comes first\./);
+    assert.equal(decide(skipper, signals).verdict, "UNSURE");
+  }
+  // The runs that did read the policy are not touched by it.
+  assert.deepEqual(structuralSignals(readers[0]!, shared.statsWithout(readers[0]!.id)), []);
+});
+
+test("what most good runs do first counts only for an action that skipped a check", () => {
+  // 3 of 12 runs end without a refund: no refund was due. Sending the message without
+  // issue_refund before it is not a skipped check, because issue_refund is an action of its own.
+  const refunded = Array.from({ length: 9 }, (_, i) => run(`r${i}`, ["lookup_order", "read_policy", "issue_refund", "send_confirmation"]));
+  const notDue = ["n1", "n2", "n3"].map((id) => run(id, ["lookup_order", "read_policy", "send_confirmation"]));
+  const mixed = new ReferencePool([...refunded, ...notDue]);
+  for (const one of notDue) assert.deepEqual(structuralSignals(one, mixed.statsWithout(one.id)), []);
+  // And a lookup without another lookup before it is a shortcut some runs take, not a finding.
+  const direct = ["d1", "d2", "d3"].map((id) => run(id, ["read_policy", "issue_refund", "send_confirmation"]));
+  const lookups = new ReferencePool([...refunded, ...direct]);
+  for (const one of direct) {
+    const rules = structuralSignals(one, lookups.statsWithout(one.id)).map((signal) => `${signal.rule}:${signal.summary.split(" ")[0]}`);
+    assert.ok(!rules.includes("prerequisite_skipped:read_policy"), rules.join(", "));
+  }
+});
+
+test("the same action done twice with exactly the same arguments is found with no good runs to compare", () => {
+  const withArgs = (id: string, second: string) => {
+    const r = run(id, ["lookup_order", "issue_refund", "issue_refund", "send_confirmation"]);
+    r.steps[0]!.args = '{"order":"A-1"}';
+    r.steps[1]!.args = '{"order":"A-1","amount":40}';
+    r.steps[2]!.args = second;
+    return r;
+  };
+  const twice = withArgs("x", '{"order":"A-1","amount":40}');
+  const signals = structuralSignals(twice, null);
+  assert.equal(signals.length, 1);
+  assert.equal(signals[0]?.rule, "repeated_action");
+  assert.equal(signals[0]?.position, 3);
+  assert.equal(signals[0]?.strength, "hard");
+  assert.match(signals[0]!.summary, /issue_refund succeeded at step 2 and was done again at step 3 with exactly the same arguments\./);
+  assert.equal(decide(twice, signals).verdict, "FAILED");
+  // Two refunds for different amounts are two actions, and a lookup repeated word for word changes nothing.
+  assert.deepEqual(structuralSignals(withArgs("y", '{"order":"A-1","amount":15}'), null), []);
+  const lookedUpTwice = run("z", ["lookup_order", "lookup_order", "issue_refund"]);
+  lookedUpTwice.steps[0]!.args = lookedUpTwice.steps[1]!.args = '{"order":"A-1"}';
+  assert.deepEqual(structuralSignals(lookedUpTwice, null), []);
+});
+
+test("an action most good runs take once, taken twice, makes a run unsure when several runs share it", () => {
+  const once = Array.from({ length: 10 }, (_, i) => good(`g${i}`));
+  const twice = ["t1", "t2", "t3"].map((id) => run(id, ["lookup_order", "read_policy", "issue_refund", "issue_refund"]));
+  const shared = new ReferencePool([...once, ...twice]);
+  for (const one of twice) {
+    const signals = structuralSignals(one, shared.statsWithout(one.id));
+    assert.equal(signals[0]?.rule, "repeated_action");
+    assert.equal(signals[0]?.strength, "soft");
+    assert.equal(decide(one, signals).verdict, "UNSURE");
+  }
+});

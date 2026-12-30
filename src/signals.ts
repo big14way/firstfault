@@ -21,8 +21,11 @@ const stepsQuery = (run: Run, tool: string): string =>
 export interface ReferenceStats {
   /** How many good runs the figures come from. */
   poolSize: number;
-  /** For an action, the actions that good runs complete before it. */
-  prerequisites: Map<string, { tool: string; support: number; total: number }[]>;
+  /**
+   * For an action, the actions that good runs complete before it. `always` is true when
+   * nearly all of them do (9 in 10); false when most do (USUAL_SHARE) but not nearly all.
+   */
+  prerequisites: Map<string, { tool: string; support: number; total: number; always: boolean }[]>;
   /** The action most good runs end on, with the share that do. */
   usualLast: { tool: string; share: number } | null;
   /** For an action: how many good runs use it, and how many of those do it successfully exactly once. */
@@ -34,6 +37,8 @@ const CHANGES_SOMETHING = /^(issue|send|create|pay|refund|charge|transfer|book|c
 
 export const MIN_POOL_HARD = 5;
 export const MIN_POOL_SOFT = 3;
+/** The share of good runs that makes something "what most of them do". */
+export const USUAL_SHARE = 0.6;
 
 /**
  * Rules that need only what every recorder keeps: order, names, status, error text.
@@ -111,6 +116,28 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     i = j;
   }
 
+  // 3b. An action that changes something, done again with exactly the same arguments (needs recorded payloads).
+  const duplicated = new Set<string>();
+  const doneWith = new Map<string, Step>();
+  for (const step of actions) {
+    if (step.status === "ERROR" || step.args === "" || !CHANGES_SOMETHING.test(step.name) || duplicated.has(step.name)) continue;
+    const call = `${step.name}\u0000${step.args}`;
+    const earlier = doneWith.get(call);
+    if (!earlier) {
+      doneWith.set(call, step);
+      continue;
+    }
+    duplicated.add(step.name);
+    signals.push({
+      rule: "repeated_action",
+      position: step.position,
+      strength: "hard",
+      summary: `${step.name} succeeded at step ${earlier.position} and was done again at step ${step.position} with exactly the same arguments.`,
+      evidence: [earlier, step].map((one) => ({ position: one.position, field: "args" as const, quote: clip(one.args) })),
+      query: stepsQuery(run, step.name)
+    });
+  }
+
   // 4. Compared with good runs of the same agent: an action taken before the checks they always make first.
   if (reference !== null && reference.poolSize >= MIN_POOL_SOFT) {
     const doneOk = new Set<string>();
@@ -119,6 +146,9 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       const needed = reference.prerequisites.get(step.name) ?? [];
       for (const need of needed) {
         if (doneOk.has(need.tool) || reported.has(`${step.name}<${need.tool}`)) continue;
+        // What most good runs do first, not nearly all: it counts only when a step that changes
+        // something ran without a check (a step that changes nothing) that usually comes before it.
+        if (!need.always && (CHANGES_SOMETHING.test(need.tool) || !CHANGES_SOMETHING.test(step.name))) continue;
         // Issued in the same turn: this step could not have waited for that one's result.
         if (actions.some((other) => other.batch === step.batch && other.name === need.tool)) continue;
         reported.add(`${step.name}<${need.tool}`);
@@ -126,7 +156,9 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         signals.push({
           rule: "prerequisite_skipped",
           position: step.position,
-          strength: need.total >= MIN_POOL_HARD ? "hard" : "soft",
+          // A fault several runs share lowers the share just as an optional step would, and the
+          // structure cannot tell the two apart. So "most" only ever makes a run unsure.
+          strength: need.always && need.total >= MIN_POOL_HARD ? "hard" : "soft",
           summary: attempted
             ? `${step.name} ran at step ${step.position} although ${need.tool} had not succeeded. In ${need.support} of ${need.total} good runs ${need.tool} succeeds first.`
             : `${step.name} ran at step ${step.position} without ${need.tool} before it. In ${need.support} of ${need.total} good runs ${need.tool} comes first.`,
@@ -146,12 +178,15 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     }
     for (const [name, calls] of okCalls) {
       const usual = reference.callsOnce.get(name);
-      if (!usual || usual.total < MIN_POOL_HARD || usual.once / usual.total < 0.9 || calls.length < 2) continue;
+      if (!usual || usual.total < MIN_POOL_HARD || calls.length < 2 || duplicated.has(name)) continue;
+      const nearlyAll = usual.once / usual.total >= 0.9;
+      // Most good runs do it once, not nearly all: worth a look only for a step that changes something.
+      if (!nearlyAll && (usual.once / usual.total < USUAL_SHARE || !CHANGES_SOMETHING.test(name))) continue;
       const extra = calls[1]!;
       signals.push({
         rule: "repeated_action",
         position: extra.position,
-        strength: CHANGES_SOMETHING.test(name) ? "hard" : "soft",
+        strength: nearlyAll && CHANGES_SOMETHING.test(name) ? "hard" : "soft",
         summary: `${name} succeeded ${calls.length} times; step ${extra.position} is the second. ${usual.once} of ${usual.total} good runs do it exactly once.`,
         evidence: calls.slice(0, 3).map((call) => ({ position: call.position, field: "name" as const, quote: call.name })),
         query: stepsQuery(run, name)

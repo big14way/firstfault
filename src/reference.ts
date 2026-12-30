@@ -1,5 +1,5 @@
 import { lit, type TrajectDb } from "./trajectdb.ts";
-import { isAction, MIN_POOL_HARD, MIN_POOL_SOFT, type ReferenceStats } from "./signals.ts";
+import { isAction, MIN_POOL_HARD, MIN_POOL_SOFT, USUAL_SHARE, type ReferenceStats } from "./signals.ts";
 import type { Run, Split, Step } from "./types.ts";
 
 /** What one good run contributes to the pool's figures. */
@@ -59,17 +59,20 @@ export class ReferencePool {
   statsWithout(runId: string): ReferenceStats {
     const own = this.contributions.get(runId);
     const poolSize = this.runs.length - (own ? 1 : 0);
-    const prerequisites = new Map<string, { tool: string; support: number; total: number }[]>();
+    const prerequisites: ReferenceStats["prerequisites"] = new Map();
     for (const [pair, rawCount] of this.beforeCount) {
       const [action, tool] = pair.split("<") as [string, string];
       const withAction = (this.actionCount.get(action) ?? 0) - (own?.actions.has(action) ? 1 : 0);
       const count = rawCount - (own?.before.has(pair) ? 1 : 0);
       if (withAction < MIN_POOL_SOFT) continue;
       const share = count / withAction;
-      const enough = withAction >= MIN_POOL_HARD ? share >= 0.9 : share === 1;
-      if (!enough) continue;
+      const always = withAction >= MIN_POOL_HARD ? share >= 0.9 : share === 1;
+      // Most good runs but not nearly all. Kept apart: a fault that several runs share
+      // lowers the share exactly as an optional step would, so the rules treat it with more care.
+      const usually = !always && withAction >= MIN_POOL_HARD && share >= USUAL_SHARE;
+      if (!always && !usually) continue;
       if (!prerequisites.has(action)) prerequisites.set(action, []);
-      prerequisites.get(action)!.push({ tool, support: count, total: withAction });
+      prerequisites.get(action)!.push({ tool, support: count, total: withAction, always });
     }
     let usualLast: ReferenceStats["usualLast"] = null;
     const withLast = [...this.lastCount.values()].reduce((sum, n) => sum + n, 0) - (own && own.last !== "" ? 1 : 0);
