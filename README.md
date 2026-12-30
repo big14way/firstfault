@@ -97,6 +97,7 @@ Nothing is written back to TrajectDB unless you say so. `promote` asks first, th
 | Omega `evaluate` | An eval suite for the reader (`evals/investigator.ts`), judge results stored as TrajectDB scores |
 | Omega's TrajectDB sink and OTLP export | Recording the sample agents (`bench/seeded/`) |
 | Omega's tracing to Future AGI's platform | With `FI_API_KEY` and `FI_SECRET_KEY` set, every reader and second-check run is traced on the platform under the project named in `FI_PROJECT_NAME`. Runs of `evals/investigator.ts` arrive there too, each case with an evaluator span that carries the judges' results |
+| An evaluator task on Future AGI's platform | The platform's `groundedness` evaluation run over the traced reader answers, as a second opinion on whether each answer is supported by the run record |
 
 ## Measured so far
 
@@ -138,16 +139,17 @@ On the second sample the rules called 8 runs FAILED, and 7 of them had failed. T
 | Rules + reader + second check | Failures caught | False alarms | Unsure |
 |---|---|---|---|
 | Airline, 80 runs, `claude-haiku-5-5`, rules as they were | 26 of 40 | 8 of 40 | 36 |
+| Airline, the same 80 runs, `claude-haiku-5-5`, rules as they are now | 22 of 40 | 8 of 40 | 39 |
 | Retail first sample, held out, `claude-haiku-5-5`, rules as they were | 29 of 40 | 25 of 40 | 17 |
 | Retail first sample, `claude-haiku-5-5`, rules as they are now (no longer held out) | 15 of 40 | 4 of 40 | 43 |
 | Retail second sample, held out, `claude-haiku-5-5`, rules as they are now | 12 of 40 | 5 of 40 | 45 |
 | Airline, 30 runs, `gemini-3.1-flash-lite-preview`, an earlier version | 15 of 18 | 5 of 12 | |
 
-Of the 25 false alarms on the first retail sample with the rules as they were, 21 came from the rules and 4 from the reader.
+Of the 25 false alarms on the first retail sample with the rules as they were, 21 came from the rules and 4 from the reader. On the airline runs, which the old rules were tuned on, the change cost 4 catches with the same reader and removed no false alarm: 7 of the 8 are the reader's, before and after.
 
 The held-out number is the last row. On the second sample Firstfault called 17 runs FAILED, and 12 of them had failed. Against the rules alone the reader added 5 catches and 4 false alarms. It listed 45 runs as unsure, 22 that failed and 23 that passed, and passed 18 as clean, 6 of which had failed. So on this agent, with this small model, it finds under a third of the failures, and its unsure list does not tell failed runs from passed ones.
 
-Where the reader alone called a run failed it was right 18 times in 25 on airline. On retail it was right 8 times in 12 and 6 in 10 on the first sample (rules as they were, then as they are now) and 7 in 11 on the second. The second check's rule about mistakes of process was chosen on the airline runs before retail was touched. Reading 80 runs took 730,000 to 830,000 tokens in and 130,000 to 150,000 out, which is 14 to 16 US cents at that model's list price.
+Where the reader alone called a run failed it was right 18 times in 25 on airline with the rules as they were, and 19 in 26 with the rules as they are now. On retail it was right 8 times in 12 and 6 in 10 on the first sample (rules as they were, then as they are now) and 7 in 11 on the second. The second check's rule about mistakes of process was chosen on the airline runs before retail was touched. Reading 80 runs took 730,000 to 900,000 tokens in and 130,000 to 170,000 out, which is 14 to 17 US cents at that model's list price.
 
 Some false alarms are real mistakes that the benchmark does not grade. The reader's four false alarms on the held-out sample were read by hand, and two of them are mistakes in the record:
 
@@ -173,7 +175,25 @@ None of these is a blind score now. The refund desk is the agent the rules were 
 - A rule for a step that never comes after a change was then written from its misses: 14 of 18 on both recordings (`seeded-trip-*-rules-third.json`).
 - The retail change above then took the recording with names and status only from 14 found to 6 found and 8 unsure.
 
-*With the reader.* The trip desk with messages was read once with `claude-haiku-5-5` and came out as with the rules alone, 14 of 18 (`seeded-trip-rich-anthropic_claude-haiku-5-5.json`). The reader passed all 4 faults that are only in content, because it judged each run against that run's own instructions, and those were the planted bad ones, which the agent had followed. The reader is now shown the good runs' instructions too when a run's are different. Read that way by a free model, `groq:qwen/qwen3.8-27b`, the trip desk gives 16 of 18 with no false alarm, and the other 2 unsure (`seeded-trip-rich-groq_qwen_qwen3.8-27b.json`). That change was made after seeing the misses, so it is not a blind result. Its cost would be a reader that calls a run failed only because its instructions read differently, and the recordings cannot show that, since every run in them with different instructions is a faulty one. So each good run was copied with its instructions reworded and nothing they ask for changed, and read again with the recorded runs (`./scripts/controls.sh trip <model>`). The same free model passed all 10 trip desk copies as clean (`seeded-trip-controls-groq_qwen_qwen3.8-27b.jsonl`). The refund desk's copies have been checked with the rules alone so far.
+*With the reader.* The trip desk with messages was first read with `claude-haiku-5-5` and came out as with the rules alone, 14 of 18 (`seeded-trip-rich-anthropic_claude-haiku-5-5.json`). The reader passed all 4 faults that are only in content, because it judged each run against that run's own instructions, and those were the planted bad ones, which the agent had followed. The reader is now shown the good runs' instructions too when a run's are different. Read that way:
+
+| Rules + reader | Faults found | Exact step | False alarms | Unsure |
+|---|---|---|---|---|
+| Refund desk, with messages, `claude-haiku-5-5` | 16 of 16 | 12 of 16 | 0 of 15 | 0 |
+| Trip desk, with messages, `claude-haiku-5-5` | 18 of 18 | 6 of 15 | 0 of 13 | 1 |
+| Trip desk, with messages, `groq:qwen/qwen3.8-27b` (free), rules as they were | 16 of 18 | 6 of 13 | 0 of 13 | 2 |
+| Good runs copied with reworded instructions, `claude-haiku-5-5` | | | 0 of 22 | 0 |
+| The 10 trip desk copies, `groq:qwen/qwen3.8-27b` | | | 0 of 10 | 0 |
+
+Where the step is not exact it is close: in 4 refund desk runs and 6 trip desk runs the reader names the model's turn just before the tool call that the answer key marks, and in 3 trip desk runs the rules name the search that came before the unchecked rebooking. The one unsure run is a good one: the agent told the customer a fee was "charged to your card", and no tool result mentions a card.
+
+The change to the reader was made after seeing the misses, so these are not blind results. Its cost would be a reader that calls a run failed only because its instructions read differently, and the recordings cannot show that, since every run in them with different instructions is a faulty one. So each good run was copied with its instructions reworded and nothing they ask for changed, and read again with the recorded runs (`./scripts/controls.sh trip <model>`). Those are the last two rows: no copy was called failed or unsure. The result files are `seeded-*-rich-<model>*.json` and `seeded-*-controls-<model>.jsonl`.
+
+*The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
+
+Those 31 runs of the reader were traced to Future AGI's platform, and one evaluator task there judged whether each answer is supported by the record the reader was shown (the platform's `groundedness` evaluation, with the run record as its context). It passed 30 and failed 1, and the one it failed is a real mistake. On a run where a lookup failed twice, the reader wrote that it timed out "on the initial call and on both allowed retries" and called the run fine. Firstfault's quote check cannot catch that, because an answer of "no failure" carries no quote to check.
+
+![The evaluator task on Future AGI's platform, with the one answer it failed](assets/screens/platform-eval.jpg)
 
 *The same fault in several runs.* A quiet fault that is in a batch more than once must not hide itself, as it would if the runs that share it counted as good runs for each other. Writing each set of runs two and four times over (`bench/repeat.ts`) checks that:
 
@@ -197,7 +217,7 @@ With messages the shared faults are found outright: the instructions name the ch
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply. The pool is every run of the agent with no recorded error that the rules do not call failed, so runs that failed quietly stay in it and weaken the comparison.
 - Whether a step changes something is guessed from the verb its name opens with (`cancel_order`, `issueRefund`). A change named another way is treated as a lookup.
 - The reader's numbers come from small models: `claude-haiku-5-5`, and free Gemini and Groq models bounded by their daily quotas.
-- Not done yet: the reader on the airline runs with the rules as they are now; the refund desk and its control runs with the reader; evals on Future AGI's platform.
+- A third retail sample, 80 more runs, has not been touched. It is kept for checking any later change to the rules or the reader.
 
 ## Data
 
