@@ -87,6 +87,15 @@ const run = async (): Promise<void> => {
       onProgress: (note) => { if (/retry|could not/.test(note)) console.log(`     ${note}`); }
     });
     if (!finding) continue;
+    if (finding.modelError) {
+      // Do not record a rules-only answer under the model's name.
+      console.log(`not recorded ${runId}: the model could not be asked`);
+      if (/quota|exceeded|limit|429/i.test(finding.modelError)) {
+        console.log("Stopping: the model's quota is used up. Run the same command again later to carry on.");
+        return;
+      }
+      continue;
+    }
     const line: ResultLine = {
       runId,
       failed: label.failed,

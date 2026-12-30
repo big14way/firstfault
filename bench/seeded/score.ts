@@ -41,6 +41,8 @@ const findings = await checkRuns(db, converted.runIds, {
   ...(model !== "" ? { model } : {}),
   onProgress: (note) => { if (/retry|could not/.test(note)) console.log(`   ${note}`); }
 });
+const unasked = findings.filter((finding) => finding.modelError).length;
+if (unasked > 0) throw new Error(`The model could not be asked for ${unasked} of ${findings.length} runs (quota or outage). Nothing was scored; run this again later.`);
 const labels = (JSON.parse(await readFile(`bench/seeded/${pack}-labels.json`, "utf8")) as { runs: LabelRun[] }).runs;
 const byId = new Map(findings.map((finding) => [finding.runId, finding]));
 

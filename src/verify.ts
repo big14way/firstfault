@@ -46,7 +46,12 @@ export const MIN_QUOTE = 12;
  * pieces in the same order.
  */
 export const locateQuote = (step: Step, quote: string): Evidence["field"] | null => {
-  const wanted = normalise(quote).replace(/^(\.\.\.|…)+|(\.\.\.|…)+$/g, "").trim();
+  // The investigator reads each step as "arguments: …", "result: …", "error: …". Those labels are
+  // ours, not the record's, so a quote that starts with one is matched without it.
+  const wanted = normalise(quote)
+    .replace(/^(\.\.\.|…)+|(\.\.\.|…)+$/g, "")
+    .trim()
+    .replace(/^(arguments|result|error)\s*:\s*/, "");
   if (wanted === "") return null;
   const pieces = wanted.split(/\s*(?:\.\.\.|…)\s*/).filter((piece) => piece !== "");
   for (const { field, of } of FIELDS) {

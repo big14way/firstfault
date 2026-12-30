@@ -114,4 +114,6 @@ export interface Finding {
   surfacedAt: { position: number; summary: string } | null;
   /** The investigator's own confidence, when it decided. */
   confidence: number | null;
+  /** Set when a model was asked for but could not be reached; the finding then rests on the rules alone. */
+  modelError?: string;
 }

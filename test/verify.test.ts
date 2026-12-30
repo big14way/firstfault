@@ -18,6 +18,13 @@ test("a quote that is in the step is found, whatever the spacing, case or quote 
   assert.equal(locateQuote(step, "within the 30 day window ... refund $425"), "text");
 });
 
+test("a quote that starts with the label the investigator saw is matched without the label", () => {
+  const steps = sample().steps;
+  assert.equal(locateQuote(steps[1]!, 'arguments: {"orderId":"A-1","amount":425}'), "args");
+  assert.equal(locateQuote(steps[0]!, 'result: {"item":"desk lamp","paid":42.5'), "result");
+  assert.equal(locateQuote(steps[1]!, 'arguments: {"orderId":"A-1","amount":900}'), null, "the label does not excuse a wrong quote");
+});
+
 test("a quote that is not in the step is not found", () => {
   const step = sample().steps[1]!;
   assert.equal(locateQuote(step, "the order was delivered 12 days ago"), null);

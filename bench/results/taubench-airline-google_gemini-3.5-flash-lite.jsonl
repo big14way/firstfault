@@ -24,3 +24,6 @@
 {"runId":"tau-airline-45-t0","failed":false,"verdict":"CLEAN","decidedBy":"rules","position":null,"confidence":null,"cause":"","model":"google:gemini-3.5-flash-lite"}
 {"runId":"tau-airline-4-t0","failed":true,"verdict":"CLEAN","decidedBy":"rules","position":null,"confidence":null,"cause":"","model":"google:gemini-3.5-flash-lite"}
 {"runId":"tau-airline-36-t0","failed":false,"verdict":"CLEAN","decidedBy":"rules","position":null,"confidence":null,"cause":"","model":"google:gemini-3.5-flash-lite"}
+{"runId":"tau-airline-10-t2","failed":true,"verdict":"CLEAN","decidedBy":"rules","position":null,"confidence":null,"cause":"","model":"google:gemini-3.5-flash-lite"}
+{"runId":"tau-airline-17-t1","failed":true,"verdict":"UNSURE","decidedBy":"google:gemini-3.5-flash-lite","position":45,"confidence":1,"cause":"The investigator suspected step 45, but its quote was not found in the record, so the claim is not made.","model":"google:gemini-3.5-flash-lite"}
+{"runId":"tau-airline-3-t3","failed":true,"verdict":"UNSURE","decidedBy":"google:gemini-3.5-flash-lite","position":35,"confidence":1,"cause":"The investigator suspected step 35, but its quote was not found in the record, so the claim is not made.","model":"google:gemini-3.5-flash-lite"}

@@ -131,7 +131,10 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
       const step = at === null ? undefined : run.steps.find((candidate) => candidate.position === at);
       const sure = proposal !== null && proposal.failed === "yes" && found.verified && step !== undefined;
       const confident = sure && proposal.confidence >= (options.minConfidence ?? 0.7);
-      if (found.error !== "") options.onProgress?.(`${run.id}: the model could not be asked (${found.error.slice(0, 100)}); the rules' answer stands`);
+      if (found.error !== "") {
+        finding.modelError = found.error;
+        options.onProgress?.(`${run.id}: the model could not be asked (${found.error.replace(/\s+/g, " ").slice(0, 100)}); the rules' answer stands`);
+      }
 
       if (decision.verdict === "FAILED" && decision.firstWrongStep !== null) {
         // The rules found where it showed. Accept an earlier cause only with checked quotes.
