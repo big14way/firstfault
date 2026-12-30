@@ -119,8 +119,10 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
   const ordered = [...stepRows].sort((a, b) => {
     const byTime = (num(a["start_ns"]) ?? 0) - (num(b["start_ns"]) ?? 0);
     if (byTime !== 0) return byTime;
+    // Only between a turn and a call: calls issued together keep the order they were issued in.
+    const turnAndCall = (str(a["kind"]).toUpperCase() === "LLM") !== (str(b["kind"]).toUpperCase() === "LLM");
     const byEnd = (num(a["end_ns"]) ?? 0) - (num(b["end_ns"]) ?? 0);
-    if (byEnd !== 0 && num(a["end_ns"]) !== null && num(b["end_ns"]) !== null) return byEnd;
+    if (turnAndCall && byEnd !== 0 && num(a["end_ns"]) !== null && num(b["end_ns"]) !== null) return byEnd;
     if (asksFor(a, b)) return -1;
     if (asksFor(b, a)) return 1;
     const byIndex = (recordedIndexOf(a) ?? 0) - (recordedIndexOf(b) ?? 0);
