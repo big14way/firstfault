@@ -9,11 +9,12 @@
 // These runs are ours and the faults are ours. They are not a claim about anyone else's runs.
 //
 //   set -a; . ./.env; set +a
-//   node bench/seeded/generate.ts --pack refund|trip [--model google:gemini-3.1-flash-lite] [--resume] [--pause 20]
+//   node bench/seeded/generate.ts --pack refund|trip [--model google:gemini-3.1-flash-lite] [--resume] [--pause 2]
 //
 // --resume keeps the runs already in the pack's files and records only the scenarios that are missing.
-// --pause is the wait in seconds between runs, to stay under a free model's requests-per-minute limit.
+// --pause is an extra wait in seconds between runs. Model calls are already paced (FIRSTFAULT_RPM, default 12 a minute).
 import { readFile, writeFile } from "node:fs/promises";
+import { paced } from "../../src/pace.ts";
 import { loadRuns } from "../../src/runs.ts";
 import { lit, TrajectDb } from "../../src/trajectdb.ts";
 import type { Run } from "../../src/types.ts";
@@ -35,7 +36,9 @@ process.env["OMEGA_TRAJECTDB_URL"] = url;
 process.env["OTEL_EXPORTER_OTLP_ENDPOINT"] = url;
 process.env["OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT"] = "true";
 process.env["OTEL_SERVICE_NAME"] = `firstfault-seeded-${packName}`;
-const { closeDefaultTraceEgress, deriveTrajectTraceId, flushDefaultTrajectDbEgress, runAgent } = await import("@future-agi/omega-core");
+const { closeDefaultTraceEgress, createProviderFromModel, deriveTrajectTraceId, flushDefaultTrajectDbEgress, runAgent } = await import("@future-agi/omega-core");
+// One paced provider for the whole recording, so a free model's requests-per-minute limit is not hit mid-run.
+const provider = paced(createProviderFromModel(model), Number(process.env["FIRSTFAULT_RPM"] ?? "12"));
 
 const db = new TrajectDb(url);
 if (!(await db.healthy())) throw new Error(`No TrajectDB at ${url}.`);
@@ -57,7 +60,7 @@ const place = (run: Run, scenario: Scenario<never>): number | null => {
 let labels: Record<string, unknown>[] = [];
 let thinSpans: Record<string, unknown>[] = [];
 let richSpans: Record<string, unknown>[] = [];
-const pause = Number(flag("--pause", "20")) * 1000;
+const pause = Number(flag("--pause", "2")) * 1000;
 if (process.argv.includes("--resume")) {
   try {
     labels = (JSON.parse(await readFile(`bench/seeded/${packName}-labels.json`, "utf8")) as { runs: Record<string, unknown>[] }).runs;
@@ -92,7 +95,7 @@ for (const scenario of pack.scenarios) {
       output = await runAgent(
         { name: pack.agentName, instructions: scenario.instructions, model, tools: pack.toolsFor(scenario.world) },
         scenario.message,
-        { run: { maxToolCalls: 12, signal: AbortSignal.timeout(120_000) } }
+        { run: { maxToolCalls: 12, signal: AbortSignal.timeout(300_000) }, providerFromModel: () => provider }
       );
     } catch (error) {
       const message = String(error instanceof Error ? error.message : error);
