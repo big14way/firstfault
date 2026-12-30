@@ -19,6 +19,10 @@ for _ in $(seq 1 100); do
 done
 curl -fs "http://127.0.0.1:$PORT/healthz" >/dev/null || { echo "TrajectDB did not start; see $DATA/server.log"; trap - EXIT; exit 1; }
 
-node src/cli.ts check "$RUNS" --db "http://127.0.0.1:$PORT" --no-memory --html report.html
+# The checker exits 1 when it finds failed runs, which is what the sample runs are for.
+# Anything above 1 is a real error.
+STATUS=0
+node src/cli.ts check "$RUNS" --db "http://127.0.0.1:$PORT" --no-memory --html report.html || STATUS=$?
+[ "$STATUS" -le 1 ] || exit "$STATUS"
 echo
 echo "Report page: $(pwd)/report.html"
