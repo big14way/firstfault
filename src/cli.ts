@@ -3,6 +3,8 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { checkRuns } from "./check.ts";
 import { convert, parseInput } from "./formats.ts";
+import { reportPage } from "./html.ts";
+import { pageData } from "./page.ts";
 import { applyPromotion, askYes, describePlan, planPromotion, SCORE_NAME } from "./promote.ts";
 import { jsonReport, terminalReport } from "./report.ts";
 import { listRunIds } from "./runs.ts";
@@ -21,6 +23,7 @@ const USAGE = `Firstfault: find the first step where a recorded agent run went w
 Options
   --db <url>           TrajectDB address (default: $TRAJECTDB_URL or http://127.0.0.1:4318)
   --json <file>        also write the findings as JSON
+  --html <file>        also write the report as one HTML page to open in a browser
   --show-uncertain     list runs Firstfault is unsure about, not only the failed ones
   --no-stored          compare only with good runs from this batch, not ones already stored
   --no-memory          ignore the faults confirmed earlier with promote
@@ -40,7 +43,7 @@ interface Args {
   flags: Map<string, string | true>;
 }
 
-const VALUE_FLAGS = new Set(["--db", "--json", "--project", "--model", "--run", "--dataset"]);
+const VALUE_FLAGS = new Set(["--db", "--json", "--html", "--project", "--model", "--run", "--dataset"]);
 
 const parseArgs = (argv: string[]): Args => {
   const flags = new Map<string, string | true>();
@@ -139,6 +142,12 @@ const main = async (): Promise<void> => {
   if (typeof jsonPath === "string") {
     await writeFile(jsonPath, jsonReport(findings, { source, trajectdb: url, checkedAt: new Date().toISOString() }));
     console.log(`\nFindings written to ${jsonPath}`);
+  }
+  const htmlPath = args.flags.get("--html");
+  if (typeof htmlPath === "string") {
+    const data = await pageData(db, findings, { source, trajectdb: url, readBy: model !== "" ? `rules + ${model}` : "rules only" });
+    await writeFile(htmlPath, reportPage(data));
+    console.log(`\nReport page written to ${htmlPath}`);
   }
   process.exit(findings.some((finding) => finding.verdict === "FAILED") ? 1 : 0);
 };
