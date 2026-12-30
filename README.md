@@ -27,6 +27,8 @@ npm run demo      # checks 31 recorded runs of a refund agent and writes report.
 
 `npm run demo` starts a throwaway TrajectDB, loads `samples/desk-runs.json`, prints the findings and writes `report.html` (one file, open it in a browser). It stops the database when it is done.
 
+The second sample agent, a trip desk recorded with its messages, runs the same way: `npm run demo -- samples/trip-rich.json`.
+
 To check your own runs:
 
 ```bash
@@ -36,7 +38,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 60 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 61 unit tests.
 
 ## What it reads
 
