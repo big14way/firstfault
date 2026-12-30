@@ -23,6 +23,9 @@ interface ResultLine {
   confidence: number | null;
   cause: string;
   model: string;
+  /** What the second check said, when the finding rested on the investigator alone. */
+  challenge?: "yes" | "no" | null;
+  challengeReason?: string;
 }
 
 const flag = (name: string, fallback?: string): string => {
@@ -72,18 +75,24 @@ const run = async (): Promise<void> => {
 
   const converted = convert(sample, `tau-${domain}`);
   await db.ingest(converted.spans);
-  const path = resultsPath(domain, model || "rules");
+  const tag = flag("--tag", "");
+  const limit = Number(flag("--limit", "0"));
+  const path = resultsPath(domain, `${model || "rules"}${tag === "" ? "" : `-${tag}`}`);
   const done = new Set((await readResults(path)).map((line) => line.runId));
+  let ran = 0;
 
   for (const runId of converted.runIds) {
     if (done.has(runId)) continue;
     const label = converted.labels.get(runId);
     if (!label || label.failed === undefined) continue;
+    if (limit > 0 && ran >= limit) break;
+    ran++;
     const started = Date.now();
     const [finding] = await checkRuns(db, [runId], {
       useStoredRuns: true,
       useMemory: false,
       ...(model !== "" ? { model } : {}),
+      challenge: !process.argv.includes("--no-challenge"),
       onProgress: (note) => { if (/retry|could not/.test(note)) console.log(`     ${note}`); }
     });
     if (!finding) continue;
@@ -104,7 +113,9 @@ const run = async (): Promise<void> => {
       position: finding.firstWrongStep?.position ?? null,
       confidence: finding.confidence,
       cause: finding.cause,
-      model: model || "rules"
+      model: model || "rules",
+      challenge: finding.challenge?.stands ?? null,
+      challengeReason: finding.challenge?.reason ?? ""
     };
     await appendFile(path, `${JSON.stringify(line)}\n`);
     const mark = line.verdict === "FAILED" ? (line.failed ? "caught     " : "FALSE ALARM") : line.failed ? "missed     " : "passed ok  ";
@@ -115,7 +126,8 @@ const run = async (): Promise<void> => {
 const score = async (): Promise<void> => {
   const domain = flag("--domain");
   const model = flag("--model", "rules");
-  const lines = await readResults(resultsPath(domain, model));
+  const tag = flag("--tag", "");
+  const lines = await readResults(resultsPath(domain, `${model}${tag === "" ? "" : `-${tag}`}`));
   const failed = lines.filter((line) => line.failed);
   const passed = lines.filter((line) => !line.failed);
   const caught = failed.filter((line) => line.verdict === "FAILED").length;
@@ -126,6 +138,10 @@ const score = async (): Promise<void> => {
   console.log(`  false alarms:           ${alarms} of ${passed.length} passing runs`);
   console.log(`  when it says FAILED it is right: ${called === 0 ? "n/a" : `${caught} of ${called}`}`);
   console.log(`  unsure (not reported):  ${lines.filter((line) => line.verdict === "UNSURE").length}`);
+  const knocked = lines.filter((line) => line.challenge === "no");
+  if (lines.some((line) => line.challenge)) {
+    console.log(`  second check: knocked down ${knocked.length} findings (${knocked.filter((line) => !line.failed).length} on passing runs, ${knocked.filter((line) => line.failed).length} on runs that really failed), let ${lines.filter((line) => line.challenge === "yes").length} stand`);
+  }
 };
 
 const command = process.argv[2];

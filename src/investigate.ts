@@ -1,6 +1,6 @@
-import { runAgent, tool } from "@future-agi/omega-core";
+import { runAgent, tool, type ModelProvider } from "@future-agi/omega-core";
 import type { Evidence, Run, Signal, Split, Step } from "./types.ts";
-import { parseProposal, verifyProposal, type Proposal } from "./verify.ts";
+import { locateQuote, parseProposal, verifyProposal, type Proposal } from "./verify.ts";
 
 export interface InvestigateOptions {
   /** A vendor:model string Omega understands, e.g. google:gemini-3.5-flash. */
@@ -17,6 +17,8 @@ export interface InvestigateOptions {
   timeoutMs?: number;
   /** Called with a short note each time a model turn fails and is retried. */
   onRetry?: (note: string) => void;
+  /** Build the model provider yourself. Tests use this to run on a scripted model with no key. */
+  providerFromModel?: (model: string) => ModelProvider;
 }
 
 export interface Investigation {
@@ -171,7 +173,10 @@ export const investigate = async (run: Run, options: InvestigateOptions): Promis
     for (let retry = 0; ; retry++) {
       try {
         result.attempts++;
-        const output = await runAgent(agent, prompt, { run: { maxToolCalls: 8, signal: AbortSignal.timeout(options.timeoutMs ?? 240_000) } });
+        const output = await runAgent(agent, prompt, {
+          run: { maxToolCalls: 8, signal: AbortSignal.timeout(options.timeoutMs ?? 240_000) },
+          ...(options.providerFromModel ? { providerFromModel: options.providerFromModel } : {})
+        });
         reply = typeof output.content === "string" ? output.content : JSON.stringify(output.content);
         break;
       } catch (error) {
@@ -202,5 +207,136 @@ export const investigate = async (run: Run, options: InvestigateOptions): Promis
     }
     prompt = `${question(run, options, rendered)}\n\nYour earlier answer was not accepted:\n${result.problems.map((problem) => `- ${problem}`).join("\n")}\nAnswer again in the same JSON form. Quote exactly from the record, or answer "unsure".`;
   }
+  return result;
+};
+
+export interface Challenge {
+  /** "no" only counts when a quote that shows it was found in the record. */
+  stands: "yes" | "no";
+  reason: string;
+  evidence: Evidence[];
+  /** The reply was read and, when it said "no", its quote checked out. */
+  settled: boolean;
+  attempts: number;
+  error: string;
+}
+
+const CHALLENGER = `You test a claim that another reviewer made about the recorded run of an AI agent. The claim names one step as the first wrong step and says why. Your job is to find out whether the record supports the claim. You are not asked to look for other faults.
+
+The claim stands only if all three hold
+1. The step really is a mistake, judged by the task, the rules the agent was given and what earlier steps had returned. Find the rule or the earlier result the claim relies on and read it again: does it say what the claim says it does?
+2. The mistake was not put right later in the run.
+3. The run ended worse because of it: something was done that should not have been, something needed was left undone, or the user was left with wrong information.
+
+The claim does not stand when the rule or the data it cites says something else, when the agent did do what the claim says it did not, when the step was corrected before it had any effect, or when it made no difference to how the run ended.
+
+Evidence
+- If you say the claim does not stand, quote the words in the record that show it, copied character for character from one step, at most 200 characters. Use step 0 for the instructions or the task the agent was given.
+- If you cannot find such words, the claim stands.
+
+Reply with one JSON object and nothing else:
+{"stands": "yes" | "no", "reason": "<one or two plain sentences>", "evidence": [{"step": <number>, "quote": "<exact words from that step>"}]}`;
+
+const parseChallenge = (reply: string): { stands: "yes" | "no"; reason: string; evidence: { step: number; quote: string }[] } | null => {
+  const start = reply.indexOf("{");
+  const end = reply.lastIndexOf("}");
+  if (start === -1 || end <= start) return null;
+  let value: unknown;
+  try {
+    value = JSON.parse(reply.slice(start, end + 1));
+  } catch {
+    return null;
+  }
+  if (typeof value !== "object" || value === null) return null;
+  const o = value as Record<string, unknown>;
+  const raw = String(o["stands"] ?? "").toLowerCase();
+  if (raw !== "yes" && raw !== "no" && raw !== "true" && raw !== "false") return null;
+  const evidence: { step: number; quote: string }[] = [];
+  if (Array.isArray(o["evidence"])) {
+    for (const item of o["evidence"]) {
+      if (typeof item !== "object" || item === null) continue;
+      const e = item as Record<string, unknown>;
+      const step = Number(e["step"]);
+      if (Number.isInteger(step) && typeof e["quote"] === "string") evidence.push({ step, quote: e["quote"] });
+    }
+  }
+  return { stands: raw === "yes" || raw === "true" ? "yes" : "no", reason: String(o["reason"] ?? "").trim(), evidence };
+};
+
+/**
+ * A second agent tries to knock a finding down before it is reported. It can only do so
+ * with a quote that is really in the record; without one, the finding stands.
+ */
+export const challenge = async (run: Run, proposal: Proposal, options: InvestigateOptions): Promise<Challenge> => {
+  const result: Challenge = { stands: "yes", reason: "", evidence: [], settled: false, attempts: 0, error: "" };
+  const rendered = renderRun(run, options.budgetChars);
+  const given: Step = {
+    position: 0, recordedIndex: null, batch: 0, spanId: "", kind: "CUSTOM", name: "instructions", actor: "", status: "OK", error: "",
+    args: "", result: "", text: `${run.instructions ?? ""}\n${run.task}`
+  };
+  const lines: string[] = [];
+  lines.push(`Run ${run.id}, ${run.steps.length} steps.`);
+  lines.push(`\nThe claim: the run failed, and step ${proposal.firstWrongStep} is the first wrong step. ${proposal.cause}`);
+  for (const item of proposal.evidence) lines.push(`Quoted from step ${item.step}: "${item.quote.slice(0, 300)}"`);
+  if (run.instructions) lines.push(`\nInstructions the agent was running under (step 0):\n${run.instructions.slice(0, 6000)}`);
+  if (run.task !== "") lines.push(`\nTask given to the agent (step 0):\n${run.task.slice(0, 4000)}`);
+  lines.push(rendered.cut ? "\nThe steps, with long ones shortened:\n" : "\nThe steps in full:\n");
+  lines.push(rendered.text);
+  const base = lines.join("\n");
+  let prompt = base;
+
+  for (let turn = 0; turn < 2; turn++) {
+    let reply = "";
+    for (let retry = 0; ; retry++) {
+      try {
+        result.attempts++;
+        const output = await runAgent(
+          { name: "FirstfaultChallenger", instructions: CHALLENGER, model: options.model, tools: [] },
+          prompt,
+          {
+            run: { maxToolCalls: 2, signal: AbortSignal.timeout(options.timeoutMs ?? 240_000) },
+            ...(options.providerFromModel ? { providerFromModel: options.providerFromModel } : {})
+          }
+        );
+        reply = typeof output.content === "string" ? output.content : JSON.stringify(output.content);
+        break;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        if (retry >= 4 || !transient(message)) {
+          result.error = message.slice(0, 300);
+          return result;
+        }
+        options.onRetry?.(`challenge turn failed (${message.slice(0, 120)}), retry ${retry + 1}`);
+        await sleep(Math.min(45_000, 5000 * 2 ** retry));
+      }
+    }
+    const parsed = parseChallenge(reply);
+    if (parsed === null) {
+      prompt = `${base}\n\nYour earlier answer was not a JSON object in the asked form. Answer again.`;
+      continue;
+    }
+    result.reason = parsed.reason;
+    if (parsed.stands === "yes") {
+      result.stands = "yes";
+      result.settled = true;
+      return result;
+    }
+    const found: Evidence[] = [];
+    for (const item of parsed.evidence) {
+      const step = item.step === 0 ? given : run.steps.find((candidate) => candidate.position === item.step);
+      if (!step) continue;
+      const field = locateQuote(step, item.quote);
+      if (field !== null) found.push({ position: item.step, field, quote: item.quote.replace(/\s+/g, " ").trim().slice(0, 300) });
+    }
+    if (found.length > 0) {
+      result.stands = "no";
+      result.evidence = found;
+      result.settled = true;
+      return result;
+    }
+    prompt = `${base}\n\nYou said the claim does not stand, but none of your quotes is in the record at the step you named. Answer again in the same JSON form: quote exactly, or say the claim stands.`;
+  }
+  // Said "no" twice without a quote that checks out: the claim is not knocked down.
+  result.stands = "yes";
   return result;
 };

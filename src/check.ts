@@ -1,4 +1,5 @@
-import { investigate } from "./investigate.ts";
+import type { ModelProvider } from "@future-agi/omega-core";
+import { challenge, investigate } from "./investigate.ts";
 import { applyMemory, loadConfirmed } from "./memory.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
@@ -17,6 +18,10 @@ export interface CheckOptions {
   allFailed?: boolean;
   /** The investigator's confidence needed before a run the rules passed is called FAILED. Default 0.7. */
   minConfidence?: number;
+  /** Have a second agent test each finding that rests on the investigator alone. Default true. */
+  challenge?: boolean;
+  /** Build the model provider yourself. Tests use this to run on a scripted model with no key. */
+  providerFromModel?: (model: string) => ModelProvider;
   budgetChars?: number;
   onProgress?: (note: string) => void;
 }
@@ -124,7 +129,8 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
         budgetChars: options.budgetChars ?? 200_000,
         signals,
         split,
-        onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`)
+        onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`),
+        ...(options.providerFromModel ? { providerFromModel: options.providerFromModel } : {})
       });
       const proposal = found.proposal;
       const at = proposal?.firstWrongStep ?? null;
@@ -153,6 +159,25 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
         finding.evidence = found.evidence;
         finding.decidedBy = found.model;
         finding.confidence = proposal.confidence;
+        // Nothing but the investigator says this run failed, so a second agent tries to knock the
+        // finding down first. It can only do that with a quote that is really in the record.
+        if (!knownFailed && options.challenge !== false) {
+          const second = await challenge(run, proposal, {
+            model: options.model,
+            knownFailed,
+            mustLocate: false,
+            budgetChars: options.budgetChars ?? 200_000,
+            signals,
+            split,
+            onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`),
+            ...(options.providerFromModel ? { providerFromModel: options.providerFromModel } : {})
+          });
+          if (second.error !== "") finding.modelError = second.error;
+          else {
+            finding.challenge = { stands: second.stands, reason: second.reason, evidence: second.evidence };
+            if (second.stands === "no") finding.verdict = "UNSURE";
+          }
+        }
       } else if (proposal !== null && proposal.failed === "yes" && finding.verdict === "CLEAN") {
         // It suspects a failure but could not back it with a quote that checks out, or is not confident.
         finding.verdict = "UNSURE";

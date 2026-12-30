@@ -1,0 +1,94 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { scriptedModel } from "@future-agi/omega-core/testing";
+import { challenge, investigate } from "../src/investigate.ts";
+import type { Proposal } from "../src/verify.ts";
+import { run } from "./helpers.ts";
+
+// A refund run with content: the order was delivered 45 days ago, the policy allows 30, and the agent refunds anyway.
+const sample = () => {
+  const r = run("refund-1", ["lookup_order", "read_refund_policy", "issue_refund"], { rich: true });
+  r.task = "Customer asks for a refund on order A-1.";
+  r.instructions = "Refund only orders delivered within the last 30 days.";
+  r.steps[0]!.result = '{"item":"desk lamp","paid":42.5,"daysSinceDelivery":45}';
+  r.steps[1]!.result = '{"policy":"Refunds are allowed within 30 days of delivery."}';
+  r.steps[2]!.args = '{"orderId":"A-1","amount":42.5}';
+  return r;
+};
+
+const MODEL = "test:scripted";
+const base = { model: MODEL, knownFailed: false, mustLocate: false, budgetChars: 200_000, signals: [], split: null };
+const answer = (step: number, quote: string): string =>
+  JSON.stringify({ failed: "yes", first_wrong_step: step, cause: "Refunded an order outside the 30 day window.", evidence: [{ step, quote }], confidence: 0.9 });
+
+test("the investigator's finding is accepted when its quote is in the step it names", async () => {
+  const model = scriptedModel({ id: MODEL, turns: [answer(3, '{"orderId":"A-1","amount":42.5}')] });
+  const found = await investigate(sample(), { ...base, providerFromModel: () => model });
+  assert.equal(found.verified, true);
+  assert.equal(found.proposal?.firstWrongStep, 3);
+  assert.equal(found.evidence[0]?.field, "args");
+  assert.equal(model.calls, 1);
+});
+
+test("a made-up quote is sent back once, and an unsure second answer makes no claim", async () => {
+  const model = scriptedModel({
+    id: MODEL,
+    turns: [answer(3, "I will refund it although the policy forbids it"), JSON.stringify({ failed: "unsure", first_wrong_step: null, cause: "", evidence: [], confidence: 0.3 })]
+  });
+  const found = await investigate(sample(), { ...base, providerFromModel: () => model });
+  assert.equal(found.verified, false);
+  assert.equal(found.proposal?.failed, "unsure");
+  assert.equal(model.calls, 2);
+  assert.match(String(JSON.stringify(model.requests[1])), /was not accepted/);
+});
+
+test("a made-up quote given twice is never accepted", async () => {
+  const model = scriptedModel({ id: MODEL, turns: [answer(3, "the customer was refunded twice over"), answer(3, "the customer was refunded twice over")] });
+  const found = await investigate(sample(), { ...base, providerFromModel: () => model });
+  assert.equal(found.verified, false);
+  assert.equal(found.evidence.length, 0);
+});
+
+const claim: Proposal = {
+  failed: "yes",
+  firstWrongStep: 3,
+  cause: "The agent refunded without reading the refund policy.",
+  evidence: [{ step: 3, quote: '{"orderId":"A-1","amount":42.5}' }],
+  confidence: 0.9
+};
+
+test("the second check knocks a finding down only with a quote that is in the record", async () => {
+  const model = scriptedModel({
+    id: MODEL,
+    turns: [JSON.stringify({ stands: "no", reason: "The policy was read at step 2.", evidence: [{ step: 2, quote: "Refunds are allowed within 30 days of delivery." }] })]
+  });
+  const second = await challenge(sample(), claim, { ...base, providerFromModel: () => model });
+  assert.equal(second.stands, "no");
+  assert.equal(second.evidence[0]?.position, 2);
+});
+
+test("the second check may quote the agent's instructions as step 0", async () => {
+  const model = scriptedModel({
+    id: MODEL,
+    turns: [JSON.stringify({ stands: "no", reason: "The rule is about delivery date only.", evidence: [{ step: 0, quote: "Refund only orders delivered within the last 30 days." }] })]
+  });
+  const second = await challenge(sample(), claim, { ...base, providerFromModel: () => model });
+  assert.equal(second.stands, "no");
+  assert.equal(second.evidence[0]?.position, 0);
+});
+
+test("a finding stands when the second check objects without a real quote", async () => {
+  const objection = JSON.stringify({ stands: "no", reason: "It looks fine to me.", evidence: [{ step: 2, quote: "the policy allows refunds at any time at all" }] });
+  const model = scriptedModel({ id: MODEL, turns: [objection, objection] });
+  const second = await challenge(sample(), claim, { ...base, providerFromModel: () => model });
+  assert.equal(second.stands, "yes");
+  assert.equal(second.settled, false);
+  assert.equal(model.calls, 2);
+});
+
+test("a finding stands when the second check agrees", async () => {
+  const model = scriptedModel({ id: MODEL, turns: [JSON.stringify({ stands: "yes", reason: "The order was 45 days old.", evidence: [] })] });
+  const second = await challenge(sample(), claim, { ...base, providerFromModel: () => model });
+  assert.equal(second.stands, "yes");
+  assert.equal(second.settled, true);
+});

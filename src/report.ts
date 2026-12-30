@@ -31,6 +31,11 @@ export const findingLines = (finding: Finding): string[] => {
     lines.push(`  Seen before: an engineer confirmed this same fault on ${times} earlier ${times === 1 ? "run" : "runs"} of this agent (first: ${firstRunId.slice(0, 12)}…).`);
   }
   if (!byRules) lines.push(`  Read by ${finding.decidedBy}${finding.confidence === null ? "" : `, confidence ${finding.confidence.toFixed(2)}`}; every quote above was found in the step it names.`);
+  if (finding.challenge?.stands === "yes") lines.push("  A second check tried to knock this down against the record and could not.");
+  if (finding.challenge?.stands === "no") {
+    lines.push(`  A second check found the record does not support it: ${finding.challenge.reason}`);
+    for (const item of finding.challenge.evidence) lines.push(`    step ${item.position}: "${item.quote}"`);
+  }
   if (finding.modelError) lines.push("  The model could not be reached for this run, so this rests on the rules alone.");
   if (finding.surfacedAt) lines.push(`  It showed later, at step ${finding.surfacedAt.position}: ${finding.surfacedAt.summary}`);
   const others = finding.signals.filter((signal) => signal !== lead && signal.rule !== "declared_failed" && signal.position !== finding.surfacedAt?.position);

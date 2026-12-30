@@ -116,4 +116,6 @@ export interface Finding {
   confidence: number | null;
   /** Set when a model was asked for but could not be reached; the finding then rests on the rules alone. */
   modelError?: string;
+  /** What the second check said about a finding the investigator made, when one was run. */
+  challenge?: { stands: "yes" | "no"; reason: string; evidence: Evidence[] };
 }
