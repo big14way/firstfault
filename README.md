@@ -36,20 +36,22 @@ To check your own runs:
 ```bash
 npm run db                                   # TrajectDB on 127.0.0.1:4318, leave it running
 npm run check -- path/to/runs.json           # load a file of runs and check them
+npm run check -- path/to/folder              # or every runs file in a folder
 npm run check -- --project my-agent          # or check runs TrajectDB already holds
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 64 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 74 unit tests.
 
 ## What it reads
 
-Runs already in TrajectDB, or a file it loads into TrajectDB first:
+Runs already in TrajectDB, or a file it loads into TrajectDB first. A file can be `.json`, `.jsonl` or `.ndjson`, packed as `.gz` or not; a folder is read whole, and a file in it that holds no runs is named and left out.
 
 | Shape | Where it comes from |
 |---|---|
 | TrajectDB spans (`{"spans": [...]}` or one span per line) | Omega's TrajectDB sink: step names and status only |
 | OpenTelemetry JSON | Omega's OTLP export, with or without message content |
+| OpenTelemetry in its other spellings: one export per line, the protobuf field names (`resource_spans`, `trace_id`), a bare list of spans, traces that each hold their spans | Collector file exports and table exports. They are rewritten to the one shape TrajectDB reads; their content is not touched |
 | The platform's trace shape | What Omega sends to Future AGI's platform (`samples/platform-shape.json`) |
 | A list of runs with `history`, `messages`, `traj`, `trajectory` or `steps` | Chat logs and benchmark files |
 

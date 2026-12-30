@@ -68,8 +68,173 @@ const LABEL_KEYS = new Set([
 const looksLikeSpan = (value: unknown): boolean =>
   isObject(value) && typeof value["trace_id"] === "string" && typeof value["span_id"] === "string";
 
+/** Has a trace id and a span id, in TrajectDB's spelling or OpenTelemetry's. */
+const hasSpanIds = (value: Json): boolean =>
+  typeof (value["traceId"] ?? value["trace_id"]) === "string" && typeof (value["spanId"] ?? value["span_id"]) === "string";
+
+// A span can carry a list called "events" too. It is still a span, never a run with steps.
 const hasStepList = (value: unknown): value is Json =>
-  isObject(value) && LIST_KEYS.some((key) => Array.isArray(value[key]));
+  isObject(value) && !hasSpanIds(value) && LIST_KEYS.some((key) => Array.isArray(value[key]));
+
+// ── OpenTelemetry in its other spellings ─────────────────────────────────────
+// TrajectDB reads OpenTelemetry JSON with camelCase names ({"resourceSpans": [...]}). Files also come
+// with the protobuf names (resource_spans, trace_id), as one export per line, or as a bare list of
+// spans. Those are rewritten to the one shape TrajectDB reads. Nothing in them is judged here.
+
+const OTLP_LISTS = ["resourceSpans", "resource_spans", "batches"];
+const isOtlpBody = (value: unknown): value is Json => isObject(value) && OTLP_LISTS.some((key) => Array.isArray(value[key]));
+
+/** A span in OpenTelemetry's field names, as opposed to TrajectDB's own (start_ns, attributes as an object). */
+const isOtelSpan = (value: unknown): value is Json => {
+  if (!isObject(value) || !hasSpanIds(value)) return false;
+  if (typeof value["traceId"] === "string") return true;
+  if ("start_ns" in value || "end_ns" in value) return false;
+  return ["start_time_unix_nano", "end_time_unix_nano", "start_time", "end_time"].some((key) => key in value) ||
+    Array.isArray(value["attributes"]) || isObject(value["status"]);
+};
+
+const camel = (key: string): string => key.replace(/_([a-z0-9])/g, (_, letter: string) => letter.toUpperCase());
+const camelKeys = (item: Json): Json => Object.fromEntries(Object.entries(item).map(([key, value]) => [camel(key), value]));
+
+const anyValue = (value: unknown): Json | null => {
+  if (value === null || value === undefined) return null;
+  if (typeof value === "string") return { stringValue: value };
+  if (typeof value === "boolean") return { boolValue: value };
+  if (typeof value === "number") return Number.isInteger(value) ? { intValue: String(value) } : { doubleValue: value };
+  if (Array.isArray(value)) return { arrayValue: { values: value.map(anyValue).filter((item) => item !== null) } };
+  return { stringValue: JSON.stringify(value) };
+};
+
+const otlpValue = (value: unknown): unknown => {
+  if (!isObject(value)) return value;
+  const out: Json = {};
+  for (const [key, inner] of Object.entries(value)) {
+    const name = camel(key);
+    if (name === "arrayValue" && isObject(inner)) out[name] = { values: ((inner["values"] as unknown[] | undefined) ?? []).map(otlpValue) };
+    else if (name === "kvlistValue" && isObject(inner)) out[name] = { values: attributeList(inner["values"]) };
+    else out[name] = inner;
+  }
+  return out;
+};
+
+/** Attributes as OpenTelemetry's list of {key, value}, whether they came that way or as a plain object. */
+function attributeList(attributes: unknown): Json[] {
+  if (Array.isArray(attributes)) return attributes.filter(isObject).map((item) => ({ key: text(item["key"]), value: otlpValue(item["value"]) }));
+  if (!isObject(attributes)) return [];
+  const list: Json[] = [];
+  for (const [key, value] of Object.entries(attributes)) {
+    const converted = anyValue(value);
+    if (converted) list.push({ key, value: converted });
+  }
+  return list;
+}
+
+/** A time as nanoseconds since 1970: from a date in text, or from a number whose size says seconds, milliseconds, microseconds or nanoseconds. */
+const nanos = (value: unknown): string | undefined => {
+  if (typeof value === "string" && !/^\d+(\.\d+)?$/.test(value.trim())) {
+    const ms = Date.parse(value);
+    return Number.isNaN(ms) ? undefined : (BigInt(ms) * 1_000_000n).toString();
+  }
+  const number = Number(value);
+  if (value === null || value === undefined || value === "" || !Number.isFinite(number) || number <= 0) return undefined;
+  if (number < 1e11) return BigInt(Math.round(number * 1e9)).toString();
+  const whole = BigInt(typeof value === "string" ? value.trim().split(".")[0]! : Math.round(number));
+  return (number < 1e14 ? whole * 1_000_000n : number < 1e17 ? whole * 1_000n : whole).toString();
+};
+
+const STATUS_CODES: Record<string, number> = { unset: 0, ok: 1, error: 2, status_code_unset: 0, status_code_ok: 1, status_code_error: 2 };
+const SPAN_KINDS: Record<string, number> = { unspecified: 0, internal: 1, server: 2, client: 3, producer: 4, consumer: 5 };
+
+/** One span, rewritten to OpenTelemetry's JSON names. Its content is passed on untouched. */
+const otlpSpan = (span: Json): Json => {
+  const out = camelKeys(span);
+  const parent = out["parentSpanId"] ?? out["parentId"];
+  delete out["parentId"];
+  if (typeof parent === "string" && parent !== "") out["parentSpanId"] = parent;
+  else delete out["parentSpanId"];
+
+  const start = out["startTimeUnixNano"] ?? nanos(out["startTime"] ?? out["startTimestamp"] ?? out["timestamp"]);
+  const end = out["endTimeUnixNano"] ?? nanos(out["endTime"] ?? out["endTimestamp"]);
+  if (start !== undefined) out["startTimeUnixNano"] = start;
+  if (end !== undefined) out["endTimeUnixNano"] = end;
+
+  const attributes = attributeList(out["attributes"]);
+  const status = isObject(out["status"]) ? camelKeys(out["status"]) : {};
+  const code = isObject(out["status"]) ? status["code"] : (out["status"] ?? out["statusCode"]);
+  if (typeof code === "string") status["code"] = STATUS_CODES[code.toLowerCase()] ?? 0;
+  else if (typeof code === "number") status["code"] = code;
+  if (typeof out["statusMessage"] === "string" && status["message"] === undefined) status["message"] = out["statusMessage"];
+  if (Object.keys(status).length > 0) out["status"] = status;
+  else delete out["status"];
+  delete out["statusCode"];
+  delete out["statusMessage"];
+
+  if (typeof out["kind"] === "string") {
+    const kind = SPAN_KINDS[out["kind"].toLowerCase().replace(/^span_kind_/, "")];
+    // A kind that is not one of OpenTelemetry's five is somebody's own label: keep it as an attribute.
+    if (kind === undefined) attributes.push({ key: "span.kind", value: { stringValue: out["kind"] } });
+    if (kind === undefined) delete out["kind"];
+    else out["kind"] = kind;
+  }
+  out["attributes"] = attributes;
+  if (Array.isArray(out["events"])) {
+    out["events"] = out["events"].filter(isObject).map((event) => {
+      const item = camelKeys(event);
+      const at = item["timeUnixNano"] ?? nanos(item["time"] ?? item["timestamp"]);
+      if (at !== undefined) item["timeUnixNano"] = at;
+      item["attributes"] = attributeList(item["attributes"]);
+      return item;
+    });
+  }
+  delete out["resource"];
+  return out;
+};
+
+/** A whole export, rewritten to the names TrajectDB reads. */
+const otlpBody = (body: Json): Json => {
+  const resources = (body["resourceSpans"] ?? body["resource_spans"] ?? body["batches"]) as unknown[];
+  return {
+    resourceSpans: resources.filter(isObject).map((entry) => {
+      const resource = isObject(entry["resource"]) ? entry["resource"] : {};
+      const scopes = (entry["scopeSpans"] ?? entry["scope_spans"] ?? entry["instrumentationLibrarySpans"] ?? entry["instrumentation_library_spans"] ?? []) as unknown[];
+      return {
+        resource: { ...resource, attributes: attributeList(resource["attributes"]) },
+        scopeSpans: scopes.filter(isObject).map((scope) => ({
+          ...(isObject(scope["scope"]) ? { scope: scope["scope"] } : {}),
+          spans: ((scope["spans"] as unknown[] | undefined) ?? []).filter(isObject).map(otlpSpan)
+        }))
+      };
+    })
+  };
+};
+
+/** A bare list of OpenTelemetry spans, wrapped as one export. Spans that name their own resource are grouped by it. */
+const wrapSpans = (spans: Json[]): Json => {
+  const groups = new Map<string, { attributes: Json[]; spans: Json[] }>();
+  for (const span of spans) {
+    const resource = isObject(span["resource"]) ? (span["resource"]["attributes"] ?? span["resource"]) : (span["resourceAttributes"] ?? span["resource_attributes"]);
+    const attributes = attributeList(resource);
+    const key = JSON.stringify(attributes);
+    if (!groups.has(key)) groups.set(key, { attributes, spans: [] });
+    const { resourceAttributes: _a, resource_attributes: _b, ...rest } = span;
+    groups.get(key)!.spans.push(otlpSpan(rest));
+  }
+  return { resourceSpans: [...groups.values()].map((group) => ({ resource: { attributes: group.attributes }, scopeSpans: [{ scope: { name: "firstfault.import" }, spans: group.spans }] })) };
+};
+
+const traceIdsOf = (body: Json): string[] => {
+  const ids = new Set<string>();
+  for (const resource of (body["resourceSpans"] as unknown[] | undefined) ?? []) {
+    if (!isObject(resource)) continue;
+    for (const scope of (resource["scopeSpans"] as unknown[] | undefined) ?? []) {
+      if (!isObject(scope)) continue;
+      for (const span of (scope["spans"] as unknown[] | undefined) ?? []) {
+        if (isObject(span) && typeof span["traceId"] === "string") ids.add(span["traceId"]);
+      }
+    }
+  }
+  return [...ids];
+};
 
 /** Parse a file's text as JSON, or as one JSON value per line. */
 export const parseInput = (raw: string): unknown => {
@@ -283,24 +448,18 @@ const runToSpans = (run: Json, ordinal: number, usedIds: Set<string>, projectId:
 export const convert = (input: unknown, projectId = "firstfault"): Converted => {
   const labels = new Map<string, Label>();
 
-  if (isObject(input) && Array.isArray(input["resourceSpans"])) {
-    const runIds = new Set<string>();
-    for (const resource of input["resourceSpans"] as unknown[]) {
-      if (!isObject(resource)) continue;
-      for (const scope of (resource["scopeSpans"] as unknown[] | undefined) ?? []) {
-        if (!isObject(scope)) continue;
-        for (const span of (scope["spans"] as unknown[] | undefined) ?? []) {
-          if (isObject(span) && typeof span["traceId"] === "string") runIds.add(span["traceId"]);
-        }
-      }
-    }
-    return { format: "otlp", spans: [], otlp: [input], runIds: [...runIds], labels };
+  // OpenTelemetry: one export, or one export per line. The standard spelling is forwarded as it is.
+  const bodies = isOtlpBody(input) ? [input] : Array.isArray(input) && input.length > 0 && input.every(isOtlpBody) ? (input as Json[]) : null;
+  if (bodies) {
+    const otlp = bodies.map((body) => (Array.isArray(body["resourceSpans"]) ? body : otlpBody(body)));
+    return { format: "otlp", spans: [], otlp, runIds: [...new Set(otlp.flatMap(traceIdsOf))], labels };
   }
 
   let list: unknown[] | null = null;
   if (Array.isArray(input)) list = input;
   else if (isObject(input)) {
-    if (Array.isArray(input["spans"])) list = input["spans"] as unknown[];
+    if (hasSpanIds(input)) list = [input]; // a file holding a single span
+    else if (Array.isArray(input["spans"])) list = input["spans"] as unknown[];
     else if (Array.isArray(input["rows"]) && (input["rows"] as unknown[]).some(looksLikeSpan)) list = input["rows"] as unknown[];
     else {
       const wrapper = WRAPPER_KEYS.find((key) => Array.isArray(input[key]));
@@ -311,9 +470,24 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
   if (list === null || list.length === 0) {
     throw new Error(
       "No runs recognised. Firstfault reads TrajectDB spans ({\"spans\": [...]} or one span per line), " +
-        "OpenTelemetry JSON ({\"resourceSpans\": [...]}), or a list of runs where each run has a list of " +
+        "OpenTelemetry JSON (an export, one export per line, or a list of spans), or a list of runs where each run has a list of " +
         `steps under one of: ${LIST_KEYS.join(", ")}.`
     );
+  }
+
+  // Traces that each hold their spans: take the spans, and hand the trace's id down to any span without one.
+  if (list.some((item) => isObject(item) && Array.isArray(item["spans"]))) {
+    list = list.flatMap((item) => {
+      if (!isObject(item) || !Array.isArray(item["spans"])) return [item];
+      const traceId = item["traceId"] ?? item["trace_id"] ?? item["traceID"] ?? item["id"];
+      return (item["spans"] as unknown[]).map((span) =>
+        isObject(span) && span["traceId"] === undefined && span["trace_id"] === undefined && typeof traceId === "string" ? { ...span, traceId } : span);
+    });
+  }
+
+  if (list.every(isOtelSpan)) {
+    const body = wrapSpans(list as Json[]);
+    return { format: "otlp", spans: [], otlp: [body], runIds: traceIdsOf(body), labels };
   }
 
   if (list.every(looksLikeSpan)) {

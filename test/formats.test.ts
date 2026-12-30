@@ -112,3 +112,77 @@ test("a turn with role user but an agent's name is that agent's step, not the us
   assert.deepEqual(steps.map((span) => span.kind), ["CUSTOM", "LLM", "LLM"]);
   assert.equal(steps[1]!.agent_name, "Data_Expert");
 });
+
+// OpenTelemetry in the spellings files come in. One small trace, written five ways.
+const otelSpan = { traceId: "aa11", spanId: "01", name: "execute_tool lookup", startTimeUnixNano: "1798641855485000000", endTimeUnixNano: "1798641855985000000", attributes: [{ key: "gen_ai.tool.name", value: { stringValue: "lookup" } }], status: { code: 2, message: "boom" }, events: [{ name: "exception", timeUnixNano: "1798641855885000000", attributes: [] }] };
+const otelBody = (spans: unknown[]) => ({ resourceSpans: [{ resource: { attributes: [{ key: "service.name", value: { stringValue: "desk" } }] }, scopeSpans: [{ spans }] }] });
+const spansOf = (body: unknown): Record<string, unknown>[] =>
+  (body as { resourceSpans: { scopeSpans: { spans: Record<string, unknown>[] }[] }[] }).resourceSpans.flatMap((resource) => resource.scopeSpans.flatMap((scope) => scope.spans));
+
+test("one OpenTelemetry export per line is read as OpenTelemetry", () => {
+  const second = { ...otelSpan, traceId: "bb22" };
+  const converted = convert(parseInput(`${JSON.stringify(otelBody([otelSpan]))}\n${JSON.stringify(otelBody([second]))}\n`));
+  assert.equal(converted.format, "otlp");
+  assert.equal(converted.otlp.length, 2);
+  assert.deepEqual(converted.runIds, ["aa11", "bb22"]);
+});
+
+test("OpenTelemetry with the protobuf field names is rewritten to the names TrajectDB reads", () => {
+  const snake = { resource_spans: [{ resource: { attributes: [{ key: "service.name", value: { string_value: "desk" } }] }, scope_spans: [{ spans: [{ trace_id: "aa11", span_id: "01", parent_span_id: "", name: "x", start_time_unix_nano: "5", end_time_unix_nano: "6", attributes: [{ key: "gen_ai.tool.name", value: { string_value: "lookup" } }], status: { code: "STATUS_CODE_ERROR" } }] }] }] };
+  const converted = convert(snake);
+  assert.equal(converted.format, "otlp");
+  assert.deepEqual(converted.runIds, ["aa11"]);
+  const span = spansOf(converted.otlp[0])[0]!;
+  assert.equal(span["spanId"], "01");
+  assert.equal(span["startTimeUnixNano"], "5");
+  assert.equal("parentSpanId" in span, false, "an empty parent id is left out");
+  assert.deepEqual(span["attributes"], [{ key: "gen_ai.tool.name", value: { stringValue: "lookup" } }], "attribute names are content and are not rewritten");
+  assert.deepEqual(span["status"], { code: 2 });
+});
+
+test("a bare list of OpenTelemetry spans is one export, and a span with events is never taken for a run", () => {
+  for (const input of [[otelSpan], { spans: [otelSpan] }]) {
+    const converted = convert(input);
+    assert.equal(converted.format, "otlp");
+    assert.deepEqual(converted.runIds, ["aa11"]);
+    assert.equal(converted.spans.length, 0);
+    assert.equal(spansOf(converted.otlp[0])[0]!["name"], "execute_tool lookup");
+  }
+});
+
+test("flat spans from a table export are rewritten: attributes, dates, status, parent, resource", () => {
+  const flat = { trace_id: "aa11", span_id: "02", parent_id: "01", name: "chat", start_time: "2026-12-30T16:00:00.250Z", end_time: 1798646400.5, status: "ERROR", kind: "LLM", attributes: { "gen_ai.usage.input_tokens": 12, "llm.cost": 0.5, ok: true, tags: ["a"], "gen_ai.operation.name": "chat" }, resource_attributes: { "service.name": "desk" } };
+  const converted = convert(parseInput(JSON.stringify(flat)));
+  assert.equal(converted.format, "otlp");
+  const body = converted.otlp[0] as { resourceSpans: { resource: { attributes: unknown[] } }[] };
+  assert.deepEqual(body.resourceSpans[0]!.resource.attributes, [{ key: "service.name", value: { stringValue: "desk" } }]);
+  const span = spansOf(body)[0]!;
+  assert.equal(span["traceId"], "aa11");
+  assert.equal(span["parentSpanId"], "01");
+  assert.equal(span["startTimeUnixNano"], "1798646400250000000");
+  assert.equal(span["endTimeUnixNano"], "1798646400500000000");
+  assert.deepEqual(span["status"], { code: 2 });
+  assert.equal("kind" in span, false);
+  assert.deepEqual(span["attributes"], [
+    { key: "gen_ai.usage.input_tokens", value: { intValue: "12" } },
+    { key: "llm.cost", value: { doubleValue: 0.5 } },
+    { key: "ok", value: { boolValue: true } },
+    { key: "tags", value: { arrayValue: { values: [{ stringValue: "a" }] } } },
+    { key: "gen_ai.operation.name", value: { stringValue: "chat" } },
+    { key: "span.kind", value: { stringValue: "LLM" } }
+  ]);
+});
+
+test("traces that hold their spans hand the trace id down to them", () => {
+  const { traceId: _dropped, ...withoutId } = otelSpan;
+  const converted = convert({ traces: [{ traceId: "cc33", spans: [withoutId] }] });
+  assert.equal(converted.format, "otlp");
+  assert.deepEqual(converted.runIds, ["cc33"]);
+});
+
+test("TrajectDB's own spans are still written as they are, attributes object and all", () => {
+  const native = { trace_id: "t1", span_id: "s1", name: "lookup", kind: "TOOL", start_ns: 1, end_ns: 2, attributes: { "gen_ai.tool.name": "lookup" } };
+  const converted = convert(parseInput(JSON.stringify(native)));
+  assert.equal(converted.format, "trajectdb-spans");
+  assert.deepEqual(converted.spans, [native]);
+});

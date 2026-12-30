@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { checkRuns } from "./check.ts";
+import { readRuns, runFiles } from "./files.ts";
 import { convert, parseInput } from "./formats.ts";
 import { errorClusters, groupFindings, groupLines } from "./groups.ts";
 import { reportPage } from "./html.ts";
@@ -15,6 +16,7 @@ import type { Finding } from "./types.ts";
 const USAGE = `Firstfault: find the first step where a recorded agent run went wrong.
 
   node src/cli.ts check <runs file>         load the runs into TrajectDB and check them
+  node src/cli.ts check <folder>            the same, for every runs file in the folder
   node src/cli.ts check --project <name>    check runs TrajectDB already holds for a project
   node src/cli.ts check --run <id>          check one run TrajectDB already holds
   node src/cli.ts check --all               check every run TrajectDB holds
@@ -35,7 +37,8 @@ Options
   --dataset <name>     promote: dataset to add the runs to (default: firstfault_regressions)
   --yes                promote: do not ask, write straight away
 
-Runs file: TrajectDB spans ({"spans": [...]} or one span per line), OpenTelemetry JSON,
+Runs file (.json, .jsonl or .ndjson, also packed as .gz): TrajectDB spans ({"spans": [...]} or
+one span per line), OpenTelemetry JSON (an export, one export per line, or a list of spans),
 or a list of runs, each with its steps under history, messages, traj, trajectory or steps.`;
 
 interface Args {
@@ -45,6 +48,7 @@ interface Args {
 }
 
 const VALUE_FLAGS = new Set(["--db", "--json", "--html", "--project", "--model", "--run", "--dataset"]);
+const SWITCHES = new Set(["--help", "--all", "--all-failed", "--no-stored", "--no-memory", "--show-uncertain", "--yes"]);
 
 const parseArgs = (argv: string[]): Args => {
   const flags = new Map<string, string | true>();
@@ -55,11 +59,15 @@ const parseArgs = (argv: string[]): Args => {
       rest.push(arg);
       continue;
     }
-    if (VALUE_FLAGS.has(arg)) {
-      const value = argv[++i];
-      if (value === undefined) throw new Error(`${arg} needs a value.`);
-      flags.set(arg, value);
-    } else flags.set(arg, true);
+    const equals = arg.indexOf("=");
+    const name = equals === -1 ? arg : arg.slice(0, equals);
+    if (VALUE_FLAGS.has(name)) {
+      const value = equals === -1 ? argv[++i] : arg.slice(equals + 1);
+      if (value === undefined || value === "") throw new Error(`${name} needs a value.`);
+      flags.set(name, value);
+    } else if (SWITCHES.has(arg)) flags.set(arg, true);
+    // A mistyped option must not be dropped quietly: the check would run without it and look fine.
+    else throw new Error(`Unknown option ${arg}. Run with --help to see the options.`);
   }
   return { command: rest[0] ?? "", file: rest[1] ?? null, flags };
 };
@@ -107,15 +115,38 @@ const main = async (): Promise<void> => {
   let source: string;
   let pageSource: string; // the same, in the words the report page shows
   if (args.file !== null) {
-    const raw = await readFile(args.file, "utf8").catch(() => fail(`Cannot read ${args.file}.`));
+    const target = args.file;
+    const paths: string[] = await runFiles(target).catch(() => fail(`Cannot read ${target}.`));
+    if (paths.length === 0) fail(`No .json, .jsonl or .ndjson file in ${target}.`);
+    const files: { path: string; raw: string }[] = [];
+    for (const path of paths) files.push({ path, raw: await readRuns(path).catch(() => fail(`Cannot read ${path}.`)) });
+    const digest = createHash("sha1");
+    for (const file of files) digest.update(file.raw);
     const project = (args.flags.get("--project") as string | undefined) ??
-      `ff-${basename(args.file).replace(/[^A-Za-z0-9]+/g, "-").slice(0, 24)}-${createHash("sha1").update(raw as string).digest("hex").slice(0, 6)}`;
-    const converted = convert(parseInput(raw as string), project);
-    if (converted.spans.length > 0) await db.ingest(converted.spans);
-    for (const body of converted.otlp) await db.ingestOtlp(body);
-    runIds = converted.runIds;
-    source = `${args.file} (${converted.format}, ${runIds.length} runs)`;
-    pageSource = basename(args.file);
+      `ff-${basename(target).replace(/[^A-Za-z0-9]+/g, "-").slice(0, 24)}-${digest.digest("hex").slice(0, 6)}`;
+    const found = new Set<string>();
+    const formats = new Set<string>();
+    const leftOut: string[] = [];
+    for (const file of files) {
+      let converted;
+      try {
+        converted = convert(parseInput(file.raw), project);
+      } catch (error) {
+        // In a folder, a file that holds no runs (an answer key, a readme in JSON) is named and left out.
+        if (files.length === 1) throw error;
+        leftOut.push(basename(file.path));
+        continue;
+      }
+      if (converted.spans.length > 0) await db.ingest(converted.spans);
+      for (const body of converted.otlp) await db.ingestOtlp(body);
+      for (const id of converted.runIds) found.add(id);
+      formats.add(converted.format);
+    }
+    if (leftOut.length > 0) console.error(`Left out, no runs in them: ${leftOut.join(", ")}`);
+    runIds = [...found];
+    const read = files.length - leftOut.length;
+    source = files.length === 1 ? `${target} (${[...formats][0]}, ${runIds.length} runs)` : `${target} (${read} files, ${[...formats].join(" + ")}, ${runIds.length} runs)`;
+    pageSource = files.length === 1 ? basename(target) : `${basename(target)} (${read} files)`;
   } else if (typeof args.flags.get("--run") === "string") {
     runIds = [args.flags.get("--run") as string];
     source = `run ${runIds[0]!}`;
