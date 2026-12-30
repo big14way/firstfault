@@ -1,0 +1,124 @@
+// tau-bench historical runs (Sierra, MIT licence): customer-service agents on airline
+// and retail tasks, where each recorded run is known to have passed or failed.
+//
+// This measures the question the track asks: of the runs that really failed, how many
+// does Firstfault call FAILED, and how many passing runs does it wrongly call FAILED?
+// Firstfault never sees the pass/fail field; it is split off before anything is loaded.
+//
+//   node bench/taubench.ts run   --file vendor/tau-bench/gpt-4o-airline.json --domain airline --model google:gemini-3.5-flash --per-class 30
+//   node bench/taubench.ts score --domain airline --model google:gemini-3.5-flash
+import { existsSync } from "node:fs";
+import { appendFile, mkdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { checkRuns } from "../src/check.ts";
+import { convert } from "../src/formats.ts";
+import { TrajectDb } from "../src/trajectdb.ts";
+
+interface ResultLine {
+  runId: string;
+  failed: boolean;
+  verdict: string;
+  decidedBy: string;
+  position: number | null;
+  confidence: number | null;
+  cause: string;
+  model: string;
+}
+
+const flag = (name: string, fallback?: string): string => {
+  const at = process.argv.indexOf(name);
+  if (at !== -1 && process.argv[at + 1] !== undefined) return process.argv[at + 1]!;
+  if (fallback !== undefined) return fallback;
+  throw new Error(`${name} is required.`);
+};
+
+const resultsPath = (domain: string, model: string): string =>
+  join("bench", "results", `taubench-${domain}-${model.replace(/[^A-Za-z0-9.-]+/g, "_")}.jsonl`);
+
+const readResults = async (path: string): Promise<ResultLine[]> => {
+  if (!existsSync(path)) return [];
+  return (await readFile(path, "utf8")).split("\n").filter((line) => line.trim() !== "").map((line) => JSON.parse(line) as ResultLine);
+};
+
+/** A small fixed-seed generator, so the sample is the same on every machine. */
+const shuffled = <T>(items: T[], seed: number): T[] => {
+  let state = seed >>> 0;
+  const next = (): number => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+};
+
+const run = async (): Promise<void> => {
+  const file = flag("--file");
+  const domain = flag("--domain");
+  const model = flag("--model", "");
+  const perClass = Number(flag("--per-class", "30"));
+  const seed = Number(flag("--seed", "7"));
+  const db = new TrajectDb(process.env["TRAJECTDB_URL"] ?? "http://127.0.0.1:4318");
+  if (!(await db.healthy())) throw new Error(`No TrajectDB at ${db.baseUrl}.`);
+  await mkdir(join("bench", "results"), { recursive: true });
+
+  const all = JSON.parse(await readFile(file, "utf8")) as Record<string, unknown>[];
+  const tagged: Record<string, unknown>[] = all.map((item) => ({ ...item, trace_id: `tau-${domain}-${String(item["task_id"])}`, agent_name: `${domain}-agent` }));
+  const pick = (failed: boolean) => shuffled(tagged.filter((item) => (Number(item["reward"]) < 1) === failed), seed).slice(0, perClass);
+  const sample = shuffled([...pick(true), ...pick(false)], seed + 1);
+
+  const converted = convert(sample, `tau-${domain}`);
+  await db.ingest(converted.spans);
+  const path = resultsPath(domain, model || "rules");
+  const done = new Set((await readResults(path)).map((line) => line.runId));
+
+  for (const runId of converted.runIds) {
+    if (done.has(runId)) continue;
+    const label = converted.labels.get(runId);
+    if (!label || label.failed === undefined) continue;
+    const started = Date.now();
+    const [finding] = await checkRuns(db, [runId], {
+      useStoredRuns: true,
+      ...(model !== "" ? { model } : {}),
+      onProgress: (note) => { if (/retry|could not/.test(note)) console.log(`     ${note}`); }
+    });
+    if (!finding) continue;
+    const line: ResultLine = {
+      runId,
+      failed: label.failed,
+      verdict: finding.verdict,
+      decidedBy: finding.decidedBy,
+      position: finding.firstWrongStep?.position ?? null,
+      confidence: finding.confidence,
+      cause: finding.cause,
+      model: model || "rules"
+    };
+    await appendFile(path, `${JSON.stringify(line)}\n`);
+    const mark = line.verdict === "FAILED" ? (line.failed ? "caught     " : "FALSE ALARM") : line.failed ? "missed     " : "passed ok  ";
+    console.log(`${mark} ${runId.padEnd(24)} ${line.verdict.padEnd(7)} ${String(line.position ?? "").padStart(3)}  ${Math.round((Date.now() - started) / 1000)}s  ${line.cause.slice(0, 110)}`);
+  }
+};
+
+const score = async (): Promise<void> => {
+  const domain = flag("--domain");
+  const model = flag("--model", "rules");
+  const lines = await readResults(resultsPath(domain, model));
+  const failed = lines.filter((line) => line.failed);
+  const passed = lines.filter((line) => !line.failed);
+  const caught = failed.filter((line) => line.verdict === "FAILED").length;
+  const alarms = passed.filter((line) => line.verdict === "FAILED").length;
+  const called = caught + alarms;
+  console.log(`tau-bench ${domain}, ${model}: ${lines.length} runs (${failed.length} really failed, ${passed.length} really passed)`);
+  console.log(`  failures caught:        ${caught} of ${failed.length}`);
+  console.log(`  false alarms:           ${alarms} of ${passed.length} passing runs`);
+  console.log(`  when it says FAILED it is right: ${called === 0 ? "n/a" : `${caught} of ${called}`}`);
+  console.log(`  unsure (not reported):  ${lines.filter((line) => line.verdict === "UNSURE").length}`);
+};
+
+const command = process.argv[2];
+if (command === "run") await run();
+else if (command === "score") await score();
+else console.log("Usage: node bench/taubench.ts run|score --domain airline|retail [--file <json>] [--model <vendor:model>] [--per-class N]");

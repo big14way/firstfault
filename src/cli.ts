@@ -3,15 +3,19 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { checkRuns } from "./check.ts";
 import { convert, parseInput } from "./formats.ts";
+import { applyPromotion, askYes, describePlan, planPromotion, SCORE_NAME } from "./promote.ts";
 import { jsonReport, terminalReport } from "./report.ts";
 import { listRunIds } from "./runs.ts";
-import { TrajectDb } from "./trajectdb.ts";
+import { lit, TrajectDb } from "./trajectdb.ts";
+import type { Finding } from "./types.ts";
 
 const USAGE = `Firstfault: find the first step where a recorded agent run went wrong.
 
   node src/cli.ts check <runs file>         load the runs into TrajectDB and check them
   node src/cli.ts check --project <name>    check runs TrajectDB already holds for a project
   node src/cli.ts check --all               check every run TrajectDB holds
+  node src/cli.ts promote <findings.json>   save confirmed findings as regression cases
+                                            (asks first; nothing is written without a yes)
 
 Options
   --db <url>           TrajectDB address (default: $TRAJECTDB_URL or http://127.0.0.1:4318)
@@ -21,6 +25,9 @@ Options
   --model <name>       also read step content with this model, e.g. google:gemini-3.5-flash
                        (default: $FIRSTFAULT_MODEL; without one, only the rules run)
   --all-failed         every run in the batch is known to have failed; find where
+  --run <id>           promote: only this run (default: every FAILED finding in the file)
+  --dataset <name>     promote: dataset to add the runs to (default: firstfault_regressions)
+  --yes                promote: do not ask, write straight away
 
 Runs file: TrajectDB spans ({"spans": [...]} or one span per line), OpenTelemetry JSON,
 or a list of runs, each with its steps under history, messages, traj, trajectory or steps.`;
@@ -31,7 +38,7 @@ interface Args {
   flags: Map<string, string | true>;
 }
 
-const VALUE_FLAGS = new Set(["--db", "--json", "--project", "--model"]);
+const VALUE_FLAGS = new Set(["--db", "--json", "--project", "--model", "--run", "--dataset"]);
 
 const parseArgs = (argv: string[]): Args => {
   const flags = new Map<string, string | true>();
@@ -58,7 +65,7 @@ const fail = (message: string): never => {
 
 const main = async (): Promise<void> => {
   const args = parseArgs(process.argv.slice(2));
-  if (args.command !== "check" || args.flags.has("--help")) {
+  if ((args.command !== "check" && args.command !== "promote") || args.flags.has("--help")) {
     console.log(USAGE);
     process.exit(args.command === "" || args.flags.has("--help") ? 0 : 2);
   }
@@ -67,6 +74,27 @@ const main = async (): Promise<void> => {
   const db = new TrajectDb(url, process.env["TRAJECTDB_API_KEY"]);
   if (!(await db.healthy())) {
     fail(`No TrajectDB answering at ${url}. Start one with "npm run db" or pass --db <url>.`);
+  }
+
+  if (args.command === "promote") {
+    if (args.file === null) return fail(USAGE);
+    const raw = await readFile(args.file, "utf8").catch(() => fail(`Cannot read ${args.file}.`));
+    let findings = (JSON.parse(raw as string) as { runs?: Finding[] }).runs ?? [];
+    const only = args.flags.get("--run");
+    if (typeof only === "string") findings = findings.filter((finding) => finding.runId === only);
+    const dataset = (args.flags.get("--dataset") as string | undefined) ?? "firstfault_regressions";
+    const plan = planPromotion(findings, dataset);
+    if (plan.runIds.length === 0) fail("No FAILED finding with a located step to promote.");
+    console.log(describePlan(plan, findings, url));
+    const agreed = args.flags.has("--yes") || (await askYes("\nWrite this?"));
+    if (!agreed) {
+      console.log("\nNothing was written.");
+      process.exit(0);
+    }
+    const written = await applyPromotion(db, plan);
+    console.log(`\nWritten: ${plan.scores.length} scores, dataset ${dataset}${written.version === null ? "" : ` version ${String(written.version)}`}.`);
+    console.log(`Read them back:\n  SELECT trace_id, span_id, value_num, value_cat, rationale FROM scores WHERE name = ${lit(SCORE_NAME)}\n  SELECT item_id, source_trace_id FROM dataset(${lit(dataset)})`);
+    process.exit(0);
   }
 
   let runIds: string[];

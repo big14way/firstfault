@@ -4,3 +4,9 @@ miss ww-hc-3    label  32 (WebSurfer)  said   51 (WebSurfer)  quote ok  40s
 HIT  ww-hc-4    label   8 (WebSurfer)  said    8 (WebSurfer)  quote ok  49s
 miss ww-hc-5    label  12 (WebSurfer)  said   16 (WebSurfer)  quote ok  15s
 HIT  ww-hc-6    label   5 (Orchestrator)  said    5 (Orchestrator (thought))  quote ok  12s
+miss ww-hc-7    label   8 (WebSurfer)  said    1 (Orchestrator (thought))  quote ok  25s
+miss ww-hc-8    label   8 (WebSurfer)  said   46 (Orchestrator (thought))  quote ok  61s
+     ww-hc-9: turn failed (Model provider google:gemini-3.5-flash failed: 503 [{
+  "error": {
+    "code": 503,
+    "message": "This model is curren), retry 1

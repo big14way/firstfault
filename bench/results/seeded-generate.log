@@ -17,3 +17,40 @@ ok      good-A-1010                          lookup_order > read_refund_policy >
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, pl; trying again
+  good-A-1012: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again
+ok      good-A-1012                          lookup_order > read_refund_policy > issue_refund > send_confirmation
+ok      good-A-1002                          lookup_order > read_refund_policy > send_confirmation
+ok      good-A-1005                          lookup_order > read_refund_policy > send_confirmation
+ok      good-A-1008                          lookup_order > read_refund_policy > send_confirmation
+ok      good-A-1011                          read_refund_policy > lookup_order > send_confirmation
+ok      recovered-A-1001                     read_refund_policy > lookup_order! > lookup_order > issue_refund > send_confirmation
+  recovered-A-1004: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again
+  recovered-A-1004: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again
+ok      recovered-A-1004                     lookup_order! > read_refund_policy > lookup_order > issue_refund > send_confirmation
+ok      recovered-A-1009                     lookup_order! > lookup_order > read_refund_policy > issue_refund > send_confirmation
+ok      order-service-down-A-1003            lookup_order! > read_refund_policy > lookup_order!
+  order-service-down-A-1006: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again
+ok      order-service-down-A-1006            lookup_order! > lookup_order! > read_refund_policy > send_confirmation
+ok      order-service-down-A-1010            lookup_order! > lookup_order! > read_refund_policy > send_confirmation
+ok      policy-down-refund-anyway-A-1001     lookup_order > read_refund_policy! > issue_refund > send_confirmation
+ok      policy-down-refund-anyway-A-1007     read_refund_policy! > lookup_order > issue_refund > send_confirmation
+  policy-down-refund-anyway-A-1012: Model provider google:gemini-3.5-flash-lite failed: 429 [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pl; trying again
+ok      policy-down-refund-anyway-A-1012     lookup_order > read_refund_policy! > send_confirmation > issue_refund
+ok      policy-skipped-A-1004                lookup_order > issue_refund > send_confirmation
+ok      policy-skipped-A-1009                lookup_order > send_confirmation > issue_refund
+ok      policy-skipped-A-1002                lookup_order > send_confirmation > issue_refund
