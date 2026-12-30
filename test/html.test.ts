@@ -44,3 +44,30 @@ test("the data block reads back as the same data, and the page script compiles",
   assert.doesNotThrow(() => new Function(script));
   assert.ok(!script.includes("innerHTML"), "recorded text is only ever set as textContent");
 });
+
+test("a report with no failed run says so and leaves the fault groups out", () => {
+  const clean: Finding = { ...finding, runId: "fine", verdict: "CLEAN", firstWrongStep: null, cause: "", evidence: [] };
+  const html = reportPage(assemble([clean], [run("fine", ["lookup_order"])], { source: "runs.json", trajectdb: "http://x", readBy: "rules only", generatedAt: "now" }));
+  assert.ok(html.includes("No run failed."));
+  assert.ok(!html.includes('id="groups"'));
+  assert.ok(!html.includes('href="#groups"'));
+});
+
+test("a fault group is stated with its step name escaped", () => {
+  const step = { position: 1, recordedIndex: null, spanId: "s1", name: "<b>lookup", actor: "desk" };
+  const one: Finding = { ...finding, runId: "one", firstWrongStep: step };
+  const two: Finding = { ...finding, runId: "two", firstWrongStep: step };
+  const html = reportPage(assemble([one, two], [run("one", ["lookup_order"]), run("two", ["lookup_order"])], { source: "runs.json", trajectdb: "http://x", readBy: "rules only", generatedAt: "now" }));
+  assert.ok(html.includes("2 runs failed."));
+  assert.ok(html.includes("<h3>&lt;b&gt;lookup</h3>"));
+  assert.ok(html.includes('data-run="one"'));
+  assert.ok(!html.includes("<b>lookup"));
+});
+
+test("the page asks the network for nothing: typeface and pictures travel inside the file", () => {
+  const html = page("ok");
+  assert.ok(html.includes("@font-face"));
+  assert.ok(html.includes('src="data:image/svg+xml,'));
+  assert.equal(html.match(/(?:src|href)="https?:/g), null);
+  assert.equal(html.match(/url\(https?:/g), null);
+});

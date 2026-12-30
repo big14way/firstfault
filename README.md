@@ -29,6 +29,8 @@ npm run demo      # checks 31 recorded runs of a refund agent and writes report.
 
 The second sample agent, a trip desk recorded with its messages, runs the same way: `npm run demo -- samples/trip-rich.json`.
 
+The report page loads nothing from the network. It opens on how many runs failed, then holds one run at a time in a workspace: scroll through its steps as recorded, its first wrong step with the quotes and queries behind it, and the good run it split from. Below that are the runs that fail at the same step for the same reason, TrajectDB's own grouping of the failures, and every run with its verdict.
+
 To check your own runs:
 
 ```bash
@@ -38,7 +40,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 61 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 64 unit tests.
 
 ## What it reads
 
@@ -122,12 +124,13 @@ Nothing has been changed in the rules since. The trip desk is still to be scored
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply.
 - The reader's numbers above come from small free models, bounded by their daily quotas.
 - The pool of good runs is every run of the agent that the rules do not already call failed. Runs that failed quietly stay in it and weaken the comparison, as the trip desk shows.
-- Not done yet: the held-out retail run, the trip desk scored with the reader, evals on Future AGI's platform, the final report design.
+- Not done yet: the held-out retail run, the trip desk scored with the reader, evals on Future AGI's platform.
 
 ## Data
 
 - Who&When (MIT licence) and tau-bench recorded trajectories (MIT licence) are downloaded by hand into `vendor/` and are not part of this repository.
 - The sample runs in `samples/` were recorded by this project.
+- The report page's typeface is Instrument Sans, under the SIL Open Font Licence (`assets/fonts/OFL.txt`). Its pictures are drawn by `src/report-art.ts`.
 
 ## Licence
 
