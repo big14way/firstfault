@@ -29,6 +29,8 @@ export interface Run {
   declared: "succeeded" | "failed" | "unknown";
   /** The task or question, when recorded. */
   task: string;
+  /** The instructions the agent was running under, when the trace recorded them. */
+  instructions?: string;
   steps: Step[];
   /** Anomaly names TrajectDB attached to the run. */
   anomalies: string[];

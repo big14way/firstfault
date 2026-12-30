@@ -23,12 +23,12 @@ export const findingLines = (finding: Finding): string[] => {
     : undefined;
   for (const item of finding.evidence) lines.push(`  Evidence: step ${item.position} ${item.field}: "${item.quote}"`);
   if (lead) lines.push(`  Check it yourself: ${lead.query}`);
+  else if (at !== undefined) {
+    lines.push(`  Check it yourself: SELECT step_index, agent_name, output_text, tool_args, tool_result FROM spans WHERE trace_id = '${finding.runId.replaceAll("'", "''")}' AND span_id = '${finding.firstWrongStep!.spanId}'`);
+  }
   if (lead?.confirmedBefore) {
     const { times, firstRunId } = lead.confirmedBefore;
     lines.push(`  Seen before: an engineer confirmed this same fault on ${times} earlier ${times === 1 ? "run" : "runs"} of this agent (first: ${firstRunId.slice(0, 12)}…).`);
-  }
-  else if (at !== undefined) {
-    lines.push(`  Check it yourself: SELECT step_index, agent_name, output_text, tool_args, tool_result FROM spans WHERE trace_id = '${finding.runId.replaceAll("'", "''")}' AND span_id = '${finding.firstWrongStep!.spanId}'`);
   }
   if (!byRules) lines.push(`  Read by ${finding.decidedBy}${finding.confidence === null ? "" : `, confidence ${finding.confidence.toFixed(2)}`}; every quote above was found in the step it names.`);
   if (finding.surfacedAt) lines.push(`  It showed later, at step ${finding.surfacedAt.position}: ${finding.surfacedAt.summary}`);

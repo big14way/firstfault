@@ -93,6 +93,7 @@ const question = (run: Run, options: InvestigateOptions, rendered: { text: strin
   if (options.knownFailed) lines.push("This run is known to have failed: its final result was wrong. Find the first wrong step.");
   else lines.push("It is not known whether this run failed. Decide that first, then find the first wrong step if it did.");
   if (options.mustLocate) lines.push('Name the most likely step even if you are not certain, and say so with "confidence". Do not answer "unsure".');
+  if (run.instructions) lines.push(`\nInstructions the agent was running under:\n${run.instructions.slice(0, 6000)}`);
   if (run.task !== "") lines.push(`\nTask given to the agent:\n${run.task.slice(0, 4000)}`);
   if (options.signals.length > 0) {
     lines.push("\nChecks on the recorded structure already found:");

@@ -13,6 +13,7 @@ const USAGE = `Firstfault: find the first step where a recorded agent run went w
 
   node src/cli.ts check <runs file>         load the runs into TrajectDB and check them
   node src/cli.ts check --project <name>    check runs TrajectDB already holds for a project
+  node src/cli.ts check --run <id>          check one run TrajectDB already holds
   node src/cli.ts check --all               check every run TrajectDB holds
   node src/cli.ts promote <findings.json>   save confirmed findings as regression cases
                                             (asks first; nothing is written without a yes)
@@ -26,7 +27,7 @@ Options
   --model <name>       also read step content with this model, e.g. google:gemini-3.5-flash
                        (default: $FIRSTFAULT_MODEL; without one, only the rules run)
   --all-failed         every run in the batch is known to have failed; find where
-  --run <id>           promote: only this run (default: every FAILED finding in the file)
+  --run <id>           check: the run to check; promote: only this run of the file
   --dataset <name>     promote: dataset to add the runs to (default: firstfault_regressions)
   --yes                promote: do not ask, write straight away
 
@@ -109,6 +110,9 @@ const main = async (): Promise<void> => {
     for (const body of converted.otlp) await db.ingestOtlp(body);
     runIds = converted.runIds;
     source = `${args.file} (${converted.format}, ${runIds.length} runs)`;
+  } else if (typeof args.flags.get("--run") === "string") {
+    runIds = [args.flags.get("--run") as string];
+    source = `run ${runIds[0]!}`;
   } else if (typeof args.flags.get("--project") === "string") {
     runIds = await listRunIds(db, args.flags.get("--project") as string);
     source = `project ${args.flags.get("--project") as string}`;

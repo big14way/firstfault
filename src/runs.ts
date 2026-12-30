@@ -34,6 +34,43 @@ const SPAN_COLUMNS =
 export const spansQuery = (runIds: string[]): string =>
   `SELECT ${SPAN_COLUMNS} FROM spans WHERE trace_id IN (${runIds.map(lit).join(", ")}) ORDER BY trace_id, start_ns`;
 
+/**
+ * OpenTelemetry GenAI traces record a model turn as a list of messages made of parts.
+ * Pull the words and the tool calls out of it; anything else is returned as it is.
+ */
+const readMessages = (raw: string): { text: string; calls: string } | null => {
+  if (!raw.startsWith("[{")) return null;
+  try {
+    const messages = JSON.parse(raw) as { role?: unknown; parts?: unknown; content?: unknown }[];
+    const words: string[] = [];
+    const calls: { name: unknown; arguments: unknown }[] = [];
+    for (const message of messages) {
+      if (typeof message.content === "string" && message.content !== "") words.push(message.content);
+      if (!Array.isArray(message.parts)) continue;
+      for (const part of message.parts as Record<string, unknown>[]) {
+        if (part["type"] === "text" && typeof part["content"] === "string" && part["content"] !== "") words.push(part["content"]);
+        if (part["type"] === "tool_call") calls.push({ name: part["name"], arguments: part["arguments"] });
+      }
+    }
+    return { text: words.join("\n"), calls: calls.length > 0 ? JSON.stringify(calls) : "" };
+  } catch {
+    return null;
+  }
+};
+
+/** A tool result recorded as a bare JSON string, without its quotes. */
+const unquoted = (value: string): string => {
+  if (value.startsWith('"') && value.endsWith('"')) {
+    try {
+      const parsed: unknown = JSON.parse(value);
+      if (typeof parsed === "string") return parsed;
+    } catch {
+      // keep it as it is
+    }
+  }
+  return value;
+};
+
 /** Build one Run from the spans TrajectDB holds for it. */
 export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run => {
   const hasChild = new Set(rows.map((row) => str(row["parent_span_id"])).filter((id) => id !== ""));
@@ -46,7 +83,11 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     return !(isLeaf && recorded && str(row["parent_span_id"]) !== "");
   });
   const containerIds = new Set(containers.map((row) => str(row["span_id"])));
-  const stepRows = rows.filter((row) => !containerIds.has(str(row["span_id"])));
+  // Runtime bookkeeping (checkpoints, contract checks) is not something the agent did.
+  const bookkeeping = (row: Row): boolean =>
+    attrs(row)["omega.event.kind"] !== undefined && str(row["tool_name"]) === "" &&
+    str(row["output_text"]) === "" && str(row["tool_result"]) === "" && str(row["tool_args"]) === "";
+  const stepRows = rows.filter((row) => !containerIds.has(str(row["span_id"])) && !bookkeeping(row));
 
   const anyOmegaIndex = stepRows.some((row) => num(attrs(row)["omega.step_index"]) !== null);
   const anyStepIndex = stepRows.some((row) => (num(row["step_index"]) ?? 0) > 0);
@@ -83,6 +124,8 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     const rawStatus = str(row["status"]).toUpperCase();
     const status: Step["status"] = rawStatus === "ERROR" ? "ERROR" : rawStatus === "OK" ? "OK" : "UNSET";
     const tool = str(row["tool_name"]);
+    const turn = kind === "LLM" ? readMessages(str(row["output_text"])) : null;
+    const result = str(row["tool_result"]);
     return {
       position: i + 1,
       recordedIndex: recordedIndexOf(row),
@@ -92,10 +135,10 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
       name: kind === "TOOL" && tool !== "" ? tool : str(row["name"]) || tool || kind.toLowerCase(),
       actor: str(row["agent_name"]),
       status,
-      error: status === "ERROR" ? str(row["status_message"]) || str(attrs(row)["omega.error"]) : "",
-      args: str(row["tool_args"]),
-      result: str(row["tool_result"]),
-      text: str(row["output_text"])
+      error: status === "ERROR" ? str(row["status_message"]) || str(attrs(row)["omega.error"]) || unquoted(result) || str(attrs(row)["error.type"]) : "",
+      args: str(row["tool_args"]) || (turn?.calls ?? ""),
+      result,
+      text: turn ? turn.text : str(row["output_text"])
     };
   });
 
@@ -113,11 +156,31 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
   if (agent === "") agent = str(containers[0]?.["agent_name"]) || str(stepRows[0]?.["agent_name"]) || "agent";
   if (task === "") task = steps.find((step) => step.kind === "CUSTOM" && step.name === "user")?.text ?? "";
 
+  // OpenTelemetry GenAI traces keep the request and the agent's instructions on the model spans.
+  const firstTurn = ordered.find((row) => kindOf(row) === "LLM");
+  let instructions = "";
+  if (firstTurn) {
+    if (task === "") {
+      const asked = readMessages(str(attrs(firstTurn)["gen_ai.input.messages"]));
+      task = asked?.text || str(firstTurn["input_text"]);
+    }
+    const given = str(attrs(firstTurn)["gen_ai.system_instructions"]);
+    instructions = readMessages(given)?.text ?? "";
+    if (instructions === "" && given.startsWith("[{")) {
+      try {
+        instructions = (JSON.parse(given) as { content?: unknown }[]).map((part) => (typeof part.content === "string" ? part.content : "")).filter(Boolean).join("\n");
+      } catch {
+        instructions = "";
+      }
+    }
+  }
+
   return {
     id: runId,
     agent,
     declared,
     task,
+    ...(instructions !== "" ? { instructions } : {}),
     steps,
     anomalies,
     rich: steps.some((step) => step.args !== "" || step.result !== "" || step.text !== "")
