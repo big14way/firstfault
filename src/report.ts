@@ -16,13 +16,19 @@ export const findingLines = (finding: Finding): string[] => {
   lines.push(`  First wrong step: ${finding.firstWrongStep === null ? "not located" : stepLabel(finding)}`);
   lines.push(`  Why: ${finding.cause}`);
   const at = finding.firstWrongStep?.position;
-  const lead = finding.signals.find((signal) => signal.position === at && signal.rule !== "declared_failed") ??
-    finding.signals.find((signal) => signal.rule !== "declared_failed");
-  if (lead) {
-    for (const item of lead.evidence) lines.push(`  Evidence: step ${item.position} ${item.field}: "${item.quote}"`);
-    lines.push(`  Check it yourself: ${lead.query}`);
+  const byRules = finding.decidedBy === "rules";
+  const lead = byRules
+    ? finding.signals.find((signal) => signal.position === at && signal.rule !== "declared_failed") ??
+      finding.signals.find((signal) => signal.rule !== "declared_failed")
+    : undefined;
+  for (const item of finding.evidence) lines.push(`  Evidence: step ${item.position} ${item.field}: "${item.quote}"`);
+  if (lead) lines.push(`  Check it yourself: ${lead.query}`);
+  else if (at !== undefined) {
+    lines.push(`  Check it yourself: SELECT step_index, agent_name, output_text, tool_args, tool_result FROM spans WHERE trace_id = '${finding.runId.replaceAll("'", "''")}' AND span_id = '${finding.firstWrongStep!.spanId}'`);
   }
-  const others = finding.signals.filter((signal) => signal !== lead && signal.rule !== "declared_failed");
+  if (!byRules) lines.push(`  Read by ${finding.decidedBy}${finding.confidence === null ? "" : `, confidence ${finding.confidence.toFixed(2)}`}; every quote above was found in the step it names.`);
+  if (finding.surfacedAt) lines.push(`  It showed later, at step ${finding.surfacedAt.position}: ${finding.surfacedAt.summary}`);
+  const others = finding.signals.filter((signal) => signal !== lead && signal.rule !== "declared_failed" && signal.position !== finding.surfacedAt?.position);
   for (const signal of others) lines.push(`  Also: ${signal.summary}`);
   if (finding.split) {
     const where = finding.split.position === null

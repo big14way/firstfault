@@ -82,3 +82,17 @@ test("the same call with the same answer four times is a loop", () => {
   assert.equal(signals[0]?.rule, "no_progress_loop");
   assert.equal(signals[0]?.strength, "hard");
 });
+
+test("an action good runs take once, taken twice, is found at the second call", () => {
+  const r = run("x", ["lookup_order", "read_policy", "issue_refund", "issue_refund"]);
+  const signals = structuralSignals(r, pool.statsWithout(r.id));
+  const repeated = signals.find((signal) => signal.rule === "repeated_action");
+  assert.equal(repeated?.position, 4);
+  assert.equal(repeated?.strength, "hard");
+});
+
+test("reading something twice only makes a run unsure", () => {
+  const r = run("x", ["lookup_order", "lookup_order", "read_policy", "issue_refund"]);
+  const signals = structuralSignals(r, pool.statsWithout(r.id));
+  assert.equal(decide(r, signals).verdict, "UNSURE");
+});

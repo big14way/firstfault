@@ -100,6 +100,12 @@ export interface Finding {
   signals: Signal[];
   split: Split | null;
   stepCount: number;
-  /** "rules" or the model that wrote the explanation. */
+  /** "rules", or the model whose reading of the content decided it. */
   decidedBy: string;
+  /** Quotes from the record that back the finding. Each one was found in the step it names. */
+  evidence: Evidence[];
+  /** Where the failure showed, when that is later than where it began. */
+  surfacedAt: { position: number; summary: string } | null;
+  /** The investigator's own confidence, when it decided. */
+  confidence: number | null;
 }

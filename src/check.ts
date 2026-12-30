@@ -1,3 +1,4 @@
+import { investigate } from "./investigate.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
 import { failedOnItsOwn, structuralSignals } from "./signals.ts";
@@ -7,9 +8,17 @@ import type { Finding, Run, Signal, Step, Verdict } from "./types.ts";
 export interface CheckOptions {
   /** Also compare with error-free runs of the same agent already in TrajectDB. Default true. */
   useStoredRuns?: boolean;
+  /** A vendor:model string. When set, runs that recorded content are also read by the investigator. */
+  model?: string;
+  /** Every run in the batch is already known to have failed; only the place is in question. */
+  allFailed?: boolean;
+  /** The investigator's confidence needed before a run the rules passed is called FAILED. Default 0.7. */
+  minConfidence?: number;
+  budgetChars?: number;
+  onProgress?: (note: string) => void;
 }
 
-const RULE_ORDER = ["retry_loop", "unrecovered_error", "step_error", "prerequisite_skipped", "no_progress_loop", "declared_failed", "ended_early"];
+const RULE_ORDER = ["retry_loop", "unrecovered_error", "step_error", "prerequisite_skipped", "repeated_action", "no_progress_loop", "declared_failed", "ended_early"];
 
 const stepRef = (step: Step): NonNullable<Finding["firstWrongStep"]> => ({
   position: step.position,
@@ -78,15 +87,70 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
         decision.cause = "The run reported that it failed, but no step recorded an error and there is no good run to compare it with. The recorded structure does not show where it went wrong.";
       }
     }
-    findings.push({
+    const lead = signals.find((signal) => signal.position === decision.firstWrongStep?.position && signal.rule !== "declared_failed");
+    const finding: Finding = {
       runId: run.id,
       agent: run.agent,
       ...decision,
       signals,
       split,
       stepCount: run.steps.length,
-      decidedBy: "rules"
-    });
+      decidedBy: "rules",
+      evidence: lead?.evidence ?? [],
+      surfacedAt: null,
+      confidence: null
+    };
+
+    // Content: only when the run recorded some and a model was given.
+    if (options.model && run.rich) {
+      options.onProgress?.(`reading ${run.id} (${run.steps.length} steps)`);
+      const knownFailed = options.allFailed === true || decision.verdict === "FAILED";
+      const found = await investigate(run, {
+        model: options.model,
+        knownFailed,
+        mustLocate: false,
+        budgetChars: options.budgetChars ?? 200_000,
+        signals,
+        split,
+        onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`)
+      });
+      const proposal = found.proposal;
+      const at = proposal?.firstWrongStep ?? null;
+      const step = at === null ? undefined : run.steps.find((candidate) => candidate.position === at);
+      const sure = proposal !== null && proposal.failed === "yes" && found.verified && step !== undefined;
+      const confident = sure && proposal.confidence >= (options.minConfidence ?? 0.7);
+      if (found.error !== "") options.onProgress?.(`${run.id}: the model could not be asked (${found.error.slice(0, 100)}); the rules' answer stands`);
+
+      if (decision.verdict === "FAILED" && decision.firstWrongStep !== null) {
+        // The rules found where it showed. Accept an earlier cause only with checked quotes.
+        if (confident && step.position < decision.firstWrongStep.position) {
+          finding.surfacedAt = { position: decision.firstWrongStep.position, summary: decision.cause };
+          finding.firstWrongStep = stepRef(step);
+          finding.cause = proposal.cause;
+          finding.evidence = found.evidence;
+          finding.decidedBy = found.model;
+          finding.confidence = proposal.confidence;
+        }
+      } else if (sure && (confident || knownFailed)) {
+        finding.verdict = "FAILED";
+        finding.firstWrongStep = stepRef(step);
+        finding.cause = proposal.cause;
+        finding.evidence = found.evidence;
+        finding.decidedBy = found.model;
+        finding.confidence = proposal.confidence;
+      } else if (proposal !== null && proposal.failed === "yes" && finding.verdict === "CLEAN") {
+        // It suspects a failure but could not back it with a quote that checks out, or is not confident.
+        finding.verdict = "UNSURE";
+        finding.firstWrongStep = step ? stepRef(step) : null;
+        finding.cause = found.verified
+          ? `${proposal.cause} (the investigator's confidence is ${proposal.confidence.toFixed(2)}, below the bar for calling it)`
+          : `The investigator suspected step ${at ?? "?"}, but its quote was not found in the record, so the claim is not made.`;
+        finding.evidence = found.evidence;
+        finding.decidedBy = found.model;
+        finding.confidence = proposal.confidence;
+      }
+    }
+    findings.push(finding);
   }
   return findings;
 };

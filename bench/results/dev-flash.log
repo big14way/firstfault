@@ -1,0 +1,6 @@
+HIT  ww-hc-1    label  12 (WebSurfer)  said   12 (WebSurfer)  quote ok  25s
+miss ww-hc-2    label   4 (WebSurfer)  said   35 (WebSurfer)  quote ok  40s
+miss ww-hc-3    label  32 (WebSurfer)  said   51 (WebSurfer)  quote ok  40s
+HIT  ww-hc-4    label   8 (WebSurfer)  said    8 (WebSurfer)  quote ok  49s
+miss ww-hc-5    label  12 (WebSurfer)  said   16 (WebSurfer)  quote ok  15s
+HIT  ww-hc-6    label   5 (Orchestrator)  said    5 (Orchestrator (thought))  quote ok  12s

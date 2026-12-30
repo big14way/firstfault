@@ -25,7 +25,12 @@ export interface ReferenceStats {
   prerequisites: Map<string, { tool: string; support: number; total: number }[]>;
   /** The action most good runs end on, with the share that do. */
   usualLast: { tool: string; share: number } | null;
+  /** For an action, the most successful calls any good run makes, and how many good runs use it. */
+  mostCalls: Map<string, { max: number; total: number }>;
 }
+
+/** Names that suggest a step changes something outside the agent: money, messages, records. */
+const CHANGES_SOMETHING = /^(issue|send|create|pay|refund|charge|transfer|book|cancel|delete|remove|update|submit|post|place|purchase|withdraw|deposit|email|notify|write|approve|grant|close|merge|deploy)/i;
 
 export const MIN_POOL_HARD = 5;
 export const MIN_POOL_SOFT = 3;
@@ -128,6 +133,27 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         });
       }
       if (step.status !== "ERROR") doneOk.add(step.name);
+    }
+
+    // 4b. An action that good runs take once, taken again.
+    const okCalls = new Map<string, Step[]>();
+    for (const step of actions) {
+      if (step.status === "ERROR") continue;
+      if (!okCalls.has(step.name)) okCalls.set(step.name, []);
+      okCalls.get(step.name)!.push(step);
+    }
+    for (const [name, calls] of okCalls) {
+      const usual = reference.mostCalls.get(name);
+      if (!usual || usual.total < MIN_POOL_HARD || usual.max !== 1 || calls.length < 2) continue;
+      const extra = calls[1]!;
+      signals.push({
+        rule: "repeated_action",
+        position: extra.position,
+        strength: CHANGES_SOMETHING.test(name) ? "hard" : "soft",
+        summary: `${name} succeeded ${calls.length} times; step ${extra.position} is the second. None of ${usual.total} good runs does it more than once.`,
+        evidence: calls.slice(0, 3).map((call) => ({ position: call.position, field: "name" as const, quote: call.name })),
+        query: stepsQuery(run, name)
+      });
     }
 
     // 5. The run stopped without the action nearly every good run ends on.

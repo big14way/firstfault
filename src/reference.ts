@@ -8,6 +8,8 @@ interface Contribution {
   actions: Set<string>;
   /** "A<T": T succeeded before the run's first call of A. */
   before: Set<string>;
+  /** Successful calls per action. */
+  okCalls: Map<string, number>;
   last: string;
 }
 
@@ -15,16 +17,20 @@ const contributionOf = (run: Run): Contribution => {
   const actions = new Set<string>();
   const before = new Set<string>();
   const doneOk = new Set<string>();
+  const okCalls = new Map<string, number>();
   let last = "";
   for (const step of run.steps.filter(isAction)) {
     if (!actions.has(step.name)) {
       for (const tool of doneOk) if (tool !== step.name) before.add(`${step.name}<${tool}`);
       actions.add(step.name);
     }
-    if (step.status !== "ERROR") doneOk.add(step.name);
+    if (step.status !== "ERROR") {
+      doneOk.add(step.name);
+      okCalls.set(step.name, (okCalls.get(step.name) ?? 0) + 1);
+    }
     last = step.name;
   }
-  return { actions, before, last };
+  return { actions, before, okCalls, last };
 };
 
 /**
@@ -71,7 +77,15 @@ export class ReferencePool {
       const count = rawCount - (own?.last === tool ? 1 : 0);
       if (withLast > 0 && (usualLast === null || count / withLast > usualLast.share)) usualLast = { tool, share: count / withLast };
     }
-    return { poolSize, prerequisites, usualLast };
+    const mostCalls = new Map<string, { max: number; total: number }>();
+    for (const [id, c] of this.contributions) {
+      if (id === runId) continue;
+      for (const action of c.actions) {
+        const seen = mostCalls.get(action) ?? { max: 0, total: 0 };
+        mostCalls.set(action, { max: Math.max(seen.max, c.okCalls.get(action) ?? 0), total: seen.total + 1 });
+      }
+    }
+    return { poolSize, prerequisites, usualLast, mostCalls };
   }
 }
 

@@ -18,6 +18,9 @@ Options
   --json <file>        also write the findings as JSON
   --show-uncertain     list runs Firstfault is unsure about, not only the failed ones
   --no-stored          compare only with good runs from this batch, not ones already stored
+  --model <name>       also read step content with this model, e.g. google:gemini-3.5-flash
+                       (default: $FIRSTFAULT_MODEL; without one, only the rules run)
+  --all-failed         every run in the batch is known to have failed; find where
 
 Runs file: TrajectDB spans ({"spans": [...]} or one span per line), OpenTelemetry JSON,
 or a list of runs, each with its steps under history, messages, traj, trajectory or steps.`;
@@ -28,7 +31,7 @@ interface Args {
   flags: Map<string, string | true>;
 }
 
-const VALUE_FLAGS = new Set(["--db", "--json", "--project"]);
+const VALUE_FLAGS = new Set(["--db", "--json", "--project", "--model"]);
 
 const parseArgs = (argv: string[]): Args => {
   const flags = new Map<string, string | true>();
@@ -88,8 +91,14 @@ const main = async (): Promise<void> => {
   }
   if (runIds.length === 0) fail(`No runs found in ${source}.`);
 
-  const findings = await checkRuns(db, runIds, { useStoredRuns: !args.flags.has("--no-stored") });
-  console.log(`Firstfault · ${source} · TrajectDB at ${url}\n`);
+  const model = (args.flags.get("--model") as string | undefined) ?? process.env["FIRSTFAULT_MODEL"] ?? "";
+  const findings = await checkRuns(db, runIds, {
+    useStoredRuns: !args.flags.has("--no-stored"),
+    allFailed: args.flags.has("--all-failed"),
+    ...(model !== "" ? { model } : {}),
+    onProgress: (note) => console.error(`  ${note}`)
+  });
+  console.log(`Firstfault · ${source} · TrajectDB at ${url} · ${model !== "" ? `rules + ${model}` : "rules only"}\n`);
   console.log(terminalReport(findings, args.flags.has("--show-uncertain")));
 
   const jsonPath = args.flags.get("--json");
