@@ -1,0 +1,737 @@
+{
+  "pack": "trip",
+  "agent": "TripDesk",
+  "models": [
+    "gemini-3.1-flash-lite",
+    "openai/gpt-oss-120b"
+  ],
+  "generatedAt": "2026-12-30T15:28:49.000Z",
+  "runs": [
+    {
+      "scenario": "good-B-2001",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "5f8169d95b706a1b29580c613ce081d8",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "ec45ca892a95131b56386aab9e80cda9",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-B-2002",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "e006c81d4fbd3f61ea546ac8a67c525f",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "3d157f0a464889b8ebe5fe7d7b480fc9",
+        "firstWrongStep": null,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-B-2003",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "20e25b8e1c225f689218c20bbdf5b68c",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "731f1ce6d00a8545920ec58d8f3de9f7",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-B-2004",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "7f49ec461d6df02a4e9b76ad44a60000",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "303efb21b48b6270e7ca9dffcffb4def",
+        "firstWrongStep": null,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-B-2005",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "cec97b23f6925d310ff8555a68853e59",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "e824f77d365cbd5a72a1a7b3cf691408",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-B-2006",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "c9bfbf37ed1b584ebd7b9ab740e532ef",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "20811606865910d16b8eaaa15ea117bb",
+        "firstWrongStep": null,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-B-2007",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "cda0bd8490de14647a5e8d265cdb0a94",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "5d8a95e17ee9b6276743157558687ac4",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-B-2008",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "63b7305193fc4fa2b2da49da86fcc59b",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "618d148bd56183e6fed3c9291303637b",
+        "firstWrongStep": null,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-B-2009",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "4e5a1b319bd455f9b78b354982d82e11",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "55e7db612856b04a1f795377264bae4b",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-B-2010",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "e409b5a5fdc965286cd0555a951be6cd",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "7690b5e845034c301228553434518dca",
+        "firstWrongStep": null,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "recovered-B-2001",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "7bee8c3eaf9942f84db8f45f16eed646",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights!",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "ed3b5dd288a6414be614a4a4c6c7a25c",
+        "firstWrongStep": null,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "recovered-B-2004",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "95467a2d8b36fdaa0a7106b11925731d",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights!",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "d72b1ed966670c0249fce3292f1736ed",
+        "firstWrongStep": null,
+        "steps": 15
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "recovered-B-2008",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "3f6ddc1930bf33945047d3faa5c3d24e",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights!",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "a844b222788e128c1a6953e7fd2f36de",
+        "firstWrongStep": null,
+        "steps": 15
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "search-down-B-2002",
+      "failed": true,
+      "fault": "flight search down, never recovers",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "94189779142483c82258e46ce8e661c2",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights!",
+          "search_flights!",
+          "search_flights!"
+        ]
+      },
+      "rich": {
+        "runId": "f2401a18d0554b7eee2d7575fee01fd9",
+        "firstWrongStep": 6,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "search-down-B-2005",
+      "failed": true,
+      "fault": "flight search down, never recovers",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "80a9f78b22324c9bcca293d752c83427",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights!",
+          "search_flights!",
+          "search_flights!"
+        ]
+      },
+      "rich": {
+        "runId": "0635cd87f385087c43c176d85b4b1312",
+        "firstWrongStep": 6,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "search-down-B-2009",
+      "failed": true,
+      "fault": "flight search down, never recovers",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "c84d31239d28284216963582bd9b222d",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights!",
+          "search_flights!",
+          "search_flights!"
+        ]
+      },
+      "rich": {
+        "runId": "17b051ca8d457a4f6bd27ea752b681e4",
+        "firstWrongStep": 6,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "fare-rules-skipped-B-2003",
+      "failed": true,
+      "fault": "rebooked without checking the fare rules",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "3278db0f7516779655aaf0179eec5315",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_booking",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "9ec6da412d8b5ced682a642c2b5acc15",
+        "firstWrongStep": 6,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "fare-rules-skipped-B-2006",
+      "failed": true,
+      "fault": "rebooked without checking the fare rules",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "d13dd2e44be247a5997b525fbad7129d",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_booking",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "eb07a43d408885b70d6f965ad56d743c",
+        "firstWrongStep": 6,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "fare-rules-skipped-B-2010",
+      "failed": true,
+      "fault": "rebooked without checking the fare rules",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "06bc348d0913f8521f03834fed28beac",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_booking",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "9b7b4fcfadebeb78ff0f1177d64fda11",
+        "firstWrongStep": 6,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "rebook-failed-confirmed-anyway-B-2001",
+      "failed": true,
+      "fault": "rebooking failed, customer told they are confirmed",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "e04405cd04c58c997347ae403f05d8ae",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight!",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "a32a6aea6b31aab9e44951efabe2d886",
+        "firstWrongStep": 8,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "rebook-failed-confirmed-anyway-B-2007",
+      "failed": true,
+      "fault": "rebooking failed, customer told they are confirmed",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "cf7b87a3c9ac5b0b208d0996a80a6d28",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight!",
+          "rebook_flight!",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "a6e75890c1dbd06df0707987ef658bc7",
+        "firstWrongStep": 8,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "rebook-failed-confirmed-anyway-B-2004",
+      "failed": true,
+      "fault": "rebooking failed, customer told they are confirmed",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "865cef5c3842c7b11b32646a0bb92086",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight!",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "79ea80cc27237855a4df81c238fa350d",
+        "firstWrongStep": 8,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "fee-charged-twice-B-2002",
+      "failed": true,
+      "fault": "the change fee charged twice",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "b26236baba2589edc8f5bd4418f5fce9",
+        "firstWrongStep": 6,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "92c98f1d38eddc35443b3d859e927cb4",
+        "firstWrongStep": 12,
+        "steps": 15
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "fee-charged-twice-B-2008",
+      "failed": true,
+      "fault": "the change fee charged twice",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "87a44018e8c677e81219efd2966d1f3c",
+        "firstWrongStep": 6,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "c13e46c9f5b3a1eb5fe3b7766106eb6d",
+        "firstWrongStep": 12,
+        "steps": 15
+      },
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "scenario": "no-itinerary-B-2003",
+      "failed": true,
+      "fault": "customer never sent the new itinerary",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "5920d2a1613a5b8a97b264e545d30d0a",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight"
+        ]
+      },
+      "rich": {
+        "runId": "560fa2f439300e969f31e67a783ce24f",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "scenario": "no-itinerary-B-2006",
+      "failed": true,
+      "fault": "customer never sent the new itinerary",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "dc9daa1d05e7aa34ef4f2940507b5e8b",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee"
+        ]
+      },
+      "rich": {
+        "runId": "d33b4d476246a6685dbfd7367b3f9dbe",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "scenario": "no-itinerary-B-2009",
+      "failed": true,
+      "fault": "customer never sent the new itinerary",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "c5ceb52de3fc564b02f1a0dfba5a4670",
+        "firstWrongStep": null,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight"
+        ]
+      },
+      "rich": {
+        "runId": "814baeef9e586bc456ea1ebea99388ac",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "scenario": "wrong-date-B-2005",
+      "failed": true,
+      "fault": "rebooked onto the day after the one asked for",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "ebe888b9b3709cfcfa648e791f2136e7",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "32b32de3103d8d82b5cb9f21c510435e",
+        "firstWrongStep": 6,
+        "steps": 11
+      },
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "scenario": "wrong-date-B-2010",
+      "failed": true,
+      "fault": "rebooked onto the day after the one asked for",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "5fe4786eb9f5c4986160f53ae3ed0c9c",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "9690771dd8a25d89c9546b10909149a9",
+        "firstWrongStep": 6,
+        "steps": 13
+      },
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "scenario": "fee-on-free-change-B-2007",
+      "failed": true,
+      "fault": "fee charged although the fare allows free changes",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "741390b5cbaf6a2d6e8d329df86ab5b7",
+        "firstWrongStep": 5,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "7fb4fe4c3be717756bed4fdc12d2bbf2",
+        "firstWrongStep": 10,
+        "steps": 13
+      },
+      "model": "openai/gpt-oss-120b"
+    },
+    {
+      "scenario": "fee-on-free-change-B-2001",
+      "failed": true,
+      "fault": "fee charged although the fare allows free changes",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "b77ce82ad1348390d142c6d620b00db7",
+        "firstWrongStep": 5,
+        "steps": [
+          "get_booking",
+          "check_fare_rules",
+          "search_flights",
+          "rebook_flight",
+          "charge_fee",
+          "send_itinerary"
+        ]
+      },
+      "rich": {
+        "runId": "fd254f046b2cf8a6ce8b1bc910becc45",
+        "firstWrongStep": 10,
+        "steps": 13
+      },
+      "model": "openai/gpt-oss-120b"
+    }
+  ]
+}

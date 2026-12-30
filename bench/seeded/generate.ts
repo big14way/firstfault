@@ -72,13 +72,21 @@ if (process.argv.includes("--resume")) {
   }
 }
 const recorded = new Set(labels.map((label) => String(label["scenario"])));
+/** The model that answered in a run, read from the run's own recorded spans. */
+const modelOf = (richId: string): string => {
+  const span = richSpans.find((row) => row["trace_id"] === richId && typeof row["model"] === "string" && row["model"] !== "");
+  return span ? String(span["model"]) : "";
+};
 const save = async (): Promise<void> => {
   // Scenario order, whatever order the runs were recorded in.
   const order = new Map(pack.scenarios.map((scenario, index) => [scenario.name, index]));
   labels.sort((a, b) => (order.get(String(a["scenario"])) ?? 0) - (order.get(String(b["scenario"])) ?? 0));
+  // A pack can be recorded over several sittings with different models, so each run says which one it was.
+  for (const label of labels) label["model"] = modelOf(String((label["rich"] as { runId: string }).runId));
+  const models = [...new Set(labels.map((label) => String(label["model"])).filter((name) => name !== ""))];
   await writeFile(`samples/${packName}-thin.json`, `${JSON.stringify({ spans: thinSpans }, null, 1)}\n`);
   await writeFile(`samples/${packName}-rich.json`, `${JSON.stringify({ spans: richSpans }, null, 1)}\n`);
-  await writeFile(`bench/seeded/${packName}-labels.json`, `${JSON.stringify({ pack: packName, agent: pack.agentName, model, generatedAt: new Date().toISOString(), runs: labels }, null, 2)}\n`);
+  await writeFile(`bench/seeded/${packName}-labels.json`, `${JSON.stringify({ pack: packName, agent: pack.agentName, models, generatedAt: new Date().toISOString(), runs: labels }, null, 2)}\n`);
 };
 const cleaned = (row: Record<string, unknown>): Record<string, unknown> => {
   const out: Record<string, unknown> = {};
