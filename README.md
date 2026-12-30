@@ -76,7 +76,7 @@ Nothing is written back to TrajectDB unless you say so. `promote` asks first, th
 | Omega `runAgent` | The reader and the second check |
 | Omega `evaluate` | An eval suite for the reader (`evals/investigator.ts`), judge results stored as TrajectDB scores |
 | Omega's TrajectDB sink and OTLP export | Recording the sample agents (`bench/seeded/`) |
-| Omega's tracing to Future AGI's platform | With `FI_API_KEY` and `FI_SECRET_KEY` set, every reader and second-check run is traced on the platform, as the projects `FirstfaultInvestigator` and `FirstfaultChallenger` |
+| Omega's tracing to Future AGI's platform | With `FI_API_KEY` and `FI_SECRET_KEY` set, every reader and second-check run is traced on the platform under the project named in `FI_PROJECT_NAME`. Runs of `evals/investigator.ts` arrive there too, each case with an evaluator span that carries the judges' results |
 
 ## Measured so far
 
