@@ -1,5 +1,5 @@
 import { lit, type TrajectDb } from "./trajectdb.ts";
-import { isAction, MIN_POOL_HARD, MIN_POOL_SOFT, USUAL_SHARE, type ReferenceStats } from "./signals.ts";
+import { changesSomething, isAction, MIN_POOL_HARD, MIN_POOL_SOFT, USUAL_SHARE, type ReferenceStats } from "./signals.ts";
 import type { Run, Split, Step } from "./types.ts";
 
 /** What one good run contributes to the pool's figures. */
@@ -49,6 +49,7 @@ export class ReferencePool {
   private readonly lastCount = new Map<string, number>();
   private readonly okCount = new Map<string, number>();
   private readonly afterCount = new Map<string, number>();
+  private readonly bothOkCount = new Map<string, number>();
   private readonly instructionCount = new Map<string, number>();
 
   constructor(goodRuns: Run[]) {
@@ -60,6 +61,8 @@ export class ReferencePool {
       for (const pair of c.before) this.beforeCount.set(pair, (this.beforeCount.get(pair) ?? 0) + 1);
       for (const action of c.okCalls.keys()) this.okCount.set(action, (this.okCount.get(action) ?? 0) + 1);
       for (const pair of c.after) this.afterCount.set(pair, (this.afterCount.get(pair) ?? 0) + 1);
+      const lookups = [...c.okCalls.keys()].filter((tool) => !changesSomething(tool)).sort();
+      for (const [i, a] of lookups.entries()) for (const b of lookups.slice(i + 1)) this.bothOkCount.set(`${a}|${b}`, (this.bothOkCount.get(`${a}|${b}`) ?? 0) + 1);
       if (c.last !== "") this.lastCount.set(c.last, (this.lastCount.get(c.last) ?? 0) + 1);
       if (run.instructions) this.instructionCount.set(run.instructions, (this.instructionCount.get(run.instructions) ?? 0) + 1);
     }
@@ -125,8 +128,21 @@ export class ReferencePool {
         callsOnce.set(action, { once: seen.once + (c.okCalls.get(action) === 1 ? 1 : 0), total: seen.total + 1 });
       }
     }
+    // Two lookups stand in for each other when nearly every good run succeeds at one of them and hardly any at both.
+    const standIns: ReferenceStats["standIns"] = new Map();
+    const okWithout = (tool: string): number => (this.okCount.get(tool) ?? 0) - (own?.okCalls.has(tool) ? 1 : 0);
+    const lookups = [...this.okCount.keys()].filter((tool) => !changesSomething(tool) && okWithout(tool) >= MIN_POOL_SOFT).sort();
+    for (const [i, a] of lookups.entries()) {
+      for (const b of lookups.slice(i + 1)) {
+        const both = (this.bothOkCount.get(`${a}|${b}`) ?? 0) - (own?.okCalls.has(a) && own.okCalls.has(b) ? 1 : 0);
+        const either = okWithout(a) + okWithout(b) - both;
+        if (both > 0.1 * Math.min(okWithout(a), okWithout(b)) || either < 0.9 * poolSize) continue;
+        standIns.set(a, [...(standIns.get(a) ?? []), b]);
+        standIns.set(b, [...(standIns.get(b) ?? []), a]);
+      }
+    }
     const instructions = this.instructionsWithout(runId);
-    return { poolSize, prerequisites, followUps, usualLast, callsOnce, ...(instructions !== undefined ? { instructions } : {}) };
+    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

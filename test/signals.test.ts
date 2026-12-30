@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { structuralSignals, toldToUse } from "../src/signals.ts";
+import { changesSomething, structuralSignals, toldToUse } from "../src/signals.ts";
 import { run } from "./helpers.ts";
 
 const good = (id: string) => run(id, ["lookup_order", "read_policy", "issue_refund"]);
-const pool = new ReferencePool(["g1", "g2", "g3", "g4", "g5", "g6"].map(good));
+const pool = new ReferencePool(Array.from({ length: 12 }, (_, i) => good(`g${i + 1}`)));
 
 test("a clean run gives no signal", () => {
   const r = good("x");
@@ -42,20 +42,97 @@ test("an early failure that recovered does not hide a later one", () => {
   assert.equal(signals[0]?.position, 4);
 });
 
-test("an action taken without the check good runs always make first is found at the action", () => {
+test("an action taken without the check good runs always make first is found at the action, and by itself only makes the run unsure", () => {
   const r = run("x", ["lookup_order", "issue_refund"]);
   const signals = structuralSignals(r, pool.statsWithout(r.id));
   const skipped = signals.find((signal) => signal.rule === "prerequisite_skipped");
   assert.equal(skipped?.position, 2);
-  assert.equal(skipped?.strength, "hard");
-  assert.match(skipped?.summary ?? "", /6 of 6 good runs read_policy comes first/);
+  // A habit of good runs is not a rule, however many of them share it.
+  assert.equal(skipped?.strength, "soft");
+  assert.equal(skipped?.summary, "issue_refund ran at step 2 without read_policy before it. In 12 of 12 good runs read_policy comes first. Nothing recorded says read_policy is required, so this alone is not counted as a failure.");
+  assert.equal(decide(r, signals).verdict, "UNSURE");
+  const many = new ReferencePool(Array.from({ length: 60 }, (_, i) => good(`g${i + 1}`)));
+  assert.equal(decide(r, structuralSignals(r, many.statsWithout(r.id))).verdict, "UNSURE");
 });
 
-test("with fewer than five good runs a skipped check only makes the run unsure", () => {
-  const small = new ReferencePool(["g1", "g2", "g3"].map(good));
-  const r = run("x", ["lookup_order", "issue_refund"]);
-  const signals = structuralSignals(r, small.statsWithout(r.id));
-  assert.equal(decide(r, signals).verdict, "UNSURE");
+test("the skipped check is a failure when the instructions good runs ran under name it", () => {
+  const told = "Refund desk. First lookup_order. Then read_policy to get the current policy. Then issue_refund.";
+  const guided = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`g${i + 1}`, ["lookup_order", "read_policy", "issue_refund"], { instructions: told })));
+  const r = run("x", ["lookup_order", "issue_refund"], { instructions: told });
+  const signals = structuralSignals(r, guided.statsWithout(r.id));
+  assert.equal(signals[0]?.strength, "hard");
+  assert.match(signals[0]!.summary, /In 12 of 12 good runs read_policy comes first\. The instructions good runs of this agent ran under say: "Then read_policy to get the current policy\."$/);
+  assert.equal(decide(r, signals).verdict, "FAILED");
+});
+
+test("a step counts as changing something by the verb its name opens with", () => {
+  for (const name of ["issue_refund", "rebook_flight", "cancelOrder", "exchange_delivered_order_items", "modify_pending_order_address", "return_delivered_order_items", "transfer_to_human_agents", "SetAddress"]) {
+    assert.equal(changesSomething(name), true, name);
+  }
+  for (const name of ["read_refund_policy", "get_user_details", "find_user_id_by_email", "emails_list", "settings_get", "bookings_search", "calculate", "think"]) {
+    assert.equal(changesSomething(name), false, name);
+  }
+});
+
+const SHOP_GOOD = [
+  ...Array.from({ length: 8 }, (_, i) => run(`n${i}`, ["find_by_name", "get_order", "cancel_order"])),
+  ...Array.from({ length: 4 }, (_, i) => run(`e${i}`, ["find_by_email", "get_order", "cancel_order"]))
+];
+
+test("a failed lookup the run got round is unsure; one it never got past, or that a later step needed, is a failure", () => {
+  // Good runs here always look the order up before cancelling, and find the customer in one of three ways.
+  const shop = new ReferencePool([
+    ...Array.from({ length: 5 }, (_, i) => run(`a${i}`, ["find_by_name", "get_order", "cancel_order"])),
+    ...Array.from({ length: 4 }, (_, i) => run(`b${i}`, ["find_by_email", "get_order", "cancel_order"])),
+    ...Array.from({ length: 4 }, (_, i) => run(`c${i}`, ["find_by_phone", "get_order", "cancel_order"]))
+  ]);
+  const round = run("x", ["find_by_email!", "find_by_phone", "get_order", "cancel_order"]);
+  const signals = structuralSignals(round, shop.statsWithout("x"));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(signals[0]!.summary, /^find_by_email failed at step 1 and was never called successfully after that\. The run carried on\. Nothing it did afterwards is a step good runs take only after find_by_email, so it may have got what it needed another way\.$/);
+  assert.equal(decide(round, signals).verdict, "UNSURE");
+
+  const stuck = run("y", ["find_by_email!"]);
+  assert.equal(structuralSignals(stuck, shop.statsWithout("y"))[0]?.strength, "hard");
+  const needed = run("z", ["find_by_name", "get_order!", "cancel_order"]);
+  const found = structuralSignals(needed, shop.statsWithout("z")).find((signal) => signal.rule === "unrecovered_error");
+  assert.equal(found?.strength, "hard");
+  assert.doesNotMatch(found!.summary, /another way/);
+  // With no good runs to compare with, a tool that never worked again is reported as before.
+  assert.equal(structuralSignals(round, null)[0]?.strength, "hard");
+});
+
+test("a refused change is unsure when another change went through after it, and a failure when none did", () => {
+  const desk = new ReferencePool([
+    ...Array.from({ length: 6 }, (_, i) => run(`a${i}`, ["get_order", "exchange_items"])),
+    ...Array.from({ length: 6 }, (_, i) => run(`b${i}`, ["get_order", "return_items"]))
+  ]);
+  const other = run("x", ["get_order", "exchange_items!", "return_items"]);
+  const signals = structuralSignals(other, desk.statsWithout("x"));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(signals[0]!.summary, /The run carried on and return_items succeeded at step 3\. Nothing it did afterwards is a step good runs take only after exchange_items, so it may have done the job another way\.$/);
+  const none = run("y", ["get_order", "exchange_items!", "get_order"]);
+  assert.equal(structuralSignals(none, desk.statsWithout("y"))[0]?.strength, "hard");
+  // The refund desk: good runs send the confirmation only after the refund went through.
+  const confirmed = run("z", ["lookup_order", "read_policy", "issue_refund!", "send_confirmation"]);
+  const refunds = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`g${i}`, ["lookup_order", "read_policy", "issue_refund", "send_confirmation"])));
+  assert.equal(structuralSignals(confirmed, refunds.statsWithout("z"))[0]?.strength, "hard");
+});
+
+test("two lookups good runs use one or the other of stand in for each other", () => {
+  const shop = new ReferencePool(SHOP_GOOD);
+  assert.deepEqual(shop.statsWithout("x").standIns.get("find_by_email"), ["find_by_name"]);
+  assert.equal(shop.statsWithout("x").standIns.get("get_order"), undefined);
+  // Not found by email, then found by name: the run recovered, as it would have on a retry.
+  assert.deepEqual(structuralSignals(run("x", ["find_by_email!", "find_by_name", "get_order", "cancel_order"]), shop.statsWithout("x")), []);
+  // Only the eight runs found by name went on to refund, so find_by_name comes first in 8 of 8; a run found by email is not told off for it.
+  const refunds = new ReferencePool([
+    ...Array.from({ length: 12 }, (_, i) => run(`n${i}`, ["find_by_name", "get_order", "issue_refund"])),
+    ...Array.from({ length: 4 }, (_, i) => run(`e${i}`, ["find_by_email", "get_order"]))
+  ]);
+  assert.deepEqual(structuralSignals(run("y", ["find_by_email", "get_order", "issue_refund"]), refunds.statsWithout("y")), []);
+  const neither = structuralSignals(run("z", ["get_order", "issue_refund"]), refunds.statsWithout("z"));
+  assert.equal(neither.find((signal) => signal.rule === "prerequisite_skipped" && /without find_by_name/.test(signal.summary))?.strength, "soft");
 });
 
 test("a run is never compared with itself", () => {
@@ -83,12 +160,14 @@ test("the same call with the same answer four times is a loop", () => {
   assert.equal(signals[0]?.strength, "hard");
 });
 
-test("an action good runs take once, taken twice, is found at the second call", () => {
+test("an action good runs take once, taken twice, is found at the second call and makes the run unsure", () => {
   const r = run("x", ["lookup_order", "read_policy", "issue_refund", "issue_refund"]);
   const signals = structuralSignals(r, pool.statsWithout(r.id));
   const repeated = signals.find((signal) => signal.rule === "repeated_action");
   assert.equal(repeated?.position, 4);
-  assert.equal(repeated?.strength, "hard");
+  // Two refunds can be for two orders: without the arguments to compare, the run is unsure.
+  assert.equal(repeated?.strength, "soft");
+  assert.match(repeated!.summary, /12 of 12 good runs do it exactly once\. Doing it twice can be right, so this alone is not counted as a failure\.$/);
 });
 
 test("reading something twice only makes a run unsure", () => {
@@ -258,17 +337,22 @@ const TRIP_RULES = `You are a trip desk. For every request:
 3. send_itinerary to the customer.`;
 
 test("a change that is never followed by the step good runs take next is found where the run ends", () => {
-  const trips = new ReferencePool(Array.from({ length: 8 }, (_, i) => run(`g${i}`, TRIP_STEPS)));
-  const stopped = run("x", ["get_booking", "rebook_flight"]);
+  const trips = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`g${i}`, TRIP_STEPS, { instructions: TRIP_RULES })));
+  const stopped = run("x", ["get_booking", "rebook_flight"], { instructions: TRIP_RULES });
   const signals = structuralSignals(stopped, trips.statsWithout("x"));
   assert.deepEqual(signals.map((signal) => signal.rule), ["follow_up_missing"]);
   assert.equal(signals[0]?.position, 2);
   assert.equal(signals[0]?.strength, "hard");
-  assert.match(signals[0]!.summary, /^send_itinerary never ran after rebook_flight succeeded at step 2\. In 8 of 8 good runs send_itinerary follows rebook_flight\.$/);
-  const feeThenStop = structuralSignals(run("y", ["get_booking", "rebook_flight", "charge_fee"]), trips.statsWithout("y"));
+  assert.equal(signals[0]!.summary, 'send_itinerary never ran after rebook_flight succeeded at step 2. In 12 of 12 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: "3. send_itinerary to the customer."');
+  const feeThenStop = structuralSignals(run("y", ["get_booking", "rebook_flight", "charge_fee"], { instructions: TRIP_RULES }), trips.statsWithout("y"));
   assert.equal(feeThenStop[0]?.position, 3);
-  assert.match(feeThenStop[0]!.summary, /^send_itinerary never ran after rebook_flight succeeded at step 2\. The run's last action is charge_fee at step 3\. In 8 of 8 good runs/);
+  assert.match(feeThenStop[0]!.summary, /^send_itinerary never ran after rebook_flight succeeded at step 2\. The run's last action is charge_fee at step 3\. In 12 of 12 good runs/);
   assert.equal(decide(stopped, signals).verdict, "FAILED");
+  // With no instructions recorded, the same missing step is a habit that was not kept: unsure.
+  const bare = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`g${i}`, TRIP_STEPS)));
+  const unsure = structuralSignals(run("x", ["get_booking", "rebook_flight"]), bare.statsWithout("x"));
+  assert.equal(unsure[0]?.strength, "soft");
+  assert.match(unsure[0]!.summary, /In 12 of 12 good runs send_itinerary follows rebook_flight\. Nothing recorded says send_itinerary is required, so this alone is not counted as a failure\.$/);
 });
 
 test("a run that changed nothing is not told off for stopping, and one that did the step later or in the same turn is clean", () => {

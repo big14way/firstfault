@@ -32,6 +32,11 @@ export interface ReferenceStats {
   usualLast: { tool: string; share: number } | null;
   /** For an action: how many good runs use it, and how many of those do it successfully exactly once. */
   callsOnce: Map<string, { once: number; total: number }>;
+  /**
+   * Lookups good runs use one or the other of: nearly every good run has one of the two and hardly
+   * any has both (a customer found by email in some runs and by name in the rest).
+   */
+  standIns: Map<string, string[]>;
   /** The instructions most good runs ran under, when the traces recorded them. */
   instructions?: string;
 }
@@ -65,8 +70,14 @@ export const toldToUse = (instructions: string, tool: string): string | null => 
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
 const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify)/i;
 
-/** Names that suggest a step changes something outside the agent: money, messages, records. */
-const CHANGES_SOMETHING = /^(re)?(issue|send|create|pay|refund|charge|transfer|book|cancel|delete|remove|update|submit|post|place|purchase|withdraw|deposit|email|notify|write|approve|grant|close|merge|deploy)/i;
+const CHANGE_VERBS = /^(re)?(add|append|apply|approve|archive|assign|book|cancel|change|charge|clear|close|commit|complete|confirm|create|delete|deploy|deposit|disable|drop|edit|email|enable|exchange|grant|insert|invite|issue|merge|modify|move|notify|patch|pay|place|post|publish|purchase|push|put|redeem|refund|register|reject|release|remove|rename|replace|reserve|resolve|return|revoke|save|schedule|send|set|ship|sign|store|submit|swap|terminate|transfer|update|upgrade|upload|void|withdraw|write)(?![a-z])/;
+
+/**
+ * True when a step's name suggests it changes something outside the agent: money, messages, records.
+ * The name has to open with the verb as a whole word (cancel_order, cancelOrder), so emails_list
+ * and settings_get are not taken for changes.
+ */
+export const changesSomething = (name: string): boolean => CHANGE_VERBS.test(name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase());
 
 export const MIN_POOL_HARD = 5;
 export const MIN_POOL_SOFT = 3;
@@ -94,15 +105,30 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     const streak = calls.slice(streakStart);
     const first = streak[0]!;
     const looped = streak.length >= 3;
+    // The lookup good runs use in its place worked afterwards: the run recovered, as it would have on a retry.
+    const standIns = reference?.standIns.get(tool) ?? [];
+    if (!looped && actions.some((later) => later.position > first.position && later.status !== "ERROR" && standIns.includes(later.name))) continue;
+    // A step that fails need not sink the run: the agent may do the job another way, as when an
+    // exchange is refused and a return goes through instead. It is a failure for certain when the
+    // run got no further (after a failed lookup nothing else worked; after a failed change no other
+    // change did), when it went on to a step good runs take only once this one has worked, or when
+    // the good runs' instructions name the step. With no good runs to compare with, it is reported as before.
+    const change = changesSomething(tool);
+    const next = actions.find((later) => later.position > first.position && later.name !== tool && later.status !== "ERROR" && (!change || changesSomething(later.name)));
+    const wentRound = !looped && next !== undefined && reference !== null && reference.poolSize >= MIN_POOL_SOFT &&
+      !actions.some((later) => later.position > first.position && later.name !== tool &&
+        (reference.prerequisites.get(later.name) ?? []).some((need) => need.tool === tool && (need.always || changesSomething(later.name)))) &&
+      !(reference.instructions && toldToUse(reference.instructions, tool) !== null);
     signals.push({
       rule: looped ? "retry_loop" : "unrecovered_error",
       position: first.position,
-      strength: "hard",
-      summary: looped
+      strength: wentRound ? "soft" : "hard",
+      summary: (looped
         ? `${tool} was called ${streak.length} times from step ${first.position} on and failed every time.`
         : streak.length === 1
           ? `${tool} failed at step ${first.position} and was never called successfully after that.`
-          : `${tool} failed at step ${first.position}, failed again on the retry, and never succeeded.`,
+          : `${tool} failed at step ${first.position}, failed again on the retry, and never succeeded.`) +
+        (wentRound ? ` The run carried on${change ? ` and ${next.name} succeeded at step ${next.position}` : ""}. Nothing it did afterwards is a step good runs take only after ${tool}, so it may have ${change ? "done the job" : "got what it needed"} another way.` : ""),
       evidence: streak.slice(0, 3).map(errorEvidence),
       query: looped
         ? `SELECT DISTINCT trace_id FROM spans WHERE trace_id = ${lit(run.id)} AND TRAJECTORY 'TOOL(${tool}, ERROR) >> TOOL(${tool}, ERROR){>=2}'`
@@ -153,7 +179,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
   const duplicated = new Set<string>();
   const doneWith = new Map<string, Step>();
   for (const step of actions) {
-    if (step.status === "ERROR" || step.args === "" || !CHANGES_SOMETHING.test(step.name) || duplicated.has(step.name)) continue;
+    if (step.status === "ERROR" || step.args === "" || !changesSomething(step.name) || duplicated.has(step.name)) continue;
     const call = `${step.name}\u0000${step.args}`;
     const earlier = doneWith.get(call);
     if (!earlier) {
@@ -181,22 +207,26 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         if (doneOk.has(need.tool) || reported.has(`${step.name}<${need.tool}`)) continue;
         // What most good runs do first, not nearly all: it counts only when a step that changes
         // something ran without a check (a step that changes nothing) that usually comes before it.
-        if (!need.always && (CHANGES_SOMETHING.test(need.tool) || !CHANGES_SOMETHING.test(step.name))) continue;
+        if (!need.always && (changesSomething(need.tool) || !changesSomething(step.name))) continue;
         // Issued in the same turn: this step could not have waited for that one's result.
         if (actions.some((other) => other.batch === step.batch && other.name === need.tool)) continue;
+        // The run made this check with the other lookup good runs use for it.
+        if ((reference.standIns.get(need.tool) ?? []).some((other) => doneOk.has(other))) continue;
         reported.add(`${step.name}<${need.tool}`);
         const attempted = actions.some((other) => other.position < step.position && other.name === need.tool);
-        // A fault several runs share lowers the share just as an optional step would, and the order
-        // of steps cannot tell the two apart. What settles it is the agent's own instructions: when
-        // the ones good runs ran under tell it to use the check, leaving it out is a fault.
-        const nearlyAll = need.always && need.total >= MIN_POOL_HARD;
+        // What good runs do first is a habit, not a rule: a run can get what the check gives from
+        // somewhere else, and on recorded runs of real agents a step every good run took was as
+        // often skipped harmlessly as not. So this is a failure only when the instructions the good
+        // runs ran under tell the agent to use the check. Otherwise the run is unsure, however many
+        // good runs agree, and a fault several runs share is treated the same as an optional step.
         const told = reference.instructions ? toldToUse(reference.instructions, need.tool) : null;
-        const said = told === null ? "" : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
-          (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
+        const said = told === null ? ` Nothing recorded says ${need.tool} is required, so this alone is not counted as a failure.`
+          : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
+            (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
         signals.push({
           rule: "prerequisite_skipped",
           position: step.position,
-          strength: nearlyAll || told !== null ? "hard" : "soft",
+          strength: told !== null ? "hard" : "soft",
           summary: (attempted
             ? `${step.name} ran at step ${step.position} although ${need.tool} had not succeeded. In ${need.support} of ${need.total} good runs ${need.tool} succeeds first.`
             : `${step.name} ran at step ${step.position} without ${need.tool} before it. In ${need.support} of ${need.total} good runs ${need.tool} comes first.`) + said,
@@ -219,13 +249,15 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       if (!usual || usual.total < MIN_POOL_HARD || calls.length < 2 || duplicated.has(name)) continue;
       const nearlyAll = usual.once / usual.total >= 0.9;
       // Most good runs do it once, not nearly all: worth a look only for a step that changes something.
-      if (!nearlyAll && (usual.once / usual.total < USUAL_SHARE || !CHANGES_SOMETHING.test(name))) continue;
+      if (!nearlyAll && (usual.once / usual.total < USUAL_SHARE || !changesSomething(name))) continue;
       const extra = calls[1]!;
       signals.push({
         rule: "repeated_action",
         position: extra.position,
-        strength: nearlyAll && CHANGES_SOMETHING.test(name) ? "hard" : "soft",
-        summary: `${name} succeeded ${calls.length} times; step ${extra.position} is the second. ${usual.once} of ${usual.total} good runs do it exactly once.`,
+        // A habit again: two orders can need two exchanges. Done twice with the very same arguments is rule 3b.
+        strength: "soft",
+        summary: `${name} succeeded ${calls.length} times; step ${extra.position} is the second. ${usual.once} of ${usual.total} good runs do it exactly once.` +
+          (changesSomething(name) ? " Doing it twice can be right, so this alone is not counted as a failure." : ""),
         evidence: calls.slice(0, 3).map((call) => ({ position: call.position, field: "name" as const, quote: call.name })),
         query: stepsQuery(run, name)
       });
@@ -237,23 +269,23 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     const firstOk = new Map<string, Step>();
     for (const step of actions) if (step.status !== "ERROR" && !firstOk.has(step.name)) firstOk.set(step.name, step);
     for (const [name, done] of firstOk) {
-      if (!last || !CHANGES_SOMETHING.test(name)) continue;
+      if (!last || !changesSomething(name)) continue;
       for (const next of reference.followUps.get(name) ?? []) {
         if (neverCame.has(next.tool)) continue;
         if (actions.some((other) => other.name === next.tool && (other.position > done.position || other.batch === done.batch))) continue;
-        // As with a skipped check: nearly all good runs settle it, and so do the agent's instructions
-        // when they name the step. A step that only most good runs take afterwards, with nothing
-        // else to go on, is as likely an optional one (a fee that is not always due), so it is left alone.
-        const nearlyAll = next.always && next.total >= MIN_POOL_HARD;
+        // As with a skipped check, the agent's instructions settle it when they name the step, and
+        // without them the run is only unsure. A step that just most good runs take afterwards, with
+        // nothing else to go on, is as likely an optional one (a fee that is not always due), so it is left alone.
         const told = reference.instructions ? toldToUse(reference.instructions, next.tool) : null;
         if (!next.always && told === null) continue;
         neverCame.add(next.tool);
-        const said = told === null ? "" : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
-          (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
+        const said = told === null ? ` Nothing recorded says ${next.tool} is required, so this alone is not counted as a failure.`
+          : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
+            (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
         signals.push({
           rule: "follow_up_missing",
           position: last.position,
-          strength: nearlyAll || told !== null ? "hard" : "soft",
+          strength: told !== null ? "hard" : "soft",
           summary: `${next.tool} never ran after ${name} succeeded at step ${done.position}.` +
             (last === done ? "" : ` The run's last action is ${last.name} at step ${last.position}.`) +
             ` In ${next.support} of ${next.total} good runs ${next.tool} follows ${name}.` + said,

@@ -70,13 +70,15 @@ const run = async (): Promise<void> => {
   const model = flag("--model", "");
   const perClass = Number(flag("--per-class", "30"));
   const seed = Number(flag("--seed", "7"));
+  // --skip N leaves out the first N runs of each class in the shuffled order, so a second sample shares no run with the first.
+  const skip = Number(flag("--skip", "0"));
   const db = new TrajectDb(process.env["TRAJECTDB_URL"] ?? "http://127.0.0.1:4318");
   if (!(await db.healthy())) throw new Error(`No TrajectDB at ${db.baseUrl}.`);
   await mkdir(join("bench", "results"), { recursive: true });
 
   const all = JSON.parse(await readFile(file, "utf8")) as Record<string, unknown>[];
   const tagged: Record<string, unknown>[] = all.map((item) => ({ ...item, trace_id: `tau-${domain}-${String(item["task_id"])}`, agent_name: `${domain}-agent` }));
-  const pick = (failed: boolean) => shuffled(tagged.filter((item) => (Number(item["reward"]) < 1) === failed), seed).slice(0, perClass);
+  const pick = (failed: boolean) => shuffled(tagged.filter((item) => (Number(item["reward"]) < 1) === failed), seed).slice(skip, skip + perClass);
   const sample = shuffled([...pick(true), ...pick(false)], seed + 1);
 
   const converted = convert(sample, `tau-${domain}`);

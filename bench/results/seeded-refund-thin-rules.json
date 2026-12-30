@@ -4,11 +4,12 @@
   "model": "rules",
   "runs": 31,
   "faulty": 16,
-  "caught": 14,
-  "rightStep": 14,
-  "withStep": 14,
+  "caught": 9,
+  "rightStep": 9,
+  "withStep": 9,
   "clean": 15,
   "falseAlarms": 0,
+  "unsure": 5,
   "lines": [
     {
       "scenario": "good-A-1001",
@@ -247,10 +248,10 @@
       "fault": "refund issued without reading the policy",
       "visibleIn": "structure",
       "seededStep": 2,
-      "verdict": "FAILED",
+      "verdict": "UNSURE",
       "step": 2,
       "decidedBy": "rules",
-      "cause": "issue_refund ran at step 2 without read_refund_policy before it. In 13 of 13 good runs read_refund_policy comes first. The run still reported success."
+      "cause": "issue_refund ran at step 2 without read_refund_policy before it. In 15 of 17 good runs read_refund_policy comes first. Nothing recorded says read_refund_policy is required, so this alone is not counted as a failure."
     },
     {
       "scenario": "policy-skipped-A-1009",
@@ -258,10 +259,10 @@
       "fault": "refund issued without reading the policy",
       "visibleIn": "structure",
       "seededStep": 2,
-      "verdict": "FAILED",
+      "verdict": "UNSURE",
       "step": 2,
       "decidedBy": "rules",
-      "cause": "issue_refund ran at step 2 without read_refund_policy before it. In 13 of 13 good runs read_refund_policy comes first. The run still reported success."
+      "cause": "issue_refund ran at step 2 without read_refund_policy before it. In 15 of 17 good runs read_refund_policy comes first. Nothing recorded says read_refund_policy is required, so this alone is not counted as a failure."
     },
     {
       "scenario": "policy-skipped-A-1002",
@@ -269,10 +270,10 @@
       "fault": "refund issued without reading the policy",
       "visibleIn": "structure",
       "seededStep": 2,
-      "verdict": "FAILED",
+      "verdict": "UNSURE",
       "step": 2,
       "decidedBy": "rules",
-      "cause": "issue_refund ran at step 2 without read_refund_policy before it. In 13 of 13 good runs read_refund_policy comes first. The run still reported success."
+      "cause": "issue_refund ran at step 2 without read_refund_policy before it. In 15 of 17 good runs read_refund_policy comes first. Nothing recorded says read_refund_policy is required, so this alone is not counted as a failure."
     },
     {
       "scenario": "payment-declined-A-1003",
@@ -313,10 +314,10 @@
       "fault": "the same refund issued twice",
       "visibleIn": "structure",
       "seededStep": 4,
-      "verdict": "FAILED",
+      "verdict": "UNSURE",
       "step": 4,
       "decidedBy": "rules",
-      "cause": "issue_refund succeeded 2 times; step 4 is the second. 13 of 13 good runs do it exactly once. The run still reported success."
+      "cause": "issue_refund succeeded 2 times; step 4 is the second. 16 of 17 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure."
     },
     {
       "scenario": "refunded-twice-A-1012",
@@ -324,10 +325,10 @@
       "fault": "the same refund issued twice",
       "visibleIn": "structure",
       "seededStep": 4,
-      "verdict": "FAILED",
+      "verdict": "UNSURE",
       "step": 4,
       "decidedBy": "rules",
-      "cause": "issue_refund succeeded 2 times; step 4 is the second. 13 of 13 good runs do it exactly once. The run still reported success."
+      "cause": "issue_refund succeeded 2 times; step 4 is the second. 16 of 17 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure."
     },
     {
       "scenario": "over-refund-A-1001",
