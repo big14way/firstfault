@@ -27,6 +27,11 @@ interface ResultLine {
   challenge?: "yes" | "no" | null;
   challengeReason?: string;
   effect?: string | null;
+  /** What the model was asked for this run. */
+  requests?: number;
+  tokensIn?: number;
+  tokensOut?: number;
+  tokensCached?: number;
 }
 
 const flag = (name: string, fallback?: string): string => {
@@ -117,7 +122,8 @@ const run = async (): Promise<void> => {
       model: model || "rules",
       challenge: finding.challenge?.stands ?? null,
       challengeReason: finding.challenge?.reason ?? "",
-      effect: finding.challenge?.effect ?? null
+      effect: finding.challenge?.effect ?? null,
+      ...(finding.modelUse ? { requests: finding.modelUse.requests, tokensIn: finding.modelUse.input, tokensOut: finding.modelUse.output, tokensCached: finding.modelUse.cached } : {})
     };
     await appendFile(path, `${JSON.stringify(line)}\n`);
     const mark = line.verdict === "FAILED" ? (line.failed ? "caught     " : "FALSE ALARM") : line.failed ? "missed     " : "passed ok  ";
@@ -140,6 +146,12 @@ const score = async (): Promise<void> => {
   console.log(`  false alarms:           ${alarms} of ${passed.length} passing runs`);
   console.log(`  when it says FAILED it is right: ${called === 0 ? "n/a" : `${caught} of ${called}`}`);
   console.log(`  unsure (not reported):  ${lines.filter((line) => line.verdict === "UNSURE").length}`);
+  const counted = lines.filter((line) => (line.tokensIn ?? 0) + (line.tokensOut ?? 0) > 0);
+  if (counted.length > 0) {
+    const sum = (pick: (line: ResultLine) => number | undefined): number => counted.reduce((total, line) => total + (pick(line) ?? 0), 0);
+    const n = (value: number): string => Math.round(value).toLocaleString("en-US");
+    console.log(`  model use, ${counted.length} runs:   ${n(sum((line) => line.requests))} requests, ${n(sum((line) => line.tokensIn))} tokens read (${n(sum((line) => line.tokensCached))} from cache), ${n(sum((line) => line.tokensOut))} written; a run: ${n(sum((line) => line.tokensIn) / counted.length)} read, ${n(sum((line) => line.tokensOut) / counted.length)} written`);
+  }
   const knocked = lines.filter((line) => line.challenge === "no");
   if (lines.some((line) => line.challenge)) {
     // The same run read three ways, so the choice between them can be made on the tuning split.

@@ -21,6 +21,22 @@ export interface InvestigateOptions {
   providerFromModel?: (model: string) => ModelProvider;
 }
 
+/** What the model read and wrote. Its reasoning counts as written, since that is how it is billed. */
+export interface Tokens {
+  input: number;
+  output: number;
+  /** The part of what it read that came from the provider's cache, where one is reported. */
+  cached: number;
+}
+
+type Usage = { inputTokens?: number; outputTokens?: number; reasoningTokens?: number; cacheReadInputTokens?: number } | undefined;
+
+const count = (tokens: Tokens, usage: Usage): void => {
+  tokens.input += usage?.inputTokens ?? 0;
+  tokens.output += (usage?.outputTokens ?? 0) + (usage?.reasoningTokens ?? 0);
+  tokens.cached += usage?.cacheReadInputTokens ?? 0;
+};
+
 export interface Investigation {
   proposal: Proposal | null;
   /** The proposal passed every check: the step exists and a quote from it is really there. */
@@ -29,6 +45,8 @@ export interface Investigation {
   problems: string[];
   /** Model requests used, including repair turns. */
   attempts: number;
+  /** Tokens of the requests that were answered. */
+  tokens: Tokens;
   model: string;
   error: string;
 }
@@ -170,7 +188,7 @@ export const investigate = async (run: Run, options: InvestigateOptions): Promis
     tools: rendered.cut ? [readSteps, searchRun] : []
   };
 
-  const result: Investigation = { proposal: null, verified: false, evidence: [], problems: [], attempts: 0, model: options.model, error: "" };
+  const result: Investigation = { proposal: null, verified: false, evidence: [], problems: [], attempts: 0, tokens: { input: 0, output: 0, cached: 0 }, model: options.model, error: "" };
   let prompt = question(run, options, rendered);
 
   for (let turn = 0; turn < 2; turn++) {
@@ -182,6 +200,7 @@ export const investigate = async (run: Run, options: InvestigateOptions): Promis
           run: { maxToolCalls: 8, signal: AbortSignal.timeout(options.timeoutMs ?? 240_000) },
           ...(options.providerFromModel ? { providerFromModel: options.providerFromModel } : {})
         });
+        count(result.tokens, output.usage);
         reply = typeof output.content === "string" ? output.content : JSON.stringify(output.content);
         break;
       } catch (error) {
@@ -225,6 +244,7 @@ export interface Challenge {
   /** The reply was read and, when it said "no", its quote checked out. */
   settled: boolean;
   attempts: number;
+  tokens: Tokens;
   error: string;
 }
 
@@ -291,7 +311,7 @@ const parseChallenge = (reply: string): { stands: "yes" | "no"; effect: Effect |
  * with a quote that is really in the record; without one, the finding stands.
  */
 export const challenge = async (run: Run, proposal: Proposal, options: InvestigateOptions): Promise<Challenge> => {
-  const result: Challenge = { stands: "yes", effect: null, reason: "", evidence: [], settled: false, attempts: 0, error: "" };
+  const result: Challenge = { stands: "yes", effect: null, reason: "", evidence: [], settled: false, attempts: 0, tokens: { input: 0, output: 0, cached: 0 }, error: "" };
   const rendered = renderRun(run, options.budgetChars);
   const given: Step = {
     position: 0, recordedIndex: null, batch: 0, spanId: "", kind: "CUSTOM", name: "instructions", actor: "", status: "OK", error: "",
@@ -321,6 +341,7 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
             ...(options.providerFromModel ? { providerFromModel: options.providerFromModel } : {})
           }
         );
+        count(result.tokens, output.usage);
         reply = typeof output.content === "string" ? output.content : JSON.stringify(output.content);
         break;
       } catch (error) {

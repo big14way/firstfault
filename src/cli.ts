@@ -8,7 +8,7 @@ import { errorClusters, groupFindings, groupLines } from "./groups.ts";
 import { reportPage } from "./html.ts";
 import { pageData } from "./page.ts";
 import { applyPromotion, askYes, describePlan, planPromotion, SCORE_NAME } from "./promote.ts";
-import { jsonReport, terminalReport } from "./report.ts";
+import { jsonReport, modelUseLine, terminalReport } from "./report.ts";
 import { listRunIds } from "./runs.ts";
 import { lit, TrajectDb } from "./trajectdb.ts";
 import type { Finding } from "./types.ts";
@@ -183,6 +183,8 @@ const main = async (): Promise<void> => {
   if (storedNotes.length > 0) console.log(`Compared with ${storedNotes.join("; ")}.`);
   console.log("");
   console.log(terminalReport(findings, args.flags.has("--show-uncertain")));
+  const use = modelUseLine(findings);
+  if (use !== "") console.log(`\n${use}`);
   const groups = groupFindings(findings);
   if (groups.length > 0) console.log(`\n${groupLines(groups, await errorClusters(db, findings)).join("\n")}`);
 

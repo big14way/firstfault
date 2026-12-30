@@ -27,6 +27,8 @@ interface ResultLine {
   verified: boolean;
   confidence: number;
   attempts: number;
+  tokensIn?: number;
+  tokensOut?: number;
   model: string;
   error: string;
   cause: string;
@@ -99,6 +101,8 @@ const run = async (): Promise<void> => {
         verified: found.verified,
         confidence: found.proposal?.confidence ?? 0,
         attempts: found.attempts,
+        tokensIn: found.tokens.input,
+        tokensOut: found.tokens.output,
         model,
         error: found.error,
         cause: found.proposal?.cause ?? "",

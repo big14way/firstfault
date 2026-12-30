@@ -50,7 +50,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 92 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 94 unit tests.
 
 ## What it reads
 
@@ -68,7 +68,7 @@ Runs already in TrajectDB, or a file it loads into TrajectDB first. A file can b
 
 1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A tool that fails and never recovers, a retry loop that makes no progress, the same action done twice, an action taken before the checks that good runs of the same agent always make first, a change that is never followed by the step good runs take next, a run that stops early. Tool calls issued in one model turn are treated as one batch. "Always" means at least 9 in 10 good runs. When several runs share the same quiet fault that share drops, so the rules also look at what most good runs do (6 in 10): a step that changes something and ran without a check most of them make first. If the instructions those good runs ran under name the check as a step, the run is FAILED and the sentence is quoted. If they do not, or none were recorded, it is UNSURE. A missing later step is treated the same way, except that with nothing but "most good runs" to go on it is not reported at all: a later step that most runs take is as likely optional, like a fee that is not always due. With recorded arguments, the same payment, message or booking made twice with exactly the same arguments is a failure whatever the other runs do.
 2. **The nearest good run.** Good runs of the same agent form a pool, built from the runs being checked. Runs stored earlier join it only when the batch has fewer than five good runs of its own, or when you pass `--with-stored`, so a file gives the same result whatever else the database holds. A run an engineer has confirmed as failed is never used as a good run. Firstfault picks the closest good run and shows where the two runs split, with TrajectDB's `DIFF TRAJECTORIES`.
-3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made.
+3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made. The output ends with one line on what the model was asked (requests, tokens read and written), so the cost of a check can be worked out.
 4. **A second check.** When nothing but the reader says a run failed, a second Omega agent tries to knock the finding down. It can only do that with a quote that is really in the record. If it succeeds the run is reported as UNSURE, with both sides shown.
 5. **Three verdicts.** FAILED, UNSURE or CLEAN. A run with weak evidence is UNSURE: it gets one line in the terminal, and the full finding with `--show-uncertain`.
 

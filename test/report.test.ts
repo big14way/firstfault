@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { terminalReport } from "../src/report.ts";
+import { modelUseLine, terminalReport } from "../src/report.ts";
 import type { Finding } from "../src/types.ts";
 
 const finding = (runId: string, verdict: Finding["verdict"], cause = ""): Finding => ({
@@ -39,4 +39,13 @@ test("a long list of unsure runs is cut at twenty, with the rest counted", () =>
   const text = terminalReport(many, false);
   assert.equal(text.split("\n").filter((line) => line.startsWith("  u")).length, 20);
   assert.match(text, /  and 3 more$/);
+});
+
+test("the model's use is one line, and nothing when no model was asked", () => {
+  const read = { ...finding("a", "FAILED"), modelUse: { requests: 2, input: 12_400, output: 310, cached: 4_000 } };
+  const also = { ...finding("b", "CLEAN"), modelUse: { requests: 1, input: 9_100, output: 120, cached: 0 } };
+  assert.equal(modelUseLine([read, also, finding("c", "CLEAN")]), "Model use: 3 requests for 2 runs; 21,500 tokens read (4,000 of them from cache), 430 written.");
+  assert.equal(modelUseLine([finding("c", "CLEAN")]), "");
+  const quiet = { ...finding("d", "CLEAN"), modelUse: { requests: 1, input: 0, output: 0, cached: 0 } };
+  assert.equal(modelUseLine([quiet]), "Model use: 1 request for 1 run. The model did not report token counts.");
 });

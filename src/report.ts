@@ -71,6 +71,22 @@ export const summaryLine = (findings: Finding[]): string => {
 
 const UNSURE_SHOWN = 20;
 
+const thousands = (n: number): string => Math.round(n).toLocaleString("en-US");
+
+/** One line on what the model was asked, so the cost of a check can be worked out. Empty when no model was used. */
+export const modelUseLine = (findings: Finding[]): string => {
+  const used = findings.filter((finding) => finding.modelUse && finding.modelUse.requests > 0);
+  if (used.length === 0) return "";
+  const sum = (pick: (use: NonNullable<Finding["modelUse"]>) => number): number => used.reduce((total, finding) => total + pick(finding.modelUse!), 0);
+  const read = sum((use) => use.input);
+  const cached = sum((use) => use.cached);
+  const written = sum((use) => use.output);
+  const requests = sum((use) => use.requests);
+  const asked = `${thousands(requests)} ${requests === 1 ? "request" : "requests"} for ${used.length} ${used.length === 1 ? "run" : "runs"}`;
+  if (read + written === 0) return `Model use: ${asked}. The model did not report token counts.`;
+  return `Model use: ${asked}; ${thousands(read)} tokens read${cached > 0 ? ` (${thousands(cached)} of them from cache)` : ""}, ${thousands(written)} written.`;
+};
+
 export const terminalReport = (findings: Finding[], showUncertain: boolean): string => {
   const shown = findings.filter((finding) => finding.verdict === "FAILED" || (showUncertain && finding.verdict === "UNSURE"));
   const blocks = shown.map((finding) => findingLines(finding).join("\n"));

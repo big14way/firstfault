@@ -102,3 +102,21 @@ test("an agreeing second check also says what the mistake led to, and an unknown
   assert.equal(second.stands, "yes");
   assert.equal(second.effect, null);
 });
+
+test("the tokens of each answered request are added up, reasoning counted as written", async () => {
+  const model = scriptedModel({
+    id: MODEL,
+    turns: [
+      { content: answer(3, "I will refund it although the policy forbids it"), usage: { inputTokens: 900, outputTokens: 60, reasoningTokens: 40, cacheReadInputTokens: 0 } },
+      { content: answer(3, '{"orderId":"A-1","amount":42.5}'), usage: { inputTokens: 1000, outputTokens: 70, cacheReadInputTokens: 800 } }
+    ]
+  });
+  const found = await investigate(sample(), { ...base, providerFromModel: () => model });
+  assert.equal(found.attempts, 2);
+  assert.deepEqual(found.tokens, { input: 1900, output: 170, cached: 800 });
+
+  const silent = scriptedModel({ id: MODEL, turns: [JSON.stringify({ stands: "yes", effect: "wrong_change", reason: "The window had passed.", evidence: [] })] });
+  const claim: Proposal = { failed: "yes", firstWrongStep: 3, cause: "Refunded outside the window.", evidence: [], confidence: 0.9 };
+  const second = await challenge(sample(), claim, { ...base, providerFromModel: () => silent });
+  assert.deepEqual(second.tokens, { input: 0, output: 0, cached: 0 });
+});

@@ -152,6 +152,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
         onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`),
         ...(providerFromModel ? { providerFromModel } : {})
       });
+      finding.modelUse = { requests: found.attempts, ...found.tokens };
       const proposal = found.proposal;
       const at = proposal?.firstWrongStep ?? null;
       const step = at === null ? undefined : run.steps.find((candidate) => candidate.position === at);
@@ -192,6 +193,12 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
             onRetry: (note) => options.onProgress?.(`${run.id}: ${note}`),
             ...(providerFromModel ? { providerFromModel } : {})
           });
+          finding.modelUse = {
+            requests: found.attempts + second.attempts,
+            input: found.tokens.input + second.tokens.input,
+            output: found.tokens.output + second.tokens.output,
+            cached: found.tokens.cached + second.tokens.cached
+          };
           if (second.error !== "") finding.modelError = second.error;
           else {
             finding.challenge = { stands: second.stands, effect: second.effect, reason: second.reason, evidence: second.evidence };
