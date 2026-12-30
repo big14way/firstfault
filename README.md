@@ -74,6 +74,7 @@ Nothing is written back to TrajectDB unless you say so. `promote` asks first, th
 | Omega `runAgent` | The reader and the second check |
 | Omega `evaluate` | An eval suite for the reader (`evals/investigator.ts`), judge results stored as TrajectDB scores |
 | Omega's TrajectDB sink and OTLP export | Recording the sample agents (`bench/seeded/`) |
+| Omega's tracing to Future AGI's platform | With `FI_API_KEY` and `FI_SECRET_KEY` set, every reader and second-check run is traced on the platform, as the projects `FirstfaultInvestigator` and `FirstfaultChallenger` |
 
 ## Measured so far
 
@@ -121,7 +122,7 @@ Nothing has been changed in the rules since. The trip desk is still to be scored
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply.
 - The reader's numbers above come from small free models, bounded by their daily quotas.
 - The pool of good runs is every run of the agent that the rules do not already call failed. Runs that failed quietly stay in it and weaken the comparison, as the trip desk shows.
-- Not done yet: the held-out retail run, the trip desk scored with the reader, tracing and evals on Future AGI's platform, the final report design.
+- Not done yet: the held-out retail run, the trip desk scored with the reader, evals on Future AGI's platform, the final report design.
 
 ## Data
 
