@@ -254,7 +254,9 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
           rule: "follow_up_missing",
           position: last.position,
           strength: nearlyAll || told !== null ? "hard" : "soft",
-          summary: `${next.tool} never ran after ${name} succeeded at step ${done.position}; the run ends at step ${last.position}. In ${next.support} of ${next.total} good runs ${next.tool} follows ${name}.` + said,
+          summary: `${next.tool} never ran after ${name} succeeded at step ${done.position}.` +
+            (last === done ? "" : ` The run's last action is ${last.name} at step ${last.position}.`) +
+            ` In ${next.support} of ${next.total} good runs ${next.tool} follows ${name}.` + said,
           evidence: [{ position: done.position, field: "name", quote: name }],
           query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${name}) >> TOOL(${next.tool})' GROUP BY trace_id`
         });

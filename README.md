@@ -50,7 +50,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 89 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 92 unit tests.
 
 ## What it reads
 
@@ -66,7 +66,7 @@ Runs already in TrajectDB, or a file it loads into TrajectDB first. A file can b
 
 ## How it decides
 
-1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A tool that fails and never recovers, a retry loop that makes no progress, the same action done twice, an action taken before the checks that good runs of the same agent always make first, a run that stops early. Tool calls issued in one model turn are treated as one batch. "Always" means at least 9 in 10 good runs. When several runs share the same quiet fault that share drops, so the rules also look at what most good runs do (6 in 10): a step that changes something and ran without a check most of them make first. If the instructions those good runs ran under name the check as a step, the run is FAILED and the sentence is quoted. If they do not, or none were recorded, it is UNSURE. With recorded arguments, the same payment, message or booking made twice with exactly the same arguments is a failure whatever the other runs do.
+1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A tool that fails and never recovers, a retry loop that makes no progress, the same action done twice, an action taken before the checks that good runs of the same agent always make first, a change that is never followed by the step good runs take next, a run that stops early. Tool calls issued in one model turn are treated as one batch. "Always" means at least 9 in 10 good runs. When several runs share the same quiet fault that share drops, so the rules also look at what most good runs do (6 in 10): a step that changes something and ran without a check most of them make first. If the instructions those good runs ran under name the check as a step, the run is FAILED and the sentence is quoted. If they do not, or none were recorded, it is UNSURE. A missing later step is treated the same way, except that with nothing but "most good runs" to go on it is not reported at all: a later step that most runs take is as likely optional, like a fee that is not always due. With recorded arguments, the same payment, message or booking made twice with exactly the same arguments is a failure whatever the other runs do.
 2. **The nearest good run.** Good runs of the same agent form a pool, built from the runs being checked. Runs stored earlier join it only when the batch has fewer than five good runs of its own, or when you pass `--with-stored`, so a file gives the same result whatever else the database holds. A run an engineer has confirmed as failed is never used as a good run. Firstfault picks the closest good run and shows where the two runs split, with TrajectDB's `DIFF TRAJECTORIES`.
 3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made.
 4. **A second check.** When nothing but the reader says a run failed, a second Omega agent tries to knock the finding down. It can only do that with a quote that is really in the record. If it succeeds the run is reported as UNSURE, with both sides shown.
@@ -129,20 +129,27 @@ What the 7 misses and the 3 other steps were:
 - 3 runs stop before sending the customer the new itinerary. The "stopped early" rule needs 90% of good runs to end on the same action. The other faulty runs were still in the pool of good runs, so the figure was 17 of 19 (89.5%) and the rule stayed silent.
 - In the 3 runs that skip the fare-rules check, Firstfault names the flight search that ran without the check. The planted label marks the rebooking one step later.
 
-The rules were changed once after this score, in commit `4b04024`: they now also look at what most good runs do, at the agent's recorded instructions, and at the same action done twice with the same arguments (see "How it decides"). The change was worked out on the refund desk and on tau-bench airline, then run on the trip desk once. The score is the same on both recordings: 11 of 18, the right step in 8 of the 11, no false alarm (`bench/results/seeded-trip-*-rules-second.json`). tau-bench airline with rules only is unchanged too, at 9 of 40 and 1 of 40. The trip desk is still to be scored once with the reader.
+The rules were changed once after this score, in commit `4b04024`: they now also look at what most good runs do, at the agent's recorded instructions, and at the same action done twice with the same arguments (see "How it decides"). The change was worked out on the refund desk and on tau-bench airline, then run on the trip desk once. The score is the same on both recordings: 11 of 18, the right step in 8 of the 11, no false alarm (`bench/results/seeded-trip-*-rules-second.json`). tau-bench airline with rules only is unchanged too, at 9 of 40 and 1 of 40. 
+A second change came from the misses listed above, so what follows is not a blind result. Commits `6b4a2f1` and `d8aa498` add a rule for a change that is never followed by the step good runs take next. Its first version also marked 6 good runs unsure, because a fee follows the rebooking in most good runs but not in all; it now says nothing unless nearly all good runs take the step or the instructions name it. With that rule the trip desk reads, on both recordings (`bench/results/seeded-trip-*-rules-third.json`):
+
+| Rules only, with the later rule | Faults found | Right step | False alarms |
+|---|---|---|---|
+| Trip desk, 31 runs | 14 of 18 | 8 of the 11 that have a step to match | 0 of 13 |
+
+The 3 runs that never send the itinerary are now found, and no run is unsure. The 4 faults left are the ones that are only in content. The refund desk and tau-bench airline come out the same with this rule as without it (14 of 16 and no false alarm; 9 of 40 and 1 of 40), because neither has a run it applies to. So the only evidence for this rule so far is the agent it was written on. The trip desk is still to be scored once with the reader.
 
 *The same fault in several runs.* Before that change, a quiet fault that was in a batch more than once was passed as clean, because the runs that shared it counted as good runs for each other. Writing each set of runs two and four times over (`bench/repeat.ts`) and checking the result shows the difference:
 
 | Runs found failed | Once | Twice | Four times |
 |---|---|---|---|
 | Trip desk with messages, before | 11 of 31 | 12 of 62 | 24 of 124 |
-| Trip desk with messages, now | 11 of 31 | 22 of 62 | 44 of 124 |
-| Trip desk, names and status only, now | 11 of 31 | 12 of 62, and 10 unsure | 24 of 124, and 20 unsure |
+| Trip desk with messages, now | 14 of 31 | 28 of 62 | 56 of 124 |
+| Trip desk, names and status only, now | 14 of 31 | 18 of 62, and 10 unsure | 36 of 124, and 20 unsure |
 | Refund desk, names and status only, now | 14 of 31 | 22 of 62, and 6 unsure | 44 of 124, and 12 unsure |
 
-With messages recorded the shared faults are found outright: the instructions name the skipped check, and the fee charged twice has the same arguments both times. With names and status only they are UNSURE and listed; before, they were not mentioned.
+With messages recorded the shared faults are found outright: the instructions name the skipped check and the itinerary step, and the fee charged twice has the same arguments both times. With names and status only they are UNSURE and listed; before, they were not mentioned.
 
-*The same file, whatever the database holds.* Checked against a database that already held an older recording of the same agent, the trip desk used to give 8 failed and 3 unsure. It now gives 11 failed and none unsure, as it does in an empty database.
+*The same file, whatever the database holds.* Checked against a database that already held an older recording of the same agent, the trip desk used to give 8 failed and 3 unsure. It now gives what it gives in an empty database: 14 failed and none unsure.
 
 ## Limits
 

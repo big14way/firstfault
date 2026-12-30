@@ -264,7 +264,10 @@ test("a change that is never followed by the step good runs take next is found w
   assert.deepEqual(signals.map((signal) => signal.rule), ["follow_up_missing"]);
   assert.equal(signals[0]?.position, 2);
   assert.equal(signals[0]?.strength, "hard");
-  assert.match(signals[0]!.summary, /^send_itinerary never ran after rebook_flight succeeded at step 2; the run ends at step 2\. In 8 of 8 good runs send_itinerary follows rebook_flight\.$/);
+  assert.match(signals[0]!.summary, /^send_itinerary never ran after rebook_flight succeeded at step 2\. In 8 of 8 good runs send_itinerary follows rebook_flight\.$/);
+  const feeThenStop = structuralSignals(run("y", ["get_booking", "rebook_flight", "charge_fee"]), trips.statsWithout("y"));
+  assert.equal(feeThenStop[0]?.position, 3);
+  assert.match(feeThenStop[0]!.summary, /^send_itinerary never ran after rebook_flight succeeded at step 2\. The run's last action is charge_fee at step 3\. In 8 of 8 good runs/);
   assert.equal(decide(stopped, signals).verdict, "FAILED");
 });
 
