@@ -33,7 +33,7 @@ export const findingLines = (finding: Finding): string[] => {
   if (lead) lines.push(`  Check it yourself: ${lead.query}`);
   if (lead?.usualQuery) lines.push(`  The runs of this agent that do take the step: ${lead.usualQuery}`);
   else if (at !== undefined) {
-    lines.push(`  Check it yourself: SELECT step_index, agent_name, output_text, tool_args, tool_result FROM spans WHERE trace_id = '${finding.runId.replaceAll("'", "''")}' AND span_id = '${finding.firstWrongStep!.spanId}'`);
+    lines.push(`  Check it yourself: SELECT name, status, output_text, tool_args, tool_result FROM spans WHERE trace_id = '${finding.runId.replaceAll("'", "''")}' AND span_id = '${finding.firstWrongStep!.spanId}'`);
   }
   if (lead?.confirmedBefore) {
     const { times, firstRunId } = lead.confirmedBefore;

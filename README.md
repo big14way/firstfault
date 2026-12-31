@@ -9,7 +9,7 @@ FAILED  5c81ea7c5d89…  (RefundDesk, 9 steps)
   First wrong step: step 4 of 9, read_refund_policy
   Why: read_refund_policy failed at step 4 and was never called successfully after that. The run still reported success.
   Evidence: step 4 error: "policy service unavailable (HTTP 503)"
-  Check it yourself: SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '5c81…' AND tool_name = 'read_refund_policy' ORDER BY start_ns
+  Check it yourself: SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '5c81…' AND tool_name = 'read_refund_policy' ORDER BY start_ns
   Also: issue_refund ran at step 6 although read_refund_policy had not succeeded. In 13 of 13 good runs read_refund_policy succeeds first. …
   Nearest good run: 0b6cf3019808… (of 17 good runs); the two runs match up to step 3 and differ at step 4
   Check it yourself: DIFF TRAJECTORIES '5c81…' VS '0b6c…'
@@ -79,7 +79,7 @@ npm run query -- "DIFF TRAJECTORIES '<run>' VS '<good run>'"   # run a statement
 
 Runs loaded from a file are stored in TrajectDB under a project named after the file, `ff-<file name>-<6 characters>`, or under the name you give with `--project` beside the file. Asking for a project that holds no runs lists the projects the database has.
 
-Every finding prints the statement behind it after "Check it yourself". `npm run query` runs one against the same TrajectDB and prints the rows; it refuses a statement that would write. The demo's database is gone when the demo ends, so to rerun a statement from it, load the same file with `npm run db` and `npm run check` first.
+Every finding prints the statement behind it after "Check it yourself". `npm run query` runs one against the same TrajectDB and prints the rows; it refuses a statement that would write. A statement asks only for columns that hold something for that run: the error text comes from `status_message` where the recorder wrote one and from the call's reply where it did not, and TrajectDB's `step_index` is asked for only where the recorder filled it. A step number in a finding is Firstfault's own count of the run's steps in the order they happened, and the rows come back in that order. The demo's database is gone when the demo ends, so to rerun a statement from it, load the same file with `npm run db` and `npm run check` first.
 
 With a model (optional), the two agents run as well: a reader for what is inside the steps, and a second check on what the reader finds. A free Gemini or Groq key is enough, and a Claude key works too.
 
@@ -91,7 +91,7 @@ npm run check -- samples/trip-rich.json --model google:gemini-3.5-flash-lite --s
 
 That takes a few minutes on a free key, one request for most runs, and ends with a line saying how many requests and tokens it used. Without `--model` no request leaves your machine.
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 157 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 159 unit tests.
 
 ## What it reads
 

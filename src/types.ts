@@ -39,6 +39,11 @@ export interface Run {
   instructions?: string;
   /** Set when the instructions are a step of the run itself (its opening system message): that step's position. */
   instructionsStep?: number;
+  /**
+   * Set when TrajectDB's step_index column holds the recorder's step numbers for this run. Many
+   * recorders leave it at 0 for every step, and a printed query then leaves the column out.
+   */
+  stepColumn?: true;
   /** What each tool the run called said about itself, as the agent was shown it, when the trace recorded that. */
   tools?: { name: string; description: string }[];
   steps: Step[];

@@ -15,16 +15,45 @@ const errorEvidence = (step: Step): Evidence =>
     ? { position: step.position, field: "error", quote: clip(step.error) }
     : { position: step.position, field: "status", quote: "ERROR" };
 
+/**
+ * The columns a printed query asks for. A reader runs the query to see the finding in the record,
+ * so each column has to hold something for this run. TrajectDB's step_index is asked for only when
+ * the recorder filled it: many write 0 for every step, the step numbers in a finding are
+ * Firstfault's own count of the steps in order, and a column of zeros beside "step 4" reads as a
+ * contradiction. The rows come back in the order the steps happened either way.
+ */
+const columns = (run: Run, ...names: string[]): string => [...(run.stepColumn ? ["step_index"] : []), ...names].join(", ");
+
+/**
+ * Where the failed steps a query returns keep their error text: status_message when the recorder
+ * wrote one, and otherwise only the call's reply.
+ */
+const errorColumns = (run: Run, tool?: string): string[] => {
+  const failed = run.steps.filter((step) => step.status === "ERROR" && !step.saidFailed && (tool === undefined || step.name === tool));
+  const isReply = (step: Step): boolean => step.result === step.error || step.result === JSON.stringify(step.error);
+  const inReply = failed.some((step) => step.result !== "");
+  const inMessage = failed.some((step) => step.error !== "" && !isReply(step));
+  return [...(inMessage || !inReply ? ["status_message"] : []), ...(inReply ? ["tool_result"] : [])];
+};
+
+/** This run's calls of one tool, in order, with the payload columns asked for that the run recorded. */
+const callsQuery = (run: Run, tool: string, payload: ("tool_args" | "tool_result")[] = [], errors = false): string => {
+  const calls = run.steps.filter((step) => step.name === tool);
+  const recorded = payload.filter((column) => calls.some((step) => (column === "tool_args" ? step.args : step.result) !== ""));
+  const shown = [...new Set([...recorded, ...(errors ? errorColumns(run, tool) : [])])];
+  return `SELECT ${columns(run, "tool_name", "status", ...shown)} FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name = ${lit(tool)} ORDER BY start_ns`;
+};
+
 /** This run's own calls of the tools named, in order: what a step that was left out looks like in the record is its absence here. */
 const ownSteps = (run: Run, tools: string[]): string =>
-  `SELECT step_index, tool_name, status FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name IN (${[...new Set(tools)].map(lit).join(", ")}) ORDER BY start_ns`;
+  `SELECT ${columns(run, "tool_name", "status")} FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name IN (${[...new Set(tools)].map(lit).join(", ")}) ORDER BY start_ns`;
 
-const stepsQuery = (run: Run, tool: string): string =>
-  `SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name = ${lit(tool)} ORDER BY start_ns`;
+/** This run's calls of a tool that failed, with the error text. */
+const stepsQuery = (run: Run, tool: string): string => callsQuery(run, tool, [], true);
 
 /** The same, with each call's reply: for a call the recorder marked as successful whose reply says it failed. */
 const repliesQuery = (run: Run, tool: string): string =>
-  `SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name = ${lit(tool)} ORDER BY start_ns`;
+  `SELECT ${columns(run, "tool_name", "status", "tool_result")} FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name = ${lit(tool)} ORDER BY start_ns`;
 
 /** What good runs of the same agent have in common. Built by reference.ts. */
 export interface ReferenceStats {
@@ -530,7 +559,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         summary: `${tool} failed at step ${first.position}, failed again with the same arguments at step ${tries[1]!.position}, and never succeeded with them. It worked at step ${worked.position} with other arguments.` +
           (wentRound ? ` Nothing the run did afterwards is a step good runs take only after ${tool}, so it may have got what it needed another way.` : ""),
         evidence: [{ position: first.position, field: "args", quote: clip(first.args) }, ...tries.slice(0, 2).map(errorEvidence)],
-        query: stepsQuery(run, tool)
+        query: callsQuery(run, tool, ["tool_args"], true)
       });
       break;
     }
@@ -549,7 +578,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       strength: "hard",
       summary: `Step ${step.position} (${step.name}) ended in an error and nothing after it repeated the step successfully.`,
       evidence: [errorEvidence(step)],
-      query: `SELECT step_index, kind, name, status, status_message FROM spans WHERE trace_id = ${lit(run.id)} AND status = 'ERROR' ORDER BY start_ns`
+      query: `SELECT ${columns(run, "kind", "name", "status", ...errorColumns(run))} FROM spans WHERE trace_id = ${lit(run.id)} AND status = 'ERROR' ORDER BY start_ns`
     });
   }
 
@@ -574,7 +603,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         strength: repeats >= 4 ? "hard" : "soft",
         summary: `${first.name} was called ${repeats} times in a row from step ${first.position} with the same arguments and got the same answer each time.`,
         evidence: [{ position: first.position, field: "args", quote: clip(first.args) }],
-        query: stepsQuery(run, first.name)
+        query: callsQuery(run, first.name, ["tool_args", "tool_result"])
       });
     }
     i = j;
@@ -599,7 +628,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       strength: addsEachTime(step.name) ? "hard" : "soft",
       summary: `${step.name} succeeded at step ${earlier.position} and was done again at step ${step.position} with exactly the same arguments.`,
       evidence: [earlier, step].map((one) => ({ position: one.position, field: "args" as const, quote: clip(one.args) })),
-      query: stepsQuery(run, step.name)
+      query: callsQuery(run, step.name, ["tool_args"])
     });
   }
 
@@ -713,7 +742,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         summary: `${name} succeeded ${calls.length} times; step ${extra.position} is the second. ${usual.once} of ${usual.total} good runs do it exactly once.` +
           (changesSomething(name) ? " Doing it twice can be right, so this alone is not counted as a failure." : ""),
         evidence: calls.slice(0, 3).map((call) => ({ position: call.position, field: "name" as const, quote: call.name })),
-        query: stepsQuery(run, name)
+        query: callsQuery(run, name, ["tool_args"])
       });
     }
 
@@ -773,7 +802,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
           : `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. That value is in no reply the run had received and nowhere in what the user said. ${habit}` +
             (usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
         evidence: [{ position: stray.position, field: "args", quote: clip(run.steps.find((step) => step.position === stray.position)?.args ?? "") }],
-        query: `SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_name = ${lit(stray.step)} OR tool_result LIKE ${lit(`%${stray.value}%`)}) ORDER BY start_ns`
+        query: `SELECT ${columns(run, "tool_name", "tool_args", "tool_result")} FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_name = ${lit(stray.step)} OR tool_result LIKE ${lit(`%${stray.value}%`)}) ORDER BY start_ns`
       });
     }
 
@@ -792,7 +821,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
           `In ${closingUsual.support} of ${closingUsual.total} good runs every reference in the last message is one the run had already been given.` +
           (closingUsual.total >= MIN_POOL_VALUES ? "" : ` With only ${closingUsual.total} good runs to go by, this alone is not counted as a failure.`),
         evidence: [{ position: closing.position, field: "text", quote: clip(run.steps.find((step) => step.position === closing.position)?.text ?? "") }],
-        query: `SELECT step_index, tool_name, tool_args, tool_result, output_text FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_result LIKE ${lit(`%${value}%`)} OR tool_args LIKE ${lit(`%${value}%`)} OR output_text LIKE ${lit(`%${value}%`)}) ORDER BY start_ns`
+        query: `SELECT ${columns(run, "tool_name", "tool_args", "tool_result", "output_text")} FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_result LIKE ${lit(`%${value}%`)} OR tool_args LIKE ${lit(`%${value}%`)} OR output_text LIKE ${lit(`%${value}%`)}) ORDER BY start_ns`
       });
     }
 
@@ -819,7 +848,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
               ? ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`
               : " An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure."),
           evidence: [{ position: reply.position, field: "result", quote: clip(run.steps.find((step) => step.position === reply.position)?.result ?? "") }],
-          query: `SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name IN (${lit(tool)}, ${lit(went.name)}) ORDER BY start_ns`
+          query: `SELECT ${columns(run, "tool_name", "status", "tool_result")} FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name IN (${lit(tool)}, ${lit(went.name)}) ORDER BY start_ns`
         });
         break;
       }

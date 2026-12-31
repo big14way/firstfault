@@ -77,7 +77,7 @@ const locate = (box, view) => {
   box.append(el("p", "note", "Check it yourself in TrajectDB:"));
   if (lead) box.append(copyRow(lead.query));
   if (lead && lead.usualQuery) box.append(el("p", "note", "The runs of this agent that do take the step:"), copyRow(lead.usualQuery));
-  else if (step) box.append(copyRow("SELECT step_index, agent_name, output_text, tool_args, tool_result FROM spans WHERE trace_id = '" + f.runId.replaceAll("'", "''") + "' AND span_id = '" + step.spanId + "'"));
+  else if (step) box.append(copyRow("SELECT name, status, output_text, tool_args, tool_result FROM spans WHERE trace_id = '" + f.runId.replaceAll("'", "''") + "' AND span_id = '" + step.spanId + "'"));
   for (const signal of f.signals) if (signal !== lead && signal.rule !== "declared_failed") { box.append(el("p", "note", "Also: " + signal.summary), copyRow(signal.query)); }
   const group = f.verdict === "FAILED" ? data.groups.find((g) => g.runIds.includes(f.runId)) : null;
   if (group) {

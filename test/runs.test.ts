@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildRun } from "../src/runs.ts";
+import { structuralSignals } from "../src/signals.ts";
 
 const T0 = 1_798_640_000_000_000_000;
 const row = (i: number, extra: Record<string, unknown>) => ({
@@ -44,6 +45,19 @@ test("the request, the agent's instructions and the tool calls come out of the m
 test("a failed tool with no status message takes its error text from the result", () => {
   const run = buildRun("t1", otel, []);
   assert.equal(run.steps[2]!.error, "policy service unavailable (HTTP 503)");
+});
+
+test("the printed query asks for the reply when the error text is only there, and leaves out a step column the recorder left at 0", () => {
+  const run = buildRun("t1", otel, []);
+  const query = structuralSignals(run, null).find((signal) => signal.rule === "unrecovered_error")!.query;
+  assert.equal(query, "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 't1' AND tool_name = 'read_policy' ORDER BY start_ns");
+});
+
+test("the printed query keeps the step column and the status message when the recorder filled them", () => {
+  const numbered = otel.map((one, i) => ({ ...one, step_index: i, ...(one.status === "ERROR" ? { status_message: "HTTP 503", tool_result: "" } : {}) }));
+  const run = buildRun("t1", numbered, []);
+  const query = structuralSignals(run, null).find((signal) => signal.rule === "unrecovered_error")!.query;
+  assert.equal(query, "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 't1' AND tool_name = 'read_policy' ORDER BY start_ns");
 });
 
 test("tool calls with no model turn between them are one batch", () => {

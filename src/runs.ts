@@ -269,6 +269,7 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     task,
     ...(instructions !== "" ? { instructions } : {}),
     ...(instructionsStep !== undefined ? { instructionsStep } : {}),
+    ...(anyStepIndex ? { stepColumn: true as const } : {}),
     ...(described.size > 0 ? { tools: [...described].map(([name, description]) => ({ name, description })) } : {}),
     steps,
     anomalies,
