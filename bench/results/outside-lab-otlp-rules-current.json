@@ -1,7 +1,7 @@
 {
   "source": "samples/lab-otlp.json (otlp, 29 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T13:54:43.571Z",
+  "checkedAt": "2026-12-31T14:25:11.910Z",
   "summary": {
     "runs": 29,
     "failed": 11,
@@ -2076,6 +2076,21 @@
             }
           ],
           "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = '7a7e88b1af6176877be421ff6f9b38a6' AND (tool_name = 'record_result' OR tool_result LIKE '%90%') ORDER BY start_ns"
+        },
+        {
+          "rule": "unusual_reply",
+          "about": "after assay_status answered state: running",
+          "position": 10,
+          "strength": "soft",
+          "summary": "record_result ran at step 10 although assay_status had answered state: running at step 8. In 15 of 15 good runs the last answer from assay_status says state: done, and no good run got running. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "result",
+              "quote": "{\"state\": \"running\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = '7a7e88b1af6176877be421ff6f9b38a6' AND tool_name IN ('assay_status', 'record_result') ORDER BY start_ns"
         }
       ],
       "split": {

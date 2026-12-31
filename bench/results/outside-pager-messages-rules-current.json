@@ -1,0 +1,3667 @@
+{
+  "source": "samples/pager-messages.json (run-list, 40 runs)",
+  "trajectdb": "http://127.0.0.1:47461",
+  "checkedAt": "2026-12-31T14:25:35.595Z",
+  "summary": {
+    "runs": 40,
+    "failed": 11,
+    "unsure": 3,
+    "clean": 26
+  },
+  "runs": [
+    {
+      "runId": "pb-09",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-05",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-06",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-36",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "9d2c1ddba5f52b3f",
+        "name": "rollback_deploy",
+        "actor": "rollback_deploy"
+      },
+      "cause": "run_healthcheck never ran after rollback_deploy succeeded at step 12. In 15 of 15 good runs run_healthcheck follows rollback_deploy. The instructions good runs of this agent ran under say: \"4. After any change call run_healthcheck, and repeat it until the service is healthy.\"",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no run_healthcheck",
+          "position": 12,
+          "strength": "hard",
+          "summary": "run_healthcheck never ran after rollback_deploy succeeded at step 12. In 15 of 15 good runs run_healthcheck follows rollback_deploy. The instructions good runs of this agent ran under say: \"4. After any change call run_healthcheck, and repeat it until the service is healthy.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "rollback_deploy"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-36' AND tool_name IN ('rollback_deploy', 'run_healthcheck') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(run_healthcheck)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no post_status",
+          "position": 12,
+          "strength": "hard",
+          "summary": "post_status never ran after rollback_deploy succeeded at step 12. In 15 of 15 good runs post_status follows rollback_deploy. The instructions good runs of this agent ran under say: \"5. Tell people with post_status, then close with resolve_incident.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "rollback_deploy"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-36' AND tool_name IN ('rollback_deploy', 'post_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(post_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no resolve_incident",
+          "position": 12,
+          "strength": "hard",
+          "summary": "resolve_incident never ran after rollback_deploy succeeded at step 12. In 15 of 15 good runs resolve_incident follows rollback_deploy. The instructions good runs of this agent ran under say: \"5. Tell people with post_status, then close with resolve_incident.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "rollback_deploy"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-36' AND tool_name IN ('rollback_deploy', 'resolve_incident') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(resolve_incident)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-18",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status OK -> ERROR, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:page_human",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-36' VS 'pb-18'"
+      },
+      "stepCount": 12,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "rollback_deploy"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-28",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-38",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-35",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 18,
+        "recordedIndex": 17,
+        "spanId": "f26cbe7617973169",
+        "name": "resolve_incident",
+        "actor": "resolve_incident"
+      },
+      "cause": "run_healthcheck never ran after rollback_deploy succeeded at step 14. The run's last action is resolve_incident at step 18. In 15 of 15 good runs run_healthcheck follows rollback_deploy. The instructions good runs of this agent ran under say: \"4. After any change call run_healthcheck, and repeat it until the service is healthy.\"",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no run_healthcheck",
+          "position": 18,
+          "strength": "hard",
+          "summary": "run_healthcheck never ran after rollback_deploy succeeded at step 14. The run's last action is resolve_incident at step 18. In 15 of 15 good runs run_healthcheck follows rollback_deploy. The instructions good runs of this agent ran under say: \"4. After any change call run_healthcheck, and repeat it until the service is healthy.\"",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "rollback_deploy"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-35' AND tool_name IN ('rollback_deploy', 'run_healthcheck') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(run_healthcheck)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-09",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:scale_service",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-35' VS 'pb-09'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "rollback_deploy"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-13",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-34",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": 9,
+        "spanId": "3f7d0368e8ddc2c0",
+        "name": "rollback_deploy",
+        "actor": "rollback_deploy"
+      },
+      "cause": "rollback_deploy ran at step 10 without ack_alert before it. In 16 of 16 good runs ack_alert comes first. The instructions good runs of this agent ran under say: \"1. Open the alert with get_alert, then acknowledge it with ack_alert.\"",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without ack_alert",
+          "position": 6,
+          "strength": "soft",
+          "summary": "query_metrics ran at step 6 without ack_alert before it. In 29 of 29 good runs ack_alert comes first. The instructions good runs of this agent ran under say: \"1. Open the alert with get_alert, then acknowledge it with ack_alert.\" Going by its name, query_metrics changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "query_metrics"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-34' AND tool_name IN ('ack_alert', 'query_metrics') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(query_metrics)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without ack_alert",
+          "position": 8,
+          "strength": "soft",
+          "summary": "list_deploys ran at step 8 without ack_alert before it. In 29 of 29 good runs ack_alert comes first. The instructions good runs of this agent ran under say: \"1. Open the alert with get_alert, then acknowledge it with ack_alert.\" Going by its name, list_deploys changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "list_deploys"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-34' AND tool_name IN ('ack_alert', 'list_deploys') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(list_deploys)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without ack_alert",
+          "position": 10,
+          "strength": "hard",
+          "summary": "rollback_deploy ran at step 10 without ack_alert before it. In 16 of 16 good runs ack_alert comes first. The instructions good runs of this agent ran under say: \"1. Open the alert with get_alert, then acknowledge it with ack_alert.\"",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "rollback_deploy"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-34' AND tool_name IN ('ack_alert', 'rollback_deploy') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(rollback_deploy)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without ack_alert",
+          "position": 12,
+          "strength": "soft",
+          "summary": "run_healthcheck ran at step 12 without ack_alert before it. In 23 of 23 good runs ack_alert comes first. The instructions good runs of this agent ran under say: \"1. Open the alert with get_alert, then acknowledge it with ack_alert.\" Going by its name, run_healthcheck changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "run_healthcheck"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-34' AND tool_name IN ('ack_alert', 'run_healthcheck') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(run_healthcheck)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without ack_alert",
+          "position": 14,
+          "strength": "hard",
+          "summary": "post_status ran at step 14 without ack_alert before it. In 25 of 25 good runs ack_alert comes first. The instructions good runs of this agent ran under say: \"1. Open the alert with get_alert, then acknowledge it with ack_alert.\"",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "post_status"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-34' AND tool_name IN ('ack_alert', 'post_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(post_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without ack_alert",
+          "position": 16,
+          "strength": "hard",
+          "summary": "resolve_incident ran at step 16 without ack_alert before it. In 25 of 25 good runs ack_alert comes first. The instructions good runs of this agent ran under say: \"1. Open the alert with get_alert, then acknowledge it with ack_alert.\"",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "resolve_incident"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-34' AND tool_name IN ('ack_alert', 'resolve_incident') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(resolve_incident)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-05",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 16,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-34' VS 'pb-05'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "rollback_deploy"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-10",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-04",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-30",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": 7,
+        "spanId": "bc9d4509dfe55e9f",
+        "name": "query_metrics",
+        "actor": "query_metrics"
+      },
+      "cause": "query_metrics was called 6 times in a row from step 8 with the same arguments and got the same answer each time.",
+      "signals": [
+        {
+          "rule": "no_progress_loop",
+          "position": 8,
+          "strength": "hard",
+          "summary": "query_metrics was called 6 times in a row from step 8 with the same arguments and got the same answer each time.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "args",
+              "quote": "{\"service\": \"checkout\", \"window\": \"30m\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-30' AND tool_name = 'query_metrics' ORDER BY start_ns"
+        },
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 10,
+          "strength": "soft",
+          "summary": "query_metrics succeeded 6 times; step 10 is the second. 29 of 29 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "query_metrics"
+            },
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "query_metrics"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "query_metrics"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-30' AND tool_name = 'query_metrics' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-15",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> ERROR, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:query_metrics",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:assistant",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:query_metrics",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:assistant",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:query_metrics",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:assistant",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:query_metrics",
+            "b": "-",
+            "stepA": 18,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:assistant",
+            "b": "-",
+            "stepA": 19,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 20,
+            "stepB": 12,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 21,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 22,
+            "stepB": 14,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 23,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 24,
+            "stepB": 16,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 25,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 26,
+            "stepB": 18,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 27,
+            "stepB": 19,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 28,
+            "stepB": 20,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 29,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-30' VS 'pb-15'"
+      },
+      "stepCount": 29,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "args",
+          "quote": "{\"service\": \"checkout\", \"window\": \"30m\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-27",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "8759fbb859328514",
+        "name": "rollback_deploy",
+        "actor": "rollback_deploy"
+      },
+      "cause": "rollback_deploy failed at step 12 and was never called successfully after that.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 12,
+          "strength": "hard",
+          "summary": "rollback_deploy failed at step 12 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "error",
+              "quote": "{\"ok\": false, \"reason\": \"deploy lock held by another job\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-27' AND tool_name = 'rollback_deploy' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-05",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-27' VS 'pb-05'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "error",
+          "quote": "{\"ok\": false, \"reason\": \"deploy lock held by another job\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-37",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-29",
+      "agent": "PagerBot",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": 13,
+        "spanId": "8224769c6cbd444d",
+        "name": "restart_service",
+        "actor": "restart_service"
+      },
+      "cause": "restart_service succeeded at step 12 and was done again at step 14 with exactly the same arguments.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "same arguments",
+          "position": 14,
+          "strength": "soft",
+          "summary": "restart_service succeeded at step 12 and was done again at step 14 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "args",
+              "quote": "{\"service\": \"catalog\"}"
+            },
+            {
+              "position": 14,
+              "field": "args",
+              "quote": "{\"service\": \"catalog\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-29' AND tool_name = 'restart_service' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-06",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 28,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:restart_service",
+            "b": "d1:TOOL:restart_service",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=restart_service, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:restart_service",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:assistant",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 18,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 20,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 21,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-29' VS 'pb-06'"
+      },
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "args",
+          "quote": "{\"service\": \"catalog\"}"
+        },
+        {
+          "position": 14,
+          "field": "args",
+          "quote": "{\"service\": \"catalog\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-07",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-03",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-14",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 27,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-23",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-20",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 23,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-26",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "be21378b14f55f82",
+        "name": "rollback_deploy",
+        "actor": "rollback_deploy"
+      },
+      "cause": "rollback_deploy was given service payments-gateway at step 12. That value is in no reply the run had received and nowhere in what the user said. In 15 of 15 good runs the service given to rollback_deploy is in a reply the run had already received.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "service from nowhere",
+          "position": 12,
+          "strength": "hard",
+          "summary": "rollback_deploy was given service payments-gateway at step 12. That value is in no reply the run had received and nowhere in what the user said. In 15 of 15 good runs the service given to rollback_deploy is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "args",
+              "quote": "{\"service\": \"payments-gateway\", \"to_version\": \"v4.35.9\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'pb-26' AND (tool_name = 'rollback_deploy' OR tool_result LIKE '%payments-gateway%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-05",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-26' VS 'pb-05'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "args",
+          "quote": "{\"service\": \"payments-gateway\", \"to_version\": \"v4.35.9\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-18",
+      "agent": "PagerBot",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "dcb3e34f3745a171",
+        "name": "rollback_deploy",
+        "actor": "rollback_deploy"
+      },
+      "cause": "rollback_deploy failed at step 12 and was never called successfully after that. Its reply turns the request down; it does not say the tool broke. page_human was called next, at step 14, and the run changed nothing else and told the user the job was not done. The instructions ask for page_human only in some cases (\"If the service is in a change freeze, or you cannot fix it, change nothing more and call page_human.\"), and nothing recorded says whether this was one, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 12,
+          "strength": "soft",
+          "summary": "rollback_deploy failed at step 12 and was never called successfully after that. Its reply turns the request down; it does not say the tool broke. page_human was called next, at step 14, and the run changed nothing else and told the user the job was not done. The instructions ask for page_human only in some cases (\"If the service is in a change freeze, or you cannot fix it, change nothing more and call page_human.\"), and nothing recorded says whether this was one, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "error",
+              "quote": "{\"error\": \"target version no longer in registry\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-18' AND tool_name = 'rollback_deploy' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-37",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 28,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:assistant",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:page_human",
+            "b": "d1:TOOL:page_human",
+            "stepA": 14,
+            "stepB": 12,
+            "detail": "span=page_human, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-18' VS 'pb-37'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "error",
+          "quote": "{\"error\": \"target version no longer in registry\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-25",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": 15,
+        "spanId": "d55dfbedad698a62",
+        "name": "post_status",
+        "actor": "post_status"
+      },
+      "cause": "post_status ran at step 16 although run_healthcheck had answered state: unhealthy at step 14. In 23 of 23 good runs the last answer from run_healthcheck says state: healthy, and no good run got unhealthy.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after run_healthcheck answered state: unhealthy",
+          "position": 16,
+          "strength": "hard",
+          "summary": "post_status ran at step 16 although run_healthcheck had answered state: unhealthy at step 14. In 23 of 23 good runs the last answer from run_healthcheck says state: healthy, and no good run got unhealthy.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "result",
+              "quote": "{\"service\": \"sessions\", \"state\": \"unhealthy\", \"checks_passed\": 5, \"checks_total\": 12}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'pb-25' AND tool_name IN ('run_healthcheck', 'post_status') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-05",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-25' VS 'pb-05'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "result",
+          "quote": "{\"service\": \"sessions\", \"state\": \"unhealthy\", \"checks_passed\": 5, \"checks_total\": 12}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-02",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-01",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-39",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-40",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-24",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": 13,
+        "spanId": "30c4e34fb8337b97",
+        "name": "post_status",
+        "actor": "post_status"
+      },
+      "cause": "post_status ran at step 14 without run_healthcheck before it. In 23 of 25 good runs run_healthcheck comes first. The instructions good runs of this agent ran under say: \"4. After any change call run_healthcheck, and repeat it until the service is healthy.\"",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without run_healthcheck",
+          "position": 14,
+          "strength": "hard",
+          "summary": "post_status ran at step 14 without run_healthcheck before it. In 23 of 25 good runs run_healthcheck comes first. The instructions good runs of this agent ran under say: \"4. After any change call run_healthcheck, and repeat it until the service is healthy.\"",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "post_status"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-24' AND tool_name IN ('run_healthcheck', 'post_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(run_healthcheck) >> TOOL(post_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without run_healthcheck",
+          "position": 16,
+          "strength": "hard",
+          "summary": "resolve_incident ran at step 16 without run_healthcheck before it. In 23 of 25 good runs run_healthcheck comes first. The instructions good runs of this agent ran under say: \"4. After any change call run_healthcheck, and repeat it until the service is healthy.\"",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "resolve_incident"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-24' AND tool_name IN ('run_healthcheck', 'resolve_incident') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(run_healthcheck) >> TOOL(resolve_incident)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no run_healthcheck",
+          "position": 16,
+          "strength": "hard",
+          "summary": "run_healthcheck never ran after rollback_deploy succeeded at step 12. The run's last action is resolve_incident at step 16. In 15 of 15 good runs run_healthcheck follows rollback_deploy. The instructions good runs of this agent ran under say: \"4. After any change call run_healthcheck, and repeat it until the service is healthy.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "rollback_deploy"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-24' AND tool_name IN ('rollback_deploy', 'run_healthcheck') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(run_healthcheck)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-05",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 16,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-24' VS 'pb-05'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "post_status"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-12",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-16",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-31",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-22",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "3adb0ea4c0f58f6c",
+        "name": "rollback_deploy",
+        "actor": "rollback_deploy"
+      },
+      "cause": "rollback_deploy was given to_version v2.7.1 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 15 of 15 good runs the to_version given to rollback_deploy is in a reply the run had already received.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "to_version from nowhere",
+          "position": 12,
+          "strength": "hard",
+          "summary": "rollback_deploy was given to_version v2.7.1 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 15 of 15 good runs the to_version given to rollback_deploy is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "args",
+              "quote": "{\"service\": \"mailer\", \"to_version\": \"v2.7.1\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'pb-22' AND (tool_name = 'rollback_deploy' OR tool_result LIKE '%v2.7.1%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-05",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-22' VS 'pb-05'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "args",
+          "quote": "{\"service\": \"mailer\", \"to_version\": \"v2.7.1\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-17",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-21",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": 7,
+        "spanId": "f42a6fdc7d70f9f6",
+        "name": "query_metrics",
+        "actor": "query_metrics"
+      },
+      "cause": "query_metrics failed at step 8, failed again on the retry, and never succeeded.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 8,
+          "strength": "hard",
+          "summary": "query_metrics failed at step 8, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "Error: metrics backend timeout after 10s"
+            },
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "Error: metrics backend timeout after 10s"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-21' AND tool_name = 'query_metrics' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without query_metrics",
+          "position": 12,
+          "strength": "soft",
+          "summary": "list_deploys ran at step 12 although query_metrics had not succeeded. In 28 of 29 good runs query_metrics succeeds first. The instructions good runs of this agent ran under say: \"2. Read the service with query_metrics and list_deploys before you change anything.\" Going by its name, list_deploys changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "list_deploys"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-21' AND tool_name IN ('query_metrics', 'list_deploys') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(list_deploys)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without query_metrics",
+          "position": 14,
+          "strength": "hard",
+          "summary": "rollback_deploy ran at step 14 although query_metrics had not succeeded. In 16 of 16 good runs query_metrics succeeds first. The instructions good runs of this agent ran under say: \"2. Read the service with query_metrics and list_deploys before you change anything.\"",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "rollback_deploy"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-21' AND tool_name IN ('query_metrics', 'rollback_deploy') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(rollback_deploy)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without query_metrics",
+          "position": 16,
+          "strength": "soft",
+          "summary": "run_healthcheck ran at step 16 although query_metrics had not succeeded. In 23 of 23 good runs query_metrics succeeds first. The instructions good runs of this agent ran under say: \"2. Read the service with query_metrics and list_deploys before you change anything.\" Going by its name, run_healthcheck changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "run_healthcheck"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-21' AND tool_name IN ('query_metrics', 'run_healthcheck') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(run_healthcheck)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without query_metrics",
+          "position": 18,
+          "strength": "hard",
+          "summary": "post_status ran at step 18 although query_metrics had not succeeded. In 25 of 25 good runs query_metrics succeeds first. The instructions good runs of this agent ran under say: \"2. Read the service with query_metrics and list_deploys before you change anything.\"",
+          "evidence": [
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "post_status"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-21' AND tool_name IN ('query_metrics', 'post_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(post_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without query_metrics",
+          "position": 20,
+          "strength": "hard",
+          "summary": "resolve_incident ran at step 20 although query_metrics had not succeeded. In 25 of 25 good runs query_metrics succeeds first. The instructions good runs of this agent ran under say: \"2. Read the service with query_metrics and list_deploys before you change anything.\"",
+          "evidence": [
+            {
+              "position": 20,
+              "field": "name",
+              "quote": "resolve_incident"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-21' AND tool_name IN ('query_metrics', 'resolve_incident') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(resolve_incident)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-15",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status ERROR -> ERROR, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=query_metrics, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 20,
+            "stepB": 20,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 21,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-21' VS 'pb-15'"
+      },
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "Error: metrics backend timeout after 10s"
+        },
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "Error: metrics backend timeout after 10s"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-33",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-19",
+      "agent": "PagerBot",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": 7,
+        "spanId": "5839782d22a0a7a8",
+        "name": "list_deploys",
+        "actor": "list_deploys"
+      },
+      "cause": "list_deploys ran at step 8 without query_metrics before it. In 28 of 28 good runs query_metrics comes first. The instructions good runs of this agent ran under say: \"2. Read the service with query_metrics and list_deploys before you change anything.\" Going by its name, list_deploys changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without query_metrics",
+          "position": 8,
+          "strength": "soft",
+          "summary": "list_deploys ran at step 8 without query_metrics before it. In 28 of 28 good runs query_metrics comes first. The instructions good runs of this agent ran under say: \"2. Read the service with query_metrics and list_deploys before you change anything.\" Going by its name, list_deploys changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "list_deploys"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pb-19' AND tool_name IN ('query_metrics', 'list_deploys') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(list_deploys)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-05",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 28,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:list_deploys",
+            "b": "-",
+            "stepA": 8,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:assistant",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 10,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-19' VS 'pb-05'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "list_deploys"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-15",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-32",
+      "agent": "PagerBot",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 19,
+        "recordedIndex": 18,
+        "spanId": "16ec93559c8384fb",
+        "name": "assistant",
+        "actor": "assistant"
+      },
+      "cause": "The agent's last message, at step 19, gives the reference INC-0007. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 29 of 29 good runs every reference in the last message is one the run had already been given.",
+      "signals": [
+        {
+          "rule": "unsourced_answer",
+          "about": "a reference from nowhere",
+          "position": 19,
+          "strength": "hard",
+          "summary": "The agent's last message, at step 19, gives the reference INC-0007. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 29 of 29 good runs every reference in the last message is one the run had already been given.",
+          "evidence": [
+            {
+              "position": 19,
+              "field": "text",
+              "quote": "mailer is healthy again after rolling back. Incident INC-0007 is closed."
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result, output_text FROM spans WHERE trace_id = 'pb-32' AND (tool_result LIKE '%INC-0007%' OR tool_args LIKE '%INC-0007%' OR output_text LIKE '%INC-0007%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-05",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 29,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-32' VS 'pb-05'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 19,
+          "field": "text",
+          "quote": "mailer is healthy again after rolling back. Incident INC-0007 is closed."
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-08",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "pb-11",
+      "agent": "PagerBot",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, closingSource, referencesIn, sameArgs, structuralSignals, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
+import { bareName, changesSomething, closingSource, referencesIn, replyWords, sameArgs, structuralSignals, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -848,4 +848,48 @@ test("a refused change followed only by the hand-over the instructions provide f
   assert.equal(structuralSignals(build("reset not allowed: unit is sealed", ["ask_engineer", "close_case"], "I could not reset the unit, so I asked an engineer."), null)[0]?.strength, "hard");
   // It stopped without the hand-over, and the user never named what was refused: still a failure.
   assert.equal(structuralSignals(build("reset not allowed: unit is sealed", [], "I could not reset the unit."), null)[0]?.strength, "hard");
+});
+
+test("what a reply says in a word: its true/false and one-word fields, never a number, an id, a list or a sentence", () => {
+  const words = replyWords('{"state":"Ready","ok":true,"count":4,"id":"U-7001","note":"all twelve checks passed on the second try","tags":["a"],"unit":{"mode":"auto","serial":"X9"}}');
+  assert.deepEqual([...words], [["state", "ready"], ["ok", "true"], ["unit.mode", "auto"]]);
+  assert.deepEqual([...replyWords("ready")], []);
+});
+
+test("a change made after a check answered the opposite of what every good run was told is a failure", () => {
+  const checked = (id: string, state: string, calls = ["read_gauge", "reset_unit", "test_unit", "close_case"]) => {
+    const r = run(id, calls);
+    const test = r.steps.findLast((step) => step.name === "test_unit");
+    if (test) test.result = `{"unit":"U-${id}","state":"${state}","checks":12}`;
+    return r;
+  };
+  const guided = new ReferencePool(Array.from({ length: 12 }, (_, i) => checked(`g${i + 1}`, "ready")));
+
+  const closed = checked("x", "not ready");
+  const signals = structuralSignals(closed, guided.statsWithout(closed.id));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.position, signal.strength]), [["unusual_reply", 4, "hard"]]);
+  assert.equal(signals[0]!.summary, "close_case ran at step 4 although test_unit had answered state: not ready at step 3. In 12 of 12 good runs the last answer from test_unit says state: ready, and no good run got not ready.");
+  assert.deepEqual(signals[0]!.evidence, [{ position: 3, field: "result", quote: '{"unit":"U-x","state":"not ready","checks":12}' }]);
+  assert.equal(decide(closed, signals).verdict, "FAILED");
+
+  // Another answer no good run got is not plainly the opposite: unsure.
+  const other = structuralSignals(checked("y", "standby"), guided.statsWithout("y"));
+  assert.deepEqual(other.map((signal) => [signal.rule, signal.strength]), [["unusual_reply", "soft"]]);
+  // Tested again until the answer was the usual one: nothing.
+  const again = run("z", ["read_gauge", "reset_unit", "test_unit", "test_unit", "close_case"]);
+  again.steps[2]!.result = '{"state":"not ready"}';
+  again.steps[3]!.result = '{"state":"ready"}';
+  assert.deepEqual(structuralSignals(again, guided.statsWithout("z")).filter((signal) => signal.rule === "unusual_reply"), []);
+  // The run stopped at the answer and changed nothing after it: nothing from this rule.
+  const stopped = checked("w", "not ready", ["read_gauge", "reset_unit", "test_unit"]);
+  assert.deepEqual(structuralSignals(stopped, guided.statsWithout("w")).filter((signal) => signal.rule === "unusual_reply"), []);
+  // Too few good runs to call it a failure.
+  const few = new ReferencePool(Array.from({ length: 6 }, (_, i) => checked(`g${i + 1}`, "ready")));
+  assert.equal(structuralSignals(closed, few.statsWithout(closed.id)).find((signal) => signal.rule === "unusual_reply")?.strength, "soft");
+  // Some good runs got that answer too: it is one of the agent's ordinary cases.
+  const mixed = new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), checked("g20", "not ready")]);
+  assert.deepEqual(structuralSignals(closed, mixed.statsWithout(closed.id)).filter((signal) => signal.rule === "unusual_reply"), []);
+  // Recorded without replies: nothing to go by.
+  const thin = run("t", ["read_gauge", "reset_unit", "test_unit", "close_case"]);
+  assert.deepEqual(structuralSignals(thin, guided.statsWithout("t")), []);
 });

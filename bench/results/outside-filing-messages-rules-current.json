@@ -1,7 +1,7 @@
 {
   "source": "samples/filing-messages.json (run-list, 37 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T13:54:57.165Z",
+  "checkedAt": "2026-12-31T14:25:25.501Z",
   "summary": {
     "runs": 37,
     "failed": 12,
@@ -2838,6 +2838,21 @@
             }
           ],
           "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-14' AND tool_name = 'filing_status' ORDER BY start_ns"
+        },
+        {
+          "rule": "unusual_reply",
+          "about": "after filing_status answered status: under review",
+          "position": 22,
+          "strength": "soft",
+          "summary": "serve_party ran at step 22 although filing_status had answered status: under review at step 20. In 22 of 22 good runs the last answer from filing_status says status: accepted, and no good run got under review. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 20,
+              "field": "result",
+              "quote": "{\"filing_no\": \"F-89221\", \"status\": \"under review\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'case-14' AND tool_name IN ('filing_status', 'serve_party') ORDER BY start_ns"
         }
       ],
       "split": {

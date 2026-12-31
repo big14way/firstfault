@@ -35,7 +35,7 @@ export interface CheckOptions {
   onProgress?: (note: string) => void;
 }
 
-const RULE_ORDER = ["retry_loop", "unrecovered_error", "step_error", "prerequisite_skipped", "unsourced_value", "unsourced_answer", "repeated_action", "no_progress_loop", "declared_failed", "follow_up_missing", "ended_early"];
+const RULE_ORDER = ["retry_loop", "unrecovered_error", "step_error", "prerequisite_skipped", "unsourced_value", "unsourced_answer", "unusual_reply", "repeated_action", "no_progress_loop", "declared_failed", "follow_up_missing", "ended_early"];
 
 const stepRef = (step: Step): NonNullable<Finding["firstWrongStep"]> => ({
   position: step.position,

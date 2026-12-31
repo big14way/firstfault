@@ -51,6 +51,11 @@ export interface ReferenceStats {
    * how many give a value an earlier reply in the same run contains. See valueSources.
    */
   valueFromReply: Map<string, { support: number; total: number }>;
+  /**
+   * For a field of a tool's reply ("check_unit state"): the answer most good runs got at their last
+   * call of the tool, how many got it of those that got any, and the other answers good runs got.
+   */
+  replyHabit: Map<string, { value: string; support: number; total: number; others: Set<string> }>;
   /** The instructions most good runs ran under, when the traces recorded them. */
   instructions?: string;
   /**
@@ -327,6 +332,49 @@ export const referencesIn = (text: string): string[] => [
 ];
 
 const compact = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+/**
+ * What a reply says in so many words: its true/false fields and its one-word fields ("state": "ready"),
+ * by name. Numbers, ids, lists and free text are left out: they describe the thing, not how the call went.
+ */
+export const replyWords = (result: string): Map<string, string> => {
+  const out = new Map<string, string>();
+  const walk = (value: unknown, path: string, depth: number): void => {
+    if (typeof value === "boolean") out.set(path, String(value));
+    else if (typeof value === "string") {
+      const word = value.trim().toLowerCase();
+      if (/^[a-z][a-z _-]{0,23}$/.test(word)) out.set(path, word);
+    } else if (value !== null && typeof value === "object" && !Array.isArray(value) && depth < 2) {
+      for (const [key, inner] of Object.entries(value)) walk(inner, path === "" ? key : `${path}.${key}`, depth + 1);
+    }
+  };
+  if (!result.trimStart().startsWith("{")) return out;
+  try {
+    walk(JSON.parse(result) as unknown, "", 0);
+  } catch {
+    return out;
+  }
+  return out;
+};
+
+/** For each tool a run called successfully: where its last such call is and what the reply said. */
+export const lastReplies = (run: Run): Map<string, { position: number; words: Map<string, string> }> => {
+  const out = new Map<string, { position: number; words: Map<string, string> }>();
+  for (const step of run.steps) if (isAction(step) && step.status !== "ERROR" && step.result !== "") out.set(step.name, { position: step.position, words: replyWords(step.result) });
+  return out;
+};
+
+/** The key a reply field's habit is kept under. */
+export const replyField = (tool: string, field: string): string => `${tool}\u0000${field}`;
+
+const FAILED_ANSWER = /^(error|errored|failed|failure|fail|failing|rejected|declined|denied|refused|aborted|unsuccessful)$/;
+/** An answer that is the plain opposite of the usual one: false for true, "unready" or "not ready" for "ready", or a word for having failed. */
+const oppositeAnswer = (value: string, usual: string): boolean => {
+  if ((value === "true" || value === "false") && (usual === "true" || usual === "false")) return value !== usual;
+  if (FAILED_ANSWER.test(value)) return true;
+  const [said, core] = [value.replace(/[ _-]/g, ""), usual.replace(/[ _-]/g, "")];
+  return core.length >= 3 && ["un", "in", "im", "ir", "il", "non", "not", "dis"].some((prefix) => said === prefix + core);
+};
 
 export interface ClosingSource {
   /** Where the agent's last message is. */
@@ -746,6 +794,35 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         evidence: [{ position: closing.position, field: "text", quote: clip(run.steps.find((step) => step.position === closing.position)?.text ?? "") }],
         query: `SELECT step_index, tool_name, tool_args, tool_result, output_text FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_result LIKE ${lit(`%${value}%`)} OR tool_args LIKE ${lit(`%${value}%`)} OR output_text LIKE ${lit(`%${value}%`)}) ORDER BY start_ns`
       });
+    }
+
+    // 4f. A step answered something no good run's answer was, and the run went on to a change good
+    // runs make only after that step (needs recorded payloads). One finding per reply.
+    for (const [tool, reply] of lastReplies(run)) {
+      for (const [field, value] of reply.words) {
+        const usual = reference.replyHabit.get(replyField(tool, field));
+        if (!usual || usual.total < MIN_POOL_HARD || usual.support < 0.9 * usual.total || value === usual.value || usual.others.has(value)) continue;
+        const went = actions.find((later) => later.position > reply.position && later.status !== "ERROR" && changesSomething(later.name) &&
+          (reference.prerequisites.get(later.name) ?? []).some((need) => need.tool === tool && need.always));
+        if (!went) continue;
+        // The plain opposite of what every good run was told (false for true, "not ready" for "ready")
+        // is a failure when there are enough good runs to go by. Any other answer good runs never
+        // got can be one the agent was right to act on, and only makes the run unsure.
+        const certain = oppositeAnswer(value, usual.value) && usual.total >= MIN_POOL_VALUES;
+        signals.push({
+          rule: "unusual_reply",
+          about: `after ${tool} answered ${field}: ${value}`,
+          position: went.position,
+          strength: certain ? "hard" : "soft",
+          summary: `${went.name} ran at step ${went.position} although ${tool} had answered ${field}: ${value} at step ${reply.position}. In ${usual.support} of ${usual.total} good runs the last answer from ${tool} says ${field}: ${usual.value}, and no good run got ${value}.` +
+            (certain ? "" : oppositeAnswer(value, usual.value)
+              ? ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`
+              : " An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure."),
+          evidence: [{ position: reply.position, field: "result", quote: clip(run.steps.find((step) => step.position === reply.position)?.result ?? "") }],
+          query: `SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name IN (${lit(tool)}, ${lit(went.name)}) ORDER BY start_ns`
+        });
+        break;
+      }
     }
 
     // 5. The run stopped without the action nearly every good run ends on.

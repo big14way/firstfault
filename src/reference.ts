@@ -1,5 +1,5 @@
 import { lit, type TrajectDb } from "./trajectdb.ts";
-import { changesSomething, CLOSING, closingSource, isAction, MIN_POOL_HARD, MIN_POOL_SOFT, USUAL_SHARE, valueSources, type ReferenceStats } from "./signals.ts";
+import { changesSomething, CLOSING, closingSource, isAction, lastReplies, MIN_POOL_HARD, MIN_POOL_SOFT, replyField, USUAL_SHARE, valueSources, type ReferenceStats } from "./signals.ts";
 import type { Run, Split, Step } from "./types.ts";
 
 /** What one good run contributes to the pool's figures. */
@@ -15,6 +15,8 @@ interface Contribution {
   last: string;
   /** For each named value the run gives a changing call: whether every one was in an earlier reply. */
   values: Map<string, boolean>;
+  /** For each field of a tool's last reply that says something in a word: the word. */
+  replies: Map<string, string>;
 }
 
 const contributionOf = (run: Run): Contribution => {
@@ -39,7 +41,9 @@ const contributionOf = (run: Run): Contribution => {
   const values = new Map([...valueSources(run)].map(([name, source]) => [name, source.fromReply]));
   const closing = closingSource(run);
   if (closing) values.set(CLOSING, closing.stray.length === 0);
-  return { actions, before, okCalls, after, last, values };
+  const replies = new Map<string, string>();
+  for (const [tool, reply] of lastReplies(run)) for (const [field, value] of reply.words) replies.set(replyField(tool, field), value);
+  return { actions, before, okCalls, after, last, values, replies };
 };
 
 /**
@@ -154,6 +158,19 @@ export class ReferencePool {
         valueFromReply.set(name, { support: seen.support + (fromReply ? 1 : 0), total: seen.total + 1 });
       }
     }
+    const answers = new Map<string, Map<string, number>>();
+    for (const [id, c] of this.contributions) {
+      if (id === runId) continue;
+      for (const [field, value] of c.replies) {
+        if (!answers.has(field)) answers.set(field, new Map());
+        answers.get(field)!.set(value, (answers.get(field)!.get(value) ?? 0) + 1);
+      }
+    }
+    const replyHabit: ReferenceStats["replyHabit"] = new Map();
+    for (const [field, counts] of answers) {
+      const [value, support] = [...counts].sort((a, b) => b[1] - a[1])[0]!;
+      replyHabit.set(field, { value, support, total: [...counts.values()].reduce((sum, n) => sum + n, 0), others: new Set([...counts.keys()].filter((other) => other !== value)) });
+    }
     const instructions = this.instructionsWithout(runId);
     const beforeGiven = (action: string, tool: string, alsoUsing: string): { support: number; total: number } => {
       let support = 0;
@@ -175,7 +192,7 @@ export class ReferencePool {
       }
       return without.filter((names) => [...names].some((name) => !usedWithCheck.has(name))).length;
     };
-    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, beforeGiven, reachedAnotherWay, ...(instructions !== undefined ? { instructions } : {}) };
+    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, replyHabit, beforeGiven, reachedAnotherWay, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 
