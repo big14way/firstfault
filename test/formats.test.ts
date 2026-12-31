@@ -271,3 +271,15 @@ test("a file of lines keeps its good lines when a few are not JSON, and is refus
   assert.throws(() => parseLines('{"runs": [{"id": 1, "messages": ['), /not valid JSON/);
   assert.deepEqual(parseLines('{"spans": []}'), { value: { spans: [] }, badLines: [] });
 });
+
+test("a change that was turned down says so in its reply, unless turning down is the tool's job or what it was asked to set", () => {
+  assert.equal(resultLooksFailed('{"filing_no":"F-1","status":"rejected","reason":"caption does not match"}', true, "submit_filing", '{"doc":"D-1"}'), true);
+  assert.equal(resultLooksFailed('{"status":"declined"}', true, "mcp__bank__charge_card"), true);
+  // A lookup describes the thing it looked up.
+  assert.equal(resultLooksFailed('{"filing_no":"F-1","status":"rejected"}', false, "filing_status"), false);
+  // reject_claim answering "rejected" did its job.
+  assert.equal(resultLooksFailed('{"status":"rejected"}', true, "reject_claim"), false);
+  assert.equal(resultLooksFailed('{"status":"denied"}', true, "billing.deny_request"), false);
+  // close_ticket told to set "declined" repeats it.
+  assert.equal(resultLooksFailed('{"ticket":"T-9","status":"declined"}', true, "close_ticket", '{"ticket":"T-9","outcome":"declined"}'), false);
+});

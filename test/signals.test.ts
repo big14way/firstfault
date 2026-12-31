@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { changesSomething, sameArgs, structuralSignals, toldToUse, valueSources } from "../src/signals.ts";
+import { bareName, changesSomething, sameArgs, structuralSignals, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -655,4 +655,98 @@ test("a value worked out by the agent is not held against a run when good runs w
   const thin = Array.from({ length: 9 }, (_, i) => run(`t${i}`, ["lookup_order", "issue_refund"]));
   const bare = run("y", ["lookup_order", "issue_refund"]);
   assert.deepEqual(structuralSignals(bare, new ReferencePool(thin).statsWithout(bare.id)), []);
+});
+
+const says = (position: number, text: string) => ({ position, recordedIndex: position - 1, batch: position, spanId: `t${position}`, kind: "LLM", name: "assistant", actor: "agent", status: "OK" as const, error: "", args: "", result: "", text });
+
+test("a sentence with a condition after the tool's name asks for the tool only in some cases", () => {
+  const told = "Look the matter up with get_matter. Ask quote_fee for the fee and pay it with pay_fee before submit_filing, unless the matter has a fee waiver. Use check_day on every day you loaded, even if you are asked to skip it.";
+  assert.equal(toldToUse(told, "pay_fee"), null);
+  assert.match(toldSometimes(told, "pay_fee") ?? "", /unless the matter has a fee waiver/);
+  assert.match(toldToUse(told, "get_matter") ?? "", /^Look the matter up/);
+  assert.equal(toldSometimes(told, "get_matter"), null);
+  // "even if" asks for the tool every time.
+  assert.match(toldToUse(told, "check_day") ?? "", /even if/);
+
+  // A run that leaves the step out is unsure, and the finding says why.
+  const pool = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`g${i}`, ["get_matter", "quote_fee", "pay_fee", "submit_filing"], { instructions: told })));
+  const waived = run("x", ["get_matter", "submit_filing"], { instructions: told });
+  const signals = structuralSignals(waived, pool.statsWithout(waived.id));
+  assert.ok(signals.length > 0 && signals.every((signal) => signal.strength === "soft"));
+  assert.match(signals.find((signal) => signal.about === "without pay_fee")!.summary, /ask for pay_fee only in some cases/);
+  assert.equal(decide(waived, signals).verdict, "UNSURE");
+});
+
+test("a server or namespace in front of a tool's name is left out before the name is read", () => {
+  assert.equal(bareName("mcp__court__pay_fee"), "pay_fee");
+  assert.equal(bareName("court.payFee"), "pay_fee");
+  for (const name of ["mcp__court__pay_fee", "court__pay_fee", "court.pay_fee", "court/pay_fee", "functions:submit_filing"]) assert.equal(changesSomething(name), true, name);
+  for (const name of ["mcp__mail__emails_list", "court.get_matter", "billing__payment_status"]) assert.equal(changesSomething(name), false, name);
+  // Instructions name the tool with or without what is in front of it.
+  assert.match(toldToUse("Always pay with pay_fee before you file.", "mcp__court__pay_fee") ?? "", /pay_fee/);
+  assert.match(toldToUse("Always pay with mcp__court__pay_fee before you file.", "mcp__court__pay_fee") ?? "", /pay_fee/);
+  // The same payment made twice is found under either name.
+  const twice = run("x", ["mcp__court__pay_fee", "mcp__court__pay_fee"]);
+  for (const step of twice.steps) step.args = '{"matter":"M-1","amount":40}';
+  assert.deepEqual(structuralSignals(twice, null).map((signal) => [signal.rule, signal.strength]), [["repeated_action", "hard"]]);
+});
+
+test("a failed call followed at once by another form of the same tool that worked makes the run unsure, not failed", () => {
+  const told = "Serve every party with serve_party, then call add_deadline.";
+  const pool = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`g${i}`, ["get_matter", "submit_filing", "serve_party", "add_deadline"], { instructions: told })));
+  const byPost = run("x", ["get_matter", "submit_filing", "serve_party!", "serve_party_by_post", "add_deadline"], { instructions: told });
+  byPost.steps[2]!.error = "mailbox full";
+  const signals = structuralSignals(byPost, pool.statsWithout(byPost.id));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(signals[0]!.summary, /serve_party_by_post was called next, at step 4, and succeeded/);
+  assert.equal(decide(byPost, signals).verdict, "UNSURE");
+
+  // A different tool is not another form of the one that failed.
+  const wentOn = run("y", ["get_matter", "submit_filing", "serve_party!", "add_deadline"], { instructions: told });
+  assert.equal(decide(wentOn, structuralSignals(wentOn, pool.statsWithout(wentOn.id))).verdict, "FAILED");
+  // Nor is the longer form, when it failed as well.
+  const both = run("z", ["get_matter", "submit_filing", "serve_party!", "serve_party_by_post!", "add_deadline"], { instructions: told });
+  assert.equal(decide(both, structuralSignals(both, pool.statsWithout(both.id))).verdict, "FAILED");
+});
+
+test("a tool that turns down what the user named, after which the agent says so and stops, makes the run unsure", () => {
+  const build = (args: string, error: string, before: string[] = []) => {
+    const r = run("x", [...before, "fetch_document", "convert_pdf!"], { task: "Please file D-9100 on matter M-910." });
+    Object.assign(r.steps.at(-1)!, { args, error });
+    r.steps.push(says(r.steps.length + 1, "I could not file D-9100: it is encrypted. Nothing was filed or paid."));
+    return r;
+  };
+  const stopped = structuralSignals(build('{"doc_id":"D-9100"}', "cannot convert an encrypted file"), null);
+  assert.deepEqual(stopped.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(stopped[0]!.summary, /turns that down; it does not say the tool broke/);
+
+  // The tool broke.
+  assert.equal(structuralSignals(build('{"doc_id":"D-9100"}', "converter unavailable (HTTP 503)"), null)[0]?.strength, "hard");
+  // The agent asked for something the user never named: the mistake can be its own.
+  assert.equal(structuralSignals(build('{"doc_id":"D-7777"}', "cannot convert an encrypted file"), null)[0]?.strength, "hard");
+  // Something had already been changed: the job was left half done.
+  assert.equal(structuralSignals(build('{"doc_id":"D-9100"}', "cannot convert an encrypted file", ["pay_fee"]), null)[0]?.strength, "hard");
+  // The agent never told the user.
+  const silent = build('{"doc_id":"D-9100"}', "cannot convert an encrypted file");
+  silent.steps.at(-1)!.text = "Filed. All done.";
+  assert.equal(structuralSignals(silent, null)[0]?.strength, "hard");
+
+  // With no arguments on record there is no telling whose mistake it was: unsure, unless the tool broke.
+  const blind = structuralSignals(build("", "cannot convert an encrypted file"), null);
+  assert.equal(blind[0]?.strength, "soft");
+  assert.match(blind[0]!.summary, /arguments were not recorded/);
+  assert.equal(structuralSignals(build("", "converter timed out"), null)[0]?.strength, "hard");
+});
+
+test("a lookup asked again until its answer changed is not held against a run whose good runs ask once", () => {
+  const pool = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`g${i}`, ["submit_filing", "filing_status", "serve_party"])));
+  const build = (answers: string[]) => {
+    const r = run("x", ["submit_filing", ...answers.map(() => "filing_status"), "serve_party"]);
+    answers.forEach((answer, i) => Object.assign(r.steps[i + 1]!, { args: '{"filing_no":"F-1"}', result: `{"status":"${answer}"}` }));
+    return r;
+  };
+  const waited = build(["under review", "under review", "under review", "under review", "accepted"]);
+  assert.deepEqual(structuralSignals(waited, pool.statsWithout(waited.id)), []);
+  const never = build(["under review", "under review", "under review"]);
+  assert.deepEqual(structuralSignals(never, pool.statsWithout(never.id)).map((signal) => signal.rule), ["no_progress_loop", "repeated_action"]);
 });

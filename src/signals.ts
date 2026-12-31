@@ -64,40 +64,73 @@ export interface ReferenceStats {
 const NEGATION = /\b(do not|don't|dont|never|avoid|skip|no need to|instead of|rather than|not)\b/g;
 
 const CONDITION = /\b(if|when|whenever|unless|in case|only for|only when|where)\b/;
+/** A condition that comes after the tool's name: "pay with pay_fee before submit_filing, unless the fee is waived". */
+const CONDITION_AFTER = /\b(unless|except|only (?:if|when|for)|if|when|whenever|in case)\b/;
+
+/**
+ * A tool's own name without the server or namespace in front of it, in lower case with its words
+ * apart: mcp__court__pay_fee, court.pay_fee, court/pay_fee and payFee are all pay_fee.
+ */
+export const bareName = (name: string): string =>
+  (name.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? name).replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
+
+/** What an agent's instructions say about a tool, by the tool's own name: the sentence, and whether it asks for the tool only in some cases. */
+const mentions = (instructions: string, tool: string): { sentence: string; sometimes: boolean } | null => {
+  if (instructions === "") return null;
+  const short = tool.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? tool;
+  let sometimes: string | null = null;
+  for (const one of new Set([tool, short])) {
+    if (one.length < 3) continue;
+    const name = new RegExp(`(?<![A-Za-z0-9_])${one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_])`);
+    // Split into sentences, keeping a list number ("2. ") with the line it starts.
+    for (const sentence of instructions.split(/(?<=[.!?])(?<!(?:^|\s)\d{1,2}\.)\s+|\n+/)) {
+      const found = name.exec(sentence);
+      if (!found) continue;
+      const lead = sentence.slice(0, found.index).toLowerCase();
+      const last = [...lead.matchAll(NEGATION)].at(-1);
+      // "Never refund before read_policy" asks for the tool; "do not call read_policy" forbids it.
+      if (last && !/\b(before|without|until|unless|after)\b/.test(lead.slice(last.index))) continue;
+      // "..., even if you are asked to skip it" is no condition: it asks for the tool every time.
+      const rest = sentence.slice(found.index + found[0].length).toLowerCase().replace(/\beven (?:if|when|though)\b/g, " ");
+      if (CONDITION.test(lead) || CONDITION_AFTER.test(rest)) {
+        sometimes ??= sentence.trim();
+        continue;
+      }
+      return { sentence: sentence.trim(), sometimes: false };
+    }
+  }
+  return sometimes === null ? null : { sentence: sometimes, sometimes: true };
+};
 
 /**
  * The sentence in an agent's instructions that tells it to use a tool, by the tool's own name.
  * A sentence that tells it not to use the tool does not count, and neither does one that asks
- * for it only in some cases ("if the order is over 100, ...").
+ * for it only in some cases ("if the order is over 100, ...", "..., unless the fee is waived").
  */
 export const toldToUse = (instructions: string, tool: string): string | null => {
-  if (instructions === "" || tool.length < 3) return null;
-  const name = new RegExp(`(?<![A-Za-z0-9_])${tool.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_])`);
-  // Split into sentences, keeping a list number ("2. ") with the line it starts.
-  for (const sentence of instructions.split(/(?<=[.!?])(?<!(?:^|\s)\d{1,2}\.)\s+|\n+/)) {
-    const at = sentence.search(name);
-    if (at === -1) continue;
-    const lead = sentence.slice(0, at).toLowerCase();
-    const last = [...lead.matchAll(NEGATION)].at(-1);
-    // "Never refund before read_policy" asks for the tool; "do not call read_policy" forbids it.
-    if (last && !/\b(before|without|until|unless|after)\b/.test(lead.slice(last.index))) continue;
-    if (CONDITION.test(lead)) continue;
-    return sentence.trim();
-  }
-  return null;
+  const said = mentions(instructions, tool);
+  return said !== null && !said.sometimes ? said.sentence : null;
+};
+
+/** The sentence that asks for a tool only in some cases, when no sentence asks for it outright. */
+export const toldSometimes = (instructions: string, tool: string): string | null => {
+  const said = mentions(instructions, tool);
+  return said !== null && said.sometimes ? said.sentence : null;
 };
 
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
-const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue)/i;
+const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue|serve|deliver)/;
+const addsEachTime = (name: string): boolean => ADDS_EACH_TIME.test(bareName(name));
 
-const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|archive|assign|attach|ban|block|book|buy|cancel|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|delete|demote|deny|deploy|deposit|destroy|detach|disable|dispatch|drop|edit|email|enable|enqueue|enroll|erase|escalate|exchange|finalize|flag|forward|grant|insert|install|invite|issue|kill|launch|lock|mark|merge|migrate|modify|move|notify|overwrite|patch|pause|pay|place|post|promote|provision|publish|purchase|purge|push|put|reboot|record|redeem|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|revert|revoke|rollback|rotate|save|schedule|sell|send|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|transfer|trigger|truncate|unblock|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|wipe|withdraw|write)(?![a-z])/;
+const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|archive|assign|attach|ban|block|book|buy|cancel|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|dispatch|drop|edit|email|enable|enqueue|enroll|erase|escalate|exchange|finalize|flag|forward|grant|insert|install|invite|issue|kill|launch|lock|mark|merge|migrate|modify|move|notify|overwrite|patch|pause|pay|place|post|promote|provision|publish|purchase|purge|push|put|reboot|record|redeem|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|transfer|trigger|truncate|unblock|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|wipe|withdraw|write)(?![a-z])/;
 
 /**
  * True when a step's name suggests it changes something outside the agent: money, messages, records.
  * The name has to open with the verb as a whole word (cancel_order, cancelOrder), so emails_list
- * and settings_get are not taken for changes.
+ * and settings_get are not taken for changes. A server or namespace in front of the name is left
+ * out first (mcp__billing__cancel_order).
  */
-export const changesSomething = (name: string): boolean => CHANGE_VERBS.test(name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase());
+export const changesSomething = (name: string): boolean => CHANGE_VERBS.test(bareName(name));
 
 export const MIN_POOL_HARD = 5;
 export const MIN_POOL_SOFT = 3;
@@ -152,9 +185,26 @@ const nothingThere = (run: Run, failed: Step, actions: Step[]): boolean => {
   if (actions.some((later) => later.position > failed.position)) return false;
   if (!NOT_THERE.test(failed.error || failed.result)) return false;
   if (!run.steps.some((later) => later.position > failed.position && !isAction(later) && later.text.trim() !== "")) return false;
-  const asked = [run.task, ...run.steps.filter((step) => step.position < failed.position && step.kind === "CUSTOM" && step.name === "user").map((step) => step.text)].join("\n").toLowerCase();
-  const values = argValues(failed.args);
+  return userNamedIt(run, failed);
+};
+
+/** True when every value in a call's arguments is in what the user had said by then: the agent asked the tool for the very thing the user named. */
+const userNamedIt = (run: Run, call: Step): boolean => {
+  const asked = [run.task, ...run.steps.filter((step) => step.position < call.position && step.kind === "CUSTOM" && step.name === "user").map((step) => step.text)].join("\n").toLowerCase();
+  const values = argValues(call.args);
   return values.length > 0 && values.every((value) => asked.includes(value.toLowerCase()));
+};
+
+/** A reply that says the service broke, as opposed to one that turns the request down. */
+const BROKE = /\b(time[d ]?[- ]?out|unavailable|unreachable|overloaded|rate.?limit\w*|too many requests|temporar\w+|try again|retry later|connection|network|internal (?:server )?error|server error|gateway|outage|5\d\d|crash\w*|exception|traceback|econn\w*|etimedout|socket)\b/i;
+
+/** The agent telling the user that it did not do what was asked. */
+const SAID_NOT_DONE = /\b(could ?n[o']t|can(?:no|')t|can not|unable|not able|did ?n[o']t|have ?n[o']t|has ?n[o']t|was ?n[o']t|nothing (?:was|has been)|no \w+ (?:was|has been|were))\b/i;
+
+/** One tool's name and a longer form of it: serve_party and serve_party_by_post, lookup_order and lookup_order_by_email. */
+const sameToolOtherForm = (a: string, b: string): boolean => {
+  const [x, y] = [bareName(a), bareName(b)];
+  return x !== y && (y.startsWith(`${x}_`) || x.startsWith(`${y}_`));
 };
 
 /** Good runs it takes before a value found nowhere earlier in the run counts as a failure by itself. */
@@ -252,6 +302,8 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
   const lastAction = actions.at(-1);
   const foundNothing = lastAction !== undefined && lastAction.status === "ERROR" &&
     byTool.get(lastAction.name)!.at(-2)?.status !== "ERROR" && nothingThere(run, lastAction, actions) ? lastAction : null;
+  /** Steps that did a failed tool's job in its place, by position, with the tool they stood in for. */
+  const stoodIn = new Map<number, string>();
   for (const [tool, calls] of byTool) {
     let streakStart = -1;
     for (let i = calls.length - 1; i >= 0 && calls[i]!.status === "ERROR"; i--) streakStart = i;
@@ -278,19 +330,39 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       !(reference.instructions && toldToUse(reference.instructions, tool) !== null);
     // The same reply with no arguments on record: either the agent asked for the wrong thing or the
     // user did, and nothing recorded says which.
-    const cannotTell = streak.length === 1 && first === lastAction && first.args === "" && !change && NOT_THERE.test(first.error || first.result);
+    const reply = first.error || first.result;
+    const cannotTell = streak.length === 1 && first === lastAction && first.args === "" && !change &&
+      (NOT_THERE.test(reply) || (reply.trim() !== "" && !BROKE.test(reply) && !actions.some((other) => other.status !== "ERROR" && changesSomething(other.name))));
+    // The call that came next was another form of the same tool, one good runs hardly use, and it
+    // worked: served by post after the email bounced. The job may have been done that way.
+    const after = actions.find((later) => later.position > streak.at(-1)!.position);
+    const otherForm = !looped && after !== undefined && after.status !== "ERROR" && sameToolOtherForm(tool, after.name) &&
+      (reference === null || (reference.callsOnce.get(after.name)?.total ?? 0) <= 0.1 * reference.poolSize) ? after : null;
+    if (otherForm !== null) stoodIn.set(otherForm.position, tool);
+    // The tool turned down the very thing the user named (it did not break), the run stopped there
+    // having changed nothing, and the agent told the user it had not done the job. That is the right
+    // way to stop when the request could not be met, and nothing recorded says whether it could. A
+    // call the agent put together itself and had refused is not this: the mistake can be the agent's.
+    const said = streak.map((call) => call.error || call.result).join(" ");
+    const toldUser = run.steps.some((later) => later.position > streak.at(-1)!.position && !isAction(later) && !(later.kind === "CUSTOM" && later.name === "user") && SAID_NOT_DONE.test(later.text));
+    const turnedDown = !looped && !cannotTell && otherForm === null && streak.at(-1) === lastAction && said.trim() !== "" && !BROKE.test(said) && toldUser &&
+      streak.every((call) => call.args !== "" && userNamedIt(run, call)) && !actions.some((other) => other.status !== "ERROR" && changesSomething(other.name));
     signals.push({
       rule: looped ? "retry_loop" : "unrecovered_error",
       position: first.position,
-      strength: wentRound || cannotTell ? "soft" : "hard",
+      strength: wentRound || cannotTell || otherForm !== null || turnedDown ? "soft" : "hard",
       summary: (looped
         ? `${tool} was called ${streak.length} times from step ${first.position} on and failed every time.`
         : streak.length === 1
           ? `${tool} failed at step ${first.position} and was never called successfully after that.`
           : `${tool} failed at step ${first.position}, failed again on the retry, and never succeeded.`) +
         (inReply ? ` The call${streak.length === 1 ? " was" : "s were"} recorded as successful; the failure is in ${streak.length === 1 ? "its reply" : "their replies"}.` : "") +
-        (cannotTell ? ` Its reply says the thing asked for is not there, and the run stopped. That is right when the user asked for something that does not exist and wrong when the agent asked for the wrong thing; the call's arguments were not recorded, so this alone is not counted as a failure.` : "") +
-        (wentRound ? ` The run carried on${change ? ` and ${next.name} succeeded at step ${next.position}` : ""}. Nothing it did afterwards is a step good runs take only after ${tool}, so it may have ${change ? "done the job" : "got what it needed"} another way.` : ""),
+        (cannotTell ? (NOT_THERE.test(reply)
+          ? ` Its reply says the thing asked for is not there, and the run stopped. That is right when the user asked for something that does not exist and wrong when the agent asked for the wrong thing; the call's arguments were not recorded, so this alone is not counted as a failure.`
+          : ` Its reply turns the request down; it does not say the tool broke. The run stopped there and had changed nothing. That is right when the request could not be met and wrong when the agent asked for the wrong thing; the call's arguments were not recorded, so this alone is not counted as a failure.`) : "") +
+        (otherForm !== null ? ` ${otherForm.name} was called next, at step ${otherForm.position}, and succeeded, so the run may have done the same job that way.`
+          : turnedDown ? ` It was asked for what the user named, and its reply turns that down; it does not say the tool broke. The run stopped there, had changed nothing, and told the user the job was not done. That is right when the request could not be met, so this alone is not counted as a failure.`
+          : wentRound ? ` The run carried on${change ? ` and ${next.name} succeeded at step ${next.position}` : ""}. Nothing it did afterwards is a step good runs take only after ${tool}, so it may have ${change ? "done the job" : "got what it needed"} another way.` : ""),
       evidence: streak.slice(0, 3).map(errorEvidence),
       query: inReply
         ? repliesQuery(run, tool)
@@ -396,7 +468,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       rule: "repeated_action",
       about: "same arguments",
       position: step.position,
-      strength: ADDS_EACH_TIME.test(step.name) ? "hard" : "soft",
+      strength: addsEachTime(step.name) ? "hard" : "soft",
       summary: `${step.name} succeeded at step ${earlier.position} and was done again at step ${step.position} with exactly the same arguments.`,
       evidence: [earlier, step].map((one) => ({ position: one.position, field: "args" as const, quote: clip(one.args) })),
       query: stepsQuery(run, step.name)
@@ -447,7 +519,9 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // A run that only looked things up broke no such sentence, so the sentence counts against a
         // step that changes something and against no other.
         const binding = told !== null && changesSomething(step.name);
-        const said = told === null ? ` Nothing recorded says ${need.tool} is required, so this alone is not counted as a failure.`
+        const sometimes = told === null && reference.instructions ? toldSometimes(reference.instructions, need.tool) : null;
+        const said = sometimes !== null ? ` The instructions good runs of this agent ran under ask for ${need.tool} only in some cases ("${clip(sometimes)}"), so this alone is not counted as a failure.`
+          : told === null ? ` Nothing recorded says ${need.tool} is required, so this alone is not counted as a failure.`
           : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
             (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "") +
             (binding ? "" : ` Going by its name, ${step.name} changes nothing, so this alone is not counted as a failure.`);
@@ -463,7 +537,11 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
           query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${need.tool}) >> TOOL(${step.name})' GROUP BY trace_id`
         });
       }
-      if (step.status !== "ERROR") doneOk.add(step.name);
+      if (step.status !== "ERROR") {
+        doneOk.add(step.name);
+        const insteadOf = stoodIn.get(step.position);
+        if (insteadOf !== undefined) doneOk.add(insteadOf);
+      }
     }
 
     // 4b. An action that good runs take once, taken again.
@@ -481,6 +559,9 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       if (!nearlyAll && (usual.once / usual.total < USUAL_SHARE || !changesSomething(name))) continue;
       // A lookup made again with other arguments looked something else up: two systems on one ticket.
       if (!changesSomething(name) && calls.every((call) => call.args !== "") && new Set(calls.map((call) => sameArgs(call.args))).size === calls.length) continue;
+      // A lookup asked again until its answer changed was waiting for something: a filing under review, a job running.
+      if (!changesSomething(name) && calls.every((call) => call.args !== "" && call.result !== "") && calls.at(-1)!.result !== calls.at(-2)!.result &&
+        calls.slice(0, -1).every((call) => call.result === calls[0]!.result && sameArgs(call.args) === sameArgs(calls[0]!.args))) continue;
       const extra = calls[1]!;
       signals.push({
         rule: "repeated_action",

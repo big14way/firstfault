@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { changesSomething } from "./signals.ts";
+import { bareName, changesSomething } from "./signals.ts";
 import type { SpanInput } from "./types.ts";
 
 /**
@@ -290,6 +290,8 @@ const ERROR_STARTS = [
 ];
 
 const FAILED_WORD = /^(error|errored|failed|failure|fail)$/i;
+/** A change that was turned down, with the verb of a tool whose own job that is: reject_claim answering "rejected" did what it was asked. */
+const TURNED_DOWN: Record<string, string> = { rejected: "reject", declined: "decline", denied: "deny", refused: "refuse", aborted: "abort", unsuccessful: "" };
 /** What a tool that changes something says it did. `false` under one of these says it did not. */
 const DONE_KEYS = ["saved", "sent", "created", "updated", "deleted", "removed", "written", "stored", "applied", "committed", "posted", "submitted", "booked", "paid", "refunded", "issued", "cancelled", "canceled", "delivered", "recorded", "completed", "done"];
 
@@ -300,7 +302,7 @@ const DONE_KEYS = ["saved", "sent", "created", "updated", "deleted", "removed", 
  * and {"saved": false} count: from a lookup the same words describe the thing looked up (a payment
  * that failed, a draft not yet saved), and the lookup itself worked.
  */
-export const resultLooksFailed = (result: string, changes = false): boolean => {
+export const resultLooksFailed = (result: string, changes = false, tool = "", args = ""): boolean => {
   const head = result.slice(0, 400);
   const exit = /^\s*exitcode:\s*(-?\d+)/i.exec(head);
   if (exit) return exit[1] !== "0";
@@ -320,7 +322,14 @@ export const resultLooksFailed = (result: string, changes = false): boolean => {
         if (http(parsed["statusCode"]) || http(parsed["status_code"]) || http(parsed["http_status"]) || http(parsed["status"])) return true;
         if (http(parsed["code"]) && ["message", "error", "detail", "reason"].some((key) => typeof parsed[key] === "string")) return true;
         if (changes) {
-          if (["status", "state", "result", "outcome"].some((key) => typeof parsed[key] === "string" && FAILED_WORD.test(parsed[key] as string))) return true;
+          const own = bareName(tool);
+          for (const key of ["status", "state", "result", "outcome"]) {
+            const word = typeof parsed[key] === "string" ? (parsed[key] as string).trim().toLowerCase() : "";
+            if (FAILED_WORD.test(word)) return true;
+            const verb = TURNED_DOWN[word];
+            // close_ticket({"outcome": "declined"}) answering "declined" repeats what it was told to set.
+            if (verb !== undefined && (verb === "" || !own.startsWith(verb)) && !args.toLowerCase().includes(word)) return true;
+          }
           if (DONE_KEYS.some((key) => parsed[key] === false)) return true;
         }
       }
@@ -452,7 +461,7 @@ const runToSpans = (run: Json, used: Map<string, string>, projectId: string): Ru
       const recordedStatus = firstText(item, ["status"]).toLowerCase();
       const recordedError = text(item["error"]);
       const failed = recordedStatus === "error" || recordedStatus === "failed" || recordedError !== "" ||
-        item["ok"] === false || resultLooksFailed(result, changesSomething(toolName));
+        item["ok"] === false || resultLooksFailed(result, changesSomething(toolName), toolName, args);
       steps.push({
         ...base,
         kind: "TOOL",
