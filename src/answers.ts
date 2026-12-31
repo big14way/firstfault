@@ -15,6 +15,8 @@ export interface Answer {
 /** The part of a finding the score needs. */
 export interface Scored {
   runId: string;
+  /** The id the input file gave the run, when it was stored under another. A key names the run by this one. */
+  sourceId?: string;
   verdict: "FAILED" | "UNSURE" | "CLEAN";
   firstWrongStep: { position: number; recordedIndex: number | null; spanId?: string; name?: string } | null;
 }
@@ -123,8 +125,20 @@ const tableRows = (raw: string): Row[] => {
   return lines.slice(1).map((line) => Object.fromEntries(cells(line, separator).map((value, i) => [header[i] ?? `column${i}`, value])));
 };
 
+/**
+ * One answer that covers several recordings of the same run, each with an id of its own:
+ * {"failed": true, "thin": {"runId": "a1"}, "rich": {"runId": "b2", "firstWrongStep": 4}}.
+ */
+const perRecording = (row: Row): Row[] => {
+  if (lookup(row, ID_KEYS).found) return [row];
+  const inner = Object.values(row).filter((value): value is Row => isObject(value) && lookup(value, ID_KEYS).found);
+  if (inner.length === 0) return [row];
+  const shared = Object.fromEntries(Object.entries(row).filter(([, value]) => !isObject(value) && !Array.isArray(value)));
+  return inner.map((one) => ({ ...shared, ...Object.fromEntries(Object.entries(one).filter(([, value]) => !Array.isArray(value))) }));
+};
+
 const rowsOf = (value: unknown): Row[] => {
-  if (Array.isArray(value)) return value.filter(isObject);
+  if (Array.isArray(value)) return value.filter(isObject).flatMap(perRecording);
   if (!isObject(value)) return [];
   const wrapper = Object.keys(value).find((key) => WRAPPERS.includes(plain(key)) && (Array.isArray(value[key]) || isObject(value[key])));
   if (wrapper !== undefined) return rowsOf(value[wrapper]);
@@ -180,6 +194,8 @@ const idKey = (id: string): string => id.trim().toLowerCase().replace(/\.(json|j
 /** Compare findings with an answer key. Run ids are matched exactly, then without case and file endings, then as a unique part of each other. */
 export const scoreAgainst = (findings: Scored[], answers: Answer[]): Score => {
   const byId = new Map(findings.map((finding) => [idKey(finding.runId), finding]));
+  // The id the input file gave the run wins over the spelling it was stored under.
+  for (const finding of findings) if (finding.sourceId !== undefined) byId.set(idKey(finding.sourceId), finding);
   const pairs: { answer: Answer; finding: Scored }[] = [];
   const answersWithoutRun: string[] = [];
   const used = new Set<string>();

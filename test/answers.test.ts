@@ -77,3 +77,23 @@ test("run ids are matched without case and without a file ending", () => {
   assert.equal(score.found, 1);
   assert.deepEqual(score.falseAlarms, ["run-e"]);
 });
+
+test("an answer names a run by the id its file gave it, also when the run was stored in another spelling", () => {
+  const findings: Scored[] = [
+    { runId: "case-01", sourceId: "case/01", verdict: "FAILED", firstWrongStep: null },
+    { runId: "case-02", sourceId: "case/02", verdict: "CLEAN", firstWrongStep: null }
+  ];
+  const score = scoreAgainst(findings, parseAnswers(JSON.stringify([{ run_id: "case/01", failed: true }, { run_id: "case/02", failed: false }])));
+  assert.equal(score.matched, 2);
+  assert.equal(score.found, 1);
+  assert.deepEqual(score.falseAlarms, []);
+});
+
+test("one answer can cover several recordings of a run, each with an id of its own", () => {
+  const key = { runs: [
+    { scenario: "good-1", failed: false, thin: { runId: "a1", firstWrongStep: null, steps: ["x"] }, rich: { runId: "b1", firstWrongStep: null } },
+    { scenario: "bad-1", failed: true, thin: { runId: "a2", firstWrongStep: 3 }, rich: { runId: "b2", firstWrongStep: 5 } }
+  ] };
+  const answers = parseAnswers(JSON.stringify(key));
+  assert.deepEqual(answers.map((answer) => [answer.runId, answer.failed, answer.step]), [["a1", false, null], ["b1", false, null], ["a2", true, 3], ["b2", true, 5]]);
+});

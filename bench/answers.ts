@@ -14,8 +14,18 @@ if (findingsPath === undefined || answersPath === undefined) {
   process.exit(2);
 }
 
-const findings = (JSON.parse(await readFile(findingsPath, "utf8")) as { runs: Scored[] }).runs;
-const answers = parseAnswers(await readFile(answersPath, "utf8"));
+const findings = (JSON.parse(await readFile(findingsPath, "utf8")) as { runs?: Scored[] }).runs;
+if (!Array.isArray(findings)) {
+  console.error(`${findingsPath} is not a findings file. Write one with: node src/cli.ts check <runs> --json findings.json`);
+  process.exit(2);
+}
+let answers;
+try {
+  answers = parseAnswers(await readFile(answersPath, "utf8"));
+} catch (error) {
+  console.error(`${answersPath}: ${error instanceof Error ? error.message : String(error)}`);
+  process.exit(2);
+}
 const undecided = answers.filter((answer) => answer.failed === null).length;
 if (undecided > 0) console.log(`${undecided} of ${answers.length} answers do not say pass or fail in a way this reads; they are left out.`);
 console.log(scoreLines(scoreAgainst(findings, answers)).join("\n"));

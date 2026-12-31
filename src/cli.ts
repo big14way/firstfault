@@ -10,6 +10,7 @@ import { pageData } from "./page.ts";
 import { applyPromotion, askYes, describePlan, planPromotion, SCORE_NAME } from "./promote.ts";
 import { jsonReport, modelUseLine, table, terminalReport } from "./report.ts";
 import { listRunIds } from "./runs.ts";
+import { MIN_POOL_SOFT } from "./signals.ts";
 import { store } from "./store.ts";
 import { isReadOnly, lit, TrajectDb } from "./trajectdb.ts";
 import type { Finding } from "./types.ts";
@@ -127,6 +128,8 @@ const main = async (): Promise<void> => {
   }
 
   let runIds: string[];
+  /** Stored run id to the id the input file gave the run, where the two differ. */
+  const given = new Map<string, string>();
   let source: string;
   let pageSource: string; // the same, in the words the report page shows
   if (args.file !== null) {
@@ -145,6 +148,8 @@ const main = async (): Promise<void> => {
     const notJson: string[] = [];
     const renamed: { from: string; to: string }[] = [];
     let repeated = 0;
+    let inParts = 0;
+    let notRuns = 0;
     for (const file of files) {
       let converted;
       let parsed;
@@ -170,13 +175,26 @@ const main = async (): Promise<void> => {
       }
       const stored = await store(db, converted);
       renamed.push(...stored.renamed);
-      repeated += stored.repeated + stored.runIds.filter((id) => found.has(id)).length;
+      // A list names a run again only when it is the same run. Spans with a trace id seen in an
+      // earlier file are more steps of that trace, whatever they hold: a trace can be recorded in parts.
+      const again = stored.runIds.filter((id) => found.has(id)).length;
+      repeated += stored.repeated + (converted.format === "run-list" ? again : 0);
+      inParts += converted.format === "run-list" ? 0 : again;
+      notRuns += converted.skipped;
+      for (const [id, was] of stored.given) given.set(id, was);
       for (const id of stored.runIds) found.add(id);
       formats.add(converted.format);
     }
     if (notJson.length > 0) console.error(`Left out, not valid JSON: ${notJson.join(", ")}`);
     if (leftOut.length > 0) console.error(`Left out, no runs in them: ${leftOut.join(", ")}`);
+    if (notRuns > 0) console.error(`${notRuns} ${notRuns === 1 ? "item in the input is" : "items in the input are"} not a run Firstfault can read (no list of steps under a name it knows) and ${notRuns === 1 ? "was" : "were"} left out.`);
     if (repeated > 0) console.error(`${repeated} ${repeated === 1 ? "run is" : "runs are"} in the input more than once, with the same id and the same steps, and ${repeated === 1 ? "is" : "are"} checked once.`);
+    if (inParts > 0) console.error(`${inParts} ${inParts === 1 ? "run has" : "runs have"} steps in more than one file under the same trace id. Each is read as one run with all of those steps: a trace can be recorded in parts. If they are different runs that share an id, check the files one at a time.`);
+    const respelled = [...given].filter(([id, was]) => !renamed.some((one) => one.to === id) && id !== was);
+    if (respelled.length > 0) {
+      console.error(`${respelled.length} run ${respelled.length === 1 ? "id holds" : "ids hold"} characters a TrajectDB id cannot, and ${respelled.length === 1 ? "is" : "are"} stored in another spelling: ` +
+        `${respelled.slice(0, 5).map(([id, was]) => `${was} as ${id}`).join(", ")}${respelled.length > 5 ? ", …" : ""}. The findings carry both ids.`);
+    }
     if (renamed.length > 0) {
       console.error(`${renamed.length} ${renamed.length === 1 ? "run has an id" : "runs have ids"} that TrajectDB already holds for a different run. ` +
         `${renamed.length === 1 ? "It is" : "They are"} checked under a name of ${renamed.length === 1 ? "its" : "their"} own: ` +
@@ -206,18 +224,26 @@ const main = async (): Promise<void> => {
   const model = (args.flags.get("--model") as string | undefined) ?? process.env["FIRSTFAULT_MODEL"] ?? "";
   if (args.flags.has("--with-stored") && args.flags.has("--no-stored")) fail("Give --with-stored or --no-stored, not both.");
   const storedNotes: string[] = [];
+  const aloneNotes: string[] = [];
   const findings = await checkRuns(db, runIds, {
     ...(args.flags.has("--with-stored") ? { useStoredRuns: true } : args.flags.has("--no-stored") ? { useStoredRuns: false } : {}),
     onPool: (agent, from) => {
       if (from.stored > 0) storedNotes.push(`${agent}: ${from.batch} good ${from.batch === 1 ? "run" : "runs"} in this batch and ${from.stored} stored earlier`);
+      // Each run is compared with the good runs other than itself.
+      if (from.batch + from.stored - 1 < MIN_POOL_SOFT) aloneNotes.push(`${agent}: ${from.batch + from.stored} ${from.batch + from.stored === 1 ? "run" : "runs"} with no failed step`);
     },
     useMemory: !args.flags.has("--no-memory"),
     allFailed: args.flags.has("--all-failed"),
     ...(model !== "" ? { model } : {}),
     onProgress: (note) => console.error(`  ${note}`)
   });
+  for (const finding of findings) {
+    const was = given.get(finding.runId);
+    if (was !== undefined && was !== finding.runId) finding.sourceId = was;
+  }
   console.log(`Firstfault · ${source} · TrajectDB at ${url} · ${model !== "" ? `rules + ${model}` : "rules only"}`);
   if (storedNotes.length > 0) console.log(`Compared with ${storedNotes.join("; ")}.`);
+  if (aloneNotes.length > 0) console.log(`Too few good runs to compare with (${aloneNotes.join("; ")}). For ${aloneNotes.length === 1 ? "that agent" : "those agents"} only the checks that need no good run were made: a step that failed and never recovered, a loop, the same change made twice. CLEAN there says no more than that.`);
   console.log("");
   console.log(terminalReport(findings, args.flags.has("--show-uncertain")));
   const use = modelUseLine(findings);

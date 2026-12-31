@@ -283,3 +283,25 @@ test("a change that was turned down says so in its reply, unless turning down is
   // close_ticket told to set "declined" repeats it.
   assert.equal(resultLooksFailed('{"ticket":"T-9","status":"declined"}', true, "close_ticket", '{"ticket":"T-9","outcome":"declined"}'), false);
 });
+
+test("a list's items that are not runs are counted, and an id that had to be respelled is kept beside the new one", () => {
+  const run = (id: string) => ({ id, agent_name: "Clerk", messages: [{ role: "user", content: "file it" }, { role: "assistant", content: "done" }] });
+  const converted = convert([run("case/01"), run("case-02"), null, 7, { id: "x", turns_list: [] }]);
+  assert.equal(converted.skipped, 3);
+  assert.deepEqual(converted.runIds, ["case-01", "case-02"]);
+  assert.deepEqual([...converted.given], [["case-01", "case/01"]]);
+});
+
+test("steps that carry a step number or a time are put in that order when the list is not", () => {
+  const step = (n: number, tool: string) => ({ step: n, tool, output: "{}", timestamp: 1000 + n });
+  const shuffled = convert([{ id: "r1", agent: "Clerk", steps: [step(3, "pay_fee"), step(1, "get_matter"), step(2, "quote_fee")] }]);
+  assert.deepEqual(shuffled.spans.filter((span) => span.kind === "TOOL").map((span) => span.name), ["get_matter", "quote_fee", "pay_fee"]);
+  // The same run written in order is the same run: same content, same ids.
+  const sorted = convert([{ id: "r1", agent: "Clerk", steps: [step(1, "get_matter"), step(2, "quote_fee"), step(3, "pay_fee")] }]);
+  assert.deepEqual(shuffled.roots, sorted.roots);
+  // Times given as dates work the same way; items with no number or time are left as they are.
+  const dated = convert([{ id: "r2", agent: "Clerk", steps: [{ tool: "b", created_at: "2026-12-31T10:00:02Z" }, { tool: "a", created_at: "2026-12-31T10:00:01Z" }] }]);
+  assert.deepEqual(dated.spans.filter((span) => span.kind === "TOOL").map((span) => span.name), ["a", "b"]);
+  const plain = convert([{ id: "r3", agent: "Clerk", steps: [{ tool: "b" }, { tool: "a" }] }]);
+  assert.deepEqual(plain.spans.filter((span) => span.kind === "TOOL").map((span) => span.name), ["b", "a"]);
+});

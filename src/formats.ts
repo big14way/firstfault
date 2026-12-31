@@ -30,6 +30,10 @@ export interface Converted {
    * second file gives the same id never does. Empty for spans, which carry ids made by their recorder.
    */
   roots: Map<string, string>;
+  /** For runs that came as a list: run id to the id the file gave the run, where the two differ (case/01 is stored as case-01). */
+  given: Map<string, string>;
+  /** Items of a list of runs that are not runs Firstfault can read (no list of steps under a known name), left out. */
+  skipped: number;
   /** Runs left out because the same run, same id and same steps, was already in the input. */
   repeated: number;
 }
@@ -367,6 +371,8 @@ const safeId = (value: string): string => value.replace(/[^A-Za-z0-9_.:-]+/g, "-
 
 interface RunSpans {
   runId: string;
+  /** The id as the file wrote it. */
+  givenId: string;
   rootId: string;
   spans: SpanInput[];
   label: Label | null;
@@ -395,10 +401,34 @@ const declaredOf = (run: Json): "succeeded" | "failed" | "unknown" => {
   return "unknown";
 };
 
+const ORDER_KEYS = ["step", "step_index", "index", "seq", "sequence", "order", "timestamp", "time", "ts", "created_at", "start_time", "started_at"];
+
+const orderValue = (value: unknown): number | null => {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value !== "string" || value.trim() === "") return null;
+  if (/^-?\d+(\.\d+)?$/.test(value.trim())) return Number(value);
+  const time = /^\d{4}-\d{2}-\d{2}/.test(value.trim()) ? Date.parse(value) : NaN;
+  return Number.isNaN(time) ? null : time;
+};
+
+/**
+ * A run's steps in the order they happened. A list is taken to be in order already, unless every
+ * item carries a step number or a time and those say otherwise: an export sorted some other way.
+ */
+const inOrder = (items: unknown[]): unknown[] => {
+  for (const key of ORDER_KEYS) {
+    const at = items.map((item) => (isObject(item) ? orderValue(item[key]) : null));
+    if (items.length < 2 || at.some((value) => value === null)) continue;
+    if (at.every((value, i) => i === 0 || (at[i - 1] as number) <= (value as number))) return items;
+    return items.map((item, i) => ({ item, at: at[i] as number, i })).sort((a, b) => a.at - b.at || a.i - b.i).map((one) => one.item);
+  }
+  return items;
+};
+
 /** Turn one run written as a list of messages or steps into spans: one list item, one step. */
 const runToSpans = (run: Json, used: Map<string, string>, projectId: string): RunSpans | null => {
   const listKey = LIST_KEYS.find((key) => Array.isArray(run[key])) as string;
-  const items = run[listKey] as unknown[];
+  const items = inOrder(run[listKey] as unknown[]);
   const agent = firstText(run, AGENT_KEYS) || "agent";
   // What the run is, whatever it is called: who ran, and every step word for word.
   const print = shortHash(JSON.stringify([agent, items]), 12);
@@ -406,7 +436,8 @@ const runToSpans = (run: Json, used: Map<string, string>, projectId: string): Ru
   // A list gives its runs whatever ids it likes ("1", "run-3"), and the next file can give the same
   // id to another run. Span ids and times are therefore made from the id and the content together:
   // the same run writes the same spans wherever it stands in a file, and two runs never share one.
-  let runId = safeId(firstText(run, ID_KEYS));
+  const givenId = firstText(run, ID_KEYS);
+  let runId = safeId(givenId);
   if (runId !== "" && run["trial"] !== undefined) runId = `${runId}-t${text(run["trial"])}`;
   if (runId === "") {
     runId = `run-${print}`;
@@ -513,7 +544,7 @@ const runToSpans = (run: Json, used: Map<string, string>, projectId: string): Ru
     attributes: { "firstfault.declared": declared, "firstfault.converted_from": listKey, "firstfault.content": print }
   };
 
-  return { runId, rootId, spans: [root, ...steps], label: labelOf(run) };
+  return { runId, givenId, rootId, spans: [root, ...steps], label: labelOf(run) };
 };
 
 /**
@@ -528,7 +559,7 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
   const bodies = isOtlpBody(input) ? [input] : Array.isArray(input) && input.length > 0 && input.every(isOtlpBody) ? (input as Json[]) : null;
   if (bodies) {
     const otlp = bodies.map((body) => (Array.isArray(body["resourceSpans"]) ? body : otlpBody(body)));
-    return { format: "otlp", spans: [], otlp, runIds: [...new Set(otlp.flatMap(traceIdsOf))], labels, roots: new Map(), repeated: 0 };
+    return { format: "otlp", spans: [], otlp, runIds: [...new Set(otlp.flatMap(traceIdsOf))], labels, roots: new Map(), given: new Map(), skipped: 0, repeated: 0 };
   }
 
   let list: unknown[] | null = null;
@@ -563,12 +594,12 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
 
   if (list.every(isOtelSpan)) {
     const body = wrapSpans(list as Json[]);
-    return { format: "otlp", spans: [], otlp: [body], runIds: traceIdsOf(body), labels, roots: new Map(), repeated: 0 };
+    return { format: "otlp", spans: [], otlp: [body], runIds: traceIdsOf(body), labels, roots: new Map(), given: new Map(), skipped: 0, repeated: 0 };
   }
 
   if (list.every(looksLikeSpan)) {
     const spans = list as SpanInput[];
-    return { format: "trajectdb-spans", spans, otlp: [], runIds: [...new Set(spans.map((span) => span.trace_id))], labels, roots: new Map(), repeated: 0 };
+    return { format: "trajectdb-spans", spans, otlp: [], runIds: [...new Set(spans.map((span) => span.trace_id))], labels, roots: new Map(), given: new Map(), skipped: 0, repeated: 0 };
   }
 
   const runs = list.filter(hasStepList);
@@ -579,6 +610,7 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
   const spans: SpanInput[] = [];
   const runIds: string[] = [];
   const roots = new Map<string, string>();
+  const given = new Map<string, string>();
   let repeated = 0;
   for (const run of runs) {
     const converted = runToSpans(run, used, projectId);
@@ -589,9 +621,10 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
     spans.push(...converted.spans);
     runIds.push(converted.runId);
     roots.set(converted.runId, converted.rootId);
+    if (converted.givenId !== "" && converted.givenId !== converted.runId) given.set(converted.runId, converted.givenId);
     if (converted.label) labels.set(converted.runId, converted.label);
   }
-  return { format: "run-list", spans, otlp: [], runIds, labels, roots, repeated };
+  return { format: "run-list", spans, otlp: [], runIds, labels, roots, given, skipped: list.length - runs.length, repeated };
 };
 
 /** Field names that hold answers, for tests that check none of them reach TrajectDB. */

@@ -56,6 +56,8 @@ export const store = async (db: TrajectDb, converted: Converted): Promise<Stored
     runIds: converted.runIds.map(name),
     labels: new Map([...converted.labels].map(([id, label]) => [name(id), label])),
     roots: new Map([...converted.roots].map(([id, root]) => [name(id), root])),
+    // A run stored under a name of its own was given another id by its file, too.
+    given: new Map([...converted.runIds.filter((id) => converted.given.has(id) || name(id) !== id).map((id): [string, string] => [name(id), converted.given.get(id) ?? id])]),
     renamed: [...to].filter(([from]) => !there.has(from)).map(([from, renamedTo]) => ({ from, to: renamedTo }))
   };
 };
