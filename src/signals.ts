@@ -47,7 +47,7 @@ export interface ReferenceStats {
    */
   standIns: Map<string, string[]>;
   /**
-   * For a value a changing call is given ("record_result.value"): of the good runs that give one,
+   * For a value a changing call is given ("save_note.value"): of the good runs that give one,
    * how many give a value an earlier reply in the same run contains. See valueSources.
    */
   valueFromReply: Map<string, { support: number; total: number }>;
@@ -68,12 +68,12 @@ export interface ReferenceStats {
 const NEGATION = /\b(do not|don't|dont|never|avoid|skip|no need to|instead of|rather than|not)\b/g;
 
 const CONDITION = /\b(if|when|whenever|unless|in case|only for|only when|where)\b/;
-/** A condition that comes after the tool's name: "pay with pay_fee before submit_filing, unless the fee is waived". */
+/** A condition that comes after the tool's name: "take the money with take_payment before place_order, unless the order is free". */
 const CONDITION_AFTER = /\b(unless|except|only (?:if|when|for)|if|when|whenever|in case)\b/;
 
 /**
  * A tool's own name without the server or namespace in front of it, in lower case with its words
- * apart: mcp__court__pay_fee, court.pay_fee, court/pay_fee and payFee are all pay_fee.
+ * apart: mcp__shop__take_payment, shop.take_payment, shop/take_payment and takePayment are all take_payment.
  */
 export const bareName = (name: string): string =>
   (name.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? name).replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
@@ -205,7 +205,7 @@ const BROKE = /\b(time[d ]?[- ]?out|unavailable|unreachable|overloaded|rate.?lim
 /** The agent telling the user that it did not do what was asked. */
 const SAID_NOT_DONE = /\b(could ?n[o']t|can(?:no|')t|can not|unable|not able|did ?n[o']t|have ?n[o']t|has ?n[o']t|was ?n[o']t|nothing (?:was|has been)|no \w+ (?:was|has been|were))\b/i;
 
-/** One tool's name and a longer form of it: serve_party and serve_party_by_post, lookup_order and lookup_order_by_email. */
+/** One tool's name and a longer form of it: send_parcel and send_parcel_by_courier, find_member and find_member_by_email. */
 const sameToolOtherForm = (a: string, b: string): boolean => {
   const [x, y] = [bareName(a), bareName(b)];
   return x !== y && (y.startsWith(`${x}_`) || x.startsWith(`${y}_`));
@@ -259,7 +259,7 @@ export interface ValueSource {
 
 /**
  * Where the values a run hands to its changing calls come from. For each named value of each
- * successful call that changes something ("issue_refund.amount"): was it in a tool reply the run had
+ * successful call that changes something ("make_payment.amount"): was it in a tool reply the run had
  * received by then? An agent mostly passes on what its tools told it: the amount on the order, the
  * value the analyser returned. A value that is in no earlier reply was typed by the user, worked
  * out, or made up.

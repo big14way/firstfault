@@ -95,7 +95,7 @@ export interface Signal {
   /** For a comparison with good runs: the query that lists the runs of the agent that do take the step. */
   usualQuery?: string;
   /**
-   * What the rule says beyond where: "without check_consent", "same arguments". Two findings of one
+   * What the rule says beyond where: "without check_stock", "same arguments". Two findings of one
    * rule at one step are the same fault only when this matches too.
    */
   about?: string;

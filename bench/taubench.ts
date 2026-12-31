@@ -176,7 +176,14 @@ const score = async (): Promise<void> => {
   }
 };
 
+const USAGE = "Usage: node bench/taubench.ts run|score --domain airline|retail [--file <json>] [--model <vendor:model>] [--tag <name>] [--per-class N]";
 const command = process.argv[2];
-if (command === "run") await run();
-else if (command === "score") await score();
-else console.log("Usage: node bench/taubench.ts run|score --domain airline|retail [--file <json>] [--model <vendor:model>] [--per-class N]");
+try {
+  if (command === "run") await run();
+  else if (command === "score") await score();
+  else console.log(USAGE);
+} catch (error) {
+  console.error(error instanceof Error ? error.message : String(error));
+  console.error(USAGE);
+  process.exit(2);
+}
