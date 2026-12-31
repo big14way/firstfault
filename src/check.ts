@@ -117,6 +117,17 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     pools.set(agent, pool);
   }
 
+  // Which runs of a pool the rules call clean. Worked out once per agent, and only when a run needs a comparison.
+  const cleanOf = new Map<string, Set<string>>();
+  const cleanIn = (agent: string, pool: ReferencePool): Set<string> => {
+    let clean = cleanOf.get(agent);
+    if (!clean) {
+      clean = new Set(pool.runs.filter((good) => decide(good, structuralSignals(good, pool.statsWithout(good.id))).verdict === "CLEAN").map((good) => good.id));
+      cleanOf.set(agent, clean);
+    }
+    return clean;
+  };
+
   const findings: Finding[] = [];
   for (const run of runs) {
     const pool = pools.get(run.agent)!;
@@ -130,8 +141,13 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     let split: Finding["split"] = null;
     if (decision.verdict !== "CLEAN") {
       const others = pool.runs.filter((good) => good.id !== run.id);
-      const good = nearestGood(run, others);
-      if (good) split = await splitAgainst(db, run, good, others.length);
+      // A run this check marks unsure is a poorer thing to set a run against than one it calls clean,
+      // so the clean ones are tried first and the finding says so when none of them could be used.
+      const clean = cleanIn(run.agent, pool);
+      const cleanOthers = others.filter((good) => clean.has(good.id));
+      const fromClean = nearestGood(run, cleanOthers);
+      const good = fromClean ?? nearestGood(run, others);
+      if (good) split = await splitAgainst(db, run, good, others.length, fromClean === null);
     }
     // A run that only says "I failed" gives the rules nothing to place the fault with.
     // Use the point where it leaves the nearest good run, or say plainly that it is not located.

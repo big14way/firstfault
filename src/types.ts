@@ -116,6 +116,8 @@ export interface Split {
   sameSteps?: boolean;
   /** How many good runs of this agent were compared. */
   poolSize: number;
+  /** True when the run compared with is one the check itself marks unsure, because no run it calls clean could be used. */
+  unsure?: true;
   rows: { op: string; a: string; b: string; stepA: number | null; stepB: number | null; detail: string }[];
   query: string;
 }

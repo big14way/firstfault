@@ -102,12 +102,12 @@ const compare = (box, view) => {
     return;
   }
   const where = f.split.sameSteps ? "The two runs take the same steps in the same order, so the difference is in what the steps were given or returned." : f.split.position === null ? "This run does the same steps and then stops early." : f.split.position === 1 ? "The two runs differ from the first step." : "The two runs match up to step " + (f.split.position - 1) + " and differ at step " + f.split.position + ".";
-  box.append(el("small", "", "Nearest good run"), el("h3", "", f.split.position === null ? "Stops early" : "Splits at step " + f.split.position));
-  const good = prop("good run", short(f.split.goodRunId));
+  box.append(el("small", "", f.split.unsure ? "Nearest run, itself unsure" : "Nearest good run"), el("h3", "", f.split.position === null ? "Stops early" : "Splits at step " + f.split.position));
+  const good = prop(f.split.unsure ? "unsure run" : "good run", short(f.split.goodRunId));
   good.title = f.split.goodRunId;
   box.append(good, prop("good runs compared", String(f.split.poolSize)), prop("same until", f.split.position === null ? "its last step" : f.split.position === 1 ? "nothing" : "step " + (f.split.position - 1)));
-  box.append(el("p", "", where));
-  good.title = good.title + " · a good run is a run of this agent in which no step was found to have failed";
+  box.append(el("p", "", where + (f.split.unsure ? " The run it is set against is marked unsure itself: no run found clean could be used." : "")));
+  good.title = good.title + (f.split.unsure ? " · no step of this run was found to have failed, but the check is unsure about it" : " · a good run is a run of this agent the check found nothing wrong with");
   // Rows are TrajectDB's own DIFF TRAJECTORIES output: SAME, CHANGED, ONLY_A or ONLY_B, with "-" for a gap.
   const grid = el("div", "split");
   grid.append(el("small", "", "This run"), el("small", "", "Good run"));
@@ -246,7 +246,7 @@ const renderRun = () => {
     list.append(row);
   }
   list.scrollTop = 0;
-  $("caption").replaceChildren(el("span", "", f.split ? "Set against good run " + f.split.goodRunId : "No good run to set it against"), el("span", "", f.split ? f.split.poolSize + " good run" + (f.split.poolSize === 1 ? "" : "s") + " compared" : f.verdict === "CLEAN" ? "Clean" : "Rules only"));
+  $("caption").replaceChildren(el("span", "", f.split ? (f.split.unsure ? "Set against run " + f.split.goodRunId + ", itself marked unsure" : "Set against good run " + f.split.goodRunId) : "No good run to set it against"), el("span", "", f.split ? f.split.poolSize + " good run" + (f.split.poolSize === 1 ? "" : "s") + " compared" : f.verdict === "CLEAN" ? "Clean" : "Rules only"));
   paint();
 };
 

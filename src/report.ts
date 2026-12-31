@@ -64,7 +64,9 @@ export const findingLines = (finding: Finding): string[] => {
       : finding.split.position === 1
         ? "the two runs differ from the first step"
         : `the two runs match up to step ${finding.split.position - 1} and differ at step ${finding.split.position}`;
-    lines.push(`  Nearest good run: ${short(finding.split.goodRunId)} (of ${finding.split.poolSize} good runs); ${where}`);
+    lines.push(finding.split.unsure
+      ? `  Nearest run with no failed step: ${short(finding.split.goodRunId)}, which is itself marked unsure, as no run found clean could be used (of ${finding.split.poolSize} good runs); ${where}`
+      : `  Nearest good run: ${short(finding.split.goodRunId)} (of ${finding.split.poolSize} good runs); ${where}`);
     lines.push(`  Check it yourself: ${finding.split.query}`);
   }
   return lines;

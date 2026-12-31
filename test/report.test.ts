@@ -106,3 +106,12 @@ test("a step that was left out prints the run's own steps, and the good runs bes
   assert.match(lines, /Check it yourself: SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'run-1'/);
   assert.match(lines, /The runs of this agent that do take the step: SELECT trace_id FROM spans WHERE agent_name = 'desk' AND TRAJECTORY/);
 });
+
+test("a finding says so when the run it is set against is itself marked unsure", () => {
+  const split = { goodRunId: "run-other", position: 3, poolSize: 4, rows: [], query: "DIFF TRAJECTORIES 'run-failed' VS 'run-other'" };
+  const clean = findingLines({ ...finding("run-failed", "FAILED", "x"), split }).join("\n");
+  assert.match(clean, /Nearest good run: run-other \(of 4 good runs\); the two runs match up to step 2 and differ at step 3/);
+  const unsure = findingLines({ ...finding("run-failed", "FAILED", "x"), split: { ...split, unsure: true } }).join("\n");
+  assert.match(unsure, /Nearest run with no failed step: run-other, which is itself marked unsure, as no run found clean could be used \(of 4 good runs\)/);
+  assert.doesNotMatch(unsure, /Nearest good run/);
+});

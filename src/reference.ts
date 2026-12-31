@@ -236,7 +236,7 @@ export const nearestGood = (run: Run, pool: Run[]): Run | null => {
 };
 
 /** Where the run stops doing what the good run did, with TrajectDB's own diff as the record. */
-export const splitAgainst = async (db: TrajectDb, run: Run, good: Run, poolSize: number): Promise<Split> => {
+export const splitAgainst = async (db: TrajectDb, run: Run, good: Run, poolSize: number, unsure = false): Promise<Split> => {
   const query = `DIFF TRAJECTORIES ${lit(run.id)} VS ${lit(good.id)}`;
   const diff = await db.query(query);
   const mine = sequenceOf(run);
@@ -248,6 +248,7 @@ export const splitAgainst = async (db: TrajectDb, run: Run, good: Run, poolSize:
     position: same < mine.length ? mine[same]!.position : null,
     sameSteps: same === mine.length && same === theirs.length,
     poolSize,
+    ...(unsure ? { unsure: true as const } : {}),
     rows: diff.rows.map((row) => ({
       op: String(row["op"] ?? ""),
       a: String(row["label_a"] ?? ""),
