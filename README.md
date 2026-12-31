@@ -243,6 +243,15 @@ What this agent showed:
 
 The first two were fixed in commit `ce37140`. A check named in the instructions now counts against the step that changes something, and a check that only some of an agent's paths make is not expected before the step every run closes with. With arguments recorded, a call that failed, failed again when repeated as it was and never went through is a failed step, whatever the tool did later with other arguments; arguments are compared whatever order their keys are in. With the rules alone the pipeline desk then gives 4 of 16, all at the planted step, no false alarm and 1 unsure (2 of 16 and 3 unsure on names and status only). The trip desk goes from 8 to 11 of 11 on the exact step, because the finding now lands on the rebooking and not on the search before it. The refund desk and the access desk are unchanged, and on tau-bench two airline runs that really failed move from clean to unsure. The pipeline desk is a tuning set from here on too.
 
+A weaker reader finds less. Both agents were then read with the free `gemini-3.5-flash-lite` and the rules as at `ce37140`, so these rows are not blind for the rules:
+
+| Rules + `gemini-3.5-flash-lite`, after the fixes | Faults found | Exact step | False alarms | Unsure |
+|---|---|---|---|---|
+| Access desk | 7 of 13 | 5 of 7 | 0 of 15 | 2 |
+| Pipeline desk | 5 of 16 | 4 of 5 | 0 of 13 | 7 |
+
+On the pipeline desk the rules account for 4 of the 5, and this reader adds one erasure that removed nothing. It leaves the rest of the content faults clean or unsure, and lists 3 good runs as unsure.
+
 *The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
 
 Those 31 runs of the reader were traced to Future AGI's platform, and one evaluator task there judged whether each answer is supported by the record the reader was shown (the platform's `groundedness` evaluation, with the run record as its context). It passed 30 and failed 1, and the one it failed is a real mistake. On a run where a lookup failed twice, the reader wrote that it timed out "on the initial call and on both allowed retries" and called the run fine. Firstfault's quote check cannot catch that, because an answer of "no failure" carries no quote to check.
