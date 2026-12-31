@@ -287,6 +287,46 @@ export const valueSources = (run: Run): Map<string, ValueSource> => {
   return out;
 };
 
+/** The name the pool keeps the closing message's figures under, beside those of the calls. */
+export const CLOSING = "(closing message)";
+
+const DATE_TIME = /\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})?/g;
+const REFERENCE = /#?\b[A-Za-z]{1,8}[-_]?\d[A-Za-z0-9-]*\d\b|#?\b\d+[A-Za-z][A-Za-z0-9]*\d\b|#[A-Za-z0-9]*\d{4,}[A-Za-z0-9]*/g;
+
+/** Values in a text that read as a reference someone will look up: letters and at least four digits together (F-89174, #W9911714). Never a plain number, an amount or a date. */
+export const referencesIn = (text: string): string[] => [
+  ...new Set((text.replace(DATE_TIME, " ").match(REFERENCE) ?? []).map((found) => found.replace(/^#/, "")).filter((found) => /[A-Za-z]/.test(found) && found.replace(/\D/g, "").length >= 4))
+];
+
+const compact = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+export interface ClosingSource {
+  /** Where the agent's last message is. */
+  position: number;
+  /** The references it gives. */
+  quoted: string[];
+  /** Those that are nowhere earlier in the run: not in a reply, a call, the instructions or anything the user said. */
+  stray: string[];
+}
+
+/**
+ * The references an agent gives in its last message, and whether the run had them from somewhere.
+ * A filing number or an order id told to the user is one the user will act on, and an agent has
+ * such a number only because a tool gave it one. Null when the run recorded no closing message or
+ * the message names no reference.
+ */
+export const closingSource = (run: Run): ClosingSource | null => {
+  const spoken = (step: Step): boolean => !isAction(step) && !(step.kind === "CUSTOM" && (step.name === "user" || step.name === "system")) && step.text.trim() !== "";
+  const last = [...run.steps].reverse().find(spoken);
+  if (!last || run.steps.some((step) => isAction(step) && step.position > last.position)) return null;
+  const quoted = referencesIn(last.text);
+  if (quoted.length === 0) return null;
+  const before = [run.task, run.instructions ?? "", ...run.steps.filter((step) => step.position < last.position).map((step) =>
+    isAction(step) ? `${step.args}\n${step.result}\n${step.error}` : step.kind === "CUSTOM" && (step.name === "user" || step.name === "system") ? step.text : "")].join("\n");
+  const squeezed = compact(before);
+  return { position: last.position, quoted, stray: quoted.filter((value) => !squeezed.includes(compact(value))) };
+};
+
 /**
  * Rules that need only what every recorder keeps: order, names, status, error text.
  * Each returns the earliest step it points at.
@@ -638,6 +678,25 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
             (usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
         evidence: [{ position: stray.position, field: "args", quote: clip(run.steps.find((step) => step.position === stray.position)?.args ?? "") }],
         query: `SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_name = ${lit(stray.step)} OR tool_result LIKE ${lit(`%${stray.value}%`)}) ORDER BY start_ns`
+      });
+    }
+
+    // 4e. A reference in the agent's last message that is nowhere earlier in the run, where the good
+    // runs that give one always have it from a reply (needs recorded payloads).
+    const closing = closingSource(run);
+    const closingUsual = reference.valueFromReply.get(CLOSING);
+    if (closing && closing.stray.length > 0 && closingUsual && closingUsual.total >= MIN_POOL_HARD && closingUsual.support >= 0.9 * closingUsual.total) {
+      const value = closing.stray[0]!;
+      signals.push({
+        rule: "unsourced_answer",
+        about: "a reference from nowhere",
+        position: closing.position,
+        strength: closingUsual.total >= MIN_POOL_VALUES ? "hard" : "soft",
+        summary: `The agent's last message, at step ${closing.position}, gives the reference ${value}. That value is in no reply the run had received, in no call it made and nowhere in what the user said. ` +
+          `In ${closingUsual.support} of ${closingUsual.total} good runs every reference in the last message is one the run had already been given.` +
+          (closingUsual.total >= MIN_POOL_VALUES ? "" : ` With only ${closingUsual.total} good runs to go by, this alone is not counted as a failure.`),
+        evidence: [{ position: closing.position, field: "text", quote: clip(run.steps.find((step) => step.position === closing.position)?.text ?? "") }],
+        query: `SELECT step_index, tool_name, tool_args, tool_result, output_text FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_result LIKE ${lit(`%${value}%`)} OR tool_args LIKE ${lit(`%${value}%`)} OR output_text LIKE ${lit(`%${value}%`)}) ORDER BY start_ns`
       });
     }
 

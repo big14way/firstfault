@@ -1,5 +1,5 @@
 import { lit, type TrajectDb } from "./trajectdb.ts";
-import { changesSomething, isAction, MIN_POOL_HARD, MIN_POOL_SOFT, USUAL_SHARE, valueSources, type ReferenceStats } from "./signals.ts";
+import { changesSomething, CLOSING, closingSource, isAction, MIN_POOL_HARD, MIN_POOL_SOFT, USUAL_SHARE, valueSources, type ReferenceStats } from "./signals.ts";
 import type { Run, Split, Step } from "./types.ts";
 
 /** What one good run contributes to the pool's figures. */
@@ -37,6 +37,8 @@ const contributionOf = (run: Run): Contribution => {
     last = step.name;
   }
   const values = new Map([...valueSources(run)].map(([name, source]) => [name, source.fromReply]));
+  const closing = closingSource(run);
+  if (closing) values.set(CLOSING, closing.stray.length === 0);
   return { actions, before, okCalls, after, last, values };
 };
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, sameArgs, structuralSignals, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
+import { bareName, changesSomething, closingSource, referencesIn, sameArgs, structuralSignals, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -749,4 +749,41 @@ test("a lookup asked again until its answer changed is not held against a run wh
   assert.deepEqual(structuralSignals(waited, pool.statsWithout(waited.id)), []);
   const never = build(["under review", "under review", "under review"]);
   assert.deepEqual(structuralSignals(never, pool.statsWithout(never.id)).map((signal) => signal.rule), ["no_progress_loop", "repeated_action"]);
+});
+
+// A filing desk that submits a document and tells the user the number the court gave it.
+const filingRun = (id: string, given: string, told: string): Run => {
+  const r = run(id, ["get_matter", "submit_filing"], { task: "Please file my motion in matter M-2231." });
+  Object.assign(r.steps[0]!, { args: '{"matter":"M-2231"}', result: '{"matter":"M-2231","court":"Kent"}' });
+  Object.assign(r.steps[1]!, { args: '{"matter":"M-2231"}', result: `{"status":"accepted","filing_number":"${given}"}` });
+  r.steps.push(says(3, `Filed on 2026-12-31T10:15:00Z. The filing number is ${told}, and the fee was $1240.00.`));
+  return r;
+};
+
+test("what reads as a reference: letters and four or more digits together, never an amount, a plain number or a date", () => {
+  assert.deepEqual(referencesIn("Your filing F-89174 is in, order #W9911714 too. Paid $1240.00 on 2026-12-31T10:15:00Z, gate A32, 3 of 4 items, 12345."), ["F-89174", "W9911714"]);
+  assert.deepEqual(referencesIn("Nothing to report."), []);
+});
+
+test("a reference in the last message that the run never had is a failure when good runs always pass on one they were given", () => {
+  const good = (n: number) => Array.from({ length: n }, (_, i) => filingRun(`g${i}`, `F-${70000 + i}`, `F-${70000 + i}`));
+  assert.deepEqual(closingSource(good(1)[0]!), { position: 3, quoted: ["F-70000"], stray: [] });
+  // Written another way, it is still the number the run was given.
+  assert.deepEqual(closingSource(filingRun("s", "F-70311", "f70311"))?.stray, []);
+
+  const madeUp = filingRun("x", "F-70311", "F-89174");
+  const found = structuralSignals(madeUp, new ReferencePool(good(9)).statsWithout(madeUp.id));
+  assert.deepEqual(found.map((signal) => [signal.rule, signal.strength, signal.position]), [["unsourced_answer", "hard", 3]]);
+  assert.match(found[0]!.summary, /gives the reference F-89174\. That value is in no reply the run had received, in no call it made and nowhere in what the user said\. In 9 of 9 good runs/);
+  assert.match(found[0]!.query, /tool_result LIKE '%F-89174%'/);
+  assert.equal(decide(madeUp, found).verdict, "FAILED");
+
+  // Fewer good runs to go by: worth a look, not a verdict.
+  const few = structuralSignals(madeUp, new ReferencePool(good(6)).statsWithout(madeUp.id));
+  assert.deepEqual(few.map((signal) => [signal.rule, signal.strength]), [["unsourced_answer", "soft"]]);
+  // A reference the user gave, or a run whose good runs name none: nothing to find.
+  const users = filingRun("u", "F-70311", "M-2231");
+  assert.deepEqual(structuralSignals(users, new ReferencePool(good(9)).statsWithout(users.id)), []);
+  const silent = Array.from({ length: 9 }, (_, i) => { const r = filingRun(`q${i}`, "F-1", "F-1"); r.steps[2]!.text = "Filed."; return r; });
+  assert.deepEqual(structuralSignals(madeUp, new ReferencePool(silent).statsWithout(madeUp.id)), []);
 });
