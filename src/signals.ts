@@ -117,6 +117,41 @@ export const sameArgs = (args: string): string => {
   }
 };
 
+/** A reply that says the thing asked for is not there, as opposed to one that says the tool broke. */
+const NOT_THERE = /\b(not found|no such|does(?: not|n't) exist|no (?:\w+ ){0,2}(?:found|exists?|on (?:file|record))|unknown \w+|404)\b|\bno \w+ (?:with |named |called |for )?(?:id |number )?\S*\d\S*/i;
+
+/** The plain values in a call's arguments: {"order": "A-7", "lines": [2]} gives A-7 and 2. */
+export const argValues = (args: string): string[] => {
+  const out: string[] = [];
+  const walk = (value: unknown): void => {
+    if (typeof value === "string" || typeof value === "number") out.push(String(value).trim());
+    else if (Array.isArray(value)) value.forEach(walk);
+    else if (value !== null && typeof value === "object") Object.values(value).forEach(walk);
+  };
+  try {
+    walk(JSON.parse(args));
+  } catch {
+    if (args.trim() !== "") out.push(args.trim());
+  }
+  return out.filter((value) => value !== "");
+};
+
+/**
+ * A lookup that came back "there is no such thing", for the very thing the user asked about, after
+ * which the agent did nothing more and said so. That is the agent doing its job: the request named
+ * something that does not exist. A tool that broke, a lookup the agent made up the key for, or a run
+ * that carried on without what it looked for is none of this.
+ */
+const nothingThere = (run: Run, failed: Step, actions: Step[]): boolean => {
+  if (changesSomething(failed.name) || failed.args === "") return false;
+  if (actions.some((later) => later.position > failed.position)) return false;
+  if (!NOT_THERE.test(failed.error || failed.result)) return false;
+  if (!run.steps.some((later) => later.position > failed.position && !isAction(later) && later.text.trim() !== "")) return false;
+  const asked = [run.task, ...run.steps.filter((step) => step.position < failed.position && step.kind === "CUSTOM" && step.name === "user").map((step) => step.text)].join("\n").toLowerCase();
+  const values = argValues(failed.args);
+  return values.length > 0 && values.every((value) => asked.includes(value.toLowerCase()));
+};
+
 /**
  * Rules that need only what every recorder keeps: order, names, status, error text.
  * Each returns the earliest step it points at.
@@ -137,6 +172,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     if (streakStart === -1) continue;
     const streak = calls.slice(streakStart);
     const first = streak[0]!;
+    if (streak.length === 1 && nothingThere(run, first, actions)) continue;
     const looped = streak.length >= 3;
     // Recorded as successful, with the failure in the reply: TrajectDB's own status column will not show it.
     const inReply = streak.some((call) => call.saidFailed);
@@ -236,7 +272,12 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       sameArgs(actions[j]!.args) === sameArgs(first.args) && actions[j]!.result === first.result
     ) j++;
     const repeats = j - i;
-    if (repeats >= 3 && first.status !== "ERROR") {
+    // Asking again until the answer changes is waiting, not being stuck: a job polled while it is
+    // "running" that then comes back "done". Stuck is when the same call never gets another answer.
+    const after = actions[j];
+    const cameThrough = after !== undefined && after.name === first.name && after.status !== "ERROR" &&
+      sameArgs(after.args) === sameArgs(first.args) && after.result !== "" && after.result !== first.result;
+    if (repeats >= 3 && first.status !== "ERROR" && !cameThrough) {
       signals.push({
         rule: "no_progress_loop",
         position: first.position,

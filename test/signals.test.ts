@@ -508,3 +508,60 @@ test("two calls are the same call whatever order the model wrote the arguments i
   assert.equal(signals[0]?.rule, "repeated_action");
   assert.equal(signals[0]?.strength, "hard");
 });
+
+test("asking again until the answer changes is waiting; asking and never getting another answer is a loop", () => {
+  const polled = run("x", ["start_job", "job_status", "job_status", "job_status", "job_status", "job_status", "save_result"]);
+  for (const step of polled.steps.filter((one) => one.name === "job_status")) {
+    step.args = '{"job":"J-1"}';
+    step.result = '{"state":"running"}';
+  }
+  polled.steps[5]!.result = '{"state":"done","value":86}';
+  assert.deepEqual(structuralSignals(polled, null).filter((signal) => signal.rule === "no_progress_loop"), []);
+
+  // The last poll still says "running", and the run saves a result all the same.
+  polled.steps[5]!.result = '{"state":"running"}';
+  const stuck = structuralSignals(polled, null).find((signal) => signal.rule === "no_progress_loop");
+  assert.equal(stuck?.strength, "hard");
+  assert.equal(stuck?.position, 2);
+
+  // The next call is another question, so the repeats before it got nowhere.
+  const other = run("y", ["job_status", "job_status", "job_status", "job_status", "job_status"]);
+  for (const step of other.steps) {
+    step.args = '{"job":"J-1"}';
+    step.result = '{"state":"running"}';
+  }
+  other.steps[4]!.args = '{"job":"J-2"}';
+  other.steps[4]!.result = '{"state":"done"}';
+  assert.equal(structuralSignals(other, null).find((signal) => signal.rule === "no_progress_loop")?.strength, "hard");
+});
+
+test("a lookup that finds nothing for what the user asked about, after which the agent says so and stops, is not a failure", () => {
+  const answer = { position: 2, recordedIndex: 1, batch: 2, spanId: "a", kind: "LLM", name: "assistant", actor: "agent", status: "OK" as const, error: "", args: "", result: "", text: "There is no sample S-301, so nothing was run." };
+  const build = (args: string, error: string, task = "Run glucose on sample S-301 please.") => {
+    const r = run("x", ["find_sample!"], { task });
+    Object.assign(r.steps[0]!, { args, error, result: error });
+    r.steps.push({ ...answer });
+    return r;
+  };
+  assert.deepEqual(structuralSignals(build('{"sample_id":"S-301"}', '{"error":"no sample S-301"}'), null), []);
+  assert.deepEqual(structuralSignals(build('{"sample_id":"s-301"}', "Error: sample not found"), null), []);
+
+  // The tool broke: that is a failure whatever the agent says afterwards.
+  assert.equal(structuralSignals(build('{"sample_id":"S-301"}', '{"error":"store unavailable"}'), null)[0]?.rule, "unrecovered_error");
+  // The agent looked up something the user never named.
+  assert.equal(structuralSignals(build('{"sample_id":"S-450"}', '{"error":"no sample S-450"}'), null)[0]?.rule, "unrecovered_error");
+  // No arguments recorded: there is no telling what was looked up.
+  assert.equal(structuralSignals(build("", "sample not found"), null)[0]?.rule, "unrecovered_error");
+
+  // The run carried on without what it looked for.
+  const wentOn = run("y", ["find_sample!", "start_assay"], { task: "Run glucose on sample S-301 please." });
+  Object.assign(wentOn.steps[0]!, { args: '{"sample_id":"S-301"}', error: "no sample S-301" });
+  wentOn.steps.push({ ...answer, position: 3 });
+  assert.equal(structuralSignals(wentOn, null)[0]?.rule, "unrecovered_error");
+
+  // Something that changes things and was refused is not a lookup.
+  const refused = run("z", ["cancel_order!"], { task: "Cancel order 88." });
+  Object.assign(refused.steps[0]!, { args: '{"order":"88"}', error: "order 88 not found" });
+  refused.steps.push({ ...answer });
+  assert.equal(structuralSignals(refused, null)[0]?.rule, "unrecovered_error");
+});
