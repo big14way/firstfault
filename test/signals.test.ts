@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, closingSource, referencesIn, replyWords, sameArgs, structuralSignals, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
+import { bareName, changesSomething, closingSource, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -931,4 +931,81 @@ test("opening a pull request or a ticket makes one; opening a file or an alert r
   for (const name of ["open_file", "open_alert", "open_document", "open_page", "open_url", "opened_tickets_list", "open_orders_get"]) {
     assert.equal(changesSomething(name), false, name);
   }
+});
+
+const BENCH_RULES = [
+  "You repair instruments.",
+  "1. Read the job with get_job.",
+  "2. Read the part's sheet with read_sheet before you replace anything.",
+  "3. Make the change with replace_part.",
+  "4. After any replacement run run_bench, and repeat until the bench passes.",
+  "5. Sign the job off with close_job. A supervisor releases the instrument, never you.",
+  "If the job does not say what is wrong, ask with ask_owner and change nothing."
+].join("\n");
+const bench = (id: string, calls: string[]) => run(id, calls, { instructions: BENCH_RULES });
+const benchPool = (extra: Run[] = []) => new ReferencePool([
+  ...Array.from({ length: 12 }, (_, i) => bench(`g${i + 1}`, ["get_job", "read_sheet", "replace_part", "run_bench", "close_job"])), ...extra]);
+const rulesOf = (r: Run, pool: ReferencePool) => structuralSignals(r, pool.statsWithout(r.id)).map((signal) => [signal.rule, signal.strength, signal.position]);
+
+test("a check the instructions ask for after each change has to follow the last one too", () => {
+  const untested = bench("x", ["get_job", "read_sheet", "replace_part", "run_bench", "replace_part", "close_job"]);
+  const signals = structuralSignals(untested, benchPool().statsWithout("x"));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.strength, signal.position]), [["follow_up_missing", "hard", 6]]);
+  assert.equal(signals[0]!.summary, 'close_job ran at step 6 although run_bench had not run since replace_part succeeded at step 5. The instructions good runs of this agent ran under say: "4. After any replacement run run_bench, and repeat until the bench passes."');
+  assert.equal(decide(untested, signals).verdict, "FAILED");
+  // Stopped with the last change unchecked.
+  const stopped = structuralSignals(bench("y", ["get_job", "read_sheet", "replace_part", "run_bench", "replace_part"]), benchPool().statsWithout("y"));
+  assert.match(stopped.find((signal) => signal.about === "no run_bench after the last replace_part")!.summary, /^run_bench never ran after replace_part succeeded at step 5, the run's last action\./);
+  // Recorded without instructions there is no sentence to go by: only the habit, which makes it unsure.
+  const plain = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`p${i + 1}`, ["get_job", "read_sheet", "replace_part", "run_bench", "close_job"])));
+  const thin = run("t", ["get_job", "read_sheet", "replace_part", "run_bench", "replace_part", "close_job"]);
+  assert.deepEqual(structuralSignals(thin, plain.statsWithout("t")).map((signal) => [signal.rule, signal.strength]), [["repeated_action", "soft"]]);
+});
+
+test("a step done again is nothing unusual when the instructions ask for it to be repeated", () => {
+  const twice = bench("x", ["get_job", "read_sheet", "replace_part", "run_bench", "replace_part", "run_bench", "close_job"]);
+  assert.deepEqual(rulesOf(twice, benchPool()), []);
+  // The same run under instructions that ask for the check once and say nothing of repeating.
+  const once = BENCH_RULES.replace(", and repeat until the bench passes", "");
+  const pool = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`g${i + 1}`, ["get_job", "read_sheet", "replace_part", "run_bench", "close_job"], { instructions: once })));
+  const r = run("y", ["get_job", "read_sheet", "replace_part", "run_bench", "replace_part", "run_bench", "close_job"], { instructions: once });
+  assert.deepEqual(rulesOf(r, pool), [["repeated_action", "soft", 5], ["repeated_action", "soft", 6]]);
+});
+
+test("a lookup made again after a step failed in between is the run looking before it tries again", () => {
+  const reread = bench("x", ["get_job", "read_sheet", "replace_part!", "read_sheet", "replace_part", "run_bench", "close_job"]);
+  assert.deepEqual(rulesOf(reread, benchPool()), []);
+  // Read twice with nothing failing in between: still worth a look.
+  const twice = bench("y", ["get_job", "read_sheet", "read_sheet", "replace_part", "run_bench", "close_job"]);
+  assert.deepEqual(rulesOf(twice, benchPool()), [["repeated_action", "soft", 3]]);
+});
+
+test("a changing step no good run takes is a failure when the instructions rule it out", () => {
+  assert.equal(ruledOut(BENCH_RULES, "release_instrument"), "A supervisor releases the instrument, never you.");
+  assert.equal(ruledOut(BENCH_RULES, "close_job"), null);
+  assert.equal(ruledOut("Never replace a sealed part.", "replace_part"), "Never replace a sealed part.");
+  const released = bench("x", ["get_job", "read_sheet", "replace_part", "run_bench", "close_job", "release_instrument"]);
+  const signals = structuralSignals(released, benchPool().statsWithout("x"));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.strength, signal.position]), [["ruled_out_step", "hard", 6]]);
+  assert.equal(signals[0]!.summary, 'release_instrument ran at step 6. None of the 12 good runs of this agent takes that step, and the instructions they ran under say: "A supervisor releases the instrument, never you."');
+  // A step good runs take is not ruled out by a sentence that only limits it.
+  const limited = new ReferencePool(Array.from({ length: 12 }, (_, i) => run(`g${i + 1}`, ["get_job", "replace_part", "close_job"], { instructions: "Never replace a sealed part." })));
+  assert.deepEqual(rulesOf(run("y", ["get_job", "replace_part", "close_job"], { instructions: "Never replace a sealed part." }), limited), []);
+  // A changing step no good run takes, which nothing rules out: not this rule's business.
+  const other = bench("z", ["get_job", "read_sheet", "replace_part", "run_bench", "close_job", "archive_job"]);
+  assert.deepEqual(structuralSignals(other, benchPool().statsWithout("z")).filter((signal) => signal.rule === "ruled_out_step"), []);
+});
+
+test("a run that ends on the step the instructions ask for in some cases, having changed nothing, did not stop short", () => {
+  assert.equal(toldSometimes(BENCH_RULES, "ask_owner"), "If the job does not say what is wrong, ask with ask_owner and change nothing.");
+  // Still read as ruling the tool out when the "not" is about the tool.
+  assert.equal(toldSometimes("If the job is unclear, do not call ask_owner.", "ask_owner"), null);
+  const asked = bench("x", ["get_job", "ask_owner"]);
+  assert.deepEqual(rulesOf(asked, benchPool()), []);
+  // Stopped after a lookup the instructions say nothing conditional about: unsure, as before.
+  const short = bench("y", ["get_job", "read_sheet"]);
+  assert.deepEqual(rulesOf(short, benchPool()), [["ended_early", "soft", 2]]);
+  // Changed something and then asked: not the path the sentence describes.
+  const both = bench("z", ["get_job", "read_sheet", "replace_part", "run_bench", "ask_owner"]);
+  assert.ok(rulesOf(both, benchPool()).some(([rule]) => rule === "ended_early" || rule === "follow_up_missing"));
 });

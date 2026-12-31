@@ -131,7 +131,10 @@ const mentions = (instructions: string, tool: string): { sentence: string; somet
       const found = name.exec(sentence);
       if (!found) continue;
       const lead = sentence.slice(0, found.index).toLowerCase();
-      const last = [...lead.matchAll(NEGATION)].at(-1);
+      // "If the ticket does not say what is wrong, ask with ask_requester": the "not" belongs to the
+      // condition, which ends at the first comma, and says nothing about the tool.
+      const condition = /^\s*(?:\d{1,2}\.\s*)?(?:if|when|whenever|unless|in case|where)\b[^,]*,/.exec(lead);
+      const last = [...lead.matchAll(NEGATION)].filter((found) => !condition || found.index >= condition[0].length).at(-1);
       // "Never refund before read_policy" asks for the tool; "do not call read_policy" forbids it.
       if (last && !/\b(before|without|until|unless|after)\b/.test(lead.slice(last.index))) continue;
       // "..., even if you are asked to skip it" is no condition: it asks for the tool every time.
@@ -182,6 +185,55 @@ export const toldToUse = (instructions: string, tool: string): string | null => 
 export const toldSometimes = (instructions: string, tool: string): string | null => {
   const said = mentions(instructions, tool);
   return said !== null && said.sometimes ? said.sentence : null;
+};
+
+/**
+ * Is this step what an "after any …" sentence waits for? The word and one of the words in the
+ * step's name have to open alike: "edit" names edit_record and not credit_account, and "adjustment"
+ * names adjust_part.
+ */
+const namedBy = (name: string, word: string): boolean => {
+  const stem = word.replace(/(?:e?s|ing|ed)$/, "");
+  return stem.length >= 4 && bareName(name).split("_").some((part) => part.length >= 4 && (part.startsWith(stem) || stem.startsWith(part)));
+};
+
+/**
+ * Tools the instructions ask for after each of something ("after any edit run the checks"), with the
+ * sentence and a test for the steps it waits for. `follows` says whether a changing step is one the
+ * check belongs to, for a sentence that speaks of a change of any kind.
+ */
+const askedAfterEach = (instructions: string, tools: string[], follows: (name: string, tool: string) => boolean): { tool: string; sentence: string; waitsFor: (name: string) => boolean }[] => {
+  const out: { tool: string; sentence: string; waitsFor: (name: string) => boolean }[] = [];
+  for (const tool of new Set(tools)) {
+    const said = mentions(instructions, tool);
+    if (said === null || said.after === null) continue;
+    const word = said.after;
+    // "After any edit": when one of the agent's steps carries the word (edit_record), the sentence
+    // is about that step. Only otherwise is "edit" or "change" read as a change of any kind.
+    const aStep = tools.some((name) => name !== tool && namedBy(name, word));
+    out.push({ tool, sentence: said.sentence, waitsFor: (name) => name !== tool && (aStep || !ANY_CHANGE.test(word) ? namedBy(name, word) : changesSomething(name) && follows(name, tool)) });
+  }
+  return out;
+};
+
+/** Words by which a sentence asks for something to be done more than once. */
+const REPEAT = /\b(repeat|again|until|each time|every time|re-?run|retry|as (?:many|often))\b/;
+
+const RULED_OUT = /\b(never|do not|don't|must not|mustn't|may not|shall not|not allowed|not permitted|forbidden|prohibited)\b/;
+
+/**
+ * The sentence in an agent's instructions that rules a step out, by the verb the step's name opens
+ * with: "a person merges it, never you" for merge_branch. Null when no sentence does.
+ */
+export const ruledOut = (instructions: string, tool: string): string | null => {
+  const verb = bareName(tool).split("_")[0] ?? "";
+  if (verb.length < 4) return null;
+  const word = new RegExp(`\\b${verb.replace(/e$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:e|es|ed|ing|s)?\\b`);
+  for (const sentence of instructions.split(/(?<=[.!?])(?<!(?:^|\s)\d{1,2}\.)\s+|\n+/)) {
+    const lower = sentence.toLowerCase();
+    if (word.test(lower) && RULED_OUT.test(lower)) return sentence.trim();
+  }
+  return null;
 };
 
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
@@ -757,6 +809,12 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       }
     }
 
+    // What the instructions ask for after each of something. For a sentence about a change of any
+    // kind, a change is a changing step good runs follow with the check, or one no good run takes.
+    const afterEach = reference.instructions
+      ? askedAfterEach(reference.instructions, [...reference.callsOnce.keys(), ...actions.map((step) => step.name)], (name, tool) => !reference.callsOnce.has(name) || (reference.followUps.get(name) ?? []).some((next) => next.tool === tool))
+      : [];
+
     // 4b. An action that good runs take once, taken again.
     const okCalls = new Map<string, Step[]>();
     for (const step of actions) {
@@ -775,6 +833,10 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       // A lookup asked again until its answer changed was waiting for something: a filing under review, a job running.
       if (!changesSomething(name) && calls.every((call) => call.args !== "" && call.result !== "") && calls.at(-1)!.result !== calls.at(-2)!.result &&
         calls.slice(0, -1).every((call) => call.result === calls[0]!.result && sameArgs(call.args) === sameArgs(calls[0]!.args))) continue;
+      // A lookup made again after a step failed in between was the run looking again before it tried again.
+      if (!changesSomething(name) && calls.slice(1).every((call, i) => actions.some((other) => other.status === "ERROR" && other.position > calls[i]!.position && other.position < call.position))) continue;
+      // "After any edit run the checks, and repeat until they pass": the instructions ask for the step, and the check, again.
+      if (afterEach.some((one) => (one.tool === name || one.waitsFor(name)) && REPEAT.test(one.sentence.toLowerCase()))) continue;
       const extra = calls[1]!;
       signals.push({
         rule: "repeated_action",
@@ -820,6 +882,51 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
           query: ownSteps(run, [name, next.tool]),
           usualQuery: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${name}) >> TOOL(${next.tool})' GROUP BY trace_id`
         });
+      }
+    }
+
+    // 4c, for the last one. "After any edit run the checks" asks for the step after each edit, so
+    // the last edit counts as the first does: the run went on, or stopped, with that one unchecked.
+    for (const one of afterEach) {
+      if (neverCame.has(one.tool)) continue;
+      const lastOne = actions.findLast((step) => step.status !== "ERROR" && one.waitsFor(step.name));
+      if (!lastOne || actions.some((other) => other.name === one.tool && (other.position > lastOne.position || other.batch === lastOne.batch))) continue;
+      // Never run at all is the rule above, or a skipped first step.
+      if (!actions.some((other) => other.name === one.tool)) continue;
+      neverCame.add(one.tool);
+      const went = actions.find((other) => other.position > lastOne.position);
+      signals.push({
+        rule: "follow_up_missing",
+        about: `no ${one.tool} after the last ${lastOne.name}`,
+        position: (went ?? lastOne).position,
+        strength: "hard",
+        summary: (went
+          ? `${went.name} ran at step ${went.position} although ${one.tool} had not run since ${lastOne.name} succeeded at step ${lastOne.position}.`
+          : `${one.tool} never ran after ${lastOne.name} succeeded at step ${lastOne.position}, the run's last action.`) +
+          ` The instructions good runs of this agent ran under say: "${clip(one.sentence)}"` +
+          (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : ""),
+        evidence: [{ position: lastOne.position, field: "name", quote: lastOne.name }],
+        query: ownSteps(run, [lastOne.name, one.tool])
+      });
+    }
+
+    // 4g. A step that changes something, that no good run takes, and that the instructions rule out.
+    if (reference.instructions && reference.poolSize >= MIN_POOL_HARD) {
+      for (const step of actions) {
+        if (step.status === "ERROR" || !changesSomething(step.name) || reference.callsOnce.has(step.name)) continue;
+        const sentence = ruledOut(reference.instructions, step.name);
+        if (sentence === null) continue;
+        signals.push({
+          rule: "ruled_out_step",
+          position: step.position,
+          strength: "hard",
+          summary: `${step.name} ran at step ${step.position}. None of the ${reference.poolSize} good runs of this agent takes that step, and the instructions they ran under say: "${clip(sentence)}"` +
+            (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : ""),
+          evidence: [{ position: step.position, field: "name", quote: step.name }],
+          query: ownSteps(run, [step.name]),
+          usualQuery: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND tool_name = ${lit(step.name)} GROUP BY trace_id`
+        });
+        break;
       }
     }
 
@@ -902,7 +1009,11 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
 
     // 5. The run stopped without the action nearly every good run ends on.
     const usual = reference.usualLast;
-    if (last && usual && foundNothing === null && !neverCame.has(usual.tool) && reference.poolSize >= MIN_POOL_HARD && usual.share >= 0.9 && !actions.some((step) => step.name === usual.tool)) {
+    // "If the request is unclear, ask with ask_requester and change nothing": a run that ends on a
+    // step the instructions ask for in some cases, having changed nothing, took the path they describe.
+    const otherPath = last !== undefined && reference.instructions !== undefined && toldSometimes(reference.instructions, last.name) !== null &&
+      !actions.some((step) => step !== last && step.status !== "ERROR" && changesSomething(step.name));
+    if (last && usual && foundNothing === null && !otherPath && !neverCame.has(usual.tool) && reference.poolSize >= MIN_POOL_HARD && usual.share >= 0.9 && !actions.some((step) => step.name === usual.tool)) {
       signals.push({
         rule: "ended_early",
         position: last.position,
