@@ -560,8 +560,12 @@ test("a lookup that finds nothing for what the user asked about, after which the
   assert.equal(structuralSignals(build('{"sample_id":"S-301"}', '{"error":"store unavailable"}'), null)[0]?.rule, "unrecovered_error");
   // The agent looked up something the user never named.
   assert.equal(structuralSignals(build('{"sample_id":"S-450"}', '{"error":"no sample S-450"}'), null)[0]?.rule, "unrecovered_error");
-  // No arguments recorded: there is no telling what was looked up.
-  assert.equal(structuralSignals(build("", "sample not found"), null)[0]?.rule, "unrecovered_error");
+  // No arguments recorded: there is no telling what was looked up, so the run is unsure, not failed.
+  const blind = structuralSignals(build("", "sample not found"), null);
+  assert.deepEqual(blind.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(blind[0]!.summary, /arguments were not recorded/);
+  // A tool that broke is a failure with or without them.
+  assert.equal(structuralSignals(build("", "store unavailable"), null)[0]?.strength, "hard");
 
   // The run carried on without what it looked for.
   const wentOn = run("y", ["find_sample!", "start_assay"], { task: "Run glucose on sample S-301 please." });

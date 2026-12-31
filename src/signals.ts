@@ -276,16 +276,20 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       !actions.some((later) => later.position > first.position && later.name !== tool &&
         (reference.prerequisites.get(later.name) ?? []).some((need) => need.tool === tool && (need.always || changesSomething(later.name)))) &&
       !(reference.instructions && toldToUse(reference.instructions, tool) !== null);
+    // The same reply with no arguments on record: either the agent asked for the wrong thing or the
+    // user did, and nothing recorded says which.
+    const cannotTell = streak.length === 1 && first === lastAction && first.args === "" && !change && NOT_THERE.test(first.error || first.result);
     signals.push({
       rule: looped ? "retry_loop" : "unrecovered_error",
       position: first.position,
-      strength: wentRound ? "soft" : "hard",
+      strength: wentRound || cannotTell ? "soft" : "hard",
       summary: (looped
         ? `${tool} was called ${streak.length} times from step ${first.position} on and failed every time.`
         : streak.length === 1
           ? `${tool} failed at step ${first.position} and was never called successfully after that.`
           : `${tool} failed at step ${first.position}, failed again on the retry, and never succeeded.`) +
         (inReply ? ` The call${streak.length === 1 ? " was" : "s were"} recorded as successful; the failure is in ${streak.length === 1 ? "its reply" : "their replies"}.` : "") +
+        (cannotTell ? ` Its reply says the thing asked for is not there, and the run stopped. That is right when the user asked for something that does not exist and wrong when the agent asked for the wrong thing; the call's arguments were not recorded, so this alone is not counted as a failure.` : "") +
         (wentRound ? ` The run carried on${change ? ` and ${next.name} succeeded at step ${next.position}` : ""}. Nothing it did afterwards is a step good runs take only after ${tool}, so it may have ${change ? "done the job" : "got what it needed"} another way.` : ""),
       evidence: streak.slice(0, 3).map(errorEvidence),
       query: inReply

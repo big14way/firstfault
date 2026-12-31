@@ -1,0 +1,1431 @@
+{
+  "source": "samples/lab-thin.json (trajectdb-spans, 29 runs)",
+  "trajectdb": "http://127.0.0.1:47461",
+  "checkedAt": "2026-12-31T13:15:23.377Z",
+  "summary": {
+    "runs": 29,
+    "failed": 2,
+    "unsure": 7,
+    "clean": 20
+  },
+  "runs": [
+    {
+      "runId": "4efa92e7277a0810da2580d6fe78f4f9",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 6,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "13674af8acb590c543159dd7a4177f7d",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e07c16e835b1f486d4b264a131042097",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 8,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e00bd2faaa0637ed0af134b71b2a1764",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 6,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "13db1bc92bdc3662f0a2d24f86c36a47",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ce2ebb0814ec69145c7679bcf25ff524",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 8,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "0984bdd09ad48066bebcefd9cb04e454",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 6,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b206bc1d3c9063b0b3315412e0f55b54",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ce5d111d2f783e1a5908acdc6425c1be",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 8,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9ddae76d81a999374a231224307c39f3",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 8,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e5fe26bbc0b869abbf47f4a8bca38782",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 2,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3f6e71525c7c9ce2fc2b627ccb7a8b28",
+      "agent": "labdesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 1,
+        "recordedIndex": null,
+        "spanId": "5c435782fc328889",
+        "name": "find_sample",
+        "actor": "labdesk"
+      },
+      "cause": "find_sample failed at step 1 and was never called successfully after that. Its reply says the thing asked for is not there, and the run stopped. That is right when the user asked for something that does not exist and wrong when the agent asked for the wrong thing; the call's arguments were not recorded, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 1,
+          "strength": "soft",
+          "summary": "find_sample failed at step 1 and was never called successfully after that. Its reply says the thing asked for is not there, and the run stopped. That is right when the user asked for something that does not exist and wrong when the agent asked for the wrong thing; the call's arguments were not recorded, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 1,
+              "field": "error",
+              "quote": "no sample S-301"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '3f6e71525c7c9ce2fc2b627ccb7a8b28' AND tool_name = 'find_sample' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "af277201b95d3382f9493722fab4bd55",
+        "position": 1,
+        "poolSize": 26,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:labdesk.run",
+            "b": "AGENT:labdesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=find_sample, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '3f6e71525c7c9ce2fc2b627ccb7a8b28' VS 'af277201b95d3382f9493722fab4bd55'"
+      },
+      "stepCount": 1,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 1,
+          "field": "error",
+          "quote": "no sample S-301"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5a3d78773b680b5800b38fd36423f65c",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 8,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1b9b6c07fcd4456d5ef413836fcf7a2a",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 12,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "57f71cb2c2a1a2981d3dfd505d036195",
+      "agent": "labdesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "e3cef1f4dd0a0b4b",
+        "name": "notify_clinician",
+        "actor": "labdesk"
+      },
+      "cause": "notify_clinician succeeded 2 times; step 8 is the second. 20 of 21 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 8,
+          "strength": "soft",
+          "summary": "notify_clinician succeeded 2 times; step 8 is the second. 20 of 21 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 7,
+              "field": "name",
+              "quote": "notify_clinician"
+            },
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "notify_clinician"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '57f71cb2c2a1a2981d3dfd505d036195' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "e684adc0593bd13b92d4abbd68199763",
+        "position": null,
+        "poolSize": 26,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:labdesk.run",
+            "b": "AGENT:labdesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '57f71cb2c2a1a2981d3dfd505d036195' VS 'e684adc0593bd13b92d4abbd68199763'"
+      },
+      "stepCount": 8,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 7,
+          "field": "name",
+          "quote": "notify_clinician"
+        },
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "notify_clinician"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "af277201b95d3382f9493722fab4bd55",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 1,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "92e283c1ac381a6884c33ffdce4e1ede",
+      "agent": "labdesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 3,
+        "recordedIndex": null,
+        "spanId": "be818ab423a90921",
+        "name": "start_assay",
+        "actor": "labdesk"
+      },
+      "cause": "start_assay failed at step 3, failed again on the retry, and never succeeded. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 3,
+          "strength": "hard",
+          "summary": "start_assay failed at step 3, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 3,
+              "field": "error",
+              "quote": "analyser offline"
+            },
+            {
+              "position": 4,
+              "field": "error",
+              "quote": "analyser offline"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '92e283c1ac381a6884c33ffdce4e1ede' AND tool_name = 'start_assay' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without start_assay",
+          "position": 5,
+          "strength": "soft",
+          "summary": "record_result ran at step 5 although start_assay had not succeeded. In 23 of 23 good runs start_assay succeeds first. Nothing recorded says start_assay is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 5,
+              "field": "name",
+              "quote": "record_result"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(record_result)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without assay_status",
+          "position": 5,
+          "strength": "soft",
+          "summary": "record_result ran at step 5 without assay_status before it. In 23 of 23 good runs assay_status comes first. Nothing recorded says assay_status is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 5,
+              "field": "name",
+              "quote": "record_result"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(record_result)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without start_assay",
+          "position": 6,
+          "strength": "soft",
+          "summary": "notify_clinician ran at step 6 although start_assay had not succeeded. In 22 of 22 good runs start_assay succeeds first. Nothing recorded says start_assay is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "notify_clinician"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without assay_status",
+          "position": 6,
+          "strength": "soft",
+          "summary": "notify_clinician ran at step 6 without assay_status before it. In 22 of 22 good runs assay_status comes first. Nothing recorded says assay_status is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "notify_clinician"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(notify_clinician)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "4efa92e7277a0810da2580d6fe78f4f9",
+        "position": 3,
+        "poolSize": 27,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:labdesk.run",
+            "b": "AGENT:labdesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=start_assay, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:start_assay",
+            "b": "-",
+            "stepA": 4,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:assay_status",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '92e283c1ac381a6884c33ffdce4e1ede' VS '4efa92e7277a0810da2580d6fe78f4f9'"
+      },
+      "stepCount": 6,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 3,
+          "field": "error",
+          "quote": "analyser offline"
+        },
+        {
+          "position": 4,
+          "field": "error",
+          "quote": "analyser offline"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9ccb55c3168b2e624d629178e5a5a35b",
+      "agent": "labdesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "cd10c410a2937458",
+        "name": "start_assay",
+        "actor": "labdesk"
+      },
+      "cause": "start_assay ran at step 2 without check_consent before it. In 22 of 23 good runs check_consent comes first. Nothing recorded says check_consent is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_consent",
+          "position": 2,
+          "strength": "soft",
+          "summary": "start_assay ran at step 2 without check_consent before it. In 22 of 23 good runs check_consent comes first. Nothing recorded says check_consent is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "start_assay"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_consent",
+          "position": 3,
+          "strength": "soft",
+          "summary": "assay_status ran at step 3 without check_consent before it. In 21 of 22 good runs check_consent comes first. Nothing recorded says check_consent is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 3,
+              "field": "name",
+              "quote": "assay_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_consent",
+          "position": 5,
+          "strength": "soft",
+          "summary": "record_result ran at step 5 without check_consent before it. In 22 of 22 good runs check_consent comes first. Nothing recorded says check_consent is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 5,
+              "field": "name",
+              "quote": "record_result"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(record_result)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_consent",
+          "position": 6,
+          "strength": "soft",
+          "summary": "notify_clinician ran at step 6 without check_consent before it. In 21 of 21 good runs check_consent comes first. Nothing recorded says check_consent is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "notify_clinician"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(notify_clinician)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "13674af8acb590c543159dd7a4177f7d",
+        "position": 2,
+        "poolSize": 26,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:labdesk.run",
+            "b": "AGENT:labdesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_consent",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 2,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 3,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 4,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 5,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 6,
+            "stepB": 7,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '9ccb55c3168b2e624d629178e5a5a35b' VS '13674af8acb590c543159dd7a4177f7d'"
+      },
+      "stepCount": 6,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "start_assay"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cf27990568043dc87f3243f8604ff964",
+      "agent": "labdesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "a39de89f1cb93663",
+        "name": "start_assay",
+        "actor": "labdesk"
+      },
+      "cause": "start_assay ran at step 2 without check_consent before it. In 22 of 23 good runs check_consent comes first. Nothing recorded says check_consent is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_consent",
+          "position": 2,
+          "strength": "soft",
+          "summary": "start_assay ran at step 2 without check_consent before it. In 22 of 23 good runs check_consent comes first. Nothing recorded says check_consent is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "start_assay"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_consent",
+          "position": 3,
+          "strength": "soft",
+          "summary": "assay_status ran at step 3 without check_consent before it. In 21 of 22 good runs check_consent comes first. Nothing recorded says check_consent is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 3,
+              "field": "name",
+              "quote": "assay_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "13674af8acb590c543159dd7a4177f7d",
+        "position": 2,
+        "poolSize": 26,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:labdesk.run",
+            "b": "AGENT:labdesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_consent",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 2,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 3,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 4,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:check_consent",
+            "b": "-",
+            "stepA": 5,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'cf27990568043dc87f3243f8604ff964' VS '13674af8acb590c543159dd7a4177f7d'"
+      },
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "start_assay"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e684adc0593bd13b92d4abbd68199763",
+      "agent": "labdesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "85df082c0f43b23f",
+        "name": "notify_clinician",
+        "actor": "labdesk"
+      },
+      "cause": "notify_clinician succeeded 2 times; step 8 is the second. 20 of 21 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 8,
+          "strength": "soft",
+          "summary": "notify_clinician succeeded 2 times; step 8 is the second. 20 of 21 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 7,
+              "field": "name",
+              "quote": "notify_clinician"
+            },
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "notify_clinician"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'e684adc0593bd13b92d4abbd68199763' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "57f71cb2c2a1a2981d3dfd505d036195",
+        "position": null,
+        "poolSize": 26,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:labdesk.run",
+            "b": "AGENT:labdesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'e684adc0593bd13b92d4abbd68199763' VS '57f71cb2c2a1a2981d3dfd505d036195'"
+      },
+      "stepCount": 8,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 7,
+          "field": "name",
+          "quote": "notify_clinician"
+        },
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "notify_clinician"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "71a240c85f8ea5e62d0ee11fb4e83aa1",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "013ddeb3f136d6c502b958e9485a2687",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 6,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "36e4c06040314f9a253cb57a7207f1b5",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "a67b28b1a7f976de8d61be6e80008bea",
+      "agent": "labdesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "c6ea8391c1251a81",
+        "name": "record_result",
+        "actor": "labdesk"
+      },
+      "cause": "notify_clinician never ran after start_assay succeeded at step 3. The run's last action is record_result at step 6. In 22 of 23 good runs notify_clinician follows start_assay. Nothing recorded says notify_clinician is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no notify_clinician",
+          "position": 6,
+          "strength": "soft",
+          "summary": "notify_clinician never ran after start_assay succeeded at step 3. The run's last action is record_result at step 6. In 22 of 23 good runs notify_clinician follows start_assay. Nothing recorded says notify_clinician is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 3,
+              "field": "name",
+              "quote": "start_assay"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "13674af8acb590c543159dd7a4177f7d",
+        "position": null,
+        "poolSize": 26,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:labdesk.run",
+            "b": "AGENT:labdesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'a67b28b1a7f976de8d61be6e80008bea' VS '13674af8acb590c543159dd7a4177f7d'"
+      },
+      "stepCount": 6,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 3,
+          "field": "name",
+          "quote": "start_assay"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "278b01c045ac800749af1a92b96f83c5",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "6b8afa1d731f90ae5303da6a2218ce9e",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 6,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d12beb9750c4d62679725983b1a93c88",
+      "agent": "labdesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5bbb42aa7a0f2ba33a839a83a6946826",
+      "agent": "labdesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 7,
+        "recordedIndex": null,
+        "spanId": "ef60285690a0545b",
+        "name": "notify_clinician",
+        "actor": "labdesk"
+      },
+      "cause": "notify_clinician failed at step 7 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 7,
+          "strength": "hard",
+          "summary": "notify_clinician failed at step 7 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 7,
+              "field": "error",
+              "quote": "403 forbidden"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '5bbb42aa7a0f2ba33a839a83a6946826' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "13674af8acb590c543159dd7a4177f7d",
+        "position": 7,
+        "poolSize": 27,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:labdesk.run",
+            "b": "AGENT:labdesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=notify_clinician, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '5bbb42aa7a0f2ba33a839a83a6946826' VS '13674af8acb590c543159dd7a4177f7d'"
+      },
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 7,
+          "field": "error",
+          "quote": "403 forbidden"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1705ae7ce305b861891d5c54a0a56fcf",
+      "agent": "labdesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 3,
+        "recordedIndex": null,
+        "spanId": "6a67e14b75fa53b0",
+        "name": "start_assay",
+        "actor": "labdesk"
+      },
+      "cause": "assay_status never ran after start_assay succeeded at step 3. In 23 of 23 good runs assay_status follows start_assay. Nothing recorded says assay_status is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no assay_status",
+          "position": 3,
+          "strength": "soft",
+          "summary": "assay_status never ran after start_assay succeeded at step 3. In 23 of 23 good runs assay_status follows start_assay. Nothing recorded says assay_status is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 3,
+              "field": "name",
+              "quote": "start_assay"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(assay_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no record_result",
+          "position": 3,
+          "strength": "soft",
+          "summary": "record_result never ran after start_assay succeeded at step 3. In 23 of 23 good runs record_result follows start_assay. Nothing recorded says record_result is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 3,
+              "field": "name",
+              "quote": "start_assay"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(record_result)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no notify_clinician",
+          "position": 3,
+          "strength": "soft",
+          "summary": "notify_clinician never ran after start_assay succeeded at step 3. In 22 of 23 good runs notify_clinician follows start_assay. Nothing recorded says notify_clinician is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 3,
+              "field": "name",
+              "quote": "start_assay"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'labdesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "e5fe26bbc0b869abbf47f4a8bca38782",
+        "position": 3,
+        "poolSize": 26,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:labdesk.run",
+            "b": "AGENT:labdesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:start_assay",
+            "b": "-",
+            "stepA": 3,
+            "stepB": null,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '1705ae7ce305b861891d5c54a0a56fcf' VS 'e5fe26bbc0b869abbf47f4a8bca38782'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 3,
+          "field": "name",
+          "quote": "start_assay"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}

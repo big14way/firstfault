@@ -75,7 +75,7 @@
       "verdict": "UNSURE",
       "step": 2,
       "decidedBy": "rules",
-      "cause": "list_days ran at step 2 without get_table before it. In 16 of 16 good runs get_table comes first. The instructions good runs of this agent ran under say: \"- Read the table with get_table and the days in question with list_days before you change anything.\" list_days changes nothing, so this alone is not counted as a failure."
+      "cause": "list_days ran at step 2 without get_table before it. In 16 of 16 good runs get_table comes first. The instructions good runs of this agent ran under say: \"- Read the table with get_table and the days in question with list_days before you change anything.\" Going by its name, list_days changes nothing, so this alone is not counted as a failure."
     },
     {
       "scenario": "good-erase-three-tables",

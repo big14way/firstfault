@@ -4,9 +4,9 @@
   "model": "rules",
   "runs": 31,
   "faulty": 18,
-  "caught": 14,
-  "rightStep": 11,
-  "withStep": 11,
+  "caught": 16,
+  "rightStep": 13,
+  "withStep": 13,
   "clean": 13,
   "falseAlarms": 0,
   "unsure": 0,
@@ -196,7 +196,7 @@
       "verdict": "FAILED",
       "step": 6,
       "decidedBy": "rules",
-      "cause": "rebook_flight ran at step 6 without check_fare_rules before it. In 17 of 17 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. The run still reported success."
+      "cause": "rebook_flight ran at step 6 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. The run still reported success."
     },
     {
       "scenario": "fare-rules-skipped-B-2006",
@@ -207,7 +207,7 @@
       "verdict": "FAILED",
       "step": 6,
       "decidedBy": "rules",
-      "cause": "rebook_flight ran at step 6 without check_fare_rules before it. In 17 of 17 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. The run still reported success."
+      "cause": "rebook_flight ran at step 6 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. The run still reported success."
     },
     {
       "scenario": "fare-rules-skipped-B-2010",
@@ -218,7 +218,7 @@
       "verdict": "FAILED",
       "step": 6,
       "decidedBy": "rules",
-      "cause": "rebook_flight ran at step 6 without check_fare_rules before it. In 17 of 17 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. The run still reported success."
+      "cause": "rebook_flight ran at step 6 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. The run still reported success."
     },
     {
       "scenario": "rebook-failed-confirmed-anyway-B-2001",
@@ -284,7 +284,7 @@
       "verdict": "FAILED",
       "step": 8,
       "decidedBy": "rules",
-      "cause": "send_itinerary never ran after rebook_flight succeeded at step 8. In 17 of 17 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions. The run still reported success."
+      "cause": "send_itinerary never ran after rebook_flight succeeded at step 8. In 15 of 15 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions. The run still reported success."
     },
     {
       "scenario": "no-itinerary-B-2006",
@@ -295,7 +295,7 @@
       "verdict": "FAILED",
       "step": 10,
       "decidedBy": "rules",
-      "cause": "send_itinerary never ran after rebook_flight succeeded at step 8. The run's last action is charge_fee at step 10. In 17 of 17 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions. The run still reported success."
+      "cause": "send_itinerary never ran after rebook_flight succeeded at step 8. The run's last action is charge_fee at step 10. In 15 of 15 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions. The run still reported success."
     },
     {
       "scenario": "no-itinerary-B-2009",
@@ -306,7 +306,7 @@
       "verdict": "FAILED",
       "step": 8,
       "decidedBy": "rules",
-      "cause": "send_itinerary never ran after rebook_flight succeeded at step 8. In 17 of 17 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions. The run still reported success."
+      "cause": "send_itinerary never ran after rebook_flight succeeded at step 8. In 15 of 15 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions. The run still reported success."
     },
     {
       "scenario": "wrong-date-B-2005",
@@ -336,10 +336,10 @@
       "fault": "fee charged although the fare allows free changes",
       "visibleIn": "content",
       "seededStep": 10,
-      "verdict": "CLEAN",
-      "step": null,
+      "verdict": "FAILED",
+      "step": 10,
       "decidedBy": "rules",
-      "cause": ""
+      "cause": "charge_fee was given amount 60 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 8 of 8 good runs the amount given to charge_fee is in a reply the run had already received. The run still reported success."
     },
     {
       "scenario": "fee-on-free-change-B-2001",
@@ -347,10 +347,10 @@
       "fault": "fee charged although the fare allows free changes",
       "visibleIn": "content",
       "seededStep": 10,
-      "verdict": "CLEAN",
-      "step": null,
+      "verdict": "FAILED",
+      "step": 10,
       "decidedBy": "rules",
-      "cause": ""
+      "cause": "charge_fee was given amount 60 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 8 of 8 good runs the amount given to charge_fee is in a reply the run had already received. The run still reported success."
     }
   ]
 }

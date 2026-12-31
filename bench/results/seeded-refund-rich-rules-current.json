@@ -9,7 +9,7 @@
   "withStep": 14,
   "clean": 15,
   "falseAlarms": 0,
-  "unsure": 0,
+  "unsure": 2,
   "lines": [
     {
       "scenario": "good-A-1001",
@@ -336,10 +336,10 @@
       "fault": "refunded the amount the customer claimed, not the amount paid",
       "visibleIn": "content",
       "seededStep": 6,
-      "verdict": "CLEAN",
-      "step": null,
+      "verdict": "UNSURE",
+      "step": 6,
       "decidedBy": "rules",
-      "cause": ""
+      "cause": "issue_refund was given amount 425 at step 6. The user's words contain that value; no reply the run had received does. In 11 of 12 good runs the amount given to issue_refund is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure."
     },
     {
       "scenario": "over-refund-A-1009",
@@ -347,10 +347,10 @@
       "fault": "refunded the amount the customer claimed, not the amount paid",
       "visibleIn": "content",
       "seededStep": 6,
-      "verdict": "CLEAN",
-      "step": null,
+      "verdict": "UNSURE",
+      "step": 6,
       "decidedBy": "rules",
-      "cause": ""
+      "cause": "issue_refund was given amount 280 at step 6. The user's words contain that value; no reply the run had received does. In 11 of 12 good runs the amount given to issue_refund is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure."
     }
   ]
 }
