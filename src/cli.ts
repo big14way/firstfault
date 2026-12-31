@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { checkRuns } from "./check.ts";
 import { readRuns, runFiles } from "./files.ts";
-import { convert, parseLines, safeId } from "./formats.ts";
+import { convert, parseLines, safeId, underProject } from "./formats.ts";
 import { errorClusters, groupFindings, groupLines } from "./groups.ts";
 import { reportPage } from "./html.ts";
 import { pageData } from "./page.ts";
@@ -21,7 +21,8 @@ const USAGE = `Firstfault: find the first step where a recorded agent run went w
   node src/cli.ts check <folder>            the same, for every runs file in the folder
   node src/cli.ts check --project <name>    check runs TrajectDB already holds for a project
                                             (a file's runs are stored as project ff-<file name>-<6 characters>,
-                                            or under <name> when --project is given with the file)
+                                            or under <name> when --project is given with the file; spans that
+                                            already name a project keep it unless --project is given)
   node src/cli.ts check --run <id>          check one run TrajectDB already holds
   node src/cli.ts check --all               check every run TrajectDB holds
   node src/cli.ts promote <findings.json>   save confirmed findings as regression cases
@@ -142,8 +143,8 @@ const main = async (): Promise<void> => {
     for (const path of paths) files.push({ path, raw: await readRuns(path).catch(() => fail(`Cannot read ${path}.`)) });
     const digest = createHash("sha1");
     for (const file of files) digest.update(file.raw);
-    const project = (args.flags.get("--project") as string | undefined) ??
-      `ff-${basename(target).replace(/[^A-Za-z0-9]+/g, "-").slice(0, 24)}-${digest.digest("hex").slice(0, 6)}`;
+    const asked = args.flags.get("--project") as string | undefined;
+    const project = asked ?? `ff-${basename(target).replace(/[^A-Za-z0-9]+/g, "-").slice(0, 24)}-${digest.digest("hex").slice(0, 6)}`;
     const found = new Set<string>();
     const formats = new Set<string>();
     const leftOut: string[] = [];
@@ -168,7 +169,7 @@ const main = async (): Promise<void> => {
         console.error(`${basename(file.path)}: ${n} ${n === 1 ? "line is" : "lines are"} not JSON and ${n === 1 ? "was" : "were"} left out (line ${parsed.badLines.slice(0, 5).join(", ")}${n > 5 ? ", …" : ""}). A run that lost a step this way is checked without it.`);
       }
       try {
-        converted = convert(parsed.value, project);
+        converted = underProject(convert(parsed.value, project), project, asked !== undefined);
       } catch (error) {
         // In a folder, a file that holds no runs (an answer key, a readme in JSON) is named and left out.
         if (files.length === 1) throw error;

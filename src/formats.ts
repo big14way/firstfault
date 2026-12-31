@@ -628,5 +628,34 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
   return { format: "run-list", spans, otlp: [], runIds, labels, roots, given, skipped: list.length - runs.length, repeated };
 };
 
+/** The attributes TrajectDB reads a project's name from, on an OpenTelemetry resource. */
+const PROJECT_KEYS = new Set(["project_id", "project.id"]);
+
+/**
+ * Put runs that came as spans under a project, so `check --project <name>` finds them again. A list
+ * of runs was given its project when it was converted. Spans keep the project their recorder named
+ * and get this one only when they name none, unless the name was asked for with the file: then it
+ * is used for every run in the file.
+ */
+export const underProject = (converted: Converted, project: string, asked: boolean): Converted => {
+  if (converted.format === "run-list") return converted;
+  const resourceUnder = (entry: unknown): unknown => {
+    if (!isObject(entry)) return entry;
+    const resource = isObject(entry["resource"]) ? entry["resource"] : {};
+    const attributes = Array.isArray(resource["attributes"]) ? (resource["attributes"] as unknown[]) : [];
+    const named = attributes.some((one) => isObject(one) && PROJECT_KEYS.has(String(one["key"])));
+    if (named && !asked) return entry;
+    return {
+      ...entry,
+      resource: { ...resource, attributes: [...attributes.filter((one) => !(isObject(one) && PROJECT_KEYS.has(String(one["key"])))), { key: "project.id", value: { stringValue: project } }] }
+    };
+  };
+  return {
+    ...converted,
+    spans: converted.spans.map((span) => (asked || !span.project_id ? { ...span, project_id: project } : span)),
+    otlp: converted.otlp.map((body) => (isObject(body) && Array.isArray(body["resourceSpans"]) ? { ...body, resourceSpans: (body["resourceSpans"] as unknown[]).map(resourceUnder) } : body))
+  };
+};
+
 /** Field names that hold answers, for tests that check none of them reach TrajectDB. */
 export const labelFieldNames = (): string[] => [...LABEL_KEYS];

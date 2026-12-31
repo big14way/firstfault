@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { convert, parseInput, parseLines, resultLooksFailed } from "../src/formats.ts";
+import { convert, parseInput, parseLines, resultLooksFailed, underProject } from "../src/formats.ts";
 import { buildRun } from "../src/runs.ts";
 
 test("TrajectDB spans pass through unchanged", () => {
@@ -304,4 +304,26 @@ test("steps that carry a step number or a time are put in that order when the li
   assert.deepEqual(dated.spans.filter((span) => span.kind === "TOOL").map((span) => span.name), ["a", "b"]);
   const plain = convert([{ id: "r3", agent: "Clerk", steps: [{ tool: "b" }, { tool: "a" }] }]);
   assert.deepEqual(plain.spans.filter((span) => span.kind === "TOOL").map((span) => span.name), ["b", "a"]);
+});
+
+test("runs that came as spans are put under the file's project, and keep one their recorder named unless a name is asked for", () => {
+  const spans = convert({ spans: [
+    { trace_id: "t1", span_id: "a", name: "x", kind: "TOOL" },
+    { trace_id: "t2", span_id: "b", name: "x", kind: "TOOL", project_id: "theirs" }
+  ] });
+  assert.deepEqual(underProject(spans, "ff-file", false).spans.map((span) => span.project_id), ["ff-file", "theirs"]);
+  assert.deepEqual(underProject(spans, "mine", true).spans.map((span) => span.project_id), ["mine", "mine"]);
+
+  const otlp = convert({ resourceSpans: [
+    { resource: { attributes: [{ key: "service.name", value: { stringValue: "desk" } }] }, scopeSpans: [{ spans: [{ traceId: "aa", spanId: "01", name: "x" }] }] },
+    { resource: { attributes: [{ key: "project.id", value: { stringValue: "theirs" } }] }, scopeSpans: [{ spans: [{ traceId: "bb", spanId: "02", name: "x" }] }] }
+  ] });
+  const projects = (converted: ReturnType<typeof convert>): string[] =>
+    (converted.otlp as { resourceSpans: { resource: { attributes: { key: string; value: { stringValue: string } }[] } }[] }[])
+      .flatMap((body) => body.resourceSpans.map((entry) => entry.resource.attributes.filter((one) => one.key === "project.id" || one.key === "project_id").map((one) => one.value.stringValue).join("+")));
+  assert.deepEqual(projects(underProject(otlp, "ff-file", false)), ["ff-file", "theirs"]);
+  assert.deepEqual(projects(underProject(otlp, "mine", true)), ["mine", "mine"]);
+  // A list of runs was given its project when it was converted.
+  const list = convert([{ id: "r1", messages: [{ role: "user", content: "hi" }, { role: "assistant", content: "hello" }] }], "ff-list");
+  assert.equal(underProject(list, "other", true), list);
 });

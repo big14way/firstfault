@@ -81,7 +81,7 @@ npm run check -- --run <trace id> --html report.html
 npm run query -- "DIFF TRAJECTORIES '<run>' VS '<good run>'"   # run a statement a finding printed
 ```
 
-Runs loaded from a file are stored in TrajectDB under a project named after the file, `ff-<file name>-<6 characters>`, or under the name you give with `--project` beside the file. Asking for a project that holds no runs lists the projects the database has.
+Runs loaded from a file are stored in TrajectDB under a project named after the file, `ff-<file name>-<6 characters>`, or under the name you give with `--project` beside the file. Spans whose recorder already named a project keep that name unless you give `--project`. Asking for a project that holds no runs lists the projects the database has.
 
 Every finding prints the statement behind it after "Check it yourself". `npm run query` runs one against the same TrajectDB and prints the rows; it refuses a statement that would write. A statement asks only for columns that hold something for that run: the error text comes from `status_message` where the recorder wrote one and from the call's reply where it did not, and TrajectDB's `step_index` is asked for only where the recorder filled it. A step number in a finding is Firstfault's own count of the run's steps in the order they happened, and the rows come back in that order. The demo's database is gone when the demo ends, so to rerun a statement from it, load the same file with `npm run db` and `npm run check` first.
 
