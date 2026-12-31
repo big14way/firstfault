@@ -902,6 +902,28 @@ test("a change made after a check answered the opposite of what every good run w
   assert.deepEqual(structuralSignals(thin, guided.statsWithout("t")), []);
 });
 
+test("a count of failures above nought, or of passes at nought, is read like false for true", () => {
+  const tested = (id: string, reply: string) => {
+    const r = run(id, ["read_gauge", "reset_unit", "test_unit", "close_case"]);
+    r.steps[2]!.result = reply;
+    return r;
+  };
+  const guided = new ReferencePool(Array.from({ length: 12 }, (_, i) => tested(`g${i + 1}`, `{"passed":${40 + i},"failed":0,"found":${i + 1},"seconds":${i + 3}}`)));
+  const red = tested("x", '{"passed":38,"failed":3,"found":2,"seconds":9}');
+  const signals = structuralSignals(red, guided.statsWithout(red.id));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.position, signal.strength]), [["unusual_reply", 4, "hard"]]);
+  assert.equal(signals[0]!.summary, "close_case ran at step 4 although test_unit had answered failed: 3 at step 3. In 12 of 12 good runs the last answer from test_unit says failed: 0, and no good run got more than 0.");
+  const none = structuralSignals(tested("y", '{"passed":0,"failed":0,"found":2,"seconds":1}'), guided.statsWithout("y"));
+  assert.deepEqual(none.map((signal) => [signal.rule, signal.strength]), [["unusual_reply", "hard"]]);
+  assert.match(none[0]!.summary, /had answered passed: 0 at step 3\. In 12 of 12 good runs the last answer from test_unit says passed: more than 0, and no good run got 0\.$/);
+  // A count whose name does not say how the call went only makes the run unsure.
+  const empty = structuralSignals(tested("z", '{"passed":41,"failed":0,"found":0,"seconds":4}'), guided.statsWithout("z"));
+  assert.deepEqual(empty.map((signal) => [signal.rule, signal.strength]), [["unusual_reply", "soft"]]);
+  assert.match(empty[0]!.summary, /An answer good runs never got can still be one the agent was right to act on/);
+  // A figure that only differs in size is nothing.
+  assert.deepEqual(structuralSignals(tested("w", '{"passed":9000,"failed":0,"found":77,"seconds":300}'), guided.statsWithout("w")), []);
+});
+
 test("opening a pull request or a ticket makes one; opening a file or an alert reads it", () => {
   for (const name of ["open_pull_request", "openPullRequest", "github__open_pr", "open_ticket", "open_a_dispute", "open_new_account", "open_incident"]) {
     assert.equal(changesSomething(name), true, name);

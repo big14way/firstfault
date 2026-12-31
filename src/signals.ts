@@ -395,10 +395,41 @@ export const replyWords = (result: string): Map<string, string> => {
   return out;
 };
 
-/** For each tool a run called successfully: where its last such call is and what the reply said. */
-export const lastReplies = (run: Run): Map<string, { position: number; words: Map<string, string> }> => {
-  const out = new Map<string, { position: number; words: Map<string, string> }>();
-  for (const step of run.steps) if (isAction(step) && step.status !== "ERROR" && step.result !== "") out.set(step.name, { position: step.position, words: replyWords(step.result) });
+/** How a count in a reply is kept: whether it is nought or not. The figure itself describes the thing; nought against some says how the call went. */
+export const NONE = "0";
+export const SOME = "more than 0";
+
+/** The whole numbers a reply gives by name ("failed": 3, "passed": 0). Amounts with a fraction, ids in text, lists and anything deeper are left out. */
+export const replyCounts = (result: string): Map<string, number> => {
+  const out = new Map<string, number>();
+  const walk = (value: unknown, path: string, depth: number): void => {
+    if (typeof value === "number" && Number.isInteger(value) && value >= 0) out.set(path, value);
+    else if (value !== null && typeof value === "object" && !Array.isArray(value) && depth < 2) {
+      for (const [key, inner] of Object.entries(value)) walk(inner, path === "" ? key : `${path}.${key}`, depth + 1);
+    }
+  };
+  if (!result.trimStart().startsWith("{")) return out;
+  try {
+    walk(JSON.parse(result) as unknown, "", 0);
+  } catch {
+    return out;
+  }
+  return out;
+};
+
+/** A count named for how the call went: what failed or was refused, what passed or went through. */
+const HOW_IT_WENT = /(?:^|[._])(?:fail(?:ed|ures?)?|errors?|errored|rejected|invalid|denied|violations?|conflicts?|passed|succeeded|successful|completed)$/;
+
+/** For each tool a run called successfully: where its last such call is and what the reply said, each count as nought or not. */
+export const lastReplies = (run: Run): Map<string, { position: number; words: Map<string, string>; counts: Map<string, number> }> => {
+  const out = new Map<string, { position: number; words: Map<string, string>; counts: Map<string, number> }>();
+  for (const step of run.steps) {
+    if (!isAction(step) || step.status === "ERROR" || step.result === "") continue;
+    const words = replyWords(step.result);
+    const counts = replyCounts(step.result);
+    for (const [field, count] of counts) words.set(field, count === 0 ? NONE : SOME);
+    out.set(step.name, { position: step.position, words, counts });
+  }
   return out;
 };
 
@@ -409,6 +440,7 @@ const FAILED_ANSWER = /^(error|errored|failed|failure|fail|failing|rejected|decl
 /** An answer that is the plain opposite of the usual one: false for true, "unready" or "not ready" for "ready", or a word for having failed. */
 const oppositeAnswer = (value: string, usual: string): boolean => {
   if ((value === "true" || value === "false") && (usual === "true" || usual === "false")) return value !== usual;
+  if ((value === NONE || value === SOME) && (usual === NONE || usual === SOME)) return value !== usual;
   if (FAILED_ANSWER.test(value)) return true;
   const [said, core] = [value.replace(/[ _-]/g, ""), usual.replace(/[ _-]/g, "")];
   return core.length >= 3 && ["un", "in", "im", "ir", "il", "non", "not", "dis"].some((prefix) => said === prefix + core);
@@ -848,14 +880,17 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // The plain opposite of what every good run was told (false for true, "not ready" for "ready")
         // is a failure when there are enough good runs to go by. Any other answer good runs never
         // got can be one the agent was right to act on, and only makes the run unsure.
-        const certain = oppositeAnswer(value, usual.value) && usual.total >= MIN_POOL_VALUES;
+        // A count says how the call went only when its name does: tests failed, rows rejected, checks
+        // passed. Nought results where good runs had some can be a case the agent handled rightly.
+        const count = reply.counts.has(field);
+        const certain = oppositeAnswer(value, usual.value) && usual.total >= MIN_POOL_VALUES && (!count || HOW_IT_WENT.test(field.toLowerCase()));
         signals.push({
           rule: "unusual_reply",
           about: `after ${tool} answered ${field}: ${value}`,
           position: went.position,
           strength: certain ? "hard" : "soft",
-          summary: `${went.name} ran at step ${went.position} although ${tool} had answered ${field}: ${value} at step ${reply.position}. In ${usual.support} of ${usual.total} good runs the last answer from ${tool} says ${field}: ${usual.value}, and no good run got ${value}.` +
-            (certain ? "" : oppositeAnswer(value, usual.value)
+          summary: `${went.name} ran at step ${went.position} although ${tool} had answered ${field}: ${reply.counts.get(field) ?? value} at step ${reply.position}. In ${usual.support} of ${usual.total} good runs the last answer from ${tool} says ${field}: ${usual.value}, and no good run got ${value}.` +
+            (certain ? "" : oppositeAnswer(value, usual.value) && usual.total < MIN_POOL_VALUES
               ? ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`
               : " An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure."),
           evidence: [{ position: reply.position, field: "result", quote: clip(run.steps.find((step) => step.position === reply.position)?.result ?? "") }],
