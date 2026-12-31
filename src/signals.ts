@@ -356,11 +356,17 @@ export const valueSources = (run: Run): Map<string, ValueSource> => {
 export const CLOSING = "(closing message)";
 
 const DATE_TIME = /\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})?/g;
-const REFERENCE = /#?\b[A-Za-z]{1,8}[-_]?\d[A-Za-z0-9-]*\d\b|#?\b\d+[A-Za-z][A-Za-z0-9]*\d\b|#[A-Za-z0-9]*\d{4,}[A-Za-z0-9]*/g;
+const REFERENCE = /#?\b[A-Za-z]{1,8}[-_]?\d[A-Za-z0-9-]*\d\b|#?\b\d+[A-Za-z][A-Za-z0-9]*\d\b|#[A-Za-z0-9]*\d{4,}[A-Za-z0-9]*|#\d{3,}(?![A-Za-z0-9])/g;
 
-/** Values in a text that read as a reference someone will look up: letters and at least four digits together (F-89174, #W9911714). Never a plain number, an amount or a date. */
+/**
+ * Values in a text that read as a reference someone will look up: letters and at least four digits
+ * together (F-89174, #W9911714), or a number of three or more digits written with a # (#4436).
+ * Never a plain number, an amount or a date.
+ */
 export const referencesIn = (text: string): string[] => [
-  ...new Set((text.replace(DATE_TIME, " ").match(REFERENCE) ?? []).map((found) => found.replace(/^#/, "")).filter((found) => /[A-Za-z]/.test(found) && found.replace(/\D/g, "").length >= 4))
+  ...new Set((text.replace(DATE_TIME, " ").match(REFERENCE) ?? [])
+    .filter((found) => (/[A-Za-z]/.test(found) ? found.replace(/\D/g, "").length >= 4 : /^#\d{3,}$/.test(found)))
+    .map((found) => found.replace(/^#/, "")))
 ];
 
 const compact = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -432,7 +438,9 @@ export const closingSource = (run: Run): ClosingSource | null => {
   const before = [run.task, run.instructions ?? "", ...run.steps.filter((step) => step.position < last.position).map((step) =>
     isAction(step) ? `${step.args}\n${step.result}\n${step.error}` : step.kind === "CUSTOM" && (step.name === "user" || step.name === "system") ? step.text : "")].join("\n");
   const squeezed = compact(before);
-  return { position: last.position, quoted, stray: quoted.filter((value) => !squeezed.includes(compact(value))) };
+  // A reference that is only a number has to be there as that whole number: 443 is not in 4436.
+  const given = (value: string): boolean => (/^\d+$/.test(value) ? new RegExp(`(?<!\\d)${value}(?!\\d)`).test(before) : squeezed.includes(compact(value)));
+  return { position: last.position, quoted, stray: quoted.filter((value) => !given(value)) };
 };
 
 /**

@@ -763,6 +763,14 @@ const filingRun = (id: string, given: string, told: string): Run => {
 test("what reads as a reference: letters and four or more digits together, never an amount, a plain number or a date", () => {
   assert.deepEqual(referencesIn("Your filing F-89174 is in, order #W9911714 too. Paid $1240.00 on 2026-12-31T10:15:00Z, gate A32, 3 of 4 items, 12345."), ["F-89174", "W9911714"]);
   assert.deepEqual(referencesIn("Nothing to report."), []);
+  // A number written with a # is a reference too; a short one, or one without the #, is not.
+  assert.deepEqual(referencesIn("Pull request #4436 is ready, see item #2 and the 4436 rows. Ticket #981."), ["4436", "981"]);
+});
+
+test("a number given as a reference has to be in the run as that whole number", () => {
+  assert.deepEqual(closingSource(filingRun("a", "4436", "#4436"))?.stray, []);
+  assert.deepEqual(closingSource(filingRun("b", "44367", "#4436"))?.stray, ["4436"]);
+  assert.deepEqual(closingSource(filingRun("c", "4436", "#4453"))?.stray, ["4453"]);
 });
 
 test("a reference in the last message that the run never had is a failure when good runs always pass on one they were given", () => {
