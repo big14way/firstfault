@@ -74,6 +74,15 @@ test("a step counts as changing something by the verb its name opens with", () =
   }
 });
 
+test("steps that start, record, lock or forward something change it; names that only begin like those verbs do not", () => {
+  for (const name of ["record_result", "start_assay", "stopJob", "launch_campaign", "trigger_build", "mark_paid", "lock_account", "block_card", "forward_email", "reply_to_ticket", "renew_licence", "restart_service", "rollback_release", "provision_seat", "install_agent", "rotate_key", "promote_build", "enqueue_job", "clone_repo", "flag_transaction"]) {
+    assert.equal(changesSomething(name), true, name);
+  }
+  for (const name of ["records_list", "startup_status", "recorder_info", "markets_get", "locker_lookup", "blockers_list", "flags_get", "replies_list", "run_query", "open_file", "log_search"]) {
+    assert.equal(changesSomething(name), false, name);
+  }
+});
+
 const SHOP_GOOD = [
   ...Array.from({ length: 8 }, (_, i) => run(`n${i}`, ["find_by_name", "get_order", "cancel_order"])),
   ...Array.from({ length: 4 }, (_, i) => run(`e${i}`, ["find_by_email", "get_order", "cancel_order"]))
@@ -558,6 +567,13 @@ test("a lookup that finds nothing for what the user asked about, after which the
   Object.assign(wentOn.steps[0]!, { args: '{"sample_id":"S-301"}', error: "no sample S-301" });
   wentOn.steps.push({ ...answer, position: 3 });
   assert.equal(structuralSignals(wentOn, null)[0]?.rule, "unrecovered_error");
+
+  // With good runs to compare with, stopping there is not held against the run either.
+  const pool = new ReferencePool(Array.from({ length: 8 }, (_, i) => run(`g${i}`, ["find_sample", "start_assay", "notify_clinician"])));
+  const stopped = build('{"sample_id":"S-301"}', '{"error":"no sample S-301"}');
+  assert.deepEqual(structuralSignals(stopped, pool.statsWithout(stopped.id)), []);
+  const lookedAndLeft = run("w", ["find_sample"], { task: "Run glucose on sample S-301 please." });
+  assert.deepEqual(structuralSignals(lookedAndLeft, pool.statsWithout(lookedAndLeft.id)).map((signal) => signal.rule), ["ended_early"]);
 
   // Something that changes things and was refused is not a lookup.
   const refused = run("z", ["cancel_order!"], { task: "Cancel order 88." });

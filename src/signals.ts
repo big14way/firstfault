@@ -83,9 +83,9 @@ export const toldToUse = (instructions: string, tool: string): string | null => 
 };
 
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
-const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify)/i;
+const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue)/i;
 
-const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|archive|assign|attach|ban|book|buy|cancel|change|charge|clear|close|commit|complete|confirm|create|deactivate|decline|delete|deny|deploy|deposit|destroy|detach|disable|dispatch|drop|edit|email|enable|enroll|erase|escalate|exchange|finalize|grant|insert|invite|issue|kill|merge|migrate|modify|move|notify|overwrite|patch|pause|pay|place|post|publish|purchase|purge|push|put|reboot|redeem|refund|register|reject|release|remove|rename|replace|reserve|reset|resolve|restock|restore|resume|return|revert|revoke|save|schedule|sell|send|set|settle|ship|sign|store|submit|subscribe|suspend|swap|terminate|transfer|truncate|unblock|unlink|unlock|unsubscribe|update|upgrade|upload|void|wipe|withdraw|write)(?![a-z])/;
+const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|archive|assign|attach|ban|block|book|buy|cancel|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|delete|demote|deny|deploy|deposit|destroy|detach|disable|dispatch|drop|edit|email|enable|enqueue|enroll|erase|escalate|exchange|finalize|flag|forward|grant|insert|install|invite|issue|kill|launch|lock|mark|merge|migrate|modify|move|notify|overwrite|patch|pause|pay|place|post|promote|provision|publish|purchase|purge|push|put|reboot|record|redeem|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|revert|revoke|rollback|rotate|save|schedule|sell|send|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|transfer|trigger|truncate|unblock|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|wipe|withdraw|write)(?![a-z])/;
 
 /**
  * True when a step's name suggests it changes something outside the agent: money, messages, records.
@@ -166,13 +166,18 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     if (!byTool.has(step.name)) byTool.set(step.name, []);
     byTool.get(step.name)!.push(step);
   }
+  // The run's last action, when it is a lookup that found nothing for what the user asked about and
+  // the agent then said so: neither that lookup nor stopping there is held against the run.
+  const lastAction = actions.at(-1);
+  const foundNothing = lastAction !== undefined && lastAction.status === "ERROR" &&
+    byTool.get(lastAction.name)!.at(-2)?.status !== "ERROR" && nothingThere(run, lastAction, actions) ? lastAction : null;
   for (const [tool, calls] of byTool) {
     let streakStart = -1;
     for (let i = calls.length - 1; i >= 0 && calls[i]!.status === "ERROR"; i--) streakStart = i;
     if (streakStart === -1) continue;
     const streak = calls.slice(streakStart);
     const first = streak[0]!;
-    if (streak.length === 1 && nothingThere(run, first, actions)) continue;
+    if (first === foundNothing) continue;
     const looped = streak.length >= 3;
     // Recorded as successful, with the failure in the reply: TrajectDB's own status column will not show it.
     const inReply = streak.some((call) => call.saidFailed);
@@ -359,7 +364,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         const said = told === null ? ` Nothing recorded says ${need.tool} is required, so this alone is not counted as a failure.`
           : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
             (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "") +
-            (binding ? "" : ` ${step.name} changes nothing, so this alone is not counted as a failure.`);
+            (binding ? "" : ` Going by its name, ${step.name} changes nothing, so this alone is not counted as a failure.`);
         signals.push({
           rule: "prerequisite_skipped",
           position: step.position,
@@ -436,7 +441,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
 
     // 5. The run stopped without the action nearly every good run ends on.
     const usual = reference.usualLast;
-    if (last && usual && !neverCame.has(usual.tool) && reference.poolSize >= MIN_POOL_HARD && usual.share >= 0.9 && !actions.some((step) => step.name === usual.tool)) {
+    if (last && usual && foundNothing === null && !neverCame.has(usual.tool) && reference.poolSize >= MIN_POOL_HARD && usual.share >= 0.9 && !actions.some((step) => step.name === usual.tool)) {
       signals.push({
         rule: "ended_early",
         position: last.position,

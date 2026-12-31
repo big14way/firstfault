@@ -1,4 +1,5 @@
 import { resultLooksFailed } from "./formats.ts";
+import { changesSomething } from "./signals.ts";
 import { lit, type TrajectDb } from "./trajectdb.ts";
 import type { Run, Step } from "./types.ts";
 
@@ -169,7 +170,7 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     const result = str(row["tool_result"]);
     // A tool can return normally and still say in its reply that it failed. A runs file from a chat
     // log is read that way already (formats.ts); spans get the same test, so the two agree.
-    const saidFailed = recorded !== "ERROR" && ACTION_KINDS.has(kind) && resultLooksFailed(unquoted(result));
+    const saidFailed = recorded !== "ERROR" && ACTION_KINDS.has(kind) && resultLooksFailed(unquoted(result), changesSomething(tool || str(row["name"])));
     const status: Step["status"] = saidFailed ? "ERROR" : recorded;
     return {
       position: i + 1,

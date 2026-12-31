@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { changesSomething } from "./signals.ts";
 import type { SpanInput } from "./types.ts";
 
 /**
@@ -261,10 +262,26 @@ export const parseInput = (raw: string): unknown => {
   }
 };
 
-const ERROR_STARTS = [/^\s*error\b/i, /^\s*traceback \(most recent call last\)/i, /^\s*exception\b/i, /^\s*fatal\b/i];
+const ERROR_STARTS = [
+  /^\s*"?error\b/i, /^\s*traceback \(most recent call last\)/i, /^\s*"?exception\b/i, /^\s*"?fatal\b/i,
+  // "Failed to save: record locked", "HTTP 500 Internal Server Error", "503 Service Unavailable"
+  /^\s*"?(?:request |call |operation )?fail(?:ed|ure)\b(?: to\b|:)/i,
+  /^\s*"?HTTP(?:\/\d(?:\.\d)?)?\s+[45]\d\d\b/i,
+  /^\s*"?[45]\d\d\s+(?:internal server error|bad gateway|service unavailable|gateway time-?out|bad request|unauthori[sz]ed|forbidden|not found|conflict|too many requests|unprocessable)/i
+];
 
-/** Does a recorded tool result say the call failed? Deliberately narrow. */
-export const resultLooksFailed = (result: string): boolean => {
+const FAILED_WORD = /^(error|errored|failed|failure|fail)$/i;
+/** What a tool that changes something says it did. `false` under one of these says it did not. */
+const DONE_KEYS = ["saved", "sent", "created", "updated", "deleted", "removed", "written", "stored", "applied", "committed", "posted", "submitted", "booked", "paid", "refunded", "issued", "cancelled", "canceled", "delivered", "recorded", "completed", "done"];
+
+/**
+ * Does a recorded tool result say the call failed? Deliberately narrow.
+ *
+ * `changes` is true for a tool that changes something. Only for such a tool do {"status": "failed"}
+ * and {"saved": false} count: from a lookup the same words describe the thing looked up (a payment
+ * that failed, a draft not yet saved), and the lookup itself worked.
+ */
+export const resultLooksFailed = (result: string, changes = false): boolean => {
   const head = result.slice(0, 400);
   const exit = /^\s*exitcode:\s*(-?\d+)/i.exec(head);
   if (exit) return exit[1] !== "0";
@@ -275,8 +292,18 @@ export const resultLooksFailed = (result: string): boolean => {
       if (isObject(parsed)) {
         const error = parsed["error"];
         if (typeof error === "string" && error.trim() !== "") return true;
-        if (isObject(error)) return true;
-        if (parsed["ok"] === false || parsed["success"] === false || parsed["isError"] === true) return true;
+        if (isObject(error) || error === true) return true;
+        if (parsed["ok"] === false || parsed["success"] === false || parsed["succeeded"] === false || parsed["isError"] === true) return true;
+        const errors = parsed["errors"];
+        if (Array.isArray(errors) && errors.length > 0) return true;
+        // An HTTP status passed on by the tool. A bare "code" needs a message beside it: it could be a product code.
+        const http = (value: unknown): boolean => typeof value === "number" && Number.isInteger(value) && value >= 400 && value <= 599;
+        if (http(parsed["statusCode"]) || http(parsed["status_code"]) || http(parsed["http_status"]) || http(parsed["status"])) return true;
+        if (http(parsed["code"]) && ["message", "error", "detail", "reason"].some((key) => typeof parsed[key] === "string")) return true;
+        if (changes) {
+          if (["status", "state", "result", "outcome"].some((key) => typeof parsed[key] === "string" && FAILED_WORD.test(parsed[key] as string))) return true;
+          if (DONE_KEYS.some((key) => parsed[key] === false)) return true;
+        }
       }
     } catch {
       return false;
@@ -406,7 +433,7 @@ const runToSpans = (run: Json, used: Map<string, string>, projectId: string): Ru
       const recordedStatus = firstText(item, ["status"]).toLowerCase();
       const recordedError = text(item["error"]);
       const failed = recordedStatus === "error" || recordedStatus === "failed" || recordedError !== "" ||
-        item["ok"] === false || resultLooksFailed(result);
+        item["ok"] === false || resultLooksFailed(result, changesSomething(toolName));
       steps.push({
         ...base,
         kind: "TOOL",

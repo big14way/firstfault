@@ -88,6 +88,43 @@ test("failed tool results are recognised narrowly", () => {
   assert.equal(resultLooksFailed("The page mentions an error budget."), false);
 });
 
+test("a failure written in a reply is read in the forms tools use, and what a lookup found is not taken for one", () => {
+  for (const reply of ['{"errors": ["locked"]}', '{"success": false}', '{"error": true, "message": "locked"}', '{"code": 500, "message": "Internal Server Error"}',
+    '{"statusCode": 503}', '{"status": 404, "detail": "no such order"}', '"HTTP 500 Internal Server Error"', "HTTP/1.1 502 Bad Gateway", "503 Service Unavailable",
+    '"Failed to save: record locked"', "Failure: record locked", "Request failed: timeout"]) {
+    assert.equal(resultLooksFailed(reply), true, reply);
+  }
+  for (const reply of ['{"code": 500, "name": "Widget"}', '{"status": 200, "items": []}', "500 units in stock", "The upload failed twice last week.", '{"errors": []}',
+    '{"status": "failed", "reason": "card declined"}', '{"state": "error"}', '{"saved": false}', '{"sent": false, "draft": true}']) {
+    assert.equal(resultLooksFailed(reply), false, reply);
+  }
+  // From a tool that changes something, the same words are about the call itself.
+  for (const reply of ['{"status": "failed", "reason": "locked"}', '{"status": "error", "message": "locked"}', '{"saved": false}', '{"sent": false}', '{"outcome": "failure"}']) {
+    assert.equal(resultLooksFailed(reply, true), true, reply);
+  }
+  for (const reply of ['{"status": "queued"}', '{"saved": true}', '{"state": "running"}', '{"approved": false}']) {
+    assert.equal(resultLooksFailed(reply, true), false, reply);
+  }
+});
+
+test("a reply that says a change was not made marks the step failed; the same reply from a lookup does not", () => {
+  const out = convert([
+    {
+      id: "r1",
+      messages: [
+        { role: "user", content: "Record 86 for sample S-1 and tell me the payment state." },
+        { role: "assistant", content: "", tool_calls: [{ id: "c1", function: { name: "record_result", arguments: '{"sample":"S-1","value":86}' } }] },
+        { role: "tool", tool_call_id: "c1", content: '{"saved": false}' },
+        { role: "assistant", content: "", tool_calls: [{ id: "c2", function: { name: "get_payment", arguments: '{"id":"P-1"}' } }] },
+        { role: "tool", tool_call_id: "c2", content: '{"status": "failed", "reason": "card declined"}' },
+        { role: "assistant", content: "Recorded. The payment failed: card declined." }
+      ]
+    }
+  ]);
+  const tools = out.spans.filter((span) => span.kind === "TOOL");
+  assert.deepEqual(tools.map((span) => [span.tool_name, span.status]), [["record_result", "ERROR"], ["get_payment", "OK"]]);
+});
+
 test("runs read back keep recorded step numbers and skip the agent span", () => {
   const out = convert([{ id: "r1", steps: [{ tool: "a", result: "1" }, { tool: "b", result: "2" }] }]);
   const rows = out.spans.map((span) => ({ ...span, parent_span_id: span.parent_span_id ?? "" }));
