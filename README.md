@@ -17,6 +17,30 @@ FAILED  5c81ea7c5d89…  (RefundDesk, 9 steps)
 
 One finding from `npm run demo`, with the ids shortened and one line left out.
 
+Checked once on two agents it had never seen, both written by someone else: 15 of 29 planted faults found, and 1 false alarm in 28 good runs. The whole account, misses included, is under [Measured so far](#measured-so-far).
+
+## The problem
+
+An engineer whose agent failed overnight has a recording of every step and still has to find the one that went wrong. Today that means opening the failed run, reading it step by step, and guessing which earlier run to hold it against. With hundreds of runs a night, reading each one is not possible. TrajectDB already holds the runs, matches a pattern across them and diffs any two. Firstfault decides which runs failed, which pattern shows it and which two runs to diff, and prints the query each time, so the engineer checks an answer instead of searching for one.
+
+**Stack.** TypeScript run directly by Node 22 with no build step. TrajectDB 1.14.2 holds the runs. Omega (`@future-agi/omega-core`) runs the two agents and the eval suite. Future AGI's platform holds their traces and one evaluator task. There is no other dependency.
+
+## For judges
+
+| What is judged, in the organisers' words | Where to look |
+|---|---|
+| Track 4 test: "We give your tool new runs. We know what broke in each one, and you don't." | `npm run check -- <a file or folder of runs>` takes Omega's TrajectDB and OpenTelemetry exports and the other shapes under [What it reads](#what-it-reads). With an answer key, `node bench/answers.ts` counts failures found, false alarms and right steps. |
+| "It finds the most real failures with the fewest false alarms." | Two agents written by someone else, each checked once before anything was changed for it, and benchmark runs held out the same way: [Measured so far](#measured-so-far). |
+| "Load our recorded runs and find the step that failed." | Every finding names the first wrong step and prints the TrajectDB query behind it, as in the example above. |
+| "Explain the cause, and show where good and bad runs split." | Every finding gives the cause with quotes from the record, the nearest good run and the step where the two split. The report page puts the two runs side by side (third picture under [Try it](#try-it)). |
+| Real problem, real value | [The problem](#the-problem). |
+| Works live | `npm run demo` takes about three seconds on a laptop, with no key and no account, and writes `report.html`. |
+| Doesn't hallucinate | [How it avoids hallucinating](#how-it-avoids-hallucinating). |
+| Agent design | Two Omega agents: a reader, and a second check whose job is to knock the reader's finding down. Tools to read and search a long run. Memory of the faults an engineer confirmed, kept as TrajectDB scores. Nothing is written without a yes. [How it decides](#how-it-decides). |
+| Bonus: "Future AGI tracing and evals used during the build" | [Tracing and evals during the build](#tracing-and-evals-during-the-build): a trace of one full run, the eval scores, and the bug a trace exposed. |
+| Problem 02: "Does it work on a real repo, not a toy one?" | It is measured on 240 recorded runs of a public benchmark's airline and retail agents and on 184 failure logs labelled by people, as well as on its own sample agents. |
+| Problem 02: "What stops it from pushing a bad change?" | It only reads recorded runs and never touches the agent, its code or its tools. The one command that stores anything about a run, `promote`, shows what it will store and asks first. |
+
 ## Try it
 
 Needs Node 22.18 or newer, on macOS (Apple Silicon) or Linux. No model key is needed.
@@ -52,7 +76,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 113 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 117 unit tests.
 
 ## What it reads
 
@@ -98,6 +122,29 @@ Nothing is written back to TrajectDB unless you say so. `promote` asks first, th
 | Omega's TrajectDB sink and OTLP export | Recording the sample agents (`bench/seeded/`) |
 | Omega's tracing to Future AGI's platform | With `FI_API_KEY` and `FI_SECRET_KEY` set, every reader and second-check run is traced on the platform under the project named in `FI_PROJECT_NAME`. Runs of `evals/investigator.ts` arrive there too, each case with an evaluator span that carries the judges' results |
 | An evaluator task on Future AGI's platform | The platform's `groundedness` evaluation run over the traced reader answers, as a second opinion on whether each answer is supported by the run record |
+
+## How it avoids hallucinating
+
+A finding from the rules is a query result: the TrajectDB query is printed with it and can be run again. A finding from the model has to quote the step it blames, and code looks for that quote in that step of the record. If it is not there the model is asked once more, and if it is still not there no claim is made. A finding that rests on the model alone then goes to a second agent whose only job is to knock it down, and it can do that only with a quote that is in the record too. Whatever is left in doubt is reported as UNSURE, not as a failure, and a run the model could not be asked about keeps the rules' answer and says so. How often this holds is measured below: on the Who&When logs every quote was found in the record in 93% of runs, and none of the three readers tried called a good run failed when it was copied with reworded instructions.
+
+## Tracing and evals during the build
+
+Firstfault's own two agents were traced and scored with Future AGI's tools while it was built.
+
+**A trace of one full run.** With the platform keys set, Omega sends each reader and second-check run to Future AGI's platform. This is one reader run from the eval suite, on a refund of ten times the amount paid: the agent run, its one model call, the steps it was shown and its reply.
+
+![One reader run traced on Future AGI's platform: the trace tree, the steps the reader was shown and its reply](assets/screens/platform-trace.jpg)
+
+**Evals on a small test set, with the scores.** `evals/investigator.ts` is an Omega eval suite of 31 cases: the refund desk's 15 good runs and its 16 runs with a planted fault, each given to the reader with nothing from the rules and no good run to compare with. Omega's judges score whether the reader calls the run the right way and names the planted step, and each judge's result is stored in TrajectDB as a score on the reader's own trace.
+
+| Reader by itself | Cases passed | Score | Faults called | False alarms |
+|---|---|---|---|---|
+| `claude-haiku-5-5` | 15 of 31 | 0.72 | 6 of 16 | 0 of 15 |
+| `gemini-3.5-flash-lite` (free) | 15 of 31 | 0.68 | 2 of 16, both in replies Firstfault could not read | 0 of 15 |
+
+The result files are in `evals/results/`. On the platform, an evaluator task then judged whether each of the 31 `claude-haiku-5-5` answers is supported by the record the reader was shown: 30 passed and 1 failed (the picture and the one that failed are under [Measured so far](#measured-so-far)).
+
+**One thing fixed because a trace showed it was wrong.** In the `gemini-3.5-flash-lite` run the result file showed 2 of the 31 replies as not read at all, and both were refunds of ten times the amount paid. The trace above is one of them. The reader had the right run and a quote that is in the record word for word. It had also left the closing quotation mark off that quote, so its reply was not valid JSON and Firstfault dropped the finding. A step's arguments are JSON themselves, so a reader that quotes a tool call has to escape every mark in it, and a small model slips. In a check such a reply was asked for once more, which cost a second request and could fail the same way. Since commit `d2693d3` it is read: its fields are taken from the text as written, a quote that lost its end is cut back to words that are certainly the model's, and the quote is checked against the record as before. `test/verify.test.ts` replays the traced reply.
 
 ## Measured so far
 
@@ -271,7 +318,25 @@ With messages the shared faults are found outright: the instructions name the ch
 
 *The same file, whatever the database holds.* Checked against a database that already holds older recordings of the same agent, the trip desk gives what it gives in an empty one: 14 failed and none unsure.
 
-## Limits
+## How this meets the brief
+
+| Requirement, in the organisers' words | Where it is met |
+|---|---|
+| "Your problem statement and your track" | Problem 02, Engineering at enterprise scale. Track 4, Best use of TrajectDB. Stated in the opening. |
+| "The problem you solved, and your stack" | [The problem](#the-problem). |
+| "A public GitHub repo with a clear README" and "Setup steps another team could follow" | [Try it](#try-it): `npm ci`, `npm run setup`, `npm run demo`, on Node 22.18 or later. |
+| "Your project must run from its public repo." | `npm run demo` needs no key and no account. `npm run setup` fetches the TrajectDB binary; nothing else is installed. |
+| "Judges try it on things you have not seen." | `npm run check -- <file or folder>` reads runs it has never seen in the shapes under [What it reads](#what-it-reads). What it does on two agents written by someone else is under [Measured so far](#measured-so-far). |
+| "Hard-coded answers mean disqualification." | No tool name, agent name or run id from any data set is in `src/`. Answer keys are read only by the scoring scripts in `bench/` and `evals/`, after the check has answered. |
+| "Tell us what you built before 15 December." | Nothing. The first commit is from 30 December 2026. |
+| "Every submission uses Future AGI to evaluate, guard or observe its agent." | Omega runs both agents and the eval suite, and their runs are traced on Future AGI's platform: [Tracing and evals during the build](#tracing-and-evals-during-the-build). |
+| "Your project must actually use the technologies listed for that prize." (Track 4: TrajectDB) | Every finding is a TrajectDB query: [How it uses TrajectDB and Omega](#how-it-uses-trajectdb-and-omega). Without TrajectDB there is no pattern match across runs, no diff of two runs and no stored scores. |
+| "One paragraph: how your agent avoids hallucinating" | [How it avoids hallucinating](#how-it-avoids-hallucinating). |
+| "Screenshots of your Future AGI traces and evals" | [Tracing and evals during the build](#tracing-and-evals-during-the-build), and the evaluator task under [Measured so far](#measured-so-far). |
+| "A demo video, up to 3 minutes" | Not made yet. |
+| "Commit often" and "Keep your keys in .env" | The history runs from the first commit on 30 December. `.env` is not in the repo; `.env.example` lists the names. |
+
+## Limits and what is not done
 
 - With only step names and status recorded, Firstfault finds faults that show in structure. A wrong value inside a correct-looking call needs recorded content and a model.
 - On two agents it had never seen, written by someone else, Firstfault found 5 of 13 and then 10 of 16 planted faults with a small model as reader, and 2 of 13 and 2 of 16 with the rules alone, with 1 false alarm in 28 good runs. Most of what it missed shows only in content.
@@ -281,7 +346,9 @@ With messages the shared faults are found outright: the instructions name the ch
 - A step that good runs take and a run leaves out is a failure only when the recorded instructions name it. Without them the run is UNSURE, because the order of steps cannot tell a fault from an optional step.
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply. The pool is every run of the agent with no recorded error that the rules do not call failed, so runs that failed quietly stay in it and weaken the comparison.
 - Whether a step changes something is guessed from the verb its name opens with (`cancel_order`, `issueRefund`). A change named another way is treated as a lookup: `load_day` on the pipeline desk is one, and two runs that skipped the check after it were passed as clean.
+- The reader judges what the agent did, not whether the job got done. By itself it passed runs where a payment was declined or a service stayed down and the agent reported that correctly (`evals/results/`). Those failures are found by the rules, which do not ask who is to blame. Rewording its instructions to ask whether the job got done did not change that with the small free model, so the rewording was not kept.
 - The reader's numbers come from small models: `claude-haiku-5-5`, and free Gemini and Groq models bounded by their daily quotas.
+- There is no hosted copy. The report is one HTML file written on your machine.
 - A third retail sample, 80 more runs, has not been touched. It is kept for checking any later change to the rules or the reader.
 
 ## Data
