@@ -92,7 +92,12 @@ export interface Signal {
   evidence: Evidence[];
   /** The TrajectDB query that shows the same thing, for the engineer to rerun. */
   query: string;
-  /** Set when an engineer confirmed the same fault (agent, rule, step) on another run. */
+  /**
+   * What the rule says beyond where: "without check_consent", "same arguments". Two findings of one
+   * rule at one step are the same fault only when this matches too.
+   */
+  about?: string;
+  /** Set when an engineer confirmed the same fault (agent, rule, what it is about, step) on another run. */
   confirmedBefore?: { times: number; firstRunId: string };
 }
 

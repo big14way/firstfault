@@ -309,6 +309,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     duplicated.add(step.name);
     signals.push({
       rule: "repeated_action",
+      about: "same arguments",
       position: step.position,
       strength: ADDS_EACH_TIME.test(step.name) ? "hard" : "soft",
       summary: `${step.name} succeeded at step ${earlier.position} and was done again at step ${step.position} with exactly the same arguments.`,
@@ -367,6 +368,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
             (binding ? "" : ` Going by its name, ${step.name} changes nothing, so this alone is not counted as a failure.`);
         signals.push({
           rule: "prerequisite_skipped",
+          about: `without ${need.tool}`,
           position: step.position,
           strength: binding ? "hard" : "soft",
           summary: (attempted
@@ -397,6 +399,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       const extra = calls[1]!;
       signals.push({
         rule: "repeated_action",
+        about: "more than once",
         position: extra.position,
         // A habit again: two orders can need two exchanges. Done twice with the very same arguments is rule 3b.
         strength: "soft",
@@ -428,6 +431,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
             (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
         signals.push({
           rule: "follow_up_missing",
+          about: `no ${next.tool}`,
           position: last.position,
           strength: told !== null ? "hard" : "soft",
           summary: `${next.tool} never ran after ${name} succeeded at step ${done.position}.` +
