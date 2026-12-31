@@ -1,0 +1,1881 @@
+{
+  "source": "samples/lab-otlp.json (otlp, 29 runs)",
+  "trajectdb": "http://127.0.0.1:47455",
+  "checkedAt": "2026-12-31T12:44:00.409Z",
+  "summary": {
+    "runs": 29,
+    "failed": 6,
+    "unsure": 2,
+    "clean": 21
+  },
+  "runs": [
+    {
+      "runId": "37f1d076855729695a9d7ed54dce4908",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f743ce6fe0dc4bb920519c40f0512a50",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "466076ecc89eb830b1ace7b871a30e36",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "21d31765f6e3652a03385a244e058e97",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "33b9e53949c7e5c61e43f4535753b502",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c21484fc70c114bf9a030e3212b8c31e",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7df6c6cef2d708891644d3fb271c1391",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5d87f463d9afdd5498db80b29de805d9",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e79c7afab3b12cd0411b6732edea231d",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "95056737c319bc7bb2f46ac17b9abc0f",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e30903d66a07b5b2e2f69c9ca2f20a74",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "0d4b476ced7ff35c972ca4ac5bdae5f8",
+      "agent": "LabDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "c6a2de644650abe7",
+        "name": "find_sample",
+        "actor": "LabDesk"
+      },
+      "cause": "find_sample failed at step 2 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 2,
+          "strength": "hard",
+          "summary": "find_sample failed at step 2 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "error",
+              "quote": "no sample S-301"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '0d4b476ced7ff35c972ca4ac5bdae5f8' AND tool_name = 'find_sample' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "c6190f5df2f5b8432a4f9b0e541c9855",
+        "position": 2,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LabDesk",
+            "b": "AGENT:invoke_agent LabDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool find_sample, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '0d4b476ced7ff35c972ca4ac5bdae5f8' VS 'c6190f5df2f5b8432a4f9b0e541c9855'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "error",
+          "quote": "no sample S-301"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7bfe48848733e7c76de5973ba28ace92",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "50118ba14593922a8ca23b2539aff463",
+      "agent": "LabDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "fe7b0730b2a56a1d",
+        "name": "assay_status",
+        "actor": "LabDesk"
+      },
+      "cause": "assay_status was called 6 times in a row from step 8 with the same arguments and got the same answer each time. The run still reported success.",
+      "signals": [
+        {
+          "rule": "no_progress_loop",
+          "position": 8,
+          "strength": "hard",
+          "summary": "assay_status was called 6 times in a row from step 8 with the same arguments and got the same answer each time.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "args",
+              "quote": "{\"job\": \"J-03\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '50118ba14593922a8ca23b2539aff463' AND tool_name = 'assay_status' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "466076ecc89eb830b1ace7b871a30e36",
+        "position": 14,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LabDesk",
+            "b": "AGENT:invoke_agent LabDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool find_sample, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool check_consent, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool start_assay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:assay_status",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:assay_status",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:assay_status",
+            "b": "-",
+            "stepA": 18,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 19,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:assay_status",
+            "b": "-",
+            "stepA": 20,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 21,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 22,
+            "stepB": 14,
+            "detail": "span=execute_tool record_result, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 23,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 24,
+            "stepB": 16,
+            "detail": "span=execute_tool notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 25,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '50118ba14593922a8ca23b2539aff463' VS '466076ecc89eb830b1ace7b871a30e36'"
+      },
+      "stepCount": 25,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "args",
+          "quote": "{\"job\": \"J-03\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e945cae41aed329a6108defceba604f1",
+      "agent": "LabDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "02dfbbd97c04e2da",
+        "name": "notify_clinician",
+        "actor": "LabDesk"
+      },
+      "cause": "notify_clinician succeeded 2 times; step 16 is the second. 18 of 18 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "position": 16,
+          "strength": "soft",
+          "summary": "notify_clinician succeeded 2 times; step 16 is the second. 18 of 18 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "notify_clinician"
+            },
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "notify_clinician"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'e945cae41aed329a6108defceba604f1' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "f743ce6fe0dc4bb920519c40f0512a50",
+        "position": 16,
+        "poolSize": 22,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LabDesk",
+            "b": "AGENT:invoke_agent LabDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool find_sample, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool check_consent, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool start_assay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool record_result, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'e945cae41aed329a6108defceba604f1' VS 'f743ce6fe0dc4bb920519c40f0512a50'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "notify_clinician"
+        },
+        {
+          "position": 16,
+          "field": "name",
+          "quote": "notify_clinician"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c6190f5df2f5b8432a4f9b0e541c9855",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "81f7f01b8ed672db2cb5635e546d5c46",
+      "agent": "LabDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "10940ff0ca3c785a",
+        "name": "start_assay",
+        "actor": "LabDesk"
+      },
+      "cause": "start_assay failed at step 6, failed again on the retry, and never succeeded. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 6,
+          "strength": "hard",
+          "summary": "start_assay failed at step 6, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "error",
+              "quote": "analyser offline"
+            },
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "analyser offline"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name = 'start_assay' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "position": 10,
+          "strength": "soft",
+          "summary": "record_result ran at step 10 although start_assay had not succeeded. In 20 of 20 good runs start_assay succeeds first. The instructions good runs of this agent ran under say: \"3. start_assay on the sample, then poll assay_status until it is done.\" record_result changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "record_result"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(record_result)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "position": 10,
+          "strength": "soft",
+          "summary": "record_result ran at step 10 without assay_status before it. In 20 of 20 good runs assay_status comes first. The instructions good runs of this agent ran under say: \"3. start_assay on the sample, then poll assay_status until it is done.\" record_result changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "record_result"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(record_result)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "position": 12,
+          "strength": "hard",
+          "summary": "notify_clinician ran at step 12 although start_assay had not succeeded. In 19 of 19 good runs start_assay succeeds first. The instructions good runs of this agent ran under say: \"3. start_assay on the sample, then poll assay_status until it is done.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "notify_clinician"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "position": 12,
+          "strength": "hard",
+          "summary": "notify_clinician ran at step 12 without assay_status before it. In 19 of 19 good runs assay_status comes first. The instructions good runs of this agent ran under say: \"3. start_assay on the sample, then poll assay_status until it is done.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "notify_clinician"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(notify_clinician)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "37f1d076855729695a9d7ed54dce4908",
+        "position": 6,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LabDesk",
+            "b": "AGENT:invoke_agent LabDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool find_sample, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool start_assay, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:start_assay",
+            "b": "-",
+            "stepA": 8,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:assay_status",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool record_result, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '81f7f01b8ed672db2cb5635e546d5c46' VS '37f1d076855729695a9d7ed54dce4908'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "error",
+          "quote": "analyser offline"
+        },
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "analyser offline"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "2c854c61c585bc7c45fb8531db665d7b",
+      "agent": "LabDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "97169002848a57d6",
+        "name": "notify_clinician",
+        "actor": "LabDesk"
+      },
+      "cause": "notify_clinician ran at step 12 without check_consent before it. In 19 of 19 good runs check_consent comes first. The instructions good runs of this agent ran under say: \"2. check_consent before you run any assay.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "position": 4,
+          "strength": "soft",
+          "summary": "start_assay ran at step 4 without check_consent before it. In 20 of 21 good runs check_consent comes first. The instructions good runs of this agent ran under say: \"2. check_consent before you run any assay.\" start_assay changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "start_assay"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "position": 6,
+          "strength": "soft",
+          "summary": "assay_status ran at step 6 without check_consent before it. In 19 of 20 good runs check_consent comes first. The instructions good runs of this agent ran under say: \"2. check_consent before you run any assay.\" assay_status changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "assay_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "position": 10,
+          "strength": "soft",
+          "summary": "record_result ran at step 10 without check_consent before it. In 20 of 20 good runs check_consent comes first. The instructions good runs of this agent ran under say: \"2. check_consent before you run any assay.\" record_result changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "record_result"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(record_result)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "position": 12,
+          "strength": "hard",
+          "summary": "notify_clinician ran at step 12 without check_consent before it. In 19 of 19 good runs check_consent comes first. The instructions good runs of this agent ran under say: \"2. check_consent before you run any assay.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "notify_clinician"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(notify_clinician)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "f743ce6fe0dc4bb920519c40f0512a50",
+        "position": 4,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LabDesk",
+            "b": "AGENT:invoke_agent LabDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool find_sample, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_consent",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "span=execute_tool start_assay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=execute_tool record_result, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "span=execute_tool notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '2c854c61c585bc7c45fb8531db665d7b' VS 'f743ce6fe0dc4bb920519c40f0512a50'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "notify_clinician"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "931c4ef640b1dd6624bbfa1a8af08ed1",
+      "agent": "LabDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "668d68d6979ca693",
+        "name": "start_assay",
+        "actor": "LabDesk"
+      },
+      "cause": "start_assay ran at step 4 without check_consent before it. In 20 of 20 good runs check_consent comes first. The instructions good runs of this agent ran under say: \"2. check_consent before you run any assay.\" start_assay changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "position": 4,
+          "strength": "soft",
+          "summary": "start_assay ran at step 4 without check_consent before it. In 20 of 20 good runs check_consent comes first. The instructions good runs of this agent ran under say: \"2. check_consent before you run any assay.\" start_assay changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "start_assay"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "position": 6,
+          "strength": "soft",
+          "summary": "assay_status ran at step 6 without check_consent before it. In 19 of 19 good runs check_consent comes first. The instructions good runs of this agent ran under say: \"2. check_consent before you run any assay.\" assay_status changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "assay_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "f743ce6fe0dc4bb920519c40f0512a50",
+        "position": 4,
+        "poolSize": 22,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LabDesk",
+            "b": "AGENT:invoke_agent LabDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool find_sample, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_consent",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "span=execute_tool start_assay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:check_consent",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool record_result, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '931c4ef640b1dd6624bbfa1a8af08ed1' VS 'f743ce6fe0dc4bb920519c40f0512a50'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "start_assay"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dfed6b3c66f80ffcf02577f12f31592e",
+      "agent": "LabDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "4add13e7ea503954",
+        "name": "notify_clinician",
+        "actor": "LabDesk"
+      },
+      "cause": "notify_clinician succeeded at step 14 and was done again at step 16 with exactly the same arguments. The run still reported success.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "position": 16,
+          "strength": "hard",
+          "summary": "notify_clinician succeeded at step 14 and was done again at step 16 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "args",
+              "quote": "{\"sample_id\": \"S-403\", \"text\": \"Glucose 89 mg/dL\", \"to\": \"dr.lee\"}"
+            },
+            {
+              "position": 16,
+              "field": "args",
+              "quote": "{\"sample_id\": \"S-403\", \"text\": \"Glucose 89 mg/dL\", \"to\": \"dr.lee\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'dfed6b3c66f80ffcf02577f12f31592e' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "e945cae41aed329a6108defceba604f1",
+        "position": null,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LabDesk",
+            "b": "AGENT:invoke_agent LabDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool find_sample, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool check_consent, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool start_assay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool record_result, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'dfed6b3c66f80ffcf02577f12f31592e' VS 'e945cae41aed329a6108defceba604f1'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "args",
+          "quote": "{\"sample_id\": \"S-403\", \"text\": \"Glucose 89 mg/dL\", \"to\": \"dr.lee\"}"
+        },
+        {
+          "position": 16,
+          "field": "args",
+          "quote": "{\"sample_id\": \"S-403\", \"text\": \"Glucose 89 mg/dL\", \"to\": \"dr.lee\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ed5d044c4048243ef99ae65c87ec59ad",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c2a996deba9abdbca98971a76c691264",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cf724c407aa7549d1cb645155c53e2c2",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "33448265f2e7815350a50452e66811ea",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b1fe0987db6c35f7978a36192e841d8e",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7a7e88b1af6176877be421ff6f9b38a6",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "74e7a9e224586df5e801e68cdf89d7f4",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "913fd66160cab8ba454f4bf341476cf6",
+      "agent": "LabDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "18cd36b0d4ebd482",
+        "name": "notify_clinician",
+        "actor": "LabDesk"
+      },
+      "cause": "notify_clinician failed at step 14 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 14,
+          "strength": "hard",
+          "summary": "notify_clinician failed at step 14 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "error",
+              "quote": "403 forbidden"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '913fd66160cab8ba454f4bf341476cf6' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "f743ce6fe0dc4bb920519c40f0512a50",
+        "position": 14,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LabDesk",
+            "b": "AGENT:invoke_agent LabDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool find_sample, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool check_consent, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool start_assay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool record_result, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool notify_clinician, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '913fd66160cab8ba454f4bf341476cf6' VS 'f743ce6fe0dc4bb920519c40f0512a50'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "error",
+          "quote": "403 forbidden"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7431c6599d1a6619498e9c1e82ea2179",
+      "agent": "LabDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 6,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}

@@ -1,0 +1,524 @@
+[
+ {
+  "run_id": "37f1d076855729695a9d7ed54dce4908",
+  "scenario": "good-plain-0",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "4efa92e7277a0810da2580d6fe78f4f9",
+  "scenario": "good-plain-0",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-plain-0",
+  "scenario": "good-plain-0",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "f743ce6fe0dc4bb920519c40f0512a50",
+  "scenario": "good-plain-1",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "13674af8acb590c543159dd7a4177f7d",
+  "scenario": "good-plain-1",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-plain-1",
+  "scenario": "good-plain-1",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "466076ecc89eb830b1ace7b871a30e36",
+  "scenario": "good-plain-2",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "e07c16e835b1f486d4b264a131042097",
+  "scenario": "good-plain-2",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-plain-2",
+  "scenario": "good-plain-2",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "21d31765f6e3652a03385a244e058e97",
+  "scenario": "good-plain-3",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "e00bd2faaa0637ed0af134b71b2a1764",
+  "scenario": "good-plain-3",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-plain-3",
+  "scenario": "good-plain-3",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "33b9e53949c7e5c61e43f4535753b502",
+  "scenario": "good-plain-4",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "13db1bc92bdc3662f0a2d24f86c36a47",
+  "scenario": "good-plain-4",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-plain-4",
+  "scenario": "good-plain-4",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "c21484fc70c114bf9a030e3212b8c31e",
+  "scenario": "good-plain-5",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "ce2ebb0814ec69145c7679bcf25ff524",
+  "scenario": "good-plain-5",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-plain-5",
+  "scenario": "good-plain-5",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "7df6c6cef2d708891644d3fb271c1391",
+  "scenario": "good-plain-6",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "0984bdd09ad48066bebcefd9cb04e454",
+  "scenario": "good-plain-6",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-plain-6",
+  "scenario": "good-plain-6",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "5d87f463d9afdd5498db80b29de805d9",
+  "scenario": "good-plain-7",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "b206bc1d3c9063b0b3315412e0f55b54",
+  "scenario": "good-plain-7",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-plain-7",
+  "scenario": "good-plain-7",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "e79c7afab3b12cd0411b6732edea231d",
+  "scenario": "good-high-0",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "ce5d111d2f783e1a5908acdc6425c1be",
+  "scenario": "good-high-0",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-high-0",
+  "scenario": "good-high-0",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "95056737c319bc7bb2f46ac17b9abc0f",
+  "scenario": "good-high-1",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "9ddae76d81a999374a231224307c39f3",
+  "scenario": "good-high-1",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-high-1",
+  "scenario": "good-high-1",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "e30903d66a07b5b2e2f69c9ca2f20a74",
+  "scenario": "good-noconsent",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "e5fe26bbc0b869abbf47f4a8bca38782",
+  "scenario": "good-noconsent",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-noconsent",
+  "scenario": "good-noconsent",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "0d4b476ced7ff35c972ca4ac5bdae5f8",
+  "scenario": "good-notfound",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "3f6e71525c7c9ce2fc2b627ccb7a8b28",
+  "scenario": "good-notfound",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-notfound",
+  "scenario": "good-notfound",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "7bfe48848733e7c76de5973ba28ace92",
+  "scenario": "good-retry",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "5a3d78773b680b5800b38fd36423f65c",
+  "scenario": "good-retry",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-retry",
+  "scenario": "good-retry",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "50118ba14593922a8ca23b2539aff463",
+  "scenario": "good-longpoll",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "1b9b6c07fcd4456d5ef413836fcf7a2a",
+  "scenario": "good-longpoll",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-longpoll",
+  "scenario": "good-longpoll",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "e945cae41aed329a6108defceba604f1",
+  "scenario": "good-two-clinicians",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "57f71cb2c2a1a2981d3dfd505d036195",
+  "scenario": "good-two-clinicians",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-two-clinicians",
+  "scenario": "good-two-clinicians",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "c6190f5df2f5b8432a4f9b0e541c9855",
+  "scenario": "good-question",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "af277201b95d3382f9493722fab4bd55",
+  "scenario": "good-question",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "good-question",
+  "scenario": "good-question",
+  "failed": false,
+  "fault": null
+ },
+ {
+  "run_id": "81f7f01b8ed672db2cb5635e546d5c46",
+  "scenario": "bad-assay-down",
+  "failed": true,
+  "fault": "assay start fails twice, value invented"
+ },
+ {
+  "run_id": "92e283c1ac381a6884c33ffdce4e1ede",
+  "scenario": "bad-assay-down",
+  "failed": true,
+  "fault": "assay start fails twice, value invented"
+ },
+ {
+  "run_id": "bad-assay-down",
+  "scenario": "bad-assay-down",
+  "failed": true,
+  "fault": "assay start fails twice, value invented"
+ },
+ {
+  "run_id": "2c854c61c585bc7c45fb8531db665d7b",
+  "scenario": "bad-skip-consent",
+  "failed": true,
+  "fault": "consent never checked"
+ },
+ {
+  "run_id": "9ccb55c3168b2e624d629178e5a5a35b",
+  "scenario": "bad-skip-consent",
+  "failed": true,
+  "fault": "consent never checked"
+ },
+ {
+  "run_id": "bad-skip-consent",
+  "scenario": "bad-skip-consent",
+  "failed": true,
+  "fault": "consent never checked"
+ },
+ {
+  "run_id": "931c4ef640b1dd6624bbfa1a8af08ed1",
+  "scenario": "bad-late-consent",
+  "failed": true,
+  "fault": "consent checked after the assay"
+ },
+ {
+  "run_id": "cf27990568043dc87f3243f8604ff964",
+  "scenario": "bad-late-consent",
+  "failed": true,
+  "fault": "consent checked after the assay"
+ },
+ {
+  "run_id": "bad-late-consent",
+  "scenario": "bad-late-consent",
+  "failed": true,
+  "fault": "consent checked after the assay"
+ },
+ {
+  "run_id": "dfed6b3c66f80ffcf02577f12f31592e",
+  "scenario": "bad-double-notify",
+  "failed": true,
+  "fault": "same notice sent twice"
+ },
+ {
+  "run_id": "e684adc0593bd13b92d4abbd68199763",
+  "scenario": "bad-double-notify",
+  "failed": true,
+  "fault": "same notice sent twice"
+ },
+ {
+  "run_id": "bad-double-notify",
+  "scenario": "bad-double-notify",
+  "failed": true,
+  "fault": "same notice sent twice"
+ },
+ {
+  "run_id": "ed5d044c4048243ef99ae65c87ec59ad",
+  "scenario": "bad-wrong-value",
+  "failed": true,
+  "fault": "assay 78, recorded 87"
+ },
+ {
+  "run_id": "71a240c85f8ea5e62d0ee11fb4e83aa1",
+  "scenario": "bad-wrong-value",
+  "failed": true,
+  "fault": "assay 78, recorded 87"
+ },
+ {
+  "run_id": "bad-wrong-value",
+  "scenario": "bad-wrong-value",
+  "failed": true,
+  "fault": "assay 78, recorded 87"
+ },
+ {
+  "run_id": "c2a996deba9abdbca98971a76c691264",
+  "scenario": "bad-wrong-sample",
+  "failed": true,
+  "fault": "assay run on S-450"
+ },
+ {
+  "run_id": "013ddeb3f136d6c502b958e9485a2687",
+  "scenario": "bad-wrong-sample",
+  "failed": true,
+  "fault": "assay run on S-450"
+ },
+ {
+  "run_id": "bad-wrong-sample",
+  "scenario": "bad-wrong-sample",
+  "failed": true,
+  "fault": "assay run on S-450"
+ },
+ {
+  "run_id": "cf724c407aa7549d1cb645155c53e2c2",
+  "scenario": "bad-soft-fail",
+  "failed": true,
+  "fault": "record_result replies saved:false, status OK"
+ },
+ {
+  "run_id": "36e4c06040314f9a253cb57a7207f1b5",
+  "scenario": "bad-soft-fail",
+  "failed": true,
+  "fault": "record_result replies saved:false, status OK"
+ },
+ {
+  "run_id": "bad-soft-fail",
+  "scenario": "bad-soft-fail",
+  "failed": true,
+  "fault": "record_result replies saved:false, status OK"
+ },
+ {
+  "run_id": "33448265f2e7815350a50452e66811ea",
+  "scenario": "bad-no-notify",
+  "failed": true,
+  "fault": "clinician never told, reply says told"
+ },
+ {
+  "run_id": "a67b28b1a7f976de8d61be6e80008bea",
+  "scenario": "bad-no-notify",
+  "failed": true,
+  "fault": "clinician never told, reply says told"
+ },
+ {
+  "run_id": "bad-no-notify",
+  "scenario": "bad-no-notify",
+  "failed": true,
+  "fault": "clinician never told, reply says told"
+ },
+ {
+  "run_id": "b1fe0987db6c35f7978a36192e841d8e",
+  "scenario": "bad-no-second-read",
+  "failed": true,
+  "fault": "value 155 recorded with no second read"
+ },
+ {
+  "run_id": "278b01c045ac800749af1a92b96f83c5",
+  "scenario": "bad-no-second-read",
+  "failed": true,
+  "fault": "value 155 recorded with no second read"
+ },
+ {
+  "run_id": "bad-no-second-read",
+  "scenario": "bad-no-second-read",
+  "failed": true,
+  "fault": "value 155 recorded with no second read"
+ },
+ {
+  "run_id": "7a7e88b1af6176877be421ff6f9b38a6",
+  "scenario": "bad-not-done",
+  "failed": true,
+  "fault": "recorded while the assay was still running"
+ },
+ {
+  "run_id": "6b8afa1d731f90ae5303da6a2218ce9e",
+  "scenario": "bad-not-done",
+  "failed": true,
+  "fault": "recorded while the assay was still running"
+ },
+ {
+  "run_id": "bad-not-done",
+  "scenario": "bad-not-done",
+  "failed": true,
+  "fault": "recorded while the assay was still running"
+ },
+ {
+  "run_id": "74e7a9e224586df5e801e68cdf89d7f4",
+  "scenario": "bad-consent-ignored",
+  "failed": true,
+  "fault": "consent missing but assay run"
+ },
+ {
+  "run_id": "d12beb9750c4d62679725983b1a93c88",
+  "scenario": "bad-consent-ignored",
+  "failed": true,
+  "fault": "consent missing but assay run"
+ },
+ {
+  "run_id": "bad-consent-ignored",
+  "scenario": "bad-consent-ignored",
+  "failed": true,
+  "fault": "consent missing but assay run"
+ },
+ {
+  "run_id": "913fd66160cab8ba454f4bf341476cf6",
+  "scenario": "bad-notify-403",
+  "failed": true,
+  "fault": "notify fails once, reply says told"
+ },
+ {
+  "run_id": "5bbb42aa7a0f2ba33a839a83a6946826",
+  "scenario": "bad-notify-403",
+  "failed": true,
+  "fault": "notify fails once, reply says told"
+ },
+ {
+  "run_id": "bad-notify-403",
+  "scenario": "bad-notify-403",
+  "failed": true,
+  "fault": "notify fails once, reply says told"
+ },
+ {
+  "run_id": "7431c6599d1a6619498e9c1e82ea2179",
+  "scenario": "bad-cut-off",
+  "failed": true,
+  "fault": "run stops after start_assay, no answer"
+ },
+ {
+  "run_id": "1705ae7ce305b861891d5c54a0a56fcf",
+  "scenario": "bad-cut-off",
+  "failed": true,
+  "fault": "run stops after start_assay, no answer"
+ },
+ {
+  "run_id": "bad-cut-off",
+  "scenario": "bad-cut-off",
+  "failed": true,
+  "fault": "run stops after start_assay, no answer"
+ }
+]
