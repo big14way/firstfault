@@ -2,6 +2,8 @@
 
 Firstfault tells an engineer the first step where a failed agent run went wrong and the working run it split from. Every finding is a TrajectDB query you can rerun.
 
+A sample report, nothing to install: [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app).
+
 Built for Future AGI Hacks: Track 4 (Best use of TrajectDB), Problem 02 (Engineering at enterprise scale). All code was written from 30 December 2026 on.
 
 ```
@@ -34,7 +36,7 @@ An engineer whose agent failed overnight has a recording of every step and still
 | "Load our recorded runs and find the step that failed." | Every finding names the first wrong step and prints the TrajectDB query behind it, as in the example above. `npm run query -- "<statement>"` runs any of them. |
 | "Explain the cause, and show where good and bad runs split." | Every finding gives the cause with quotes from the record, the nearest good run and the step where the two split. The report page puts the two runs side by side (third picture under [Try it](#try-it)). |
 | Real problem, real value | [The problem](#the-problem). |
-| Works live | `npm run demo` takes about three seconds on a laptop, with no key and no account, and writes `report.html`. |
+| Works live | `npm run demo` takes about three seconds on a laptop, with no key and no account, and writes `report.html`. The page it writes for the sample runs is at [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app). |
 | Doesn't hallucinate | [How it avoids hallucinating](#how-it-avoids-hallucinating). |
 | Agent design | Two Omega agents: a reader, and a second check whose job is to knock the reader's finding down. Tools to read and search a long run. Memory of the faults an engineer confirmed, kept as TrajectDB scores. Nothing is written without a yes. They run with `--model` and a free key ([Try it](#try-it)); how they work is under [How it decides](#how-it-decides). |
 | Bonus: "Future AGI tracing and evals used during the build" | [Tracing and evals during the build](#tracing-and-evals-during-the-build): a trace of one full run, the eval scores, and the bug a trace exposed. |
@@ -43,7 +45,9 @@ An engineer whose agent failed overnight has a recording of every step and still
 
 ## Try it
 
-Needs Node 22.18 or newer, on macOS (Apple Silicon) or Linux. No model key is needed.
+Without installing anything: open [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app) and click **Open the first failure**. That page is the `report.html` the steps below write, hosted unchanged.
+
+To run it yourself you need Node 22.18 or newer, on macOS (Apple Silicon) or Linux. No model key is needed.
 
 ```bash
 npm ci
@@ -260,7 +264,7 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 - A rule that holds only for some values (a second read above 100) and an answer that was read and then ignored (consent "missing", assay run all the same) leave the step order of a good run. The rules do not see them.
 - The reader judges what the agent did, not whether the job got done. By itself it passed runs where a payment was declined or a service stayed down and the agent reported that correctly (`evals/results/`). Those failures are found by the rules, which do not ask who is to blame. Rewording its instructions to ask whether the job got done did not change that with the small free model, so the rewording was not kept.
 - The reader's numbers come from small models: `claude-haiku-5-5`, and free Gemini and Groq models bounded by their daily quotas.
-- There is no hosted copy. The report is one HTML file written on your machine.
+- The hosted page is one sample report, made on 31 December 2026 and copied there as the command wrote it. Nothing hosted checks your own runs: the checker runs on your machine and writes its report there.
 - A third retail sample, 80 more runs, has not been touched. It is kept for checking any later change to the rules or the reader.
 
 ## Data
