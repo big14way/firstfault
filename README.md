@@ -79,6 +79,8 @@ npm run check -- path/to/folder              # or every runs file in a folder
 npm run check -- --project my-agent          # or check runs TrajectDB already holds
 npm run check -- --run <trace id> --html report.html
 npm run query -- "DIFF TRAJECTORIES '<run>' VS '<good run>'"   # run a statement a finding printed
+npm run check -- path/to/runs.json --json findings.json
+npm run promote -- findings.json             # shows what it would store, asks, then keeps the confirmed faults
 ```
 
 Runs loaded from a file are stored in TrajectDB under a project named after the file, `ff-<file name>-<6 characters>`, or under the name you give with `--project` beside the file. Spans whose recorder already named a project keep that name unless you give `--project`. Asking for a project that holds no runs lists the projects the database has.
@@ -136,7 +138,7 @@ Nothing is left out without a notice. Items in a list that are not runs are coun
 4. **A second check.** When nothing but the reader says a run failed, a second Omega agent tries to knock the finding down. It can only do that with a quote that is really in the record. The run stays FAILED only if the finding stands and the mistake changed something. If it is knocked down, or the mistake was one of process only (a required question or confirmation left out, while the changes made were the ones asked for), the run is reported as UNSURE with both sides shown.
 5. **Three verdicts.** FAILED, UNSURE or CLEAN. A run with weak evidence is UNSURE: it gets one line in the terminal, and the full finding with `--show-uncertain`.
 
-Nothing is written back to TrajectDB unless you say so. `promote` asks first, then stores each confirmed fault as a score on its span and adds the runs to a dataset. The next check reads those scores back and says "seen before" when the same fault returns: the same agent, the same rule about the same thing (a notice sent twice as it was is not two different notices), at the same step.
+Nothing is written back to TrajectDB unless you say so. `npm run promote -- findings.json` (the file `check --json` wrote; `--run <id>` keeps it to one run) shows what it would write and asks first, then stores each confirmed fault as a score on its span and adds the runs to a dataset. It asks in a terminal only: run from a script it writes nothing and says so, unless you pass `--yes`. The next check reads those scores back and says "seen before" when the same fault returns: the same agent, the same rule about the same thing (a notice sent twice as it was is not two different notices), at the same step.
 
 ## How it uses TrajectDB and Omega
 

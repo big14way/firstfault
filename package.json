@@ -14,6 +14,7 @@
     "demo": "./scripts/demo.sh",
     "check": "node src/cli.ts check",
     "query": "node src/cli.ts query",
+    "promote": "node src/cli.ts promote",
     "test": "node --test test/",
     "typecheck": "tsc --noEmit"
   },

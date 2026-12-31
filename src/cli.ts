@@ -119,6 +119,11 @@ const main = async (): Promise<void> => {
     const plan = planPromotion(findings, dataset);
     if (plan.runIds.length === 0) fail("No FAILED finding with a located step to promote.");
     console.log(describePlan(plan, findings, url));
+    // Without a terminal there is nobody to ask, and typed input that is piped in is not an answer.
+    if (!args.flags.has("--yes") && !process.stdin.isTTY) {
+      console.log("\nNothing was written: this was not run in a terminal, so the question could not be asked. Run it in a terminal, or pass --yes to write without asking.");
+      process.exit(0);
+    }
     const agreed = args.flags.has("--yes") || (await askYes("\nWrite this?"));
     if (!agreed) {
       console.log("\nNothing was written.");
