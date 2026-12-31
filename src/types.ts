@@ -16,6 +16,12 @@ export interface Step {
   status: "OK" | "ERROR" | "UNSET";
   /** Error text, when the recorder kept it. */
   error: string;
+  /**
+   * The recorder marked the call as successful, but its reply says it failed
+   * ({"ok": false}, {"error": "…"}, "Error: …"). Such a step counts as failed: status is ERROR here,
+   * and the reply stays in result.
+   */
+  saidFailed?: true;
   /** Recorded payloads. Empty strings when the recorder kept none. */
   args: string;
   result: string;
@@ -31,6 +37,8 @@ export interface Run {
   task: string;
   /** The instructions the agent was running under, when the trace recorded them. */
   instructions?: string;
+  /** What each tool the run called said about itself, as the agent was shown it, when the trace recorded that. */
+  tools?: { name: string; description: string }[];
   steps: Step[];
   /** Anomaly names TrajectDB attached to the run. */
   anomalies: string[];

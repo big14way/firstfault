@@ -142,7 +142,17 @@ export class ReferencePool {
       }
     }
     const instructions = this.instructionsWithout(runId);
-    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, ...(instructions !== undefined ? { instructions } : {}) };
+    const beforeGiven = (action: string, tool: string, alsoUsing: string): { support: number; total: number } => {
+      let support = 0;
+      let total = 0;
+      for (const [id, c] of this.contributions) {
+        if (id === runId || !c.actions.has(action) || !c.actions.has(alsoUsing)) continue;
+        total++;
+        if (c.before.has(`${action}<${tool}`)) support++;
+      }
+      return { support, total };
+    };
+    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, beforeGiven, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

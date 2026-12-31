@@ -1,3 +1,4 @@
+import { resultLooksFailed } from "./formats.ts";
 import { lit, type TrajectDb } from "./trajectdb.ts";
 import type { Run, Step } from "./types.ts";
 
@@ -162,10 +163,14 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
   const steps: Step[] = ordered.map((row, i) => {
     const kind = str(row["kind"]).toUpperCase() || "CUSTOM";
     const rawStatus = str(row["status"]).toUpperCase();
-    const status: Step["status"] = rawStatus === "ERROR" ? "ERROR" : rawStatus === "OK" ? "OK" : "UNSET";
+    const recorded: Step["status"] = rawStatus === "ERROR" ? "ERROR" : rawStatus === "OK" ? "OK" : "UNSET";
     const tool = str(row["tool_name"]);
     const turn = kind === "LLM" ? readMessages(str(row["output_text"])) : null;
     const result = str(row["tool_result"]);
+    // A tool can return normally and still say in its reply that it failed. A runs file from a chat
+    // log is read that way already (formats.ts); spans get the same test, so the two agree.
+    const saidFailed = recorded !== "ERROR" && ACTION_KINDS.has(kind) && resultLooksFailed(unquoted(result));
+    const status: Step["status"] = saidFailed ? "ERROR" : recorded;
     return {
       position: i + 1,
       recordedIndex: recordedIndexOf(row),
@@ -175,7 +180,8 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
       name: kind === "TOOL" && tool !== "" ? tool : str(row["name"]) || tool || kind.toLowerCase(),
       actor: actorOf(row),
       status,
-      error: status === "ERROR" ? str(row["status_message"]) || str(attrs(row)["omega.error"]) || unquoted(result) || str(attrs(row)["error.type"]) : "",
+      error: recorded === "ERROR" ? str(row["status_message"]) || str(attrs(row)["omega.error"]) || unquoted(result) || str(attrs(row)["error.type"]) : "",
+      ...(saidFailed ? { saidFailed: true as const } : {}),
       args: str(row["tool_args"]) || (turn?.calls ?? ""),
       result,
       // A recorder that copies a tool's result into the span output has said it once already.
@@ -232,12 +238,21 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     if (system.length > 0 && user.length > 0 && (task === "" || task === str(firstTurn["input_text"]))) task = user[0]!;
   }
 
+  // OpenTelemetry GenAI tool spans carry the description the tool was offered to the agent with.
+  const described = new Map<string, string>();
+  for (const row of ordered) {
+    const name = str(row["tool_name"]);
+    const description = str(attrs(row)["gen_ai.tool.description"]) || str(attrs(row)["tool.description"]);
+    if (name !== "" && description !== "" && !described.has(name)) described.set(name, description);
+  }
+
   return {
     id: runId,
     agent,
     declared,
     task,
     ...(instructions !== "" ? { instructions } : {}),
+    ...(described.size > 0 ? { tools: [...described].map(([name, description]) => ({ name, description })) } : {}),
     steps,
     anomalies,
     rich: steps.some((step) => step.args !== "" || step.result !== "" || step.text !== "")

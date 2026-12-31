@@ -10,12 +10,17 @@ const clip = (value: string, max = 220): string => {
 };
 
 const errorEvidence = (step: Step): Evidence =>
-  step.error !== ""
+  step.saidFailed ? { position: step.position, field: "result", quote: clip(step.result) }
+  : step.error !== ""
     ? { position: step.position, field: "error", quote: clip(step.error) }
     : { position: step.position, field: "status", quote: "ERROR" };
 
 const stepsQuery = (run: Run, tool: string): string =>
   `SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name = ${lit(tool)} ORDER BY start_ns`;
+
+/** The same, with each call's reply: for a call the recorder marked as successful whose reply says it failed. */
+const repliesQuery = (run: Run, tool: string): string =>
+  `SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name = ${lit(tool)} ORDER BY start_ns`;
 
 /** What good runs of the same agent have in common. Built by reference.ts. */
 export interface ReferenceStats {
@@ -39,6 +44,11 @@ export interface ReferenceStats {
   standIns: Map<string, string[]>;
   /** The instructions most good runs ran under, when the traces recorded them. */
   instructions?: string;
+  /**
+   * Of the good runs that use both `action` and `alsoUsing`: how many there are, and in how many `tool`
+   * succeeds before `action`. Tells a habit of the whole agent from a habit of one of its paths.
+   */
+  beforeGiven: (action: string, tool: string, alsoUsing: string) => { support: number; total: number };
 }
 
 const NEGATION = /\b(do not|don't|dont|never|avoid|skip|no need to|instead of|rather than|not)\b/g;
@@ -105,6 +115,8 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     const streak = calls.slice(streakStart);
     const first = streak[0]!;
     const looped = streak.length >= 3;
+    // Recorded as successful, with the failure in the reply: TrajectDB's own status column will not show it.
+    const inReply = streak.some((call) => call.saidFailed);
     // The lookup good runs use in its place worked afterwards: the run recovered, as it would have on a retry.
     const standIns = reference?.standIns.get(tool) ?? [];
     if (!looped && actions.some((later) => later.position > first.position && later.status !== "ERROR" && standIns.includes(later.name))) continue;
@@ -128,11 +140,14 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         : streak.length === 1
           ? `${tool} failed at step ${first.position} and was never called successfully after that.`
           : `${tool} failed at step ${first.position}, failed again on the retry, and never succeeded.`) +
+        (inReply ? ` The call${streak.length === 1 ? " was" : "s were"} recorded as successful; the failure is in ${streak.length === 1 ? "its reply" : "their replies"}.` : "") +
         (wentRound ? ` The run carried on${change ? ` and ${next.name} succeeded at step ${next.position}` : ""}. Nothing it did afterwards is a step good runs take only after ${tool}, so it may have ${change ? "done the job" : "got what it needed"} another way.` : ""),
       evidence: streak.slice(0, 3).map(errorEvidence),
-      query: looped
-        ? `SELECT DISTINCT trace_id FROM spans WHERE trace_id = ${lit(run.id)} AND TRAJECTORY 'TOOL(${tool}, ERROR) >> TOOL(${tool}, ERROR){>=2}'`
-        : stepsQuery(run, tool)
+      query: inReply
+        ? repliesQuery(run, tool)
+        : looped
+          ? `SELECT DISTINCT trace_id FROM spans WHERE trace_id = ${lit(run.id)} AND TRAJECTORY 'TOOL(${tool}, ERROR) >> TOOL(${tool}, ERROR){>=2}'`
+          : stepsQuery(run, tool)
     });
   }
 
@@ -212,6 +227,19 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         if (actions.some((other) => other.batch === step.batch && other.name === need.tool)) continue;
         // The run made this check with the other lookup good runs use for it.
         if ((reference.standIns.get(need.tool) ?? []).some((other) => doneOk.has(other))) continue;
+        const told = reference.instructions ? toldToUse(reference.instructions, need.tool) : null;
+        // An agent can have more than one way through its work: a removal never looks a system up, a
+        // grant always does. What most good runs do first is no habit on this run's path when the
+        // good runs that share one of this run's own earlier steps hardly ever do it. Instructions
+        // that name the check still settle it.
+        if (told === null) {
+          const earlier = new Set(actions.filter((other) => other.position < step.position && other.name !== step.name && other.name !== need.tool).map((other) => other.name));
+          const otherPath = [...earlier].some((name) => {
+            const seen = reference.beforeGiven(step.name, need.tool, name);
+            return seen.total >= MIN_POOL_SOFT && seen.support <= 0.1 * seen.total;
+          });
+          if (otherPath) continue;
+        }
         reported.add(`${step.name}<${need.tool}`);
         const attempted = actions.some((other) => other.position < step.position && other.name === need.tool);
         // What good runs do first is a habit, not a rule: a run can get what the check gives from
@@ -219,7 +247,6 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // often skipped harmlessly as not. So this is a failure only when the instructions the good
         // runs ran under tell the agent to use the check. Otherwise the run is unsure, however many
         // good runs agree, and a fault several runs share is treated the same as an optional step.
-        const told = reference.instructions ? toldToUse(reference.instructions, need.tool) : null;
         const said = told === null ? ` Nothing recorded says ${need.tool} is required, so this alone is not counted as a failure.`
           : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
             (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
@@ -250,6 +277,8 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       const nearlyAll = usual.once / usual.total >= 0.9;
       // Most good runs do it once, not nearly all: worth a look only for a step that changes something.
       if (!nearlyAll && (usual.once / usual.total < USUAL_SHARE || !changesSomething(name))) continue;
+      // A lookup made again with other arguments looked something else up: two systems on one ticket.
+      if (!changesSomething(name) && calls.every((call) => call.args !== "") && new Set(calls.map((call) => call.args)).size === calls.length) continue;
       const extra = calls[1]!;
       signals.push({
         rule: "repeated_action",

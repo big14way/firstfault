@@ -137,3 +137,13 @@ test("when good runs ran under other instructions, the reader and the second che
   assert.equal(second.stands, "yes");
   assert.match(JSON.stringify(model.requests[0]), /Good runs of this same agent ran under different instructions/);
 });
+
+test("the reader is shown what each tool the run called said about itself", () => {
+  const r = run("x", ["grant_access!", "grant_access"], {
+    tools: [{ name: "grant_access", description: "Give a person access.\nEvery call makes a new grant, so after an error look at list_access before calling it again." }]
+  });
+  const shown = question(r, { knownFailed: false, mustLocate: false, signals: [], split: null }, renderRun(r, 200_000));
+  assert.match(shown, /What the description of each tool it called told the agent:\n- grant_access: Give a person access\. Every call makes a new grant/);
+  const plain = run("y", ["grant_access"]);
+  assert.doesNotMatch(question(plain, { knownFailed: false, mustLocate: false, signals: [], split: null }, renderRun(plain, 200_000)), /description of each tool/);
+});

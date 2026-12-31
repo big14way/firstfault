@@ -63,7 +63,7 @@ const stepBody = (step: Step): string => {
 };
 
 const stepHead = (step: Step): string =>
-  `[${step.position}] ${step.actor || step.name} · ${step.kind}${step.kind === "TOOL" ? ` ${step.name}` : ""}${step.status === "ERROR" ? " · ERROR" : ""}`;
+  `[${step.position}] ${step.actor || step.name} · ${step.kind}${step.kind === "TOOL" ? ` ${step.name}` : ""}${step.saidFailed ? " · recorded as OK, reply says it failed" : step.status === "ERROR" ? " · ERROR" : ""}`;
 
 /** Write the run out for the model, cutting long steps evenly when it would not fit. */
 export const renderRun = (run: Run, budgetChars: number): { text: string; cut: boolean } => {
@@ -109,6 +109,16 @@ Evidence
 Reply with one JSON object and nothing else:
 {"failed": "yes" | "no" | "unsure", "first_wrong_step": <step number or null>, "cause": "<one or two plain sentences: what went wrong at that step and why it mattered>", "evidence": [{"step": <number>, "quote": "<exact words from that step>"}], "confidence": <0 to 1>}`;
 
+/**
+ * What each tool the run called said about itself. The agent chose its calls with these in front of
+ * it, so whoever judges the calls reads them too: a tool that says "check the list before calling
+ * again" makes a blind second call a mistake, and nothing else in the record says so.
+ */
+export const toolNotes = (run: Run): string =>
+  run.tools && run.tools.length > 0
+    ? run.tools.map((one) => `- ${one.name}: ${one.description.replace(/\s+/g, " ").trim().slice(0, 600)}`).join("\n").slice(0, 6000)
+    : "";
+
 /** What the reader and the second check are told when this run's instructions are not the good runs'. */
 const otherInstructions = (usual: string): string =>
   `\nGood runs of this same agent ran under different instructions:\n${usual.slice(0, 6000)}\n` +
@@ -123,6 +133,7 @@ export const question = (run: Run, options: Pick<InvestigateOptions, "knownFaile
   if (options.mustLocate) lines.push('Name the most likely step even if you are not certain, and say so with "confidence". Do not answer "unsure".');
   if (run.instructions) lines.push(`\nInstructions the agent was running under:\n${run.instructions.slice(0, 6000)}`);
   if (options.usualInstructions) lines.push(`${otherInstructions(options.usualInstructions)} If you name such a step, say in the cause that this run's instructions led to it.`);
+  if (toolNotes(run) !== "") lines.push(`\nWhat the description of each tool it called told the agent:\n${toolNotes(run)}`);
   if (run.task !== "") lines.push(`\nTask given to the agent:\n${run.task.slice(0, 4000)}`);
   if (options.signals.length > 0) {
     lines.push("\nChecks on the recorded structure already found:");
@@ -324,7 +335,7 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
   const rendered = renderRun(run, options.budgetChars);
   const given: Step = {
     position: 0, recordedIndex: null, batch: 0, spanId: "", kind: "CUSTOM", name: "instructions", actor: "", status: "OK", error: "",
-    args: "", result: "", text: `${run.instructions ?? ""}\n${run.task}`
+    args: "", result: "", text: `${run.instructions ?? ""}\n${run.task}\n${toolNotes(run)}`
   };
   const lines: string[] = [];
   lines.push(`Run ${run.id}, ${run.steps.length} steps.`);
@@ -332,6 +343,7 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
   for (const item of proposal.evidence) lines.push(`Quoted from step ${item.step}: "${item.quote.slice(0, 300)}"`);
   if (run.instructions) lines.push(`\nInstructions the agent was running under (step 0):\n${run.instructions.slice(0, 6000)}`);
   if (options.usualInstructions) lines.push(otherInstructions(options.usualInstructions));
+  if (toolNotes(run) !== "") lines.push(`\nWhat the description of each tool it called told the agent (step 0):\n${toolNotes(run)}`);
   if (run.task !== "") lines.push(`\nTask given to the agent (step 0):\n${run.task.slice(0, 4000)}`);
   lines.push(rendered.cut ? "\nThe steps, with long ones shortened:\n" : "\nThe steps in full:\n");
   lines.push(rendered.text);

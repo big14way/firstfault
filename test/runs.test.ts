@@ -109,3 +109,34 @@ test("in the platform's trace shape the task, the instructions, the tool calls a
   assert.equal(run.steps[3]!.text, "");
   assert.equal(run.steps[3]!.result, '{"refundId":"R-1"}');
 });
+
+test("a tool call recorded as successful whose reply says it failed counts as a failed step", () => {
+  const rows = [
+    row(0, { span_id: "root", parent_span_id: null, kind: "AGENT", name: "invoke_agent desk", agent_name: "Desk" }),
+    row(1, { name: "execute_tool grant_access", tool_name: "grant_access", tool_args: '{"system":"crm"}', tool_result: '{"ok":false,"error":"no free seats left"}' }),
+    row(2, { name: "execute_tool get_system", tool_name: "get_system", tool_args: '{"system":"crm"}', tool_result: '{"system":"crm","note":"Every grant takes one paid seat."}' }),
+    row(3, { name: "execute_tool lookup", tool_name: "lookup", tool_result: '"Error: order not found"' }),
+    row(4, { kind: "LLM", name: "chat some-model", output_text: JSON.stringify([{ role: "assistant", parts: [{ type: "text", content: "Error: I could not finish." }] }]) })
+  ];
+  const run = buildRun("t1", rows, []);
+  const [grant, system, lookup, said] = run.steps;
+  assert.equal(grant!.status, "ERROR");
+  assert.equal(grant!.saidFailed, true);
+  assert.equal(grant!.error, "", "the recorder wrote no error; the reply is the evidence");
+  assert.match(grant!.result, /no free seats left/);
+  assert.equal(system!.status, "OK");
+  assert.equal(system!.saidFailed, undefined);
+  assert.equal(lookup!.saidFailed, true, "a reply that is a quoted string is read without its quotes");
+  assert.equal(said!.status, "OK", "what a model says is not a tool reply");
+});
+
+test("the description a tool was offered with is read from its spans, once per tool", () => {
+  const rows = [
+    row(0, { span_id: "root", parent_span_id: null, kind: "AGENT", name: "invoke_agent desk", agent_name: "Desk" }),
+    row(1, { name: "execute_tool grant_access", tool_name: "grant_access", tool_result: '{"ok":true}', attributes: { "gen_ai.tool.description": "Give a person access to a system." } }),
+    row(2, { name: "execute_tool grant_access", tool_name: "grant_access", tool_result: '{"ok":true}', attributes: { "gen_ai.tool.description": "Give a person access to a system." } }),
+    row(3, { name: "execute_tool update_ticket", tool_name: "update_ticket", tool_result: '{"sent":true}' })
+  ];
+  assert.deepEqual(buildRun("t1", rows, []).tools, [{ name: "grant_access", description: "Give a person access to a system." }]);
+  assert.equal(buildRun("t1", otel, []).tools, undefined);
+});

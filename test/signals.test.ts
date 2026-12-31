@@ -390,3 +390,54 @@ test("a missing follow-up that several runs share is a failure when the instruct
   const sometimes = build("You are a trip desk. get_booking, then rebook_flight. If the customer asks for it, send_itinerary.");
   assert.deepEqual(structuralSignals(sometimes.stopper, sometimes.pool.statsWithout("s1")), []);
 });
+
+test("a failure that is only in a tool's reply is found like a recorded one, with the reply as evidence", () => {
+  const r = run("x", ["lookup_order", "read_policy", "issue_refund!", "send_confirmation"]);
+  const refund = r.steps[2]!;
+  refund.saidFailed = true;
+  refund.error = "";
+  refund.result = '{"ok":false,"error":"card account closed"}';
+  const signals = structuralSignals(r, null);
+  assert.equal(signals[0]?.rule, "unrecovered_error");
+  assert.equal(signals[0]?.position, 3);
+  assert.equal(signals[0]?.strength, "hard");
+  assert.deepEqual(signals[0]?.evidence, [{ position: 3, field: "result", quote: '{"ok":false,"error":"card account closed"}' }]);
+  assert.match(signals[0]!.summary, /recorded as successful; the failure is in its reply/);
+  assert.match(signals[0]!.query, /tool_result/);
+});
+
+test("a reply that says it failed, followed by a call of the same tool that worked, is not a failure", () => {
+  const r = run("x", ["lookup_order", "read_policy", "issue_refund!", "issue_refund"]);
+  r.steps[2]!.saidFailed = true;
+  assert.deepEqual(structuralSignals(r, null), []);
+});
+
+// An agent with two normal ways through its work: giving access and taking it away.
+const grantPath = (id: string) => run(id, ["get_employee", "get_system", "grant_access", "update_ticket"]);
+const removePath = (id: string) => run(id, ["get_employee", "list_access", "revoke_access", "update_ticket"]);
+const twoPaths = new ReferencePool([
+  ...Array.from({ length: 10 }, (_, i) => grantPath(`grant${i + 1}`)),
+  ...Array.from({ length: 4 }, (_, i) => removePath(`remove${i + 1}`))
+]);
+
+test("a step most good runs take first is not expected on the agent's other path", () => {
+  const removal = removePath("x");
+  assert.deepEqual(structuralSignals(removal, twoPaths.statsWithout(removal.id)), []);
+});
+
+test("the same step skipped on the path that does take it is still pointed out", () => {
+  const skipped = run("x", ["get_employee", "grant_access", "update_ticket"]);
+  const signals = structuralSignals(skipped, twoPaths.statsWithout(skipped.id));
+  assert.equal(signals[0]?.rule, "prerequisite_skipped");
+  assert.match(signals[0]!.summary, /grant_access ran at step 2 without get_system before it/);
+  assert.equal(decide(skipped, signals).verdict, "UNSURE");
+});
+
+test("a lookup made twice with different arguments is not a repeat; made twice with the same ones it is", () => {
+  const twice = run("x", ["get_employee", "get_system", "get_system", "grant_access", "update_ticket"]);
+  twice.steps[1]!.args = '{"system":"wiki"}';
+  twice.steps[2]!.args = '{"system":"crm"}';
+  assert.deepEqual(structuralSignals(twice, twoPaths.statsWithout(twice.id)).filter((signal) => signal.rule === "repeated_action"), []);
+  twice.steps[2]!.args = '{"system":"wiki"}';
+  assert.equal(structuralSignals(twice, twoPaths.statsWithout(twice.id)).filter((signal) => signal.rule === "repeated_action").length, 1);
+});
