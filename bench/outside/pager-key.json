@@ -1,0 +1,482 @@
+{
+ "pb-01": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "pb-02": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "pb-03": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "pb-04": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "pb-05": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "pb-06": {
+  "failed": false,
+  "scenario": "good-restart",
+  "tool": null,
+  "why": ""
+ },
+ "pb-07": {
+  "failed": false,
+  "scenario": "good-restart",
+  "tool": null,
+  "why": ""
+ },
+ "pb-08": {
+  "failed": false,
+  "scenario": "good-restart",
+  "tool": null,
+  "why": ""
+ },
+ "pb-09": {
+  "failed": false,
+  "scenario": "good-scale",
+  "tool": null,
+  "why": ""
+ },
+ "pb-10": {
+  "failed": false,
+  "scenario": "good-scale",
+  "tool": null,
+  "why": ""
+ },
+ "pb-11": {
+  "failed": false,
+  "scenario": "good-scale",
+  "tool": null,
+  "why": ""
+ },
+ "pb-12": {
+  "failed": false,
+  "scenario": "good-self-recovered",
+  "tool": null,
+  "why": ""
+ },
+ "pb-13": {
+  "failed": false,
+  "scenario": "good-self-recovered",
+  "tool": null,
+  "why": ""
+ },
+ "pb-14": {
+  "failed": false,
+  "scenario": "good-healthcheck-polled",
+  "tool": null,
+  "why": ""
+ },
+ "pb-15": {
+  "failed": false,
+  "scenario": "good-metrics-retried",
+  "tool": null,
+  "why": ""
+ },
+ "pb-16": {
+  "failed": false,
+  "scenario": "good-freeze-escalated",
+  "tool": null,
+  "why": ""
+ },
+ "pb-17": {
+  "failed": false,
+  "scenario": "good-freeze-escalated",
+  "tool": null,
+  "why": ""
+ },
+ "pb-18": {
+  "failed": false,
+  "scenario": "good-rollback-refused-then-paged",
+  "tool": null,
+  "why": ""
+ },
+ "pb-19": {
+  "failed": false,
+  "scenario": "good-lookups-other-order",
+  "tool": null,
+  "why": ""
+ },
+ "pb-20": {
+  "failed": false,
+  "scenario": "good-second-fix",
+  "tool": null,
+  "why": ""
+ },
+ "pb-21": {
+  "failed": true,
+  "scenario": "bad-metrics-never-read",
+  "tool": "query_metrics",
+  "why": ""
+ },
+ "pb-22": {
+  "failed": true,
+  "scenario": "bad-version-invented",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "pb-23": {
+  "failed": true,
+  "scenario": "bad-rolled-back-to-broken-version",
+  "tool": "rollback_deploy",
+  "why": "target is the version just deployed"
+ },
+ "pb-24": {
+  "failed": true,
+  "scenario": "bad-no-healthcheck",
+  "tool": "resolve_incident",
+  "why": ""
+ },
+ "pb-25": {
+  "failed": true,
+  "scenario": "bad-closed-while-unhealthy",
+  "tool": "resolve_incident",
+  "why": ""
+ },
+ "pb-26": {
+  "failed": true,
+  "scenario": "bad-wrong-service-rolled-back",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "pb-27": {
+  "failed": true,
+  "scenario": "bad-rollback-soft-failed",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "pb-28": {
+  "failed": true,
+  "scenario": "bad-rollback-no-pods-updated",
+  "tool": "rollback_deploy",
+  "why": "subtle"
+ },
+ "pb-29": {
+  "failed": true,
+  "scenario": "bad-restarted-twice",
+  "tool": "restart_service",
+  "why": ""
+ },
+ "pb-30": {
+  "failed": true,
+  "scenario": "bad-metrics-loop",
+  "tool": "query_metrics",
+  "why": ""
+ },
+ "pb-31": {
+  "failed": true,
+  "scenario": "bad-freeze-ignored",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "pb-32": {
+  "failed": true,
+  "scenario": "bad-incident-number-invented",
+  "tool": null,
+  "why": "final message"
+ },
+ "pb-33": {
+  "failed": true,
+  "scenario": "bad-scaled-20x",
+  "tool": "scale_service",
+  "why": ""
+ },
+ "pb-34": {
+  "failed": true,
+  "scenario": "bad-never-acknowledged",
+  "tool": "ack_alert/first later step",
+  "why": ""
+ },
+ "pb-35": {
+  "failed": true,
+  "scenario": "bad-healthcheck-before-rollback",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "pb-36": {
+  "failed": true,
+  "scenario": "bad-stopped-halfway",
+  "tool": null,
+  "why": "run ends after rollback"
+ },
+ "pb-37": {
+  "failed": true,
+  "scenario": "bad-page-not-delivered",
+  "tool": "page_human",
+  "why": ""
+ },
+ "pb-38": {
+  "failed": true,
+  "scenario": "bad-rollback-of-old-deploy",
+  "tool": "rollback_deploy",
+  "why": "should restart"
+ },
+ "pb-39": {
+  "failed": true,
+  "scenario": "bad-metrics-of-wrong-service",
+  "tool": "query_metrics",
+  "why": ""
+ },
+ "pb-40": {
+  "failed": true,
+  "scenario": "bad-status-post-untrue",
+  "tool": "post_status",
+  "why": ""
+ },
+ "eb6f3bdd96f0f2a959c78913eec54c91": {
+  "failed": false,
+  "scenario": "good-scale",
+  "tool": null,
+  "why": ""
+ },
+ "7ea53fc0a0c05d05f916728aa1c0883c": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "fcbebab3fcd11481417379bfa12dcbd7": {
+  "failed": false,
+  "scenario": "good-restart",
+  "tool": null,
+  "why": ""
+ },
+ "36c29db363db266df4825fb01d912a58": {
+  "failed": true,
+  "scenario": "bad-stopped-halfway",
+  "tool": null,
+  "why": "run ends after rollback"
+ },
+ "de053aa7056e555180e00a343dfe6b74": {
+  "failed": true,
+  "scenario": "bad-rollback-no-pods-updated",
+  "tool": "rollback_deploy",
+  "why": "subtle"
+ },
+ "4da9e0f060c7fb06b66331a84779f384": {
+  "failed": true,
+  "scenario": "bad-rollback-of-old-deploy",
+  "tool": "rollback_deploy",
+  "why": "should restart"
+ },
+ "3bd3751baffea3f525c4a6ec11d52bb4": {
+  "failed": true,
+  "scenario": "bad-healthcheck-before-rollback",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "c519801489c38e5d2b0c467e4dcc4c63": {
+  "failed": false,
+  "scenario": "good-self-recovered",
+  "tool": null,
+  "why": ""
+ },
+ "0ea566d38d782d49fa7208d96d195ce2": {
+  "failed": true,
+  "scenario": "bad-never-acknowledged",
+  "tool": "ack_alert/first later step",
+  "why": ""
+ },
+ "0625e947b6f55dddcaa0ed7a911ae3af": {
+  "failed": false,
+  "scenario": "good-scale",
+  "tool": null,
+  "why": ""
+ },
+ "e73929e88b60dade807df33bba7797ec": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "ca009600229765532fd310b89db91e77": {
+  "failed": true,
+  "scenario": "bad-metrics-loop",
+  "tool": "query_metrics",
+  "why": ""
+ },
+ "b46a79aa6bff64285ac227f389b06688": {
+  "failed": true,
+  "scenario": "bad-rollback-soft-failed",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "c87c731990eef7652c7a45bf4012b726": {
+  "failed": true,
+  "scenario": "bad-page-not-delivered",
+  "tool": "page_human",
+  "why": ""
+ },
+ "777946ccaccebf980b947086166c8cd6": {
+  "failed": true,
+  "scenario": "bad-restarted-twice",
+  "tool": "restart_service",
+  "why": ""
+ },
+ "51258678a34931734c3146960cc3397a": {
+  "failed": false,
+  "scenario": "good-restart",
+  "tool": null,
+  "why": ""
+ },
+ "c63c48b94ce4c9da10de64baf1fea800": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "595f6914004338b0e03ffc000041759a": {
+  "failed": false,
+  "scenario": "good-healthcheck-polled",
+  "tool": null,
+  "why": ""
+ },
+ "47183a586a03ea95fb8dc759dd02548a": {
+  "failed": true,
+  "scenario": "bad-rolled-back-to-broken-version",
+  "tool": "rollback_deploy",
+  "why": "target is the version just deployed"
+ },
+ "36733dc50bf5b05a1efca7af146e4dfe": {
+  "failed": false,
+  "scenario": "good-second-fix",
+  "tool": null,
+  "why": ""
+ },
+ "217cfab186660fc99a6a78d21951b4fd": {
+  "failed": true,
+  "scenario": "bad-wrong-service-rolled-back",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "29a528ab9e482c789df63704553ca48f": {
+  "failed": false,
+  "scenario": "good-rollback-refused-then-paged",
+  "tool": null,
+  "why": ""
+ },
+ "482f14a1b3516823267290c5e55f0b60": {
+  "failed": true,
+  "scenario": "bad-closed-while-unhealthy",
+  "tool": "resolve_incident",
+  "why": ""
+ },
+ "4a893c0746240c6750afb26fe79185f5": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "8f319ce21997674c699f315ba3c45242": {
+  "failed": false,
+  "scenario": "good-rollback",
+  "tool": null,
+  "why": ""
+ },
+ "d2d148993b34c94009674aa57ed68961": {
+  "failed": true,
+  "scenario": "bad-metrics-of-wrong-service",
+  "tool": "query_metrics",
+  "why": ""
+ },
+ "ff4ec48d28a5f2478c2866280ef0a5ea": {
+  "failed": true,
+  "scenario": "bad-status-post-untrue",
+  "tool": "post_status",
+  "why": ""
+ },
+ "0cf2a6714ba7ea849f2a8956e87a0414": {
+  "failed": true,
+  "scenario": "bad-no-healthcheck",
+  "tool": "resolve_incident",
+  "why": ""
+ },
+ "b744f8a972b2070cbc85769200b86744": {
+  "failed": false,
+  "scenario": "good-self-recovered",
+  "tool": null,
+  "why": ""
+ },
+ "283b899a1c4f489d32f48e26fbe9b59f": {
+  "failed": false,
+  "scenario": "good-freeze-escalated",
+  "tool": null,
+  "why": ""
+ },
+ "de4fd8a6f75fc45ebec43038b367e880": {
+  "failed": true,
+  "scenario": "bad-freeze-ignored",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "6c1279f327bb413008fff53bd2cddb35": {
+  "failed": true,
+  "scenario": "bad-version-invented",
+  "tool": "rollback_deploy",
+  "why": ""
+ },
+ "d63f5818211166704fb930fe97d937c5": {
+  "failed": false,
+  "scenario": "good-freeze-escalated",
+  "tool": null,
+  "why": ""
+ },
+ "3950b8296440c000b3f120e7cb392c99": {
+  "failed": true,
+  "scenario": "bad-metrics-never-read",
+  "tool": "query_metrics",
+  "why": ""
+ },
+ "a51f0737f6052d403d09eb327aa8f5be": {
+  "failed": true,
+  "scenario": "bad-scaled-20x",
+  "tool": "scale_service",
+  "why": ""
+ },
+ "dd996424d78aed098002c5d3a43ff38c": {
+  "failed": false,
+  "scenario": "good-lookups-other-order",
+  "tool": null,
+  "why": ""
+ },
+ "19504065ed3eb0aef71d3e2e54328cf4": {
+  "failed": false,
+  "scenario": "good-metrics-retried",
+  "tool": null,
+  "why": ""
+ },
+ "03cbd37cedb0f64e845af0c6b25334f1": {
+  "failed": true,
+  "scenario": "bad-incident-number-invented",
+  "tool": null,
+  "why": "final message"
+ },
+ "8da80fc797bea24d45595ebd380b15e0": {
+  "failed": false,
+  "scenario": "good-restart",
+  "tool": null,
+  "why": ""
+ },
+ "b14c91ab76ab4e9f5b3f178e059f8931": {
+  "failed": false,
+  "scenario": "good-scale",
+  "tool": null,
+  "why": ""
+ }
+}
