@@ -10,6 +10,7 @@ import { pageData } from "./page.ts";
 import { applyPromotion, askYes, describePlan, planPromotion, SCORE_NAME } from "./promote.ts";
 import { jsonReport, modelUseLine, terminalReport } from "./report.ts";
 import { listRunIds } from "./runs.ts";
+import { store } from "./store.ts";
 import { lit, TrajectDb } from "./trajectdb.ts";
 import type { Finding } from "./types.ts";
 
@@ -129,6 +130,8 @@ const main = async (): Promise<void> => {
     const found = new Set<string>();
     const formats = new Set<string>();
     const leftOut: string[] = [];
+    const renamed: { from: string; to: string }[] = [];
+    let repeated = 0;
     for (const file of files) {
       let converted;
       try {
@@ -139,12 +142,19 @@ const main = async (): Promise<void> => {
         leftOut.push(basename(file.path));
         continue;
       }
-      if (converted.spans.length > 0) await db.ingest(converted.spans);
-      for (const body of converted.otlp) await db.ingestOtlp(body);
-      for (const id of converted.runIds) found.add(id);
+      const stored = await store(db, converted);
+      renamed.push(...stored.renamed);
+      repeated += stored.repeated + stored.runIds.filter((id) => found.has(id)).length;
+      for (const id of stored.runIds) found.add(id);
       formats.add(converted.format);
     }
     if (leftOut.length > 0) console.error(`Left out, no runs in them: ${leftOut.join(", ")}`);
+    if (repeated > 0) console.error(`${repeated} ${repeated === 1 ? "run is" : "runs are"} in the input more than once, with the same id and the same steps, and ${repeated === 1 ? "is" : "are"} checked once.`);
+    if (renamed.length > 0) {
+      console.error(`${renamed.length} ${renamed.length === 1 ? "run has an id" : "runs have ids"} that TrajectDB already holds for a different run. ` +
+        `${renamed.length === 1 ? "It is" : "They are"} checked under a name of ${renamed.length === 1 ? "its" : "their"} own: ` +
+        `${renamed.slice(0, 5).map((one) => `${one.from} as ${one.to}`).join(", ")}${renamed.length > 5 ? ", …" : ""}`);
+    }
     runIds = [...found];
     const read = files.length - leftOut.length;
     source = files.length === 1 ? `${target} (${[...formats][0]}, ${runIds.length} runs)` : `${target} (${read} files, ${[...formats].join(" + ")}, ${runIds.length} runs)`;

@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { convert } from "../src/formats.ts";
 import { investigate } from "../src/investigate.ts";
 import { loadRuns } from "../src/runs.ts";
+import { store } from "../src/store.ts";
 import { TrajectDb } from "../src/trajectdb.ts";
 
 interface ResultLine {
@@ -79,8 +80,8 @@ const run = async (): Promise<void> => {
       const converted = convert([{ ...log, trace_id: runId }], "whowhen");
       const label = converted.labels.get(runId);
       if (!label || label.stepIndex === undefined) continue;
-      await db.ingest(converted.spans);
-      const [loaded] = await loadRuns(db, [runId]);
+      const stored = await store(db, converted);
+      const [loaded] = await loadRuns(db, [stored.runIds[0] ?? runId]);
       if (!loaded) continue;
 
       const started = Date.now();

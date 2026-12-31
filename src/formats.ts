@@ -23,6 +23,14 @@ export interface Converted {
   otlp: unknown[];
   runIds: string[];
   labels: Map<string, Label>;
+  /**
+   * For runs that came as a list: run id to the id of the run's root span. The root's id is made from
+   * the run's id and its content, so the same run always gets the same one and another run that a
+   * second file gives the same id never does. Empty for spans, which carry ids made by their recorder.
+   */
+  roots: Map<string, string>;
+  /** Runs left out because the same run, same id and same steps, was already in the input. */
+  repeated: number;
 }
 
 type Json = Record<string, unknown>;
@@ -48,7 +56,7 @@ const firstText = (item: Json, keys: string[]): string => {
 const shortHash = (value: string, length = 16): string =>
   createHash("sha1").update(value).digest("hex").slice(0, length);
 
-/** A fixed start time, so loading the same file twice writes the same spans. */
+/** A fixed time to count from, so loading the same run twice writes the same spans. */
 const BASE_NS = 1_760_000_000_000_000_000;
 const STEP_NS = 1_000_000_000;
 
@@ -304,6 +312,7 @@ const safeId = (value: string): string => value.replace(/[^A-Za-z0-9_.:-]+/g, "-
 
 interface RunSpans {
   runId: string;
+  rootId: string;
   spans: SpanInput[];
   label: Label | null;
 }
@@ -332,20 +341,32 @@ const declaredOf = (run: Json): "succeeded" | "failed" | "unknown" => {
 };
 
 /** Turn one run written as a list of messages or steps into spans: one list item, one step. */
-const runToSpans = (run: Json, ordinal: number, usedIds: Set<string>, projectId: string): RunSpans => {
+const runToSpans = (run: Json, used: Map<string, string>, projectId: string): RunSpans | null => {
   const listKey = LIST_KEYS.find((key) => Array.isArray(run[key])) as string;
   const items = run[listKey] as unknown[];
+  const agent = firstText(run, AGENT_KEYS) || "agent";
+  // What the run is, whatever it is called: who ran, and every step word for word.
+  const print = shortHash(JSON.stringify([agent, items]), 12);
 
+  // A list gives its runs whatever ids it likes ("1", "run-3"), and the next file can give the same
+  // id to another run. Span ids and times are therefore made from the id and the content together:
+  // the same run writes the same spans wherever it stands in a file, and two runs never share one.
   let runId = safeId(firstText(run, ID_KEYS));
   if (runId !== "" && run["trial"] !== undefined) runId = `${runId}-t${text(run["trial"])}`;
-  if (runId === "") runId = `run-${shortHash(JSON.stringify(items).slice(0, 4000) + ordinal, 12)}`;
-  while (usedIds.has(runId)) runId = `${runId}-${ordinal}`;
-  usedIds.add(runId);
+  if (runId === "") {
+    runId = `run-${print}`;
+    for (let copy = 2; used.has(runId); copy++) runId = `run-${print}-${copy}`;
+  } else if (used.get(runId) === print) {
+    return null; // the same run, listed twice
+  } else if (used.has(runId)) {
+    runId = `${runId}~${print.slice(0, 6)}`; // another run under the same id
+    if (used.has(runId)) return null;
+  }
+  used.set(runId, print);
 
-  const agent = firstText(run, AGENT_KEYS) || "agent";
   const declared = declaredOf(run);
-  const rootId = shortHash(`${runId}:root`);
-  const start = BASE_NS + ordinal * 1000 * STEP_NS;
+  const rootId = shortHash(`${runId}:${print}:root`);
+  const start = BASE_NS + (parseInt(shortHash(`${runId}:${print}:start`, 8), 16) % 100_000) * 1000 * STEP_NS;
   let task = firstText(run, TASK_KEYS);
 
   const USER_NAMES = /^(user|human|customer|client|end[ _-]?user|user[ _-]?proxy)$/i;
@@ -360,7 +381,7 @@ const runToSpans = (run: Json, ordinal: number, usedIds: Set<string>, projectId:
     const content = text(item["content"] ?? item["text"] ?? item["message"] ?? item["thought"] ?? "");
     const base: SpanInput = {
       trace_id: runId,
-      span_id: shortHash(`${runId}:${i}`),
+      span_id: shortHash(`${runId}:${print}:${i}`),
       parent_span_id: rootId,
       project_id: projectId,
       agent_name: speaker,
@@ -434,10 +455,10 @@ const runToSpans = (run: Json, ordinal: number, usedIds: Set<string>, projectId:
     start_ns: start,
     end_ns: start + (items.length + 1) * STEP_NS,
     ...(task !== "" ? { input_messages: [{ role: "user", content: task }] } : {}),
-    attributes: { "firstfault.declared": declared, "firstfault.converted_from": listKey }
+    attributes: { "firstfault.declared": declared, "firstfault.converted_from": listKey, "firstfault.content": print }
   };
 
-  return { runId, spans: [root, ...steps], label: labelOf(run) };
+  return { runId, rootId, spans: [root, ...steps], label: labelOf(run) };
 };
 
 /**
@@ -452,7 +473,7 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
   const bodies = isOtlpBody(input) ? [input] : Array.isArray(input) && input.length > 0 && input.every(isOtlpBody) ? (input as Json[]) : null;
   if (bodies) {
     const otlp = bodies.map((body) => (Array.isArray(body["resourceSpans"]) ? body : otlpBody(body)));
-    return { format: "otlp", spans: [], otlp, runIds: [...new Set(otlp.flatMap(traceIdsOf))], labels };
+    return { format: "otlp", spans: [], otlp, runIds: [...new Set(otlp.flatMap(traceIdsOf))], labels, roots: new Map(), repeated: 0 };
   }
 
   let list: unknown[] | null = null;
@@ -487,28 +508,35 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
 
   if (list.every(isOtelSpan)) {
     const body = wrapSpans(list as Json[]);
-    return { format: "otlp", spans: [], otlp: [body], runIds: traceIdsOf(body), labels };
+    return { format: "otlp", spans: [], otlp: [body], runIds: traceIdsOf(body), labels, roots: new Map(), repeated: 0 };
   }
 
   if (list.every(looksLikeSpan)) {
     const spans = list as SpanInput[];
-    return { format: "trajectdb-spans", spans, otlp: [], runIds: [...new Set(spans.map((span) => span.trace_id))], labels };
+    return { format: "trajectdb-spans", spans, otlp: [], runIds: [...new Set(spans.map((span) => span.trace_id))], labels, roots: new Map(), repeated: 0 };
   }
 
   const runs = list.filter(hasStepList);
   if (runs.length === 0) {
     throw new Error(`The file is a list, but its items are neither spans nor runs with one of: ${LIST_KEYS.join(", ")}.`);
   }
-  const used = new Set<string>();
+  const used = new Map<string, string>();
   const spans: SpanInput[] = [];
   const runIds: string[] = [];
-  runs.forEach((run, i) => {
-    const converted = runToSpans(run, i, used, projectId);
+  const roots = new Map<string, string>();
+  let repeated = 0;
+  for (const run of runs) {
+    const converted = runToSpans(run, used, projectId);
+    if (converted === null) {
+      repeated++;
+      continue;
+    }
     spans.push(...converted.spans);
     runIds.push(converted.runId);
+    roots.set(converted.runId, converted.rootId);
     if (converted.label) labels.set(converted.runId, converted.label);
-  });
-  return { format: "run-list", spans, otlp: [], runIds, labels };
+  }
+  return { format: "run-list", spans, otlp: [], runIds, labels, roots, repeated };
 };
 
 /** Field names that hold answers, for tests that check none of them reach TrajectDB. */

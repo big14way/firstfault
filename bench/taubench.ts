@@ -12,6 +12,7 @@ import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { checkRuns } from "../src/check.ts";
 import { convert } from "../src/formats.ts";
+import { store } from "../src/store.ts";
 import { TrajectDb } from "../src/trajectdb.ts";
 
 interface ResultLine {
@@ -82,7 +83,8 @@ const run = async (): Promise<void> => {
   const sample = shuffled([...pick(true), ...pick(false)], seed + 1);
 
   const converted = convert(sample, `tau-${domain}`);
-  await db.ingest(converted.spans);
+  // The id each run is stored under, which is its own unless the database already holds that id for another run.
+  const storedAs = new Map((await store(db, converted)).runIds.map((id, i) => [converted.runIds[i]!, id]));
   const tag = flag("--tag", "");
   const limit = Number(flag("--limit", "0"));
   const path = resultsPath(domain, `${model || "rules"}${tag === "" ? "" : `-${tag}`}`);
@@ -96,7 +98,7 @@ const run = async (): Promise<void> => {
     if (limit > 0 && ran >= limit) break;
     ran++;
     const started = Date.now();
-    const [finding] = await checkRuns(db, [runId], {
+    const [finding] = await checkRuns(db, [storedAs.get(runId) ?? runId], {
       useStoredRuns: true,
       useMemory: false,
       ...(model !== "" ? { model } : {}),
