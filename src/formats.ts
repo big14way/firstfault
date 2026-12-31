@@ -367,7 +367,8 @@ const toolCallsOf = (message: Json): ToolCall[] => {
 const TOOL_ROLES = new Set(["tool", "function", "tool_result", "observation", "ipython"]);
 const TOOL_SPEAKERS = /^(computer_?terminal|code_?executor|terminal|shell|executor)$/i;
 
-const safeId = (value: string): string => value.replace(/[^A-Za-z0-9_.:-]+/g, "-").slice(0, 96);
+/** A run id as TrajectDB can hold it. */
+export const safeId = (value: string): string => value.replace(/[^A-Za-z0-9_.:-]+/g, "-").slice(0, 96);
 
 interface RunSpans {
   runId: string;

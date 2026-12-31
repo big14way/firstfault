@@ -78,11 +78,17 @@ const CONDITION_AFTER = /\b(unless|except|only (?:if|when|for)|if|when|whenever|
 export const bareName = (name: string): string =>
   (name.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? name).replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
 
-/** What an agent's instructions say about a tool, by the tool's own name: the sentence, and whether it asks for the tool only in some cases. */
-const mentions = (instructions: string, tool: string): { sentence: string; sometimes: boolean } | null => {
+/** "After any change call run_check", "after each refund send a receipt": the tool is asked for once something has happened. */
+const AFTER_ONE = /\bafter (?:any|each|every|an?)\s+([a-z]+)/;
+/** Words for a change of any kind, as opposed to the name of one step. */
+const ANY_CHANGE = /^(change|update|write|edit|modification|mutation|fix|remediation|action)s?$/;
+
+/** What an agent's instructions say about a tool, by the tool's own name: the sentence, whether it asks for the tool only in some cases, and what it waits for when it asks for the tool after something. */
+const mentions = (instructions: string, tool: string): { sentence: string; sometimes: boolean; after: string | null } | null => {
   if (instructions === "") return null;
   const short = tool.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? tool;
   let sometimes: string | null = null;
+  let waits: { sentence: string; after: string } | null = null;
   for (const one of new Set([tool, short])) {
     if (one.length < 3) continue;
     const name = new RegExp(`(?<![A-Za-z0-9_])${one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_])`);
@@ -100,10 +106,32 @@ const mentions = (instructions: string, tool: string): { sentence: string; somet
         sometimes ??= sentence.trim();
         continue;
       }
-      return { sentence: sentence.trim(), sometimes: false };
+      const after = AFTER_ONE.exec(lead);
+      if (after) {
+        waits ??= { sentence: sentence.trim(), after: after[1]! };
+        continue;
+      }
+      return { sentence: sentence.trim(), sometimes: false, after: null };
     }
   }
-  return sometimes === null ? null : { sentence: sometimes, sometimes: true };
+  if (waits !== null) return { sentence: waits.sentence, sometimes: false, after: waits.after };
+  return sometimes === null ? null : { sentence: sometimes, sometimes: true, after: null };
+};
+
+/**
+ * For a tool the instructions ask for after something ("after any change call run_check"): has that
+ * something happened among these steps? Null when the instructions put no such wait on the tool, or
+ * when what they wait for is neither a change of any kind nor a word in the name of a step this agent takes.
+ */
+export const dueAfter = (instructions: string, tool: string, done: Step[], known: Iterable<string>, isChange: (name: string) => boolean = changesSomething): boolean | null => {
+  const said = mentions(instructions, tool);
+  if (said === null || said.after === null) return null;
+  if (ANY_CHANGE.test(said.after)) return done.some((step) => isChange(step.name));
+  const stem = said.after.replace(/(?:e?s|ing|ed)$/, "");
+  if (stem.length < 4) return null;
+  const named = (name: string): boolean => name !== tool && bareName(name).includes(stem);
+  if (done.some((step) => named(step.name))) return true;
+  return [...known].some(named) ? false : null;
 };
 
 /**
@@ -386,15 +414,22 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     // The tool turned down the very thing the user named (it did not break), the run stopped there
     // having changed nothing, and the agent told the user it had not done the job. That is the right
     // way to stop when the request could not be met, and nothing recorded says whether it could. A
-    // call the agent put together itself and had refused is not this: the mistake can be the agent's.
+    // call the agent put together itself and had refused is not this: the mistake can be the agent's,
+    // and on recorded runs of a real agent such a stop was a failed task more often than not.
     const said = streak.map((call) => call.error || call.result).join(" ");
     const toldUser = run.steps.some((later) => later.position > streak.at(-1)!.position && !isAction(later) && !(later.kind === "CUSTOM" && later.name === "user") && SAID_NOT_DONE.test(later.text));
     const turnedDown = !looped && !cannotTell && otherForm === null && streak.at(-1) === lastAction && said.trim() !== "" && !BROKE.test(said) && toldUser &&
       streak.every((call) => call.args !== "" && userNamedIt(run, call)) && !actions.some((other) => other.status !== "ERROR" && changesSomething(other.name));
+    // The same refusal, and the one step after it is a tool the instructions ask for only in some
+    // cases ("if you cannot fix it, call page_someone"): the run handed the job over the way it was
+    // told to, changed nothing, and said the job was not done. Whether this was such a case is not on record.
+    const handOver = after !== undefined && after === lastAction && after.status !== "ERROR" ? toldSometimes(reference?.instructions ?? run.instructions ?? "", after.name) : null;
+    const handedOver = !looped && !cannotTell && otherForm === null && !turnedDown && handOver !== null && said.trim() !== "" && !BROKE.test(said) && toldUser &&
+      streak.every((call) => call.args !== "") && !actions.some((other) => other !== after && other.status !== "ERROR" && changesSomething(other.name));
     signals.push({
       rule: looped ? "retry_loop" : "unrecovered_error",
       position: first.position,
-      strength: wentRound || cannotTell || otherForm !== null || turnedDown ? "soft" : "hard",
+      strength: wentRound || cannotTell || otherForm !== null || turnedDown || handedOver ? "soft" : "hard",
       summary: (looped
         ? `${tool} was called ${streak.length} times from step ${first.position} on and failed every time.`
         : streak.length === 1
@@ -406,6 +441,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
           : ` Its reply turns the request down; it does not say the tool broke. The run stopped there and had changed nothing. That is right when the request could not be met and wrong when the agent asked for the wrong thing; the call's arguments were not recorded, so this alone is not counted as a failure.`) : "") +
         (otherForm !== null ? ` ${otherForm.name} was called next, at step ${otherForm.position}, and succeeded, so the run may have done the same job that way.`
           : turnedDown ? ` It was asked for what the user named, and its reply turns that down; it does not say the tool broke. The run stopped there, had changed nothing, and told the user the job was not done. That is right when the request could not be met, so this alone is not counted as a failure.`
+          : handedOver ? ` Its reply turns the request down; it does not say the tool broke. ${after!.name} was called next, at step ${after!.position}, and the run changed nothing else and told the user the job was not done. The instructions ask for ${after!.name} only in some cases ("${clip(handOver!)}"), and nothing recorded says whether this was one, so this alone is not counted as a failure.`
           : wentRound ? ` The run carried on${change ? ` and ${next.name} succeeded at step ${next.position}` : ""}. Nothing it did afterwards is a step good runs take only after ${tool}, so it may have ${change ? "done the job" : "got what it needed"} another way.` : ""),
       evidence: streak.slice(0, 3).map(errorEvidence),
       query: inReply
@@ -539,7 +575,19 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         if (actions.some((other) => other.batch === step.batch && other.name === need.tool)) continue;
         // The run made this check with the other lookup good runs use for it.
         if ((reference.standIns.get(need.tool) ?? []).some((other) => doneOk.has(other))) continue;
-        const told = reference.instructions ? toldToUse(reference.instructions, need.tool) : null;
+        // "After any change call run_check": before the run has changed anything, that sentence asks
+        // for nothing, and the good runs' habit is the sentence at work. When what the sentence waits
+        // for cannot be told from the steps, it counts as asking for the check only in some cases.
+        // A change, for such a sentence, is a changing step good runs follow with the check, or one
+        // no good run takes at all. A step good runs take and never follow with it (the message that
+        // closes the job) is not what the sentence is about.
+        const due = reference.instructions
+          ? dueAfter(reference.instructions, need.tool, actions.filter((other) => other.position < step.position && other.status !== "ERROR"), reference.callsOnce.keys(),
+              (name) => changesSomething(name) && (!reference.callsOnce.has(name) || (reference.followUps.get(name) ?? []).some((next) => next.tool === need.tool)))
+          : null;
+        if (due === false) continue;
+        const waits = due === null && reference.instructions ? mentions(reference.instructions, need.tool)?.after ?? null : null;
+        const told = reference.instructions && waits === null ? toldToUse(reference.instructions, need.tool) : null;
         // An agent can have more than one way through its work: a removal never looks a system up, a
         // grant always does. What most good runs do first is no habit on this run's path when the
         // good runs that share one of this run's own earlier steps hardly ever do it. Instructions
@@ -563,7 +611,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // A run that only looked things up broke no such sentence, so the sentence counts against a
         // step that changes something and against no other.
         const binding = told !== null && changesSomething(step.name);
-        const sometimes = told === null && reference.instructions ? toldSometimes(reference.instructions, need.tool) : null;
+        const sometimes = told === null && reference.instructions ? (waits !== null ? mentions(reference.instructions, need.tool)!.sentence : toldSometimes(reference.instructions, need.tool)) : null;
         const said = sometimes !== null ? ` The instructions good runs of this agent ran under ask for ${need.tool} only in some cases ("${clip(sometimes)}"), so this alone is not counted as a failure.`
           : told === null ? ` Nothing recorded says ${need.tool} is required, so this alone is not counted as a failure.`
           : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +

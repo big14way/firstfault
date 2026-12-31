@@ -107,6 +107,7 @@ const compare = (box, view) => {
   good.title = f.split.goodRunId;
   box.append(good, prop("good runs compared", String(f.split.poolSize)), prop("same until", f.split.position === null ? "its last step" : f.split.position === 1 ? "nothing" : "step " + (f.split.position - 1)));
   box.append(el("p", "", where));
+  good.title = good.title + " · a good run is a run of this agent in which no step was found to have failed";
   // Rows are TrajectDB's own DIFF TRAJECTORIES output: SAME, CHANGED, ONLY_A or ONLY_B, with "-" for a gap.
   const grid = el("div", "split");
   grid.append(el("small", "", "This run"), el("small", "", "Good run"));

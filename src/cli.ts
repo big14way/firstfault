@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { checkRuns } from "./check.ts";
 import { readRuns, runFiles } from "./files.ts";
-import { convert, parseLines } from "./formats.ts";
+import { convert, parseLines, safeId } from "./formats.ts";
 import { errorClusters, groupFindings, groupLines } from "./groups.ts";
 import { reportPage } from "./html.ts";
 import { pageData } from "./page.ts";
@@ -192,10 +192,17 @@ const main = async (): Promise<void> => {
     if (notRuns > 0) console.error(`${notRuns} ${notRuns === 1 ? "item in the input is" : "items in the input are"} not a run Firstfault can read (no list of steps under a name it knows) and ${notRuns === 1 ? "was" : "were"} left out.`);
     if (repeated > 0) console.error(`${repeated} ${repeated === 1 ? "run is" : "runs are"} in the input more than once, with the same id and the same steps, and ${repeated === 1 ? "is" : "are"} checked once.`);
     if (inParts > 0) console.error(`${inParts} ${inParts === 1 ? "run has" : "runs have"} steps in more than one file under the same trace id. Each is read as one run with all of those steps: a trace can be recorded in parts. If they are different runs that share an id, check the files one at a time.`);
-    const respelled = [...given].filter(([id, was]) => !renamed.some((one) => one.to === id) && id !== was);
+    const other = [...given].filter(([id, was]) => !renamed.some((one) => one.to === id) && id !== was);
+    // Stored in another spelling because of its characters, as opposed to stored under another name because the id was taken.
+    const respelled = other.filter(([id, was]) => safeId(was) === id);
+    const taken = other.filter(([id, was]) => safeId(was) !== id);
     if (respelled.length > 0) {
       console.error(`${respelled.length} run ${respelled.length === 1 ? "id holds" : "ids hold"} characters a TrajectDB id cannot, and ${respelled.length === 1 ? "is" : "are"} stored in another spelling: ` +
         `${respelled.slice(0, 5).map(([id, was]) => `${was} as ${id}`).join(", ")}${respelled.length > 5 ? ", …" : ""}. The findings carry both ids.`);
+    }
+    if (taken.length > 0) {
+      console.error(`${taken.length} ${taken.length === 1 ? "run has an id" : "runs have ids"} already used by another run, in this input or in TrajectDB, and ${taken.length === 1 ? "is" : "are"} stored under another name: ` +
+        `${taken.slice(0, 5).map(([id, was]) => `${was} as ${id}`).join(", ")}${taken.length > 5 ? ", …" : ""}. The findings carry both ids.`);
     }
     if (renamed.length > 0) {
       console.error(`${renamed.length} ${renamed.length === 1 ? "run has an id" : "runs have ids"} that TrajectDB already holds for a different run. ` +

@@ -106,12 +106,14 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
       const storedIds = (await errorFreeRunIds(db, agent)).filter((id) => !inBatch.has(id) && !confirmedFailed.has(id));
       if (storedIds.length > 0) errorFree = [...errorFree, ...(await loadRuns(db, storedIds)).filter(usable)];
     }
-    options.onPool?.(agent, { batch: fromBatch, stored: errorFree.length - fromBatch });
     let pool = new ReferencePool(errorFree);
     // A run the rules already call failed cannot be a reference for the others.
     // Check the pool once against itself, drop those runs, and build it again.
     const kept = errorFree.filter((run) => decide(run, structuralSignals(run, pool.statsWithout(run.id))).verdict !== "FAILED");
     if (kept.length !== errorFree.length) pool = new ReferencePool(kept);
+    // Counted after that, so a run this check calls failed is not reported as one of its own good runs.
+    const keptFromBatch = kept.filter((run) => inBatch.has(run.id)).length;
+    options.onPool?.(agent, { batch: keptFromBatch, stored: kept.length - keptFromBatch });
     pools.set(agent, pool);
   }
 

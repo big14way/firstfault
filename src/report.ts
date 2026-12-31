@@ -93,6 +93,9 @@ export const modelUseLine = (findings: Finding[]): string => {
   return `Model use: ${asked}; ${thousands(read)} tokens read${cached > 0 ? ` (${thousands(cached)} of them from cache)` : ""}, ${thousands(written)} written.`;
 };
 
+/** What "good run" means in a finding. Said once per report. */
+export const GOOD_RUNS_ARE = "A good run, below, is a run of the same agent in which no step was found to have failed. A run with a fault that leaves no mark is counted as one.";
+
 export const terminalReport = (findings: Finding[], showUncertain: boolean): string => {
   const shown = findings.filter((finding) => finding.verdict === "FAILED" || (showUncertain && finding.verdict === "UNSURE"));
   const blocks = shown.map((finding) => findingLines(finding).join("\n"));
@@ -104,7 +107,10 @@ export const terminalReport = (findings: Finding[], showUncertain: boolean): str
   });
   if (unsure.length > UNSURE_SHOWN) lines.push(`  and ${unsure.length - UNSURE_SHOWN} more`);
   const tail = unsure.length === 0 ? [] : [`Unsure, worth a look (--show-uncertain gives the full findings):\n${lines.join("\n")}`];
-  return [summaryLine(findings), ...blocks, ...tail].join("\n\n");
+  // The word is used all through the findings, and it means less than it sounds like.
+  const compared = findings.some((finding) => finding.split !== null || finding.signals.some((signal) => /\bgood runs?\b/.test(signal.summary)));
+  const legend = compared ? [GOOD_RUNS_ARE] : [];
+  return [[summaryLine(findings), ...legend].join("\n"), ...blocks, ...tail].join("\n\n");
 };
 
 /** The same findings in a shape a script can score. */

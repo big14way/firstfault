@@ -787,3 +787,65 @@ test("a reference in the last message that the run never had is a failure when g
   const silent = Array.from({ length: 9 }, (_, i) => { const r = filingRun(`q${i}`, "F-1", "F-1"); r.steps[2]!.text = "Filed."; return r; });
   assert.deepEqual(structuralSignals(madeUp, new ReferencePool(silent).statsWithout(madeUp.id)), []);
 });
+
+test("a check the instructions ask for after any change is not due in a run that changed nothing", () => {
+  const told = "Look at the unit with read_gauge. If it is off, fix it with reset_unit. After any change call test_unit. Then tell people with post_note.";
+  const fixed = (id: string) => run(id, ["read_gauge", "reset_unit", "test_unit", "post_note"], { instructions: told });
+  const guided = new ReferencePool(Array.from({ length: 12 }, (_, i) => fixed(`g${i + 1}`)));
+
+  // Nothing was wrong, so nothing was changed and there was nothing to test: the sentence asks for no test here.
+  const untouched = run("x", ["read_gauge", "post_note"], { instructions: told });
+  assert.equal(structuralSignals(untouched, guided.statsWithout(untouched.id)).find((signal) => signal.about === "without test_unit"), undefined);
+
+  // The unit was reset and never tested: the sentence applies, and the run failed.
+  const untested = run("y", ["read_gauge", "reset_unit", "post_note"], { instructions: told });
+  const signals = structuralSignals(untested, guided.statsWithout(untested.id));
+  const skipped = signals.find((signal) => signal.rule === "prerequisite_skipped" && signal.about === "without test_unit");
+  assert.equal(skipped?.strength, "hard");
+  assert.equal(decide(untested, signals).verdict, "FAILED");
+
+  // A change no good run makes counts as a change too.
+  const other = run("z", ["read_gauge", "replace_unit", "post_note"], { instructions: told });
+  assert.equal(structuralSignals(other, guided.statsWithout(other.id)).find((signal) => signal.about === "without test_unit")?.strength, "hard");
+});
+
+test("a check asked for after one named step is due once a step with that name has run, and only unsure when no step has that name", () => {
+  const told = "Take the money with take_payment. After each payment call write_receipt. After every audit call sign_log. Then close_case.";
+  const paid = (id: string) => run(id, ["take_payment", "write_receipt", "sign_log", "close_case"], { instructions: told });
+  const guided = new ReferencePool(Array.from({ length: 12 }, (_, i) => paid(`g${i + 1}`)));
+
+  const noReceipt = run("x", ["take_payment", "sign_log", "close_case"], { instructions: told });
+  assert.equal(structuralSignals(noReceipt, guided.statsWithout(noReceipt.id)).find((signal) => signal.about === "without write_receipt")?.strength, "hard");
+
+  // No payment was taken: no receipt is due.
+  const noPayment = run("y", ["sign_log", "close_case"], { instructions: told });
+  assert.equal(structuralSignals(noPayment, guided.statsWithout(noPayment.id)).find((signal) => signal.about === "without write_receipt"), undefined);
+
+  // No step of this agent is named for an audit, so whether one happened is not on record.
+  const noLog = run("w", ["take_payment", "write_receipt", "close_case"], { instructions: told });
+  const unsure = structuralSignals(noLog, guided.statsWithout(noLog.id)).find((signal) => signal.about === "without sign_log");
+  assert.equal(unsure?.strength, "soft");
+  assert.match(unsure!.summary, /ask for sign_log only in some cases/);
+});
+
+test("a refused change followed only by the hand-over the instructions provide for makes the run unsure", () => {
+  const told = "Find the unit with read_gauge, then reset_unit. If you cannot fix it, change nothing more and call ask_engineer.";
+  const build = (error: string, after: string[], last: string) => {
+    const r = run("x", ["read_gauge", "reset_unit!", ...after], { instructions: told, task: "Unit 7 is off, please handle it." });
+    Object.assign(r.steps[1]!, { args: '{"unit":"U-7001"}', error });
+    r.steps.push(says(r.steps.length + 1, last));
+    return r;
+  };
+  const handed = structuralSignals(build("reset not allowed: unit is sealed", ["ask_engineer"], "I could not reset the unit, so I asked an engineer."), null);
+  assert.deepEqual(handed.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(handed[0]!.summary, /ask_engineer was called next, at step 3.*only in some cases/);
+
+  // The tool broke: a hand-over does not make that less of a failure.
+  assert.equal(structuralSignals(build("reset service unavailable (HTTP 503)", ["ask_engineer"], "I could not reset the unit, so I asked an engineer."), null)[0]?.strength, "hard");
+  // The agent said the job was done.
+  assert.equal(structuralSignals(build("reset not allowed: unit is sealed", ["ask_engineer"], "The unit is fixed."), null)[0]?.strength, "hard");
+  // Something else was changed afterwards.
+  assert.equal(structuralSignals(build("reset not allowed: unit is sealed", ["ask_engineer", "close_case"], "I could not reset the unit, so I asked an engineer."), null)[0]?.strength, "hard");
+  // It stopped without the hand-over, and the user never named what was refused: still a failure.
+  assert.equal(structuralSignals(build("reset not allowed: unit is sealed", [], "I could not reset the unit."), null)[0]?.strength, "hard");
+});
