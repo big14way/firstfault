@@ -152,7 +152,17 @@ export class ReferencePool {
       }
       return { support, total };
     };
-    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, beforeGiven, ...(instructions !== undefined ? { instructions } : {}) };
+    const reachedAnotherWay = (action: string, tool: string): number => {
+      const usedWithCheck = new Set<string>();
+      const without: Set<string>[] = [];
+      for (const [id, c] of this.contributions) {
+        if (id === runId || !c.actions.has(action)) continue;
+        if (c.before.has(`${action}<${tool}`)) for (const name of c.actions) usedWithCheck.add(name);
+        else without.push(c.actions);
+      }
+      return without.filter((names) => [...names].some((name) => !usedWithCheck.has(name))).length;
+    };
+    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, beforeGiven, reachedAnotherWay, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

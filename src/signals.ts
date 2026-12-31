@@ -49,6 +49,11 @@ export interface ReferenceStats {
    * succeeds before `action`. Tells a habit of the whole agent from a habit of one of its paths.
    */
   beforeGiven: (action: string, tool: string, alsoUsing: string) => { support: number; total: number };
+  /**
+   * How many good runs take `action` without `tool` before it and use some step that no good run with
+   * `tool` before `action` uses: runs that got to `action` by another path.
+   */
+  reachedAnotherWay: (action: string, tool: string) => number;
 }
 
 const NEGATION = /\b(do not|don't|dont|never|avoid|skip|no need to|instead of|rather than|not)\b/g;
@@ -80,7 +85,7 @@ export const toldToUse = (instructions: string, tool: string): string | null => 
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
 const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify)/i;
 
-const CHANGE_VERBS = /^(re)?(add|append|apply|approve|archive|assign|book|cancel|change|charge|clear|close|commit|complete|confirm|create|delete|deploy|deposit|disable|drop|edit|email|enable|exchange|grant|insert|invite|issue|merge|modify|move|notify|patch|pay|place|post|publish|purchase|push|put|redeem|refund|register|reject|release|remove|rename|replace|reserve|resolve|return|revoke|save|schedule|send|set|ship|sign|store|submit|swap|terminate|transfer|update|upgrade|upload|void|withdraw|write)(?![a-z])/;
+const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|archive|assign|attach|ban|book|buy|cancel|change|charge|clear|close|commit|complete|confirm|create|deactivate|decline|delete|deny|deploy|deposit|destroy|detach|disable|dispatch|drop|edit|email|enable|enroll|erase|escalate|exchange|finalize|grant|insert|invite|issue|kill|merge|migrate|modify|move|notify|overwrite|patch|pause|pay|place|post|publish|purchase|purge|push|put|reboot|redeem|refund|register|reject|release|remove|rename|replace|reserve|reset|resolve|restock|restore|resume|return|revert|revoke|save|schedule|sell|send|set|settle|ship|sign|store|submit|subscribe|suspend|swap|terminate|transfer|truncate|unblock|unlink|unlock|unsubscribe|update|upgrade|upload|void|wipe|withdraw|write)(?![a-z])/;
 
 /**
  * True when a step's name suggests it changes something outside the agent: money, messages, records.
@@ -93,6 +98,24 @@ export const MIN_POOL_HARD = 5;
 export const MIN_POOL_SOFT = 3;
 /** The share of good runs that makes something "what most of them do". */
 export const USUAL_SHARE = 0.6;
+
+const ordered = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map(ordered);
+  if (value !== null && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([key, inner]) => [key, ordered(inner)]));
+  }
+  return value;
+};
+
+/** A call's arguments as one string, whatever order the model wrote the keys in. Empty when none were recorded. */
+export const sameArgs = (args: string): string => {
+  if (args === "") return "";
+  try {
+    return JSON.stringify(ordered(JSON.parse(args)));
+  } catch {
+    return args.trim();
+  }
+};
 
 /**
  * Rules that need only what every recorder keeps: order, names, status, error text.
@@ -151,6 +174,42 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     });
   }
 
+  // 1b. With recorded arguments: a call that failed, failed again when it was repeated as it was, and never
+  // went through, although the same tool worked with other arguments afterwards. A tool that works its
+  // way down a list lost one item. A call put right after an error has other arguments and is not this.
+  for (const [tool, calls] of byTool) {
+    if (calls.at(-1)!.status === "ERROR") continue;
+    const sameCall = new Map<string, Step[]>();
+    for (const call of calls) {
+      if (call.args === "") continue;
+      const key = sameArgs(call.args);
+      if (!sameCall.has(key)) sameCall.set(key, []);
+      sameCall.get(key)!.push(call);
+    }
+    for (const tries of sameCall.values()) {
+      if (tries.length < 2 || tries.some((call) => call.status !== "ERROR")) continue;
+      const first = tries[0]!;
+      const worked = calls.find((call) => call.position > tries.at(-1)!.position && call.status !== "ERROR")!;
+      const standIns = reference?.standIns.get(tool) ?? [];
+      if (actions.some((later) => later.position > first.position && later.status !== "ERROR" && standIns.includes(later.name))) continue;
+      // As in rule 1: certain when the run went on to a step good runs take only once this one has worked.
+      const wentRound = reference !== null && reference.poolSize >= MIN_POOL_SOFT &&
+        !actions.some((later) => later.position > first.position && later.name !== tool &&
+          (reference.prerequisites.get(later.name) ?? []).some((need) => need.tool === tool && (need.always || changesSomething(later.name)))) &&
+        !(reference.instructions && toldToUse(reference.instructions, tool) !== null);
+      signals.push({
+        rule: "unrecovered_error",
+        position: first.position,
+        strength: wentRound ? "soft" : "hard",
+        summary: `${tool} failed at step ${first.position}, failed again with the same arguments at step ${tries[1]!.position}, and never succeeded with them. It worked at step ${worked.position} with other arguments.` +
+          (wentRound ? ` Nothing the run did afterwards is a step good runs take only after ${tool}, so it may have got what it needed another way.` : ""),
+        evidence: [{ position: first.position, field: "args", quote: clip(first.args) }, ...tries.slice(0, 2).map(errorEvidence)],
+        query: stepsQuery(run, tool)
+      });
+      break;
+    }
+  }
+
   // 2. A model or guardrail step that errored and was not followed by a working one.
   const others = run.steps.filter((step) => !isAction(step) && step.status === "ERROR");
   for (const step of others) {
@@ -174,7 +233,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     let j = i + 1;
     while (
       j < actions.length && first.args !== "" && actions[j]!.name === first.name &&
-      actions[j]!.args === first.args && actions[j]!.result === first.result
+      sameArgs(actions[j]!.args) === sameArgs(first.args) && actions[j]!.result === first.result
     ) j++;
     const repeats = j - i;
     if (repeats >= 3 && first.status !== "ERROR") {
@@ -195,7 +254,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
   const doneWith = new Map<string, Step>();
   for (const step of actions) {
     if (step.status === "ERROR" || step.args === "" || !changesSomething(step.name) || duplicated.has(step.name)) continue;
-    const call = `${step.name}\u0000${step.args}`;
+    const call = `${step.name}\u0000${sameArgs(step.args)}`;
     const earlier = doneWith.get(call);
     if (!earlier) {
       doneWith.set(call, step);
@@ -216,6 +275,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
   if (reference !== null && reference.poolSize >= MIN_POOL_SOFT) {
     const doneOk = new Set<string>();
     const reported = new Set<string>();
+    const endsOn = reference.usualLast && reference.usualLast.share >= 0.9 ? reference.usualLast.tool : null;
     for (const step of actions) {
       const needed = reference.prerequisites.get(step.name) ?? [];
       for (const need of needed) {
@@ -223,6 +283,10 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // What most good runs do first, not nearly all: it counts only when a step that changes
         // something ran without a check (a step that changes nothing) that usually comes before it.
         if (!need.always && (changesSomething(need.tool) || !changesSomething(step.name))) continue;
+        // The step nearly every good run ends on is reached by every path the agent has. When good
+        // runs get there by a path with tools of its own, a check that only most of them make first
+        // belongs to the other paths, not to that step, whatever the instructions say about it.
+        if (!need.always && endsOn === step.name && reference.reachedAnotherWay(step.name, need.tool) >= MIN_POOL_SOFT) continue;
         // Issued in the same turn: this step could not have waited for that one's result.
         if (actions.some((other) => other.batch === step.batch && other.name === need.tool)) continue;
         // The run made this check with the other lookup good runs use for it.
@@ -247,13 +311,18 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // often skipped harmlessly as not. So this is a failure only when the instructions the good
         // runs ran under tell the agent to use the check. Otherwise the run is unsure, however many
         // good runs agree, and a fault several runs share is treated the same as an optional step.
+        // Instructions name a check for what it protects: "read the table before you change anything".
+        // A run that only looked things up broke no such sentence, so the sentence counts against a
+        // step that changes something and against no other.
+        const binding = told !== null && changesSomething(step.name);
         const said = told === null ? ` Nothing recorded says ${need.tool} is required, so this alone is not counted as a failure.`
           : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
-            (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");
+            (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "") +
+            (binding ? "" : ` ${step.name} changes nothing, so this alone is not counted as a failure.`);
         signals.push({
           rule: "prerequisite_skipped",
           position: step.position,
-          strength: told !== null ? "hard" : "soft",
+          strength: binding ? "hard" : "soft",
           summary: (attempted
             ? `${step.name} ran at step ${step.position} although ${need.tool} had not succeeded. In ${need.support} of ${need.total} good runs ${need.tool} succeeds first.`
             : `${step.name} ran at step ${step.position} without ${need.tool} before it. In ${need.support} of ${need.total} good runs ${need.tool} comes first.`) + said,
@@ -278,7 +347,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       // Most good runs do it once, not nearly all: worth a look only for a step that changes something.
       if (!nearlyAll && (usual.once / usual.total < USUAL_SHARE || !changesSomething(name))) continue;
       // A lookup made again with other arguments looked something else up: two systems on one ticket.
-      if (!changesSomething(name) && calls.every((call) => call.args !== "") && new Set(calls.map((call) => call.args)).size === calls.length) continue;
+      if (!changesSomething(name) && calls.every((call) => call.args !== "") && new Set(calls.map((call) => sameArgs(call.args))).size === calls.length) continue;
       const extra = calls[1]!;
       signals.push({
         rule: "repeated_action",

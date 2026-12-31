@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { changesSomething, structuralSignals, toldToUse } from "../src/signals.ts";
+import { changesSomething, sameArgs, structuralSignals, toldToUse } from "../src/signals.ts";
 import { run } from "./helpers.ts";
 
 const good = (id: string) => run(id, ["lookup_order", "read_policy", "issue_refund"]);
@@ -66,10 +66,10 @@ test("the skipped check is a failure when the instructions good runs ran under n
 });
 
 test("a step counts as changing something by the verb its name opens with", () => {
-  for (const name of ["issue_refund", "rebook_flight", "cancelOrder", "exchange_delivered_order_items", "modify_pending_order_address", "return_delivered_order_items", "transfer_to_human_agents", "SetAddress"]) {
+  for (const name of ["issue_refund", "rebook_flight", "cancelOrder", "exchange_delivered_order_items", "modify_pending_order_address", "return_delivered_order_items", "transfer_to_human_agents", "SetAddress", "erase_customer", "reset_password", "settle_invoice", "escalate_ticket"]) {
     assert.equal(changesSomething(name), true, name);
   }
-  for (const name of ["read_refund_policy", "get_user_details", "find_user_id_by_email", "emails_list", "settings_get", "bookings_search", "calculate", "think"]) {
+  for (const name of ["read_refund_policy", "get_user_details", "find_user_id_by_email", "emails_list", "settings_get", "bookings_search", "calculate", "think", "load_day", "bank_lookup", "settings_list"]) {
     assert.equal(changesSomething(name), false, name);
   }
 });
@@ -440,4 +440,71 @@ test("a lookup made twice with different arguments is not a repeat; made twice w
   assert.deepEqual(structuralSignals(twice, twoPaths.statsWithout(twice.id)).filter((signal) => signal.rule === "repeated_action"), []);
   twice.steps[2]!.args = '{"system":"wiki"}';
   assert.equal(structuralSignals(twice, twoPaths.statsWithout(twice.id)).filter((signal) => signal.rule === "repeated_action").length, 1);
+});
+
+test("a check the instructions name counts against a step that changes something, not against a lookup or the closing step", () => {
+  const rules = "Read the table with get_table and the days in question with list_days before you change anything.";
+  // Two ways through the work: repairing days, and erasing a customer. Both end on close_request.
+  const desk = new ReferencePool([
+    ...Array.from({ length: 8 }, (_, i) => run(`repair${i + 1}`, ["get_table", "list_days", "update_day", "close_request"], { instructions: rules })),
+    ...Array.from({ length: 4 }, (_, i) => run(`erase${i + 1}`, ["find_customer", "erase_customer", "close_request"], { instructions: rules }))
+  ]);
+
+  // A question: the days are looked up and nothing is changed before the request is closed.
+  const question = run("x", ["list_days", "close_request"], { instructions: rules });
+  const asked = structuralSignals(question, desk.statsWithout(question.id));
+  assert.deepEqual(asked.map((signal) => signal.strength), ["soft"]);
+  assert.match(asked[0]!.summary, /^list_days ran at step 1 without get_table before it\. .* list_days changes nothing, so this alone is not counted as a failure\.$/);
+  assert.equal(decide(question, asked).verdict, "UNSURE");
+
+  // The same check left out before a change is still a failure, at the change, with the sentence quoted.
+  const changed = run("y", ["list_days", "update_day", "close_request"], { instructions: rules });
+  const signals = structuralSignals(changed, desk.statsWithout(changed.id));
+  const change = signals.find((signal) => signal.strength === "hard");
+  assert.match(change!.summary, /^update_day ran at step 2 without get_table before it\./);
+  assert.equal(decide(changed, signals).verdict, "FAILED");
+  assert.equal(decide(changed, signals).firstWrongStep?.name, "update_day");
+});
+
+test("with arguments recorded, a call that failed twice as it was and never went through is found, though the tool worked for other arguments", () => {
+  const days = (id: string, steps: string[], loads: string[]) => {
+    const r = run(id, steps);
+    let n = 0;
+    for (const step of r.steps) if (step.name === "load_day") step.args = `{"day":"${loads[n++]}"}`;
+    return r;
+  };
+  const repairs = new ReferencePool(Array.from({ length: 8 }, (_, i) => days(`g${i + 1}`, ["list_days", "load_day", "check_day", "load_day", "check_day", "close_request"], ["04-01", "04-02"])));
+
+  // 2 April fails, fails again on the retry, and the run moves on to 4 April, which loads.
+  const lost = days("x", ["list_days", "load_day", "check_day", "load_day!", "load_day!", "load_day", "check_day", "close_request"], ["04-01", "04-02", "04-02", "04-04"]);
+  const signals = structuralSignals(lost, repairs.statsWithout(lost.id));
+  assert.equal(signals[0]?.rule, "unrecovered_error");
+  assert.equal(signals[0]?.strength, "hard");
+  assert.match(signals[0]!.summary, /^load_day failed at step 4, failed again with the same arguments at step 5, and never succeeded with them\. It worked at step 6 with other arguments\.$/);
+  assert.equal(decide(lost, signals).firstWrongStep?.position, 4);
+
+  // The retry worked: recovered. An error put right with other arguments: not the same call, so no finding.
+  const retried = days("y", ["list_days", "load_day!", "load_day!", "load_day", "check_day", "close_request"], ["04-01", "04-01", "04-01"]);
+  assert.deepEqual(structuralSignals(retried, repairs.statsWithout(retried.id)).filter((signal) => signal.rule === "unrecovered_error"), []);
+  const corrected = days("z", ["list_days", "load_day!", "load_day", "check_day", "close_request"], ["1 April", "04-01"]);
+  assert.deepEqual(structuralSignals(corrected, repairs.statsWithout(corrected.id)).filter((signal) => signal.rule === "unrecovered_error"), []);
+
+  // Without arguments nothing tells the days apart, and the last load worked.
+  const thin = run("w", ["list_days", "load_day", "check_day", "load_day!", "load_day!", "load_day", "check_day", "close_request"]);
+  assert.deepEqual(structuralSignals(thin, repairs.statsWithout(thin.id)).filter((signal) => signal.rule === "unrecovered_error"), []);
+});
+
+test("two calls are the same call whatever order the model wrote the arguments in", () => {
+  assert.equal(sameArgs('{"table":"shipments","day":"2027-04-10"}'), sameArgs('{"day":"2027-04-10","table":"shipments"}'));
+  assert.equal(sameArgs('{"a":{"y":1,"x":[2,{"d":1,"c":2}]}}'), sameArgs('{"a":{"x":[2,{"c":2,"d":1}],"y":1}}'));
+  assert.notEqual(sameArgs('{"day":"2027-04-10"}'), sameArgs('{"day":"2027-04-11"}'));
+  assert.equal(sameArgs(" not json "), "not json");
+  assert.equal(sameArgs(""), "");
+
+  const twice = run("x", ["lookup_order", "issue_refund", "issue_refund"]);
+  twice.steps[1]!.args = '{"order":"A-1","amount":40}';
+  twice.steps[2]!.args = '{"amount":40,"order":"A-1"}';
+  const signals = structuralSignals(twice, null);
+  assert.equal(signals[0]?.rule, "repeated_action");
+  assert.equal(signals[0]?.strength, "hard");
 });
