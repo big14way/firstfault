@@ -42,6 +42,11 @@ export interface ReferenceStats {
    * any has both (a customer found by email in some runs and by name in the rest).
    */
   standIns: Map<string, string[]>;
+  /**
+   * For a value a changing call is given ("record_result.value"): of the good runs that give one,
+   * how many give a value an earlier reply in the same run contains. See valueSources.
+   */
+  valueFromReply: Map<string, { support: number; total: number }>;
   /** The instructions most good runs ran under, when the traces recorded them. */
   instructions?: string;
   /**
@@ -150,6 +155,82 @@ const nothingThere = (run: Run, failed: Step, actions: Step[]): boolean => {
   const asked = [run.task, ...run.steps.filter((step) => step.position < failed.position && step.kind === "CUSTOM" && step.name === "user").map((step) => step.text)].join("\n").toLowerCase();
   const values = argValues(failed.args);
   return values.length > 0 && values.every((value) => asked.includes(value.toLowerCase()));
+};
+
+/** Good runs it takes before a value found nowhere earlier in the run counts as a failure by itself. */
+export const MIN_POOL_VALUES = 8;
+
+interface Leaf { path: string; value: string; numeric: boolean }
+
+/** The short plain values in a call's arguments, each with the name it was given under. Long text is left out: it is written, not copied. */
+const leavesOf = (args: string): Leaf[] => {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(args);
+  } catch {
+    return [];
+  }
+  const out: Leaf[] = [];
+  const walk = (value: unknown, path: string): void => {
+    if (Array.isArray(value)) value.forEach((item) => walk(item, path));
+    else if (value !== null && typeof value === "object") for (const [key, inner] of Object.entries(value)) walk(inner, path === "" ? key : `${path}.${key}`);
+    else if (typeof value === "number" && Number.isFinite(value)) out.push({ path, value: String(value), numeric: true });
+    else if (typeof value === "string") {
+      const text = value.trim();
+      if (text.length >= 2 && text.length <= 40 && text.split(/\s+/).length <= 4) out.push({ path, value: text, numeric: /^-?\d+(\.\d+)?$/.test(text) });
+    }
+  };
+  walk(parsed, "");
+  return out;
+};
+
+const escaped = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Is the value in the text as a whole value? 60 is in "fee: 60.00" and not in "1600" or "60.5". */
+const holds = (text: string, leaf: Leaf): boolean => {
+  if (text === "") return false;
+  if (leaf.numeric) {
+    const n = Number(leaf.value);
+    return [...new Set([String(n), n.toFixed(1), n.toFixed(2)])].some((form) => new RegExp(`(?<![\\d.])${escaped(form)}0*(?!\\d)(?!\\.\\d)`).test(text));
+  }
+  return new RegExp(`(?<![A-Za-z0-9])${escaped(leaf.value.toLowerCase())}(?![A-Za-z0-9])`).test(text.toLowerCase());
+};
+
+export interface ValueSource {
+  /** Every value the run gave under this name was in a reply the run had already received. */
+  fromReply: boolean;
+  /** The first value that was not: where it was given, and whether the user's own words contain it. */
+  stray: { value: string; position: number; step: string; inUserWords: boolean } | null;
+}
+
+/**
+ * Where the values a run hands to its changing calls come from. For each named value of each
+ * successful call that changes something ("issue_refund.amount"): was it in a tool reply the run had
+ * received by then? An agent mostly passes on what its tools told it: the amount on the order, the
+ * value the analyser returned. A value that is in no earlier reply was typed by the user, worked
+ * out, or made up.
+ */
+export const valueSources = (run: Run): Map<string, ValueSource> => {
+  const out = new Map<string, ValueSource>();
+  let replies = "";
+  let said = run.task;
+  for (const step of run.steps) {
+    if (step.kind === "CUSTOM" && step.name === "user") said += `\n${step.text}`;
+    if (!isAction(step)) continue;
+    if (step.status !== "ERROR" && step.args !== "" && changesSomething(step.name)) {
+      for (const leaf of leavesOf(step.args)) {
+        const key = `${step.name}.${leaf.path}`;
+        const seen = out.get(key) ?? { fromReply: true, stray: null };
+        if (!holds(replies, leaf)) {
+          seen.fromReply = false;
+          seen.stray ??= { value: leaf.value, position: step.position, step: step.name, inUserWords: holds(said, leaf) };
+        }
+        out.set(key, seen);
+      }
+    }
+    replies += `\n${step.result}`;
+  }
+  return out;
 };
 
 /**
@@ -441,6 +522,32 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
           query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${name}) >> TOOL(${next.tool})' GROUP BY trace_id`
         });
       }
+    }
+
+    // 4d. A value handed to a changing call that no earlier reply contains, where good runs pass on
+    // a value a reply gave them (needs recorded payloads). One finding per call.
+    const strayAt = new Set<number>();
+    for (const [name, source] of valueSources(run)) {
+      const usual = reference.valueFromReply.get(name);
+      const stray = source.stray;
+      if (!usual || stray === null || usual.total < MIN_POOL_HARD || usual.support < 0.9 * usual.total || strayAt.has(stray.position)) continue;
+      strayAt.add(stray.position);
+      const field = name.slice(stray.step.length + 1);
+      const habit = `In ${usual.support} of ${usual.total} good runs the ${field} given to ${stray.step} is in a reply the run had already received.`;
+      signals.push({
+        rule: "unsourced_value",
+        about: stray.inUserWords ? `${field} from the user's words` : `${field} from nowhere`,
+        position: stray.position,
+        // The user's own figure can be the right one to use: a new address, a date. A value that is
+        // nowhere before the call was worked out or made up, and good runs of this agent do neither.
+        strength: !stray.inUserWords && usual.total >= MIN_POOL_VALUES ? "hard" : "soft",
+        summary: stray.inUserWords
+          ? `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. The user's words contain that value; no reply the run had received does. ${habit} Taking it from the user can be right, so this alone is not counted as a failure.`
+          : `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. That value is in no reply the run had received and nowhere in what the user said. ${habit}` +
+            (usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
+        evidence: [{ position: stray.position, field: "args", quote: clip(run.steps.find((step) => step.position === stray.position)?.args ?? "") }],
+        query: `SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_name = ${lit(stray.step)} OR tool_result LIKE ${lit(`%${stray.value}%`)}) ORDER BY start_ns`
+      });
     }
 
     // 5. The run stopped without the action nearly every good run ends on.

@@ -11,7 +11,7 @@ const clamp = (value) => Math.max(0, Math.min(1, value));
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pinned = matchMedia("(min-width: 761px)");
 const LED = { wrong_change: "a change was made that should not have been, or with wrong values.", not_done: "something the user asked for was never done.", wrong_answer: "the user was left with wrong information.", process_only: "a required question, check or confirmation was skipped; the changes made were the ones asked for." };
-const RULES = { retry_loop: "retries that never succeeded", unrecovered_error: "an error never made good", step_error: "a failed step", prerequisite_skipped: "a skipped first step", repeated_action: "a repeated action", no_progress_loop: "a loop without progress", follow_up_missing: "a step that never came", ended_early: "an early stop", declared_failed: "the run's own verdict" };
+const RULES = { retry_loop: "retries that never succeeded", unrecovered_error: "an error never made good", step_error: "a failed step", prerequisite_skipped: "a skipped first step", repeated_action: "a repeated action", unsourced_value: "a value from nowhere", no_progress_loop: "a loop without progress", follow_up_missing: "a step that never came", ended_early: "an early stop", declared_failed: "the run's own verdict" };
 const WORDS = { FAILED: "failed", UNSURE: "unsure", CLEAN: "clean", ALL: "runs" };
 const state = { filter: data.counts.failed > 0 ? "FAILED" : "ALL", list: data.counts.failed > 0 ? "FAILED" : "ALL", selected: -1, stage: 0, step: 1, all: false };
 const visible = (filter) => data.runs.map((view, index) => ({ view, index })).filter(({ view }) => filter === "ALL" || view.finding.verdict === filter);

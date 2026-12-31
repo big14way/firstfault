@@ -1,5 +1,5 @@
 import { lit, type TrajectDb } from "./trajectdb.ts";
-import { changesSomething, isAction, MIN_POOL_HARD, MIN_POOL_SOFT, USUAL_SHARE, type ReferenceStats } from "./signals.ts";
+import { changesSomething, isAction, MIN_POOL_HARD, MIN_POOL_SOFT, USUAL_SHARE, valueSources, type ReferenceStats } from "./signals.ts";
 import type { Run, Split, Step } from "./types.ts";
 
 /** What one good run contributes to the pool's figures. */
@@ -13,6 +13,8 @@ interface Contribution {
   /** "A>F": F was called at some point after A first succeeded. */
   after: Set<string>;
   last: string;
+  /** For each named value the run gives a changing call: whether every one was in an earlier reply. */
+  values: Map<string, boolean>;
 }
 
 const contributionOf = (run: Run): Contribution => {
@@ -34,7 +36,8 @@ const contributionOf = (run: Run): Contribution => {
     }
     last = step.name;
   }
-  return { actions, before, okCalls, after, last };
+  const values = new Map([...valueSources(run)].map(([name, source]) => [name, source.fromReply]));
+  return { actions, before, okCalls, after, last, values };
 };
 
 /**
@@ -141,6 +144,14 @@ export class ReferencePool {
         standIns.set(b, [...(standIns.get(b) ?? []), a]);
       }
     }
+    const valueFromReply: ReferenceStats["valueFromReply"] = new Map();
+    for (const [id, c] of this.contributions) {
+      if (id === runId) continue;
+      for (const [name, fromReply] of c.values) {
+        const seen = valueFromReply.get(name) ?? { support: 0, total: 0 };
+        valueFromReply.set(name, { support: seen.support + (fromReply ? 1 : 0), total: seen.total + 1 });
+      }
+    }
     const instructions = this.instructionsWithout(runId);
     const beforeGiven = (action: string, tool: string, alsoUsing: string): { support: number; total: number } => {
       let support = 0;
@@ -162,7 +173,7 @@ export class ReferencePool {
       }
       return without.filter((names) => [...names].some((name) => !usedWithCheck.has(name))).length;
     };
-    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, beforeGiven, reachedAnotherWay, ...(instructions !== undefined ? { instructions } : {}) };
+    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, beforeGiven, reachedAnotherWay, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

@@ -33,6 +33,7 @@ const KIND_WORDS: Record<string, string> = {
   step_error: "failed",
   prerequisite_skipped: "ran without the step good runs do first",
   repeated_action: "was done more than once",
+  unsourced_value: "was given a value found nowhere earlier in the run",
   no_progress_loop: "was repeated without getting anywhere",
   follow_up_missing: "is where the run stopped short",
   ended_early: "is where the run stopped short",

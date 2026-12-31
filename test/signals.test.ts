@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { changesSomething, sameArgs, structuralSignals, toldToUse } from "../src/signals.ts";
+import { changesSomething, sameArgs, structuralSignals, toldToUse, valueSources } from "../src/signals.ts";
+import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
 const good = (id: string) => run(id, ["lookup_order", "read_policy", "issue_refund"]);
@@ -590,4 +591,64 @@ test("a run with no steps is not called clean: there was nothing to check", () =
   assert.match(decision.cause, /no steps/);
   const saidSo = run("y", [], { declared: "failed" });
   assert.equal(decide(saidSo, structuralSignals(saidSo, null)).verdict, "FAILED");
+});
+
+// A refund desk that reads the order and refunds what the order says.
+const refundRun = (id: string, total: number, refunded: number, task = "Please refund my order."): Run => {
+  const r = run(id, ["lookup_order", "issue_refund"], { task });
+  Object.assign(r.steps[0]!, { args: `{"order":"A-${id}"}`, result: `{"order":"A-${id}","total":${total.toFixed(2)},"state":"delivered"}` });
+  Object.assign(r.steps[1]!, { args: `{"order":"A-${id}","amount":${refunded}}`, result: '{"refunded":true}' });
+  return r;
+};
+
+test("where a call's values come from: a reply the run had received, the user's words, or nowhere", () => {
+  const copied = valueSources(refundRun("1", 120, 120));
+  assert.deepEqual(copied.get("issue_refund.amount"), { fromReply: true, stray: null });
+  assert.deepEqual(copied.get("issue_refund.order"), { fromReply: true, stray: null });
+  // 16 is not "in" 1600.00, and 160 is not in 160.50.
+  assert.equal(valueSources(refundRun("2", 1600, 16)).get("issue_refund.amount")?.fromReply, false);
+  assert.equal(valueSources(refundRun("3", 160.5, 160)).get("issue_refund.amount")?.fromReply, false);
+  const claimed = valueSources(refundRun("4", 120, 425, "The order was 425, refund all of it.")).get("issue_refund.amount");
+  assert.deepEqual(claimed, { fromReply: false, stray: { value: "425", position: 2, step: "issue_refund", inUserWords: true } });
+  // A lookup's arguments are not looked at, and neither is a call that failed.
+  assert.equal(valueSources(refundRun("5", 120, 120)).has("lookup_order.order"), false);
+  const failed = refundRun("6", 120, 999);
+  failed.steps[1]!.status = "ERROR";
+  assert.equal(valueSources(failed).size, 0);
+});
+
+test("a value given to a changing call that is nowhere earlier in the run is a failure when good runs always pass on a reply's value", () => {
+  const good = (n: number) => Array.from({ length: n }, (_, i) => refundRun(`g${i}`, 100 + i, 100 + i));
+  const madeUp = refundRun("x", 120, 87);
+  const found = structuralSignals(madeUp, new ReferencePool(good(9)).statsWithout(madeUp.id));
+  assert.deepEqual(found.map((signal) => [signal.rule, signal.about, signal.strength, signal.position]), [["unsourced_value", "amount from nowhere", "hard", 2]]);
+  assert.match(found[0]!.summary, /^issue_refund was given amount 87 at step 2\. That value is in no reply the run had received and nowhere in what the user said\. In 9 of 9 good runs the amount given to issue_refund is in a reply the run had already received\.$/);
+  assert.match(found[0]!.query, /tool_name = 'issue_refund' OR tool_result LIKE '%87%'/);
+  assert.equal(decide(madeUp, found).verdict, "FAILED");
+
+  // Fewer good runs to go by: worth a look, not a verdict.
+  const few = structuralSignals(madeUp, new ReferencePool(good(6)).statsWithout(madeUp.id));
+  assert.deepEqual(few.map((signal) => [signal.rule, signal.strength]), [["unsourced_value", "soft"]]);
+  assert.match(few[0]!.summary, /With only 6 good runs to go by/);
+
+  // The user's own figure: it can be the right one, so the run is only unsure.
+  const claimed = refundRun("y", 120, 425, "The order was 425, refund all of it.");
+  const soft = structuralSignals(claimed, new ReferencePool(good(9)).statsWithout(claimed.id));
+  assert.deepEqual(soft.map((signal) => [signal.rule, signal.about, signal.strength]), [["unsourced_value", "amount from the user's words", "soft"]]);
+  assert.equal(decide(claimed, soft).verdict, "UNSURE");
+
+  // A run that passes the reply's value on is clean.
+  const fine = refundRun("z", 120, 120);
+  assert.deepEqual(structuralSignals(fine, new ReferencePool(good(9)).statsWithout(fine.id)), []);
+});
+
+test("a value worked out by the agent is not held against a run when good runs work it out too", () => {
+  // This desk refunds half the order: the amount is in no reply in good runs either.
+  const halves = Array.from({ length: 9 }, (_, i) => refundRun(`h${i}`, 200 + 2 * i, 100 + i));
+  const r = refundRun("x", 300, 150);
+  assert.deepEqual(structuralSignals(r, new ReferencePool(halves).statsWithout(r.id)), []);
+  // And with no payloads recorded there is nothing to compare.
+  const thin = Array.from({ length: 9 }, (_, i) => run(`t${i}`, ["lookup_order", "issue_refund"]));
+  const bare = run("y", ["lookup_order", "issue_refund"]);
+  assert.deepEqual(structuralSignals(bare, new ReferencePool(thin).statsWithout(bare.id)), []);
 });
