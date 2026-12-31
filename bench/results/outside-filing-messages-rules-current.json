@@ -1,7 +1,7 @@
 {
   "source": "samples/filing-messages.json (run-list, 37 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T14:25:25.501Z",
+  "checkedAt": "2026-12-31T22:20:47.955Z",
   "summary": {
     "runs": 37,
     "failed": 12,
@@ -62,7 +62,7 @@
               "quote": "{\"doc_id\": \"D-7542\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-03' AND tool_name = 'fetch_document' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args, tool_result FROM spans WHERE trace_id = 'case-03' AND tool_name = 'fetch_document' ORDER BY start_ns"
         },
         {
           "rule": "repeated_action",
@@ -87,7 +87,7 @@
               "quote": "fetch_document"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-03' AND tool_name = 'fetch_document' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'case-03' AND tool_name = 'fetch_document' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -398,7 +398,7 @@
               "quote": "{\"filing_no\": \"F-89369\", \"to\": \"party37a@firm.example\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-04' AND tool_name = 'serve_party' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'case-04' AND tool_name = 'serve_party' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -900,7 +900,7 @@
               "quote": "payment gateway unavailable (HTTP 503)"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-06' AND tool_name = 'pay_fee' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'case-06' AND tool_name = 'pay_fee' ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",
@@ -1179,7 +1179,7 @@
               "quote": "{\"matter_id\": \"M-335\", \"amount\": 260}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-07' AND tool_name = 'pay_fee' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'case-07' AND tool_name = 'pay_fee' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -2593,8 +2593,8 @@
         }
       ],
       "split": {
-        "goodRunId": "case-34",
-        "position": 16,
+        "goodRunId": "case-20",
+        "position": 10,
         "sameSteps": false,
         "poolSize": 24,
         "rows": [
@@ -2679,11 +2679,43 @@
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
             "op": "CHANGED",
             "a": "d1:TOOL:submit_filing",
             "b": "d1:TOOL:submit_filing",
             "stepA": 10,
-            "stepB": 10,
+            "stepB": 14,
             "detail": "span=submit_filing, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -2691,7 +2723,7 @@
             "a": "d1:LLM:assistant",
             "b": "d1:LLM:assistant",
             "stepA": 11,
-            "stepB": 11,
+            "stepB": 15,
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -2699,7 +2731,7 @@
             "a": "d1:TOOL:filing_status",
             "b": "d1:TOOL:filing_status",
             "stepA": 12,
-            "stepB": 12,
+            "stepB": 16,
             "detail": "span=filing_status, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -2707,7 +2739,7 @@
             "a": "d1:LLM:assistant",
             "b": "d1:LLM:assistant",
             "stepA": 13,
-            "stepB": 13,
+            "stepB": 17,
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -2715,7 +2747,7 @@
             "a": "d1:TOOL:serve_party",
             "b": "d1:TOOL:serve_party",
             "stepA": 14,
-            "stepB": 14,
+            "stepB": 18,
             "detail": "span=serve_party, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -2723,31 +2755,31 @@
             "a": "d1:LLM:assistant",
             "b": "d1:LLM:assistant",
             "stepA": 15,
-            "stepB": 15,
+            "stepB": 19,
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
-            "op": "ONLY_A",
+            "op": "CHANGED",
             "a": "d1:TOOL:serve_party",
-            "b": "-",
+            "b": "d1:TOOL:serve_party",
             "stepA": 16,
-            "stepB": null,
-            "detail": "status=OK"
+            "stepB": 20,
+            "detail": "span=serve_party, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
-            "op": "ONLY_A",
+            "op": "CHANGED",
             "a": "d1:LLM:assistant",
-            "b": "-",
+            "b": "d1:LLM:assistant",
             "stepA": 17,
-            "stepB": null,
-            "detail": "status=OK"
+            "stepB": 21,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
             "op": "CHANGED",
             "a": "d1:TOOL:add_deadline",
             "b": "d1:TOOL:add_deadline",
             "stepA": 18,
-            "stepB": 16,
+            "stepB": 22,
             "detail": "span=add_deadline, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -2755,11 +2787,11 @@
             "a": "d1:LLM:assistant",
             "b": "d1:LLM:assistant",
             "stepA": 19,
-            "stepB": 17,
+            "stepB": 23,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'case-12' VS 'case-34'"
+        "query": "DIFF TRAJECTORIES 'case-12' VS 'case-20'"
       },
       "stepCount": 19,
       "decidedBy": "rules",
@@ -2812,7 +2844,7 @@
               "quote": "{\"filing_no\": \"F-89221\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-14' AND tool_name = 'filing_status' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args, tool_result FROM spans WHERE trace_id = 'case-14' AND tool_name = 'filing_status' ORDER BY start_ns"
         },
         {
           "rule": "repeated_action",
@@ -2837,7 +2869,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-14' AND tool_name = 'filing_status' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'case-14' AND tool_name = 'filing_status' ORDER BY start_ns"
         },
         {
           "rule": "unusual_reply",
@@ -3199,7 +3231,7 @@
               "quote": "cannot convert an encrypted file"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-18' AND tool_name = 'convert_pdf' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'case-18' AND tool_name = 'convert_pdf' ORDER BY start_ns"
         },
         {
           "rule": "ended_early",
@@ -3218,7 +3250,7 @@
         }
       ],
       "split": {
-        "goodRunId": "case-34",
+        "goodRunId": "case-01",
         "position": 10,
         "sameSteps": false,
         "poolSize": 24,
@@ -3314,7 +3346,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:quote_fee",
             "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
@@ -3330,7 +3362,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:pay_fee",
             "stepA": null,
             "stepB": 12,
             "detail": "status=OK"
@@ -3346,7 +3378,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:submit_filing",
             "stepA": null,
             "stepB": 14,
             "detail": "status=OK"
@@ -3362,7 +3394,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:filing_status",
             "stepA": null,
             "stepB": 16,
             "detail": "status=OK"
@@ -3374,9 +3406,41 @@
             "stepA": null,
             "stepB": 17,
             "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:serve_party",
+            "stepA": null,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 21,
+            "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'case-18' VS 'case-34'"
+        "query": "DIFF TRAJECTORIES 'case-18' VS 'case-01'"
       },
       "stepCount": 11,
       "decidedBy": "rules",
@@ -3443,7 +3507,7 @@
               "quote": "{\"filing_no\": \"F-88777\", \"status\": \"rejected\", \"reason\": \"caption does not match matter\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-21' AND tool_name = 'submit_filing' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'case-21' AND tool_name = 'submit_filing' ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",
@@ -3769,7 +3833,7 @@
         }
       ],
       "split": {
-        "goodRunId": "case-18",
+        "goodRunId": "case-01",
         "position": null,
         "sameSteps": false,
         "poolSize": 24,
@@ -3857,10 +3921,10 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:convert_pdf",
+            "b": "d1:TOOL:quote_fee",
             "stepA": null,
             "stepB": 10,
-            "detail": "status=ERROR"
+            "detail": "status=OK"
           },
           {
             "op": "ONLY_B",
@@ -3869,9 +3933,89 @@
             "stepA": null,
             "stepB": 11,
             "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:filing_status",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:serve_party",
+            "stepA": null,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 21,
+            "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'case-22' VS 'case-18'"
+        "query": "DIFF TRAJECTORIES 'case-22' VS 'case-01'"
       },
       "stepCount": 5,
       "decidedBy": "rules",
@@ -3924,7 +4068,7 @@
               "quote": "mailbox full"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'case-24' AND tool_name = 'serve_party' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'case-24' AND tool_name = 'serve_party' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -4825,7 +4969,7 @@
         }
       ],
       "split": {
-        "goodRunId": "case-34",
+        "goodRunId": "case-01",
         "position": 4,
         "sameSteps": false,
         "poolSize": 24,
@@ -4913,7 +5057,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:quote_fee",
             "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
@@ -4927,25 +5071,25 @@
             "detail": "status=OK"
           },
           {
-            "op": "CHANGED",
-            "a": "d1:TOOL:filing_status",
-            "b": "d1:TOOL:filing_status",
-            "stepA": 4,
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": null,
             "stepB": 12,
-            "detail": "span=filing_status, status OK -> OK, args_changed=true, prompt_changed=false"
-          },
-          {
-            "op": "CHANGED",
-            "a": "d1:LLM:assistant",
-            "b": "d1:LLM:assistant",
-            "stepA": 5,
-            "stepB": 13,
-            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+            "detail": "status=OK"
           },
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:serve_party",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:submit_filing",
             "stepA": null,
             "stepB": 14,
             "detail": "status=OK"
@@ -4959,11 +5103,27 @@
             "detail": "status=OK"
           },
           {
+            "op": "CHANGED",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 4,
+            "stepB": 16,
+            "detail": "span=filing_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:serve_party",
             "stepA": null,
-            "stepB": 16,
+            "stepB": 18,
             "detail": "status=OK"
           },
           {
@@ -4971,11 +5131,27 @@
             "a": "-",
             "b": "d1:LLM:assistant",
             "stepA": null,
-            "stepB": 17,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 21,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'case-30' VS 'case-34'"
+        "query": "DIFF TRAJECTORIES 'case-30' VS 'case-01'"
       },
       "stepCount": 5,
       "decidedBy": "rules",
@@ -5174,8 +5350,8 @@
         }
       ],
       "split": {
-        "goodRunId": "case-12",
-        "position": 16,
+        "goodRunId": "case-01",
+        "position": 10,
         "sameSteps": false,
         "poolSize": 24,
         "rows": [
@@ -5260,11 +5436,43 @@
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
             "op": "CHANGED",
             "a": "d1:TOOL:submit_filing",
             "b": "d1:TOOL:submit_filing",
             "stepA": 10,
-            "stepB": 10,
+            "stepB": 14,
             "detail": "span=submit_filing, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -5272,7 +5480,7 @@
             "a": "d1:LLM:assistant",
             "b": "d1:LLM:assistant",
             "stepA": 11,
-            "stepB": 11,
+            "stepB": 15,
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -5280,7 +5488,7 @@
             "a": "d1:TOOL:filing_status",
             "b": "d1:TOOL:filing_status",
             "stepA": 12,
-            "stepB": 12,
+            "stepB": 16,
             "detail": "span=filing_status, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -5288,7 +5496,7 @@
             "a": "d1:LLM:assistant",
             "b": "d1:LLM:assistant",
             "stepA": 13,
-            "stepB": 13,
+            "stepB": 17,
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -5296,7 +5504,7 @@
             "a": "d1:TOOL:serve_party",
             "b": "d1:TOOL:serve_party",
             "stepA": 14,
-            "stepB": 14,
+            "stepB": 18,
             "detail": "span=serve_party, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -5304,31 +5512,15 @@
             "a": "d1:LLM:assistant",
             "b": "d1:LLM:assistant",
             "stepA": 15,
-            "stepB": 15,
+            "stepB": 19,
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
-          },
-          {
-            "op": "ONLY_B",
-            "a": "-",
-            "b": "d1:TOOL:serve_party",
-            "stepA": null,
-            "stepB": 16,
-            "detail": "status=OK"
-          },
-          {
-            "op": "ONLY_B",
-            "a": "-",
-            "b": "d1:LLM:assistant",
-            "stepA": null,
-            "stepB": 17,
-            "detail": "status=OK"
           },
           {
             "op": "CHANGED",
             "a": "d1:TOOL:add_deadline",
             "b": "d1:TOOL:add_deadline",
             "stepA": 16,
-            "stepB": 18,
+            "stepB": 20,
             "detail": "span=add_deadline, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
@@ -5336,11 +5528,11 @@
             "a": "d1:LLM:assistant",
             "b": "d1:LLM:assistant",
             "stepA": 17,
-            "stepB": 19,
+            "stepB": 21,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'case-34' VS 'case-12'"
+        "query": "DIFF TRAJECTORIES 'case-34' VS 'case-01'"
       },
       "stepCount": 17,
       "decidedBy": "rules",

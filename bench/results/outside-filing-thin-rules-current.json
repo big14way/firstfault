@@ -1,7 +1,7 @@
 {
   "source": "samples/filing-thin.json (otlp, 37 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T14:25:28.843Z",
+  "checkedAt": "2026-12-31T22:20:51.315Z",
   "summary": {
     "runs": 37,
     "failed": 1,
@@ -73,7 +73,7 @@
               "quote": "fetch_document"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'ad9d2c257fe86385ae66c2f622a16d81' AND tool_name = 'fetch_document' ORDER BY start_ns"
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'ad9d2c257fe86385ae66c2f622a16d81' AND tool_name = 'fetch_document' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -400,7 +400,7 @@
               "quote": "payment gateway unavailable (HTTP 503)"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name = 'pay_fee' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name = 'pay_fee' ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",
@@ -415,7 +415,7 @@
               "quote": "submit_filing"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
         },
         {
@@ -431,7 +431,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -447,7 +447,7 @@
               "quote": "serve_party"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name IN ('pay_fee', 'serve_party') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name IN ('pay_fee', 'serve_party') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(serve_party)' GROUP BY trace_id"
         },
         {
@@ -463,7 +463,7 @@
               "quote": "add_deadline"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
         }
       ],
@@ -679,7 +679,7 @@
               "quote": "pay_fee"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '3103d792864e1c791b7add2d49b1f1d6' AND tool_name = 'pay_fee' ORDER BY start_ns"
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3103d792864e1c791b7add2d49b1f1d6' AND tool_name = 'pay_fee' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -926,7 +926,7 @@
               "quote": "pay_fee"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '090b24608fb2395d2785f720c33688fe' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '090b24608fb2395d2785f720c33688fe' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
         }
       ],
@@ -1181,7 +1181,7 @@
               "quote": "quote_fee"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'quote_fee') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'quote_fee') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(quote_fee)' GROUP BY trace_id"
         },
         {
@@ -1197,7 +1197,7 @@
               "quote": "pay_fee"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'pay_fee') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'pay_fee') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(pay_fee)' GROUP BY trace_id"
         },
         {
@@ -1213,7 +1213,7 @@
               "quote": "submit_filing"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'submit_filing') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'submit_filing') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(submit_filing)' GROUP BY trace_id"
         },
         {
@@ -1229,7 +1229,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -1245,7 +1245,7 @@
               "quote": "serve_party"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'serve_party') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'serve_party') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(serve_party)' GROUP BY trace_id"
         },
         {
@@ -1261,7 +1261,7 @@
               "quote": "add_deadline"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'add_deadline') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '661c20213bc02b9c805d422d0d1fdd14' AND tool_name IN ('validate_pdf', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(add_deadline)' GROUP BY trace_id"
         }
       ],
@@ -1472,7 +1472,7 @@
               "quote": "submit_filing"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('quote_fee', 'submit_filing') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('quote_fee', 'submit_filing') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
         },
         {
@@ -1488,7 +1488,7 @@
               "quote": "submit_filing"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
         },
         {
@@ -1504,7 +1504,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('quote_fee', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('quote_fee', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -1520,7 +1520,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -1536,7 +1536,7 @@
               "quote": "serve_party"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('quote_fee', 'serve_party') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('quote_fee', 'serve_party') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(serve_party)' GROUP BY trace_id"
         },
         {
@@ -1552,7 +1552,7 @@
               "quote": "serve_party"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('pay_fee', 'serve_party') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('pay_fee', 'serve_party') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(serve_party)' GROUP BY trace_id"
         },
         {
@@ -1568,7 +1568,7 @@
               "quote": "add_deadline"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('quote_fee', 'add_deadline') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('quote_fee', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
         },
         {
@@ -1584,13 +1584,13 @@
               "quote": "add_deadline"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7cc661423073292ba6896925c86479c3' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
         }
       ],
       "split": {
-        "goodRunId": "eddfb4986d4077e8276c4bf0e9cb8a15",
-        "position": 14,
+        "goodRunId": "c39fd4302593591ae9263fefbc1f1609",
+        "position": 8,
         "sameSteps": false,
         "poolSize": 35,
         "rows": [
@@ -1659,42 +1659,42 @@
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:TOOL:submit_filing",
-            "b": "d1:TOOL:submit_filing",
-            "stepA": 8,
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": null,
             "stepB": 8,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:LLM:chat m",
+            "op": "ONLY_B",
+            "a": "-",
             "b": "d1:LLM:chat m",
-            "stepA": 9,
+            "stepA": null,
             "stepB": 9,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:TOOL:filing_status",
-            "b": "d1:TOOL:filing_status",
-            "stepA": 10,
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:LLM:chat m",
+            "op": "ONLY_B",
+            "a": "-",
             "b": "d1:LLM:chat m",
-            "stepA": 11,
+            "stepA": null,
             "stepB": 11,
             "detail": "status=OK"
           },
           {
             "op": "SAME",
-            "a": "d1:TOOL:serve_party",
-            "b": "d1:TOOL:serve_party",
-            "stepA": 12,
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 8,
             "stepB": 12,
             "detail": "status=OK"
           },
@@ -1702,31 +1702,15 @@
             "op": "SAME",
             "a": "d1:LLM:chat m",
             "b": "d1:LLM:chat m",
-            "stepA": 13,
+            "stepA": 9,
             "stepB": 13,
             "detail": "status=OK"
           },
           {
-            "op": "ONLY_A",
-            "a": "d1:TOOL:serve_party",
-            "b": "-",
-            "stepA": 14,
-            "stepB": null,
-            "detail": "status=OK"
-          },
-          {
-            "op": "ONLY_A",
-            "a": "d1:LLM:chat m",
-            "b": "-",
-            "stepA": 15,
-            "stepB": null,
-            "detail": "status=OK"
-          },
-          {
             "op": "SAME",
-            "a": "d1:TOOL:add_deadline",
-            "b": "d1:TOOL:add_deadline",
-            "stepA": 16,
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 10,
             "stepB": 14,
             "detail": "status=OK"
           },
@@ -1734,12 +1718,60 @@
             "op": "SAME",
             "a": "d1:LLM:chat m",
             "b": "d1:LLM:chat m",
-            "stepA": 17,
+            "stepA": 11,
             "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 12,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 14,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 16,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 21,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES '7cc661423073292ba6896925c86479c3' VS 'eddfb4986d4077e8276c4bf0e9cb8a15'"
+        "query": "DIFF TRAJECTORIES '7cc661423073292ba6896925c86479c3' VS 'c39fd4302593591ae9263fefbc1f1609'"
       },
       "stepCount": 17,
       "decidedBy": "rules",
@@ -1803,7 +1835,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '4aa04f071deaa5c28c4b5022cba781a5' AND tool_name = 'filing_status' ORDER BY start_ns"
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '4aa04f071deaa5c28c4b5022cba781a5' AND tool_name = 'filing_status' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -2076,7 +2108,7 @@
               "quote": "validate_pdf"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '09da742eaf11603d19019dc03c337698' AND tool_name = 'validate_pdf' ORDER BY start_ns"
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '09da742eaf11603d19019dc03c337698' AND tool_name = 'validate_pdf' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -2366,11 +2398,11 @@
               "quote": "cannot convert an encrypted file"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '18b348b189a41185e95cca9f34c183f5' AND tool_name = 'convert_pdf' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = '18b348b189a41185e95cca9f34c183f5' AND tool_name = 'convert_pdf' ORDER BY start_ns"
         }
       ],
       "split": {
-        "goodRunId": "eddfb4986d4077e8276c4bf0e9cb8a15",
+        "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": 8,
         "sameSteps": false,
         "poolSize": 35,
@@ -2450,7 +2482,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:quote_fee",
             "stepA": null,
             "stepB": 8,
             "detail": "status=OK"
@@ -2466,7 +2498,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:pay_fee",
             "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
@@ -2482,7 +2514,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:submit_filing",
             "stepA": null,
             "stepB": 12,
             "detail": "status=OK"
@@ -2498,7 +2530,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:filing_status",
             "stepA": null,
             "stepB": 14,
             "detail": "status=OK"
@@ -2510,9 +2542,41 @@
             "stepA": null,
             "stepB": 15,
             "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:serve_party",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 19,
+            "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES '18b348b189a41185e95cca9f34c183f5' VS 'eddfb4986d4077e8276c4bf0e9cb8a15'"
+        "query": "DIFF TRAJECTORIES '18b348b189a41185e95cca9f34c183f5' VS 'cc4a930b055c85a11507751db4b710ed'"
       },
       "stepCount": 9,
       "decidedBy": "rules",
@@ -2580,7 +2644,7 @@
               "quote": "serve_party"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '77833f7e2cfde1ede8664d0b9fcbce1a' AND tool_name IN ('filing_status', 'serve_party') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '77833f7e2cfde1ede8664d0b9fcbce1a' AND tool_name IN ('filing_status', 'serve_party') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(filing_status) >> TOOL(serve_party)' GROUP BY trace_id"
         },
         {
@@ -2596,7 +2660,7 @@
               "quote": "add_deadline"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '77833f7e2cfde1ede8664d0b9fcbce1a' AND tool_name IN ('filing_status', 'add_deadline') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '77833f7e2cfde1ede8664d0b9fcbce1a' AND tool_name IN ('filing_status', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(filing_status) >> TOOL(add_deadline)' GROUP BY trace_id"
         },
         {
@@ -2612,7 +2676,7 @@
               "quote": "pay_fee"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '77833f7e2cfde1ede8664d0b9fcbce1a' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '77833f7e2cfde1ede8664d0b9fcbce1a' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
         }
       ],
@@ -2866,7 +2930,7 @@
               "quote": "mailbox full"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'd0ae10f1d75e159948667050b04775cd' AND tool_name = 'serve_party' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = 'd0ae10f1d75e159948667050b04775cd' AND tool_name = 'serve_party' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -3106,7 +3170,7 @@
               "quote": "submit_filing"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '36ea94b7d392e4ddcfc3ceb99ee11063' AND tool_name IN ('quote_fee', 'submit_filing') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '36ea94b7d392e4ddcfc3ceb99ee11063' AND tool_name IN ('quote_fee', 'submit_filing') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
         },
         {
@@ -3122,7 +3186,7 @@
               "quote": "submit_filing"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '36ea94b7d392e4ddcfc3ceb99ee11063' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '36ea94b7d392e4ddcfc3ceb99ee11063' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
         },
         {
@@ -3138,7 +3202,7 @@
               "quote": "pay_fee"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '36ea94b7d392e4ddcfc3ceb99ee11063' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '36ea94b7d392e4ddcfc3ceb99ee11063' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
         }
       ],
@@ -3403,12 +3467,12 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'e89bc1a6866ff13fbc0603953a112496' AND tool_name = 'filing_status' ORDER BY start_ns"
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'e89bc1a6866ff13fbc0603953a112496' AND tool_name = 'filing_status' ORDER BY start_ns"
         }
       ],
       "split": {
-        "goodRunId": "4aa04f071deaa5c28c4b5022cba781a5",
-        "position": 20,
+        "goodRunId": "c39fd4302593591ae9263fefbc1f1609",
+        "position": 16,
         "sameSteps": false,
         "poolSize": 35,
         "rows": [
@@ -3541,35 +3605,35 @@
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
+            "op": "ONLY_A",
             "a": "d1:TOOL:filing_status",
-            "b": "d1:TOOL:filing_status",
+            "b": "-",
             "stepA": 16,
-            "stepB": 16,
+            "stepB": null,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
+            "op": "ONLY_A",
             "a": "d1:LLM:chat m",
-            "b": "d1:LLM:chat m",
+            "b": "-",
             "stepA": 17,
-            "stepB": 17,
+            "stepB": null,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
+            "op": "ONLY_A",
             "a": "d1:TOOL:filing_status",
-            "b": "d1:TOOL:filing_status",
+            "b": "-",
             "stepA": 18,
-            "stepB": 18,
+            "stepB": null,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
+            "op": "ONLY_A",
             "a": "d1:LLM:chat m",
-            "b": "d1:LLM:chat m",
+            "b": "-",
             "stepA": 19,
-            "stepB": 19,
+            "stepB": null,
             "detail": "status=OK"
           },
           {
@@ -3657,7 +3721,7 @@
             "a": "d1:TOOL:serve_party",
             "b": "d1:TOOL:serve_party",
             "stepA": 30,
-            "stepB": 20,
+            "stepB": 16,
             "detail": "status=OK"
           },
           {
@@ -3665,7 +3729,7 @@
             "a": "d1:LLM:chat m",
             "b": "d1:LLM:chat m",
             "stepA": 31,
-            "stepB": 21,
+            "stepB": 17,
             "detail": "status=OK"
           },
           {
@@ -3673,7 +3737,7 @@
             "a": "d1:TOOL:serve_party",
             "b": "d1:TOOL:serve_party",
             "stepA": 32,
-            "stepB": 22,
+            "stepB": 18,
             "detail": "status=OK"
           },
           {
@@ -3681,7 +3745,7 @@
             "a": "d1:LLM:chat m",
             "b": "d1:LLM:chat m",
             "stepA": 33,
-            "stepB": 23,
+            "stepB": 19,
             "detail": "status=OK"
           },
           {
@@ -3689,7 +3753,7 @@
             "a": "d1:TOOL:add_deadline",
             "b": "d1:TOOL:add_deadline",
             "stepA": 34,
-            "stepB": 24,
+            "stepB": 20,
             "detail": "status=OK"
           },
           {
@@ -3697,11 +3761,11 @@
             "a": "d1:LLM:chat m",
             "b": "d1:LLM:chat m",
             "stepA": 35,
-            "stepB": 25,
+            "stepB": 21,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'e89bc1a6866ff13fbc0603953a112496' VS '4aa04f071deaa5c28c4b5022cba781a5'"
+        "query": "DIFF TRAJECTORIES 'e89bc1a6866ff13fbc0603953a112496' VS 'c39fd4302593591ae9263fefbc1f1609'"
       },
       "stepCount": 35,
       "decidedBy": "rules",
@@ -3751,7 +3815,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('get_matter', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('get_matter', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(get_matter) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -3767,7 +3831,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('fetch_document', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('fetch_document', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(fetch_document) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -3783,7 +3847,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('validate_pdf', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('validate_pdf', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -3799,7 +3863,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('quote_fee', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('quote_fee', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -3815,7 +3879,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -3831,12 +3895,12 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('submit_filing', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '854a690b33e935c7ce46b71190061897' AND tool_name IN ('submit_filing', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(submit_filing) >> TOOL(filing_status)' GROUP BY trace_id"
         }
       ],
       "split": {
-        "goodRunId": "eddfb4986d4077e8276c4bf0e9cb8a15",
+        "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": 2,
         "sameSteps": false,
         "poolSize": 35,
@@ -3908,7 +3972,7 @@
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:quote_fee",
             "stepA": null,
             "stepB": 8,
             "detail": "status=OK"
@@ -3922,25 +3986,25 @@
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:TOOL:filing_status",
-            "b": "d1:TOOL:filing_status",
-            "stepA": 2,
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:LLM:chat m",
+            "op": "ONLY_B",
+            "a": "-",
             "b": "d1:LLM:chat m",
-            "stepA": 3,
+            "stepA": null,
             "stepB": 11,
             "detail": "status=OK"
           },
           {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:submit_filing",
             "stepA": null,
             "stepB": 12,
             "detail": "status=OK"
@@ -3954,11 +4018,27 @@
             "detail": "status=OK"
           },
           {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 2,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
             "op": "ONLY_B",
             "a": "-",
-            "b": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:serve_party",
             "stepA": null,
-            "stepB": 14,
+            "stepB": 16,
             "detail": "status=OK"
           },
           {
@@ -3966,11 +4046,27 @@
             "a": "-",
             "b": "d1:LLM:chat m",
             "stepA": null,
-            "stepB": 15,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 19,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES '854a690b33e935c7ce46b71190061897' VS 'eddfb4986d4077e8276c4bf0e9cb8a15'"
+        "query": "DIFF TRAJECTORIES '854a690b33e935c7ce46b71190061897' VS 'cc4a930b055c85a11507751db4b710ed'"
       },
       "stepCount": 3,
       "decidedBy": "rules",
@@ -4052,7 +4148,7 @@
               "quote": "submit_filing"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('quote_fee', 'submit_filing') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('quote_fee', 'submit_filing') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
         },
         {
@@ -4068,7 +4164,7 @@
               "quote": "submit_filing"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('pay_fee', 'submit_filing') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
         },
         {
@@ -4084,7 +4180,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('quote_fee', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('quote_fee', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -4100,7 +4196,7 @@
               "quote": "filing_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('pay_fee', 'filing_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
         },
         {
@@ -4116,7 +4212,7 @@
               "quote": "serve_party"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('quote_fee', 'serve_party') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('quote_fee', 'serve_party') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(serve_party)' GROUP BY trace_id"
         },
         {
@@ -4132,7 +4228,7 @@
               "quote": "serve_party"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('pay_fee', 'serve_party') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('pay_fee', 'serve_party') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(serve_party)' GROUP BY trace_id"
         },
         {
@@ -4148,7 +4244,7 @@
               "quote": "add_deadline"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('quote_fee', 'add_deadline') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('quote_fee', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
         },
         {
@@ -4164,13 +4260,13 @@
               "quote": "add_deadline"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eddfb4986d4077e8276c4bf0e9cb8a15' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
         }
       ],
       "split": {
-        "goodRunId": "7cc661423073292ba6896925c86479c3",
-        "position": 14,
+        "goodRunId": "cc4a930b055c85a11507751db4b710ed",
+        "position": 8,
         "sameSteps": false,
         "poolSize": 35,
         "rows": [
@@ -4239,42 +4335,42 @@
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:TOOL:submit_filing",
-            "b": "d1:TOOL:submit_filing",
-            "stepA": 8,
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": null,
             "stepB": 8,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:LLM:chat m",
+            "op": "ONLY_B",
+            "a": "-",
             "b": "d1:LLM:chat m",
-            "stepA": 9,
+            "stepA": null,
             "stepB": 9,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:TOOL:filing_status",
-            "b": "d1:TOOL:filing_status",
-            "stepA": 10,
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
-            "a": "d1:LLM:chat m",
+            "op": "ONLY_B",
+            "a": "-",
             "b": "d1:LLM:chat m",
-            "stepA": 11,
+            "stepA": null,
             "stepB": 11,
             "detail": "status=OK"
           },
           {
             "op": "SAME",
-            "a": "d1:TOOL:serve_party",
-            "b": "d1:TOOL:serve_party",
-            "stepA": 12,
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 8,
             "stepB": 12,
             "detail": "status=OK"
           },
@@ -4282,31 +4378,31 @@
             "op": "SAME",
             "a": "d1:LLM:chat m",
             "b": "d1:LLM:chat m",
-            "stepA": 13,
+            "stepA": 9,
             "stepB": 13,
             "detail": "status=OK"
           },
           {
-            "op": "ONLY_B",
-            "a": "-",
-            "b": "d1:TOOL:serve_party",
-            "stepA": null,
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 10,
             "stepB": 14,
             "detail": "status=OK"
           },
           {
-            "op": "ONLY_B",
-            "a": "-",
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
             "b": "d1:LLM:chat m",
-            "stepA": null,
+            "stepA": 11,
             "stepB": 15,
             "detail": "status=OK"
           },
           {
             "op": "SAME",
-            "a": "d1:TOOL:add_deadline",
-            "b": "d1:TOOL:add_deadline",
-            "stepA": 14,
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 12,
             "stepB": 16,
             "detail": "status=OK"
           },
@@ -4314,12 +4410,28 @@
             "op": "SAME",
             "a": "d1:LLM:chat m",
             "b": "d1:LLM:chat m",
-            "stepA": 15,
+            "stepA": 13,
             "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 14,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 19,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'eddfb4986d4077e8276c4bf0e9cb8a15' VS '7cc661423073292ba6896925c86479c3'"
+        "query": "DIFF TRAJECTORIES 'eddfb4986d4077e8276c4bf0e9cb8a15' VS 'cc4a930b055c85a11507751db4b710ed'"
       },
       "stepCount": 15,
       "decidedBy": "rules",
@@ -4359,7 +4471,7 @@
               "quote": "pay_fee"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '3057ae4845cf083ce69ba33da41f1e87' AND tool_name IN ('pay_fee', 'serve_party') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3057ae4845cf083ce69ba33da41f1e87' AND tool_name IN ('pay_fee', 'serve_party') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(serve_party)' GROUP BY trace_id"
         },
         {
@@ -4375,7 +4487,7 @@
               "quote": "pay_fee"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '3057ae4845cf083ce69ba33da41f1e87' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3057ae4845cf083ce69ba33da41f1e87' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
         }
       ],

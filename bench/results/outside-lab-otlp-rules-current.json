@@ -1,7 +1,7 @@
 {
   "source": "samples/lab-otlp.json (otlp, 29 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T14:25:11.910Z",
+  "checkedAt": "2026-12-31T22:20:34.211Z",
   "summary": {
     "runs": 29,
     "failed": 11,
@@ -236,7 +236,7 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'e945cae41aed329a6108defceba604f1' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = 'e945cae41aed329a6108defceba604f1' AND tool_name = 'notify_clinician' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -453,7 +453,7 @@
               "quote": "analyser offline"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name = 'start_assay' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, status_message, tool_result FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name = 'start_assay' ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",
@@ -468,7 +468,7 @@
               "quote": "record_result"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name IN ('start_assay', 'record_result') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name IN ('start_assay', 'record_result') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(record_result)' GROUP BY trace_id"
         },
         {
@@ -484,7 +484,7 @@
               "quote": "record_result"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name IN ('assay_status', 'record_result') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name IN ('assay_status', 'record_result') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(record_result)' GROUP BY trace_id"
         },
         {
@@ -500,7 +500,7 @@
               "quote": "{\"sample_id\": \"S-400\", \"value\": 90}"
             }
           ],
-          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND (tool_name = 'record_result' OR tool_result LIKE '%90%') ORDER BY start_ns"
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND (tool_name = 'record_result' OR tool_result LIKE '%90%') ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",
@@ -515,7 +515,7 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
         },
         {
@@ -531,7 +531,7 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name IN ('assay_status', 'notify_clinician') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '81f7f01b8ed672db2cb5635e546d5c46' AND tool_name IN ('assay_status', 'notify_clinician') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],
@@ -707,7 +707,7 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '2c854c61c585bc7c45fb8531db665d7b' AND tool_name IN ('check_consent', 'start_assay') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '2c854c61c585bc7c45fb8531db665d7b' AND tool_name IN ('check_consent', 'start_assay') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
         },
         {
@@ -723,7 +723,7 @@
               "quote": "assay_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '2c854c61c585bc7c45fb8531db665d7b' AND tool_name IN ('check_consent', 'assay_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '2c854c61c585bc7c45fb8531db665d7b' AND tool_name IN ('check_consent', 'assay_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
         },
         {
@@ -739,7 +739,7 @@
               "quote": "record_result"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '2c854c61c585bc7c45fb8531db665d7b' AND tool_name IN ('check_consent', 'record_result') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '2c854c61c585bc7c45fb8531db665d7b' AND tool_name IN ('check_consent', 'record_result') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(record_result)' GROUP BY trace_id"
         },
         {
@@ -755,7 +755,7 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '2c854c61c585bc7c45fb8531db665d7b' AND tool_name IN ('check_consent', 'notify_clinician') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '2c854c61c585bc7c45fb8531db665d7b' AND tool_name IN ('check_consent', 'notify_clinician') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],
@@ -934,7 +934,7 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '931c4ef640b1dd6624bbfa1a8af08ed1' AND tool_name IN ('check_consent', 'start_assay') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '931c4ef640b1dd6624bbfa1a8af08ed1' AND tool_name IN ('check_consent', 'start_assay') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
         },
         {
@@ -950,7 +950,7 @@
               "quote": "assay_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '931c4ef640b1dd6624bbfa1a8af08ed1' AND tool_name IN ('check_consent', 'assay_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '931c4ef640b1dd6624bbfa1a8af08ed1' AND tool_name IN ('check_consent', 'assay_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
         }
       ],
@@ -1150,13 +1150,13 @@
               "quote": "{\"sample_id\": \"S-403\", \"text\": \"Glucose 89 mg/dL\", \"to\": \"dr.lee\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'dfed6b3c66f80ffcf02577f12f31592e' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = 'dfed6b3c66f80ffcf02577f12f31592e' AND tool_name = 'notify_clinician' ORDER BY start_ns"
         }
       ],
       "split": {
-        "goodRunId": "e945cae41aed329a6108defceba604f1",
-        "position": null,
-        "sameSteps": true,
+        "goodRunId": "f743ce6fe0dc4bb920519c40f0512a50",
+        "position": 16,
+        "sameSteps": false,
         "poolSize": 18,
         "rows": [
           {
@@ -1288,23 +1288,23 @@
             "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
           },
           {
-            "op": "CHANGED",
+            "op": "ONLY_A",
             "a": "d1:TOOL:notify_clinician",
-            "b": "d1:TOOL:notify_clinician",
+            "b": "-",
             "stepA": 16,
-            "stepB": 16,
-            "detail": "span=execute_tool notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+            "stepB": null,
+            "detail": "status=OK"
           },
           {
-            "op": "CHANGED",
+            "op": "ONLY_A",
             "a": "d1:LLM:m:chat m",
-            "b": "d1:LLM:m:chat m",
+            "b": "-",
             "stepA": 17,
-            "stepB": 17,
-            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+            "stepB": null,
+            "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'dfed6b3c66f80ffcf02577f12f31592e' VS 'e945cae41aed329a6108defceba604f1'"
+        "query": "DIFF TRAJECTORIES 'dfed6b3c66f80ffcf02577f12f31592e' VS 'f743ce6fe0dc4bb920519c40f0512a50'"
       },
       "stepCount": 17,
       "decidedBy": "rules",
@@ -1349,7 +1349,7 @@
               "quote": "{\"sample_id\": \"S-404\", \"value\": 87}"
             }
           ],
-          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'ed5d044c4048243ef99ae65c87ec59ad' AND (tool_name = 'record_result' OR tool_result LIKE '%87%') ORDER BY start_ns"
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'ed5d044c4048243ef99ae65c87ec59ad' AND (tool_name = 'record_result' OR tool_result LIKE '%87%') ORDER BY start_ns"
         }
       ],
       "split": {
@@ -1527,7 +1527,7 @@
               "quote": "{\"sample_id\": \"S-450\", \"assay\": \"glucose\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'c2a996deba9abdbca98971a76c691264' AND (tool_name = 'start_assay' OR tool_result LIKE '%S-450%') ORDER BY start_ns"
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'c2a996deba9abdbca98971a76c691264' AND (tool_name = 'start_assay' OR tool_result LIKE '%S-450%') ORDER BY start_ns"
         }
       ],
       "split": {
@@ -1688,7 +1688,7 @@
               "quote": "{\"saved\": false, \"reason\": \"record is locked\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'cf724c407aa7549d1cb645155c53e2c2' AND tool_name = 'record_result' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'cf724c407aa7549d1cb645155c53e2c2' AND tool_name = 'record_result' ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",
@@ -1703,7 +1703,7 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'cf724c407aa7549d1cb645155c53e2c2' AND tool_name IN ('record_result', 'notify_clinician') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'cf724c407aa7549d1cb645155c53e2c2' AND tool_name IN ('record_result', 'notify_clinician') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(record_result) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],
@@ -1882,7 +1882,7 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '33448265f2e7815350a50452e66811ea' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '33448265f2e7815350a50452e66811ea' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],
@@ -2075,7 +2075,7 @@
               "quote": "{\"sample_id\": \"S-409\", \"value\": 90}"
             }
           ],
-          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = '7a7e88b1af6176877be421ff6f9b38a6' AND (tool_name = 'record_result' OR tool_result LIKE '%90%') ORDER BY start_ns"
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '7a7e88b1af6176877be421ff6f9b38a6' AND (tool_name = 'record_result' OR tool_result LIKE '%90%') ORDER BY start_ns"
         },
         {
           "rule": "unusual_reply",
@@ -2090,7 +2090,7 @@
               "quote": "{\"state\": \"running\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = '7a7e88b1af6176877be421ff6f9b38a6' AND tool_name IN ('assay_status', 'record_result') ORDER BY start_ns"
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '7a7e88b1af6176877be421ff6f9b38a6' AND tool_name IN ('assay_status', 'record_result') ORDER BY start_ns"
         }
       ],
       "split": {
@@ -2265,7 +2265,7 @@
               "quote": "403 forbidden"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '913fd66160cab8ba454f4bf341476cf6' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, status_message, tool_result FROM spans WHERE trace_id = '913fd66160cab8ba454f4bf341476cf6' AND tool_name = 'notify_clinician' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -2443,7 +2443,7 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7431c6599d1a6619498e9c1e82ea2179' AND tool_name IN ('start_assay', 'assay_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7431c6599d1a6619498e9c1e82ea2179' AND tool_name IN ('start_assay', 'assay_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(assay_status)' GROUP BY trace_id"
         },
         {
@@ -2459,7 +2459,7 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7431c6599d1a6619498e9c1e82ea2179' AND tool_name IN ('start_assay', 'record_result') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7431c6599d1a6619498e9c1e82ea2179' AND tool_name IN ('start_assay', 'record_result') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(record_result)' GROUP BY trace_id"
         },
         {
@@ -2475,7 +2475,7 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '7431c6599d1a6619498e9c1e82ea2179' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7431c6599d1a6619498e9c1e82ea2179' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],

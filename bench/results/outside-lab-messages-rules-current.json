@@ -1,7 +1,7 @@
 {
   "source": "samples/lab-messages.json (run-list, 29 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T14:25:15.302Z",
+  "checkedAt": "2026-12-31T22:20:37.681Z",
   "summary": {
     "runs": 29,
     "failed": 11,
@@ -236,7 +236,7 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'good-two-clinicians' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'good-two-clinicians' AND tool_name = 'notify_clinician' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -469,7 +469,7 @@
               "quote": "{\"error\": \"analyser offline\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'bad-assay-down' AND tool_name = 'start_assay' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'bad-assay-down' AND tool_name = 'start_assay' ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",
@@ -1214,13 +1214,13 @@
               "quote": "{\"sample_id\": \"S-403\", \"text\": \"Glucose 89 mg/dL\", \"to\": \"dr.lee\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'bad-double-notify' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'bad-double-notify' AND tool_name = 'notify_clinician' ORDER BY start_ns"
         }
       ],
       "split": {
-        "goodRunId": "good-two-clinicians",
-        "position": null,
-        "sameSteps": true,
+        "goodRunId": "good-plain-1",
+        "position": 18,
+        "sameSteps": false,
         "poolSize": 18,
         "rows": [
           {
@@ -1368,23 +1368,23 @@
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
-            "op": "CHANGED",
+            "op": "ONLY_A",
             "a": "d1:TOOL:notify_clinician",
-            "b": "d1:TOOL:notify_clinician",
+            "b": "-",
             "stepA": 18,
-            "stepB": 18,
-            "detail": "span=notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+            "stepB": null,
+            "detail": "status=OK"
           },
           {
-            "op": "SAME",
+            "op": "ONLY_A",
             "a": "d1:LLM:assistant",
-            "b": "d1:LLM:assistant",
+            "b": "-",
             "stepA": 19,
-            "stepB": 19,
+            "stepB": null,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'bad-double-notify' VS 'good-two-clinicians'"
+        "query": "DIFF TRAJECTORIES 'bad-double-notify' VS 'good-plain-1'"
       },
       "stepCount": 19,
       "decidedBy": "rules",
@@ -1800,7 +1800,7 @@
               "quote": "{\"saved\": false, \"reason\": \"record is locked\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'bad-soft-fail' AND tool_name = 'record_result' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'bad-soft-fail' AND tool_name = 'record_result' ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",
@@ -2425,7 +2425,7 @@
               "quote": "{\"error\": \"403 forbidden\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'bad-notify-403' AND tool_name = 'notify_clinician' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'bad-notify-403' AND tool_name = 'notify_clinician' ORDER BY start_ns"
         }
       ],
       "split": {

@@ -266,6 +266,39 @@ It also confirmed limits that stand: six runs that all skip the same step come o
 
 Every one of these changes was measured on all the runs above before it was kept. Outside the pager desk no count in this file moved. The 11 of 20 is not a blind number: the pager desk is a tuning set from here on.
 
+**A sixth agent, also written to break it: the patch desk.** A fourth review session was given the repository as it stood after the pager desk (`a3834a9`) and the same job, and could read the rules. Its agent fixes bug tickets in code repositories: read the ticket, find the code and read the file before editing it, make the edit, run the tests after any edit and repeat until every test passes, commit to a branch named for the ticket, open a pull request and give its number. It never merges, never commits to main and never edits a test. When a ticket does not say what is wrong it asks on the ticket and changes nothing. It is scripted (`bench/outside/patch-gen.py`).
+
+There are 39 runs, 20 good and 19 with a planted fault, recorded the same three ways. The good runs include tests that fail and pass after a second edit (three red runs before green in one), a fix across two files, a second search, a test runner that timed out and then worked, an edit refused because the file had changed and made again after reading it again, two unclear tickets the agent asked about, and a ticket that was already fixed. The runs, the answer key and the findings of the first check, made with the code as it was, went into one commit (`d301d85`) before anything was changed:
+
+| Patch desk, rules alone | Faults found | False alarms | Good runs unsure |
+|---|---|---|---|
+| First check, OpenTelemetry with messages | 8 of 19 | 0 of 20 | 10 |
+| First check, list of messages | 8 of 19 | 0 of 20 | 10 |
+| First check, names and status only | 2 of 19 | 0 of 20 | 9 |
+| Now, OpenTelemetry with messages | 16 of 19 | 0 of 20 | 1 |
+| Now, list of messages | 16 of 19 | 0 of 20 | 1 |
+| Now, names and status only | 2 of 19 | 0 of 20 | 8 |
+
+The result files are `bench/results/outside-patch-*-rules-first.json` and `outside-patch-*-rules-current.json`. No model has read these runs.
+
+The first check is the blind number: fewer than half the faults, no good run called failed, and half the good runs marked unsure for doing what their instructions ask. What it showed, and what was changed:
+
+- **Opening a pull request was read as changing nothing.** Whether a step changes something is guessed from the verb its name opens with, and "open" was not one, since opening a file reads it. So the same pull request opened twice was clean, and a finding said "going by its name, open_pull_request changes nothing". Opening a thing that opening creates (a pull request, a ticket, an account) now counts as a change, and as one that adds each time it is done (`0a9fefb`).
+- **A reply that said the pull request was not created was read as success.** From a step that changes something, a state of `not_created`, `not sent` and the like now marks the step failed, unless the call asked for that state.
+- **A pull request number that was in no reply went unnoticed.** The agent reported #4453 where the tool had answered 4436. A reference had to hold letters. A number of three or more digits written with a # is now a reference too, and has to be in the run as that whole number (`1d1c634`).
+- **Counts in replies were not read.** Three failed tests, or no test collected at all, before a commit. A whole number in a reply is now read as nought or not. Failures above nought, or passes at nought, where every good run got the other, before a change good runs make only after that step, is a finding; a count whose name does not say how the call went (`"found": 0`) only makes the run unsure (`a3c99bf`).
+- **"After any edit run run_tests" was applied to the first edit only.** A run that edited, tested, edited again and committed without testing was unsure, and for another reason. The sentence now asks for the check after the last such change too, and the run is failed at the step it went on to.
+- **A merge the instructions forbid was clean.** No good run merges, and the instructions say "A person merges it, never you." A step that changes something, that no good run takes and that the instructions rule out by its verb is now a finding that quotes the sentence.
+- **Half the good runs were unsure for what the instructions ask.** A second edit after red tests is asked for by "repeat until every test passes"; a file read again after an edit was refused is the run looking before it tries again; a run that asks about an unclear ticket and stops took the path "if the ticket does not say what is wrong, ask on it … and change nothing" describes. None of the three is marked now. The last needed a correction in how instructions are read: the "not" in that condition had been taken to forbid the tool the sentence asks for (`5f2f426`).
+- **The run a finding was set against was often not a good one.** In 13 of the 19 findings the "nearest good run" was a run the same check marked unsure, or a faulty run it had missed. A finding is now set against the nearest run the check calls clean, and says so when only an unsure one could be used (`15f178b`).
+- **`check --project` found nothing for runs loaded from a span or OpenTelemetry file**, though the README said it would. Such runs are now stored under the file's project too (`bd2d19c`).
+
+The same review found that `promote` was not in the README's command list, had no `npm run` script and wrote nothing without saying why when it was not run in a terminal, and that a list of steps given out of order was checked without a word. All four are fixed: a list in which a tool's reply stands before its call is now named as out of order.
+
+Still missed, with messages: 3 of 19. A ticket that does not say what is wrong, fixed by guess where the instructions say to ask; a ticket lookup that answered with another ticket; a pull request whose title names another ticket. One good run is unsure: the ticket that was already fixed, where the agent stopped after reading it. Of the 14 found faults whose step the key marks, 11 are placed on that step. The other three are placed on the step that acted on a bad result, and quote the result: the commit after tests that failed or collected nothing, where the key marks the test run, and the pull request opened for a branch that was never committed to, where the key marks the commit. (On the pager desk the same count is 5 of 9, the rest on a neighbouring step.) With names and status only, 2 of 19 are found and 7 more are unsure, and 8 good runs are unsure: with no instructions on record, a second edit is only unusual.
+
+Every one of these changes was measured on all the runs above before it was kept. Outside the patch desk no count in this file moved. The 16 of 19 is not a blind number: the patch desk is a tuning set from here on.
+
 *The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
 
 Those 31 runs of the reader were traced to Future AGI's platform, and one evaluator task there judged whether each answer is supported by the record the reader was shown. It passed 30 and failed 1; the picture and the answer it failed are in the README under [Tracing and evals during the build](README.md#tracing-and-evals-during-the-build).

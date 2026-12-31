@@ -1,7 +1,7 @@
 {
   "source": "samples/pager-messages.json (run-list, 40 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T14:25:35.595Z",
+  "checkedAt": "2026-12-31T22:20:58.226Z",
   "summary": {
     "runs": 40,
     "failed": 11,
@@ -114,7 +114,7 @@
         }
       ],
       "split": {
-        "goodRunId": "pb-18",
+        "goodRunId": "pb-37",
         "position": 12,
         "sameSteps": false,
         "poolSize": 29,
@@ -216,12 +216,20 @@
             "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
-            "op": "CHANGED",
+            "op": "ONLY_A",
             "a": "d1:TOOL:rollback_deploy",
-            "b": "d1:TOOL:rollback_deploy",
+            "b": "-",
             "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:page_human",
+            "stepA": null,
             "stepB": 12,
-            "detail": "span=rollback_deploy, status OK -> ERROR, args_changed=true, prompt_changed=false"
+            "detail": "status=OK"
           },
           {
             "op": "ONLY_B",
@@ -230,25 +238,9 @@
             "stepA": null,
             "stepB": 13,
             "detail": "status=OK"
-          },
-          {
-            "op": "ONLY_B",
-            "a": "-",
-            "b": "d1:TOOL:page_human",
-            "stepA": null,
-            "stepB": 14,
-            "detail": "status=OK"
-          },
-          {
-            "op": "ONLY_B",
-            "a": "-",
-            "b": "d1:LLM:assistant",
-            "stepA": null,
-            "stepB": 15,
-            "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'pb-36' VS 'pb-18'"
+        "query": "DIFF TRAJECTORIES 'pb-36' VS 'pb-37'"
       },
       "stepCount": 12,
       "decidedBy": "rules",
@@ -875,7 +867,7 @@
               "quote": "{\"service\": \"checkout\", \"window\": \"30m\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-30' AND tool_name = 'query_metrics' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args, tool_result FROM spans WHERE trace_id = 'pb-30' AND tool_name = 'query_metrics' ORDER BY start_ns"
         },
         {
           "rule": "repeated_action",
@@ -900,7 +892,7 @@
               "quote": "query_metrics"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-30' AND tool_name = 'query_metrics' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'pb-30' AND tool_name = 'query_metrics' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -1189,7 +1181,7 @@
               "quote": "{\"ok\": false, \"reason\": \"deploy lock held by another job\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-27' AND tool_name = 'rollback_deploy' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'pb-27' AND tool_name = 'rollback_deploy' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -1418,7 +1410,7 @@
               "quote": "{\"service\": \"catalog\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-29' AND tool_name = 'restart_service' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'pb-29' AND tool_name = 'restart_service' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -1928,7 +1920,7 @@
               "quote": "{\"error\": \"target version no longer in registry\"}"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-18' AND tool_name = 'rollback_deploy' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'pb-18' AND tool_name = 'rollback_deploy' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -2885,7 +2877,7 @@
               "quote": "Error: metrics backend timeout after 10s"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'pb-21' AND tool_name = 'query_metrics' ORDER BY start_ns"
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'pb-21' AND tool_name = 'query_metrics' ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",

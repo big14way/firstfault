@@ -1,7 +1,7 @@
 {
   "source": "samples/pager-thin.json (otlp, 40 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T14:25:38.972Z",
+  "checkedAt": "2026-12-31T22:21:01.667Z",
   "summary": {
     "runs": 40,
     "failed": 2,
@@ -77,7 +77,7 @@
               "quote": "rollback_deploy"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '36c29db363db266df4825fb01d912a58' AND tool_name IN ('rollback_deploy', 'run_healthcheck') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '36c29db363db266df4825fb01d912a58' AND tool_name IN ('rollback_deploy', 'run_healthcheck') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(run_healthcheck)' GROUP BY trace_id"
         },
         {
@@ -93,7 +93,7 @@
               "quote": "rollback_deploy"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '36c29db363db266df4825fb01d912a58' AND tool_name IN ('rollback_deploy', 'post_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '36c29db363db266df4825fb01d912a58' AND tool_name IN ('rollback_deploy', 'post_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(post_status)' GROUP BY trace_id"
         },
         {
@@ -109,13 +109,13 @@
               "quote": "rollback_deploy"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '36c29db363db266df4825fb01d912a58' AND tool_name IN ('rollback_deploy', 'resolve_incident') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '36c29db363db266df4825fb01d912a58' AND tool_name IN ('rollback_deploy', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(resolve_incident)' GROUP BY trace_id"
         }
       ],
       "split": {
-        "goodRunId": "c87c731990eef7652c7a45bf4012b726",
-        "position": 10,
+        "goodRunId": "7ea53fc0a0c05d05f916728aa1c0883c",
+        "position": null,
         "sameSteps": false,
         "poolSize": 37,
         "rows": [
@@ -200,18 +200,10 @@
             "detail": "status=OK"
           },
           {
-            "op": "ONLY_A",
+            "op": "SAME",
             "a": "d1:TOOL:rollback_deploy",
-            "b": "-",
+            "b": "d1:TOOL:rollback_deploy",
             "stepA": 10,
-            "stepB": null,
-            "detail": "status=OK"
-          },
-          {
-            "op": "ONLY_B",
-            "a": "-",
-            "b": "d1:TOOL:page_human",
-            "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
           },
@@ -222,9 +214,57 @@
             "stepA": null,
             "stepB": 11,
             "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:post_status",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES '36c29db363db266df4825fb01d912a58' VS 'c87c731990eef7652c7a45bf4012b726'"
+        "query": "DIFF TRAJECTORIES '36c29db363db266df4825fb01d912a58' VS '7ea53fc0a0c05d05f916728aa1c0883c'"
       },
       "stepCount": 10,
       "decidedBy": "rules",
@@ -292,7 +332,7 @@
               "quote": "rollback_deploy"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '3bd3751baffea3f525c4a6ec11d52bb4' AND tool_name IN ('rollback_deploy', 'run_healthcheck') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3bd3751baffea3f525c4a6ec11d52bb4' AND tool_name IN ('rollback_deploy', 'run_healthcheck') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(run_healthcheck)' GROUP BY trace_id"
         }
       ],
@@ -503,7 +543,7 @@
               "quote": "post_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'c519801489c38e5d2b0c467e4dcc4c63' AND tool_name IN ('run_healthcheck', 'post_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'c519801489c38e5d2b0c467e4dcc4c63' AND tool_name IN ('run_healthcheck', 'post_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(run_healthcheck) >> TOOL(post_status)' GROUP BY trace_id"
         },
         {
@@ -519,14 +559,14 @@
               "quote": "resolve_incident"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'c519801489c38e5d2b0c467e4dcc4c63' AND tool_name IN ('run_healthcheck', 'resolve_incident') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'c519801489c38e5d2b0c467e4dcc4c63' AND tool_name IN ('run_healthcheck', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(run_healthcheck) >> TOOL(resolve_incident)' GROUP BY trace_id"
         }
       ],
       "split": {
-        "goodRunId": "b744f8a972b2070cbc85769200b86744",
-        "position": null,
-        "sameSteps": true,
+        "goodRunId": "eb6f3bdd96f0f2a959c78913eec54c91",
+        "position": 10,
+        "sameSteps": false,
         "poolSize": 37,
         "rows": [
           {
@@ -610,11 +650,43 @@
             "detail": "status=OK"
           },
           {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:scale_service",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
             "op": "SAME",
             "a": "d1:TOOL:post_status",
             "b": "d1:TOOL:post_status",
             "stepA": 10,
-            "stepB": 10,
+            "stepB": 14,
             "detail": "status=OK"
           },
           {
@@ -622,7 +694,7 @@
             "a": "d1:LLM:m:chat m",
             "b": "d1:LLM:m:chat m",
             "stepA": 11,
-            "stepB": 11,
+            "stepB": 15,
             "detail": "status=OK"
           },
           {
@@ -630,7 +702,7 @@
             "a": "d1:TOOL:resolve_incident",
             "b": "d1:TOOL:resolve_incident",
             "stepA": 12,
-            "stepB": 12,
+            "stepB": 16,
             "detail": "status=OK"
           },
           {
@@ -638,11 +710,11 @@
             "a": "d1:LLM:m:chat m",
             "b": "d1:LLM:m:chat m",
             "stepA": 13,
-            "stepB": 13,
+            "stepB": 17,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'c519801489c38e5d2b0c467e4dcc4c63' VS 'b744f8a972b2070cbc85769200b86744'"
+        "query": "DIFF TRAJECTORIES 'c519801489c38e5d2b0c467e4dcc4c63' VS 'eb6f3bdd96f0f2a959c78913eec54c91'"
       },
       "stepCount": 13,
       "decidedBy": "rules",
@@ -682,7 +754,7 @@
               "quote": "query_metrics"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'query_metrics') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'query_metrics') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(query_metrics)' GROUP BY trace_id"
         },
         {
@@ -698,7 +770,7 @@
               "quote": "list_deploys"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'list_deploys') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'list_deploys') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(list_deploys)' GROUP BY trace_id"
         },
         {
@@ -714,7 +786,7 @@
               "quote": "rollback_deploy"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'rollback_deploy') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'rollback_deploy') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(rollback_deploy)' GROUP BY trace_id"
         },
         {
@@ -730,7 +802,7 @@
               "quote": "run_healthcheck"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'run_healthcheck') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'run_healthcheck') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(run_healthcheck)' GROUP BY trace_id"
         },
         {
@@ -746,7 +818,7 @@
               "quote": "post_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'post_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'post_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(post_status)' GROUP BY trace_id"
         },
         {
@@ -762,7 +834,7 @@
               "quote": "resolve_incident"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'resolve_incident') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0ea566d38d782d49fa7208d96d195ce2' AND tool_name IN ('ack_alert', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(ack_alert) >> TOOL(resolve_incident)' GROUP BY trace_id"
         }
       ],
@@ -995,7 +1067,7 @@
               "quote": "query_metrics"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'ca009600229765532fd310b89db91e77' AND tool_name = 'query_metrics' ORDER BY start_ns"
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'ca009600229765532fd310b89db91e77' AND tool_name = 'query_metrics' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -1292,14 +1364,14 @@
               "quote": "page_human"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'c87c731990eef7652c7a45bf4012b726' AND tool_name IN ('page_human', 'resolve_incident') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'c87c731990eef7652c7a45bf4012b726' AND tool_name IN ('page_human', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND tool_name = 'resolve_incident' GROUP BY trace_id"
         }
       ],
       "split": {
-        "goodRunId": "283b899a1c4f489d32f48e26fbe9b59f",
-        "position": null,
-        "sameSteps": true,
+        "goodRunId": "eb6f3bdd96f0f2a959c78913eec54c91",
+        "position": 10,
+        "sameSteps": false,
         "poolSize": 37,
         "rows": [
           {
@@ -1383,10 +1455,18 @@
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
+            "op": "ONLY_A",
             "a": "d1:TOOL:page_human",
-            "b": "d1:TOOL:page_human",
+            "b": "-",
             "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:scale_service",
+            "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
           },
@@ -1397,9 +1477,57 @@
             "stepA": 11,
             "stepB": 11,
             "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:post_status",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'c87c731990eef7652c7a45bf4012b726' VS '283b899a1c4f489d32f48e26fbe9b59f'"
+        "query": "DIFF TRAJECTORIES 'c87c731990eef7652c7a45bf4012b726' VS 'eb6f3bdd96f0f2a959c78913eec54c91'"
       },
       "stepCount": 11,
       "decidedBy": "rules",
@@ -1491,7 +1619,7 @@
               "quote": "run_healthcheck"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '595f6914004338b0e03ffc000041759a' AND tool_name = 'run_healthcheck' ORDER BY start_ns"
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '595f6914004338b0e03ffc000041759a' AND tool_name = 'run_healthcheck' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -1778,7 +1906,7 @@
               "quote": "run_healthcheck"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '36733dc50bf5b05a1efca7af146e4dfe' AND tool_name = 'run_healthcheck' ORDER BY start_ns"
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '36733dc50bf5b05a1efca7af146e4dfe' AND tool_name = 'run_healthcheck' ORDER BY start_ns"
         }
       ],
       "split": {
@@ -2022,11 +2150,11 @@
               "quote": "target version no longer in registry"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '29a528ab9e482c789df63704553ca48f' AND tool_name = 'rollback_deploy' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = '29a528ab9e482c789df63704553ca48f' AND tool_name = 'rollback_deploy' ORDER BY start_ns"
         }
       ],
       "split": {
-        "goodRunId": "36c29db363db266df4825fb01d912a58",
+        "goodRunId": "7ea53fc0a0c05d05f916728aa1c0883c",
         "position": 10,
         "sameSteps": false,
         "poolSize": 38,
@@ -2120,11 +2248,11 @@
             "detail": "span=execute_tool rollback_deploy, status ERROR -> OK, args_changed=false, prompt_changed=false"
           },
           {
-            "op": "ONLY_A",
+            "op": "SAME",
             "a": "d1:LLM:m:chat m",
-            "b": "-",
+            "b": "d1:LLM:m:chat m",
             "stepA": 11,
-            "stepB": null,
+            "stepB": 11,
             "detail": "status=OK"
           },
           {
@@ -2136,15 +2264,55 @@
             "detail": "status=OK"
           },
           {
-            "op": "ONLY_A",
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
             "a": "d1:LLM:m:chat m",
-            "b": "-",
+            "b": "d1:LLM:m:chat m",
             "stepA": 13,
-            "stepB": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:post_status",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 17,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES '29a528ab9e482c789df63704553ca48f' VS '36c29db363db266df4825fb01d912a58'"
+        "query": "DIFF TRAJECTORIES '29a528ab9e482c789df63704553ca48f' VS '7ea53fc0a0c05d05f916728aa1c0883c'"
       },
       "stepCount": 13,
       "decidedBy": "rules",
@@ -2254,7 +2422,7 @@
               "quote": "post_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '0cf2a6714ba7ea849f2a8956e87a0414' AND tool_name IN ('run_healthcheck', 'post_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0cf2a6714ba7ea849f2a8956e87a0414' AND tool_name IN ('run_healthcheck', 'post_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(run_healthcheck) >> TOOL(post_status)' GROUP BY trace_id"
         },
         {
@@ -2270,7 +2438,7 @@
               "quote": "resolve_incident"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '0cf2a6714ba7ea849f2a8956e87a0414' AND tool_name IN ('run_healthcheck', 'resolve_incident') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0cf2a6714ba7ea849f2a8956e87a0414' AND tool_name IN ('run_healthcheck', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(run_healthcheck) >> TOOL(resolve_incident)' GROUP BY trace_id"
         },
         {
@@ -2286,7 +2454,7 @@
               "quote": "rollback_deploy"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '0cf2a6714ba7ea849f2a8956e87a0414' AND tool_name IN ('rollback_deploy', 'run_healthcheck') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0cf2a6714ba7ea849f2a8956e87a0414' AND tool_name IN ('rollback_deploy', 'run_healthcheck') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(run_healthcheck)' GROUP BY trace_id"
         }
       ],
@@ -2481,7 +2649,7 @@
               "quote": "post_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'b744f8a972b2070cbc85769200b86744' AND tool_name IN ('run_healthcheck', 'post_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'b744f8a972b2070cbc85769200b86744' AND tool_name IN ('run_healthcheck', 'post_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(run_healthcheck) >> TOOL(post_status)' GROUP BY trace_id"
         },
         {
@@ -2497,14 +2665,14 @@
               "quote": "resolve_incident"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'b744f8a972b2070cbc85769200b86744' AND tool_name IN ('run_healthcheck', 'resolve_incident') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'b744f8a972b2070cbc85769200b86744' AND tool_name IN ('run_healthcheck', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(run_healthcheck) >> TOOL(resolve_incident)' GROUP BY trace_id"
         }
       ],
       "split": {
-        "goodRunId": "c519801489c38e5d2b0c467e4dcc4c63",
-        "position": null,
-        "sameSteps": true,
+        "goodRunId": "eb6f3bdd96f0f2a959c78913eec54c91",
+        "position": 10,
+        "sameSteps": false,
         "poolSize": 37,
         "rows": [
           {
@@ -2588,11 +2756,43 @@
             "detail": "status=OK"
           },
           {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:scale_service",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
             "op": "SAME",
             "a": "d1:TOOL:post_status",
             "b": "d1:TOOL:post_status",
             "stepA": 10,
-            "stepB": 10,
+            "stepB": 14,
             "detail": "status=OK"
           },
           {
@@ -2600,7 +2800,7 @@
             "a": "d1:LLM:m:chat m",
             "b": "d1:LLM:m:chat m",
             "stepA": 11,
-            "stepB": 11,
+            "stepB": 15,
             "detail": "status=OK"
           },
           {
@@ -2608,7 +2808,7 @@
             "a": "d1:TOOL:resolve_incident",
             "b": "d1:TOOL:resolve_incident",
             "stepA": 12,
-            "stepB": 12,
+            "stepB": 16,
             "detail": "status=OK"
           },
           {
@@ -2616,11 +2816,11 @@
             "a": "d1:LLM:m:chat m",
             "b": "d1:LLM:m:chat m",
             "stepA": 13,
-            "stepB": 13,
+            "stepB": 17,
             "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'b744f8a972b2070cbc85769200b86744' VS 'c519801489c38e5d2b0c467e4dcc4c63'"
+        "query": "DIFF TRAJECTORIES 'b744f8a972b2070cbc85769200b86744' VS 'eb6f3bdd96f0f2a959c78913eec54c91'"
       },
       "stepCount": 13,
       "decidedBy": "rules",
@@ -2659,14 +2859,14 @@
               "quote": "page_human"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '283b899a1c4f489d32f48e26fbe9b59f' AND tool_name IN ('page_human', 'resolve_incident') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '283b899a1c4f489d32f48e26fbe9b59f' AND tool_name IN ('page_human', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND tool_name = 'resolve_incident' GROUP BY trace_id"
         }
       ],
       "split": {
-        "goodRunId": "c87c731990eef7652c7a45bf4012b726",
-        "position": null,
-        "sameSteps": true,
+        "goodRunId": "eb6f3bdd96f0f2a959c78913eec54c91",
+        "position": 10,
+        "sameSteps": false,
         "poolSize": 37,
         "rows": [
           {
@@ -2750,10 +2950,18 @@
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
+            "op": "ONLY_A",
             "a": "d1:TOOL:page_human",
-            "b": "d1:TOOL:page_human",
+            "b": "-",
             "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:scale_service",
+            "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
           },
@@ -2764,9 +2972,57 @@
             "stepA": 11,
             "stepB": 11,
             "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:post_status",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES '283b899a1c4f489d32f48e26fbe9b59f' VS 'c87c731990eef7652c7a45bf4012b726'"
+        "query": "DIFF TRAJECTORIES '283b899a1c4f489d32f48e26fbe9b59f' VS 'eb6f3bdd96f0f2a959c78913eec54c91'"
       },
       "stepCount": 11,
       "decidedBy": "rules",
@@ -2833,14 +3089,14 @@
               "quote": "page_human"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'd63f5818211166704fb930fe97d937c5' AND tool_name IN ('page_human', 'resolve_incident') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'd63f5818211166704fb930fe97d937c5' AND tool_name IN ('page_human', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND tool_name = 'resolve_incident' GROUP BY trace_id"
         }
       ],
       "split": {
-        "goodRunId": "c87c731990eef7652c7a45bf4012b726",
-        "position": null,
-        "sameSteps": true,
+        "goodRunId": "eb6f3bdd96f0f2a959c78913eec54c91",
+        "position": 10,
+        "sameSteps": false,
         "poolSize": 37,
         "rows": [
           {
@@ -2924,10 +3180,18 @@
             "detail": "status=OK"
           },
           {
-            "op": "SAME",
+            "op": "ONLY_A",
             "a": "d1:TOOL:page_human",
-            "b": "d1:TOOL:page_human",
+            "b": "-",
             "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:scale_service",
+            "stepA": null,
             "stepB": 10,
             "detail": "status=OK"
           },
@@ -2938,9 +3202,57 @@
             "stepA": 11,
             "stepB": 11,
             "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:post_status",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
           }
         ],
-        "query": "DIFF TRAJECTORIES 'd63f5818211166704fb930fe97d937c5' VS 'c87c731990eef7652c7a45bf4012b726'"
+        "query": "DIFF TRAJECTORIES 'd63f5818211166704fb930fe97d937c5' VS 'eb6f3bdd96f0f2a959c78913eec54c91'"
       },
       "stepCount": 11,
       "decidedBy": "rules",
@@ -2984,7 +3296,7 @@
               "quote": "metrics backend timeout after 10s"
             }
           ],
-          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name = 'query_metrics' ORDER BY start_ns"
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name = 'query_metrics' ORDER BY start_ns"
         },
         {
           "rule": "prerequisite_skipped",
@@ -2999,7 +3311,7 @@
               "quote": "list_deploys"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'list_deploys') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'list_deploys') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(list_deploys)' GROUP BY trace_id"
         },
         {
@@ -3015,7 +3327,7 @@
               "quote": "rollback_deploy"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'rollback_deploy') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'rollback_deploy') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(rollback_deploy)' GROUP BY trace_id"
         },
         {
@@ -3031,7 +3343,7 @@
               "quote": "run_healthcheck"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'run_healthcheck') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'run_healthcheck') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(run_healthcheck)' GROUP BY trace_id"
         },
         {
@@ -3047,7 +3359,7 @@
               "quote": "post_status"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'post_status') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'post_status') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(post_status)' GROUP BY trace_id"
         },
         {
@@ -3063,7 +3375,7 @@
               "quote": "resolve_incident"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'resolve_incident') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3950b8296440c000b3f120e7cb392c99' AND tool_name IN ('query_metrics', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(resolve_incident)' GROUP BY trace_id"
         }
       ],
@@ -3293,7 +3605,7 @@
               "quote": "list_deploys"
             }
           ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'dd996424d78aed098002c5d3a43ff38c' AND tool_name IN ('query_metrics', 'list_deploys') ORDER BY start_ns",
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'dd996424d78aed098002c5d3a43ff38c' AND tool_name IN ('query_metrics', 'list_deploys') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(query_metrics) >> TOOL(list_deploys)' GROUP BY trace_id"
         }
       ],

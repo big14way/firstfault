@@ -19,7 +19,7 @@ FAILED  5c81ea7c5d89…  (RefundDesk, 9 steps)
 
 One finding from `npm run demo`, shortened.
 
-Checked once on each of five agents written by someone else. With a small model as reader on the first two: 15 of 29 planted faults found, 1 false alarm in 28 good runs. With the rules alone on the other three, which reviewers wrote to break it: 24 of 51 found, 9 false alarms in 55 good runs; now 34 of 51 and none. Each first result is in the history before its fixes. Misses included: [Measured so far](#measured-so-far).
+Checked once on each of six agents written by someone else. With a small model as reader on the first two: 15 of 29 planted faults found, 1 false alarm in 28 good runs. With the rules alone on the other four, which reviewers wrote to break it: 32 of 70 found, 9 false alarms in 75 good runs; now 50 of 70 and none. Each first result is in the history before its fixes. Misses included: [Measured so far](#measured-so-far).
 
 ## The problem
 
@@ -36,7 +36,7 @@ An engineer whose agent failed overnight has a recording of every step and still
 | "Load our recorded runs and find the step that failed." | Every finding names the first wrong step and prints the TrajectDB query behind it, as in the example above. `npm run query -- "<statement>"` runs any of them. |
 | "Explain the cause, and show where good and bad runs split." | Every finding gives the cause with quotes from the record, the nearest good run and the step where the two split. The report page puts the two runs side by side (third picture under [Try it](#try-it)). |
 | Real problem, real value | [The problem](#the-problem). |
-| Works live | `npm run demo` takes about three seconds on a laptop, with no key and no account, and writes `report.html`. The page it writes for the sample runs is at [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app). |
+| Works live | `npm run demo` takes about four seconds on a laptop, with no key and no account, and writes `report.html`. The page it writes for the sample runs is at [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app). |
 | Doesn't hallucinate | [How it avoids hallucinating](#how-it-avoids-hallucinating). |
 | Agent design | Two Omega agents: a reader, and a second check whose job is to knock the reader's finding down. Tools to read and search a long run. Memory of the faults an engineer confirmed, kept as TrajectDB scores. Nothing is written without a yes. They run with `--model` and a free key ([Try it](#try-it)); how they work is under [How it decides](#how-it-decides). |
 | Bonus: "Future AGI tracing and evals used during the build" | [Tracing and evals during the build](#tracing-and-evals-during-the-build): a trace of one full run, the eval scores, and the bug a trace exposed. |
@@ -200,8 +200,9 @@ To score Firstfault on runs of your own that have an answer key: check them with
 | Lab desk (`815e96f`), rules alone. Its author could read the rules and aimed at what they do not cover | 4 of 13 | 2 of 16 |
 | Filing desk (`267a686`), rules alone. Written the same way by a second reviewer, after the lab desk's fixes | 10 of 18 | 4 of 19 |
 | Pager desk (`c695f72`), rules alone. Written the same way by a third reviewer, after the filing desk's fixes | 10 of 20 | 3 of 20 |
+| Patch desk (`d301d85`), rules alone. Written the same way by a fourth reviewer, after the pager desk's fixes | 8 of 19 | 0 of 20, with 10 more marked unsure |
 
-Each check was followed by fixes that name no agent, and each fix was measured on every data set here before it was kept. The last three rows are the recording with messages; from a list of chat messages the lab desk's first check found 3 of 13. With the code as it is now, the rules alone find 4 of 13, 4 of 16, 11 of 13, 12 of 18 and 11 of 20 on these five agents with no false alarm. After the first two rounds of fixes the free `gemini-3.5-flash-lite` as reader found 7 of 13 and 5 of 16 on the first two, also with none. Those are not blind numbers: the five agents are tuning sets now.
+Each check was followed by fixes that name no agent, and each fix was measured on every data set here before it was kept. The last four rows are the recording with messages; from a list of chat messages the lab desk's first check found 3 of 13. With the code as it is now, the rules alone find 4 of 13, 4 of 16, 11 of 13, 12 of 18, 11 of 20 and 16 of 19 on these six agents with no false alarm, and 1 of the patch desk's 20 good runs is unsure. Where the answer key marks a step, the step Firstfault names is the key's for 5 of the 9 faults found on the pager desk and 11 of the 14 on the patch desk; the rest are on a neighbouring step, most often the one that acted on a bad result where the key marks the result. After the first two rounds of fixes the free `gemini-3.5-flash-lite` as reader found 7 of 13 and 5 of 16 on the first two, also with none. Those are not blind numbers: the six agents are tuning sets now.
 
 **Public benchmarks, held out.**
 
@@ -226,7 +227,7 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 
 **What the numbers say.**
 
-- False alarms are rare once an agent has been seen, and not before: with the rules alone, as the code is now, there is none on the seven agents above where their messages were recorded, 1 in 20 on the pager desk recorded with names and status only, and at most 1 in 40 passed runs on each tau-bench sample. But the three agents written to break it drew 2 of 16, 4 of 19 and 3 of 20 on first sight.
+- False alarms are rare once an agent has been seen, and not before: with the rules alone, as the code is now, there is none on the eight agents above where their messages were recorded, 1 in 20 on the pager desk recorded with names and status only, and at most 1 in 40 passed runs on each tau-bench sample. But three of the four agents written to break it drew 2 of 16, 4 of 19 and 3 of 20 on first sight, and the fourth drew none with half its good runs marked unsure.
 - Recall is the weak side. Without a model Firstfault finds what shows in the structure of a run (a failed step never recovered, a loop, a step the instructions name that was skipped or never came, a value or a reference that came from nowhere) and misses most faults that are only in content.
 - A small model as reader adds catches. On tau-bench it adds false alarms as well, which is why a finding that rests on the reader alone has to pass a second check and quote the record.
 
@@ -238,7 +239,7 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 | "The problem you solved, and your stack" | [The problem](#the-problem). |
 | "A public GitHub repo with a clear README" and "Setup steps another team could follow" | [Try it](#try-it): `npm ci`, `npm run setup`, `npm run demo`, on Node 22.18 or later. |
 | "Your project must run from its public repo." | `npm run demo` needs no key and no account. `npm run setup` fetches the TrajectDB binary; nothing else is installed. |
-| "Judges try it on things you have not seen." | `npm run check -- <file or folder>` reads runs it has never seen in the shapes under [What it reads](#what-it-reads). What it does on five agents written by someone else is under [Measured so far](#measured-so-far). |
+| "Judges try it on things you have not seen." | `npm run check -- <file or folder>` reads runs it has never seen in the shapes under [What it reads](#what-it-reads). What it does on six agents written by someone else is under [Measured so far](#measured-so-far). |
 | "Hard-coded answers mean disqualification." | No tool or agent name from the sample runs is in `src/`, and `test/no-names.test.ts` fails if one is added. The code holds two general lists: the verbs that mark a step as changing something (`CHANGE_VERBS` in `src/signals.ts`), and the speaker names chat frameworks give a code runner (`computer_terminal`, `code_executor`), by which a tool's reply is told from an agent's message in a chat log. Answer keys are read only by the scoring scripts in `bench/` and `evals/`, after the check has answered. |
 | "Tell us what you built before 15 December." | Nothing. The first commit is from 30 December 2026. |
 | "Every submission uses Future AGI to evaluate, guard or observe its agent." | Omega runs both agents and the eval suite, and their runs are traced on Future AGI's platform: [Tracing and evals during the build](#tracing-and-evals-during-the-build). |
@@ -253,9 +254,11 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 - With only step names and status recorded, Firstfault finds faults that show in structure. A wrong value inside a correct-looking call needs recorded content and a model.
 - On two agents it had never seen, written by someone else, Firstfault found 5 of 13 and then 10 of 16 planted faults with a small model as reader, and 2 of 13 and 2 of 16 with the rules alone, with 1 false alarm in 28 good runs. Most of what it missed shows only in content.
 - On a third, a fourth and a fifth, written by reviewers who could read the rules, the rules alone found 4 of 13, 10 of 18 and 10 of 20 and called 2 of 16, 4 of 19 and 3 of 20 good runs failed. A new agent can still show a normal behaviour the rules take for a fault: waiting on a job did on the third; a fee waiver, a notice sent another way and a correct refusal did on the fourth; a service that recovered with nothing changed and a hand-over to a person did on the fifth. Each round of fixes removed the last round's false alarms and the next agent found new ones.
+- On a sixth, a code-repair desk written by a fourth reviewer, the first check found 8 of 19 and called no good run failed, but marked 10 of its 20 good runs unsure for doing what their instructions ask: editing again after red tests, or stopping to ask about an unclear ticket. It finds 16 of 19 now with 1 good run unsure. Still passed as clean: a fix guessed for a ticket that does not say what is wrong, a ticket lookup that answered with another ticket, and a pull request titled with another ticket's number.
 - Removing those false alarms made the unsure list longer: 6 of the filing desk's 19 good runs are unsure now.
 - On the fifth agent 8 of 20 planted faults are still passed as clean, all with the step order of a good run: a change made during a change freeze, a rollback to the broken version, a rollback that updated none of the pods, a service scaled to twenty times its size. The fault is in a number or in what a reply means, and no rule reads that.
 - "Good run" in a finding means a run in which no step was found to have failed. A faulty run that leaves no mark counts as one, so "in 24 of 24 good runs" can include runs that were not good. The output says so once per report.
+- Steps given as a list are taken in the order of the list. A list in which a tool's reply stands before the call that asked for it is named as out of order when it is loaded; any other reordering cannot be seen.
 - When every run of an agent shares one fault there is no good run to show it, and the runs come out CLEAN. The check says when it had too few good runs to compare with; it cannot tell six runs that share a fault from six good ones.
 - The rule for a value that no reply contains needs recorded arguments and 8 good runs that make the same call, and it stops seeing a made-up value once more than about 1 run in 10 shares it. A value the agent rightly works out for itself is safe only because good runs then work it out too.
 - Where the reader finds a fault that is only in content, it often names the step where the agent went on as if nothing had happened, not the tool call that first went wrong: 2 of 10 exact on the pipeline desk.
