@@ -1,7 +1,7 @@
 {
   "source": "samples/lab-messages.json (run-list, 29 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T13:13:20.331Z",
+  "checkedAt": "2026-12-31T13:54:46.963Z",
   "summary": {
     "runs": 29,
     "failed": 11,
@@ -242,6 +242,7 @@
       "split": {
         "goodRunId": "good-plain-1",
         "position": 18,
+        "sameSteps": false,
         "poolSize": 17,
         "rows": [
           {
@@ -483,7 +484,8 @@
               "quote": "record_result"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(record_result)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-assay-down' AND tool_name IN ('start_assay', 'record_result') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(record_result)' GROUP BY trace_id"
         },
         {
           "rule": "prerequisite_skipped",
@@ -498,7 +500,8 @@
               "quote": "record_result"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(record_result)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-assay-down' AND tool_name IN ('assay_status', 'record_result') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(record_result)' GROUP BY trace_id"
         },
         {
           "rule": "unsourced_value",
@@ -528,7 +531,8 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-assay-down' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
         },
         {
           "rule": "prerequisite_skipped",
@@ -543,12 +547,14 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(notify_clinician)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-assay-down' AND tool_name IN ('assay_status', 'notify_clinician') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(assay_status) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],
       "split": {
         "goodRunId": "good-plain-0",
         "position": 8,
+        "sameSteps": false,
         "poolSize": 18,
         "rows": [
           {
@@ -733,7 +739,8 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-skip-consent' AND tool_name IN ('check_consent', 'start_assay') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
         },
         {
           "rule": "prerequisite_skipped",
@@ -748,7 +755,8 @@
               "quote": "assay_status"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-skip-consent' AND tool_name IN ('check_consent', 'assay_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
         },
         {
           "rule": "prerequisite_skipped",
@@ -763,7 +771,8 @@
               "quote": "record_result"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(record_result)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-skip-consent' AND tool_name IN ('check_consent', 'record_result') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(record_result)' GROUP BY trace_id"
         },
         {
           "rule": "prerequisite_skipped",
@@ -778,12 +787,14 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(notify_clinician)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-skip-consent' AND tool_name IN ('check_consent', 'notify_clinician') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],
       "split": {
         "goodRunId": "good-plain-1",
         "position": 6,
+        "sameSteps": false,
         "poolSize": 18,
         "rows": [
           {
@@ -971,7 +982,8 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-late-consent' AND tool_name IN ('check_consent', 'start_assay') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(start_assay)' GROUP BY trace_id"
         },
         {
           "rule": "prerequisite_skipped",
@@ -986,12 +998,14 @@
               "quote": "assay_status"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-late-consent' AND tool_name IN ('check_consent', 'assay_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(check_consent) >> TOOL(assay_status)' GROUP BY trace_id"
         }
       ],
       "split": {
         "goodRunId": "good-plain-1",
         "position": 6,
+        "sameSteps": false,
         "poolSize": 18,
         "rows": [
           {
@@ -1206,6 +1220,7 @@
       "split": {
         "goodRunId": "good-two-clinicians",
         "position": null,
+        "sameSteps": true,
         "poolSize": 18,
         "rows": [
           {
@@ -1420,6 +1435,7 @@
       "split": {
         "goodRunId": "good-plain-1",
         "position": null,
+        "sameSteps": true,
         "poolSize": 18,
         "rows": [
           {
@@ -1613,6 +1629,7 @@
       "split": {
         "goodRunId": "good-plain-0",
         "position": null,
+        "sameSteps": true,
         "poolSize": 18,
         "rows": [
           {
@@ -1798,12 +1815,14 @@
               "quote": "notify_clinician"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(record_result) >> TOOL(notify_clinician)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-soft-fail' AND tool_name IN ('record_result', 'notify_clinician') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(record_result) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],
       "split": {
         "goodRunId": "good-plain-1",
         "position": 14,
+        "sameSteps": false,
         "poolSize": 18,
         "rows": [
           {
@@ -1991,12 +2010,14 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-no-notify' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],
       "split": {
         "goodRunId": "good-plain-1",
         "position": null,
+        "sameSteps": false,
         "poolSize": 18,
         "rows": [
           {
@@ -2204,6 +2225,7 @@
       "split": {
         "goodRunId": "good-plain-0",
         "position": null,
+        "sameSteps": true,
         "poolSize": 18,
         "rows": [
           {
@@ -2394,6 +2416,7 @@
       "split": {
         "goodRunId": "good-plain-1",
         "position": 16,
+        "sameSteps": false,
         "poolSize": 18,
         "rows": [
           {
@@ -2581,7 +2604,8 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(assay_status)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-cut-off' AND tool_name IN ('start_assay', 'assay_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(assay_status)' GROUP BY trace_id"
         },
         {
           "rule": "follow_up_missing",
@@ -2596,7 +2620,8 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(record_result)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-cut-off' AND tool_name IN ('start_assay', 'record_result') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(record_result)' GROUP BY trace_id"
         },
         {
           "rule": "follow_up_missing",
@@ -2611,12 +2636,14 @@
               "quote": "start_assay"
             }
           ],
-          "query": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'bad-cut-off' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
         }
       ],
       "split": {
         "goodRunId": "good-noconsent",
         "position": 8,
+        "sameSteps": false,
         "poolSize": 18,
         "rows": [
           {

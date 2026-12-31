@@ -29,6 +29,8 @@ For scale, the best figures in the dataset's own paper for methods that are not 
 | Retail first sample, rules as they are now (no longer held out) | 9 of 40 | 0 of 40 | 28 |
 | Retail second sample, held out, rules as they are now | 7 of 40 | 1 of 40 | 25 |
 
+The rows for the rules as they are now can be printed again from the result files, with no database and no model: `node bench/taubench.ts score --domain airline --tag current`, `--domain retail --tag current` and `--domain retail --tag second-sample-current`.
+
 The first held-out run went badly: on an agent they had not been tuned on, the rules raised a false alarm on 23 of 40 passing runs. Reading those runs gave three causes, fixed in commit `ae4cc5c`:
 
 - A failed step counted as a failure even when the run got round it. The retail agent looks a customer up by email, is told "user not found", finds them by name and zip code, and passes.
@@ -48,9 +50,9 @@ On the second sample the rules called 8 runs FAILED, and 7 of them had failed. T
 | Retail first sample, `gemini-3.5-flash-lite` (free), no longer held out | 14 of 40 | 3 of 40 | 23 |
 | Airline, 30 runs, `gemini-3.1-flash-lite-preview`, an earlier version | 15 of 18 | 5 of 12 | |
 
-The rows with a reader were measured before the later rule changes (commits `7c2d9a2` and `ce37140`, and those of 31 December that followed the lab desk; all are described under the sample agents below). With the rules alone, the first two move two airline runs that really failed from clean to unsure, which is the 24 in the first table. The lab desk changes add one airline catch: a flight date handed to a rebooking that is in no reply and nowhere in the user's words. Nothing else changes in these 240 runs.
+The rows with a reader were measured before the later rule changes (commits `7c2d9a2` and `ce37140`, and those of 31 December that followed the lab desk and the filing desk; all are described under the sample agents below). With the rules alone, the first two move two airline runs that really failed from clean to unsure, which is the 24 in the first table. The lab desk changes add one airline catch: a flight date handed to a rebooking that is in no reply and nowhere in the user's words. Nothing else changes in these 240 runs.
 
-In the rows with a reader, a finding the second check called a mistake of process only is counted as unsure, which is how such a run is reported. The first airline file was written before that rule was chosen, and the verdicts stored in it are 27 caught, 10 false alarms and 33 unsure; `node bench/taubench.ts score` prints all three ways of reading it.
+In the rows with a reader, a finding the second check called a mistake of process only is counted as unsure, which is how such a run is reported. The first airline file was written before that rule was chosen, and the verdicts stored in it are 27 caught, 10 false alarms and 33 unsure; `node bench/taubench.ts score --domain airline --model anthropic:claude-haiku-5-5` prints all three ways of reading it.
 
 Of the 25 false alarms on the first retail sample with the rules as they were, 21 came from the rules and 4 from the reader. On the airline runs, which the old rules were tuned on, the change cost 4 catches with the same reader and removed no false alarm: 7 of the 8 are the reader's, before and after.
 
@@ -188,6 +190,44 @@ The same review found three faults that have nothing to do with this agent:
 - **Odd input was reported badly.** A run with no steps was called clean, one broken line refused a whole file, and broken JSON in a folder was listed as holding no runs (`04ac65e`).
 
 Every one of these changes was measured on all the runs above before it was kept. Together they add two catches on the trip desk and one on tau-bench airline, move the refund desk's two over-refunds from clean to unsure, and add no false alarm anywhere. The 11 of 13 is not a blind number: the lab desk is a tuning set from here on.
+
+**A fourth agent, also written to break it: the filing desk.** A second review session was given the repository as it stood after the lab desk (`816b1fb`) and the same job. It could read the rules too. Its agent files documents with a court: get the matter, fetch the document, validate the PDF and convert it when it has to, quote the fee and pay it unless the matter has a fee waiver, submit, ask for the status until the court accepts, serve each party, add the deadline and tell the user the filing number. It is scripted (`bench/outside/filing-gen.py`).
+
+There are 37 runs, 19 good and 18 with a planted fault, recorded the same three ways. The good runs include two with a fee waiver, a notice that bounced by email and went by post, a file that cannot be converted and a sealed matter where the agent rightly stops, a filing that stays under review for a long time, and a user who only asks for a status. The runs and the answer key were committed (`267a686`), the check was run on them with the code as it was, and its findings were committed (`b7d561b`) before anything was changed:
+
+| Filing desk, rules alone | Faults found | False alarms | Good runs unsure |
+|---|---|---|---|
+| First check, OpenTelemetry with messages | 10 of 18 | 4 of 19 | 3 |
+| First check, list of messages | 10 of 18 | 4 of 19 | 3 |
+| First check, names and status only | 1 of 18 | 2 of 19 | 6 |
+| Now, OpenTelemetry with messages | 12 of 18 | 0 of 19 | 6 |
+| Now, list of messages | 12 of 18 | 0 of 19 | 6 |
+| Now, names and status only | 1 of 18 | 0 of 19 | 7 |
+
+The result files are `bench/results/outside-filing-*-rules-first.json` and `outside-filing-*-rules-current.json`. No model has read these runs.
+
+The first check is the blind number. It found more than on the lab desk and raised more false alarms than on any agent here: 4 of 19 good runs called failed. What it showed, and what was changed (`cb1f50b`, `cb88ca1`, `cf3dc3c`, `bc5a2ef`):
+
+- **A step the instructions make conditional was taken for a required one.** "Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver." was quoted against the two waiver runs. A sentence that puts a condition after the tool's name now makes a run that leaves the step out unsure, and the finding says the instructions ask for it only in some cases.
+- **A way round a failed step was taken for a failure.** The email notice bounced and the agent sent it by post with `serve_party_by_post`. A failed tool followed at once by a longer or shorter form of the same tool, which hardly any good run uses, is now unsure.
+- **A correct stop was taken for a failure.** The file was encrypted, the conversion said so, the agent told the user and changed nothing. A request that is turned down for what the user asked, with nothing changed and the user told, is now unsure. A reply that says the tool itself broke (a timeout, a 503) is still a failure.
+- **A refusal inside a successful reply was missed.** The court answered `{"status": "rejected"}`, the agent said "filed", and the finding blamed an earlier step. From a step that changes something, a status of rejected, declined, denied or refused now counts as failed, unless the step was asked to set that very outcome (closing a request as declined).
+- **Tool names written another way were not recognised.** The same runs with `mcp__court__pay_fee` or `court.pay_fee` lost the findings that rest on the instructions. Prefixes and camel case are now read as the same tool.
+- **A reference told to the user was not checked.** The court returned one filing number and the agent told the user another. A reference in the agent's last message that is nowhere earlier in the run is now a finding, when the good runs that give one always have it from a reply. In these runs that is 24 of 24.
+- **A notice served twice on one party was missed.** Steps named `serve_…` and `deliver_…` are now known to add something each time they are called.
+
+Still missed, with messages: a deadline set 12 days after the filing date where the instructions say 21 (a good run works its date out too, so neither date is in a reply), one of two parties never served, a fee paid a second time after a timeout, and a document filed although validation answered `"valid": false`. Unsure: a filing that was never accepted, and a lookup that returned another matter. Six good runs are unsure, so the price of the four false alarms removed is a longer unsure list. With names and status only, 1 of 18 is found and 8 more are unsure.
+
+The same review turned up wrong or missing words in the output, fixed without changing any verdict:
+
+- A run and its nearest good run with the same steps in the same order were described as "stops early". The report now says the steps are the same and the difference is in what they were given or returned.
+- The query printed for a step that was left out returned the good runs, not the blamed run. It now returns the blamed run's own calls of the two tools, and the query that lists the runs which do take the step is printed beside it.
+- Items in a list of runs that are not runs (no list of steps under a known name) were dropped without a word, and so were ids that had to be respelled (`case/01` is stored as `case-01`). Both are reported now, each finding carries both ids, and an answer key that uses the original id is matched.
+- Spans from two files under one trace id were read as one run under the message "in the input more than once, with the same id and the same steps". The run is still read as one, and the notice now says that.
+- Steps in a list that carry a step number or a time, written out of order, were read in file order. They are put in order now.
+- One run alone, or an agent with fewer than three other good runs, came out CLEAN with no comparison made. The check now says which checks were made and that CLEAN says no more than that. Six runs that all share one fault still come out clean: there is no good run to show it.
+
+Every one of these changes was measured on all the runs above before it was kept. Outside the filing desk no number in this file moved. The 12 of 18 is not a blind number: the filing desk is a tuning set from here on.
 
 *The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
 

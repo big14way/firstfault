@@ -20,6 +20,8 @@ const USAGE = `Firstfault: find the first step where a recorded agent run went w
   node src/cli.ts check <runs file>         load the runs into TrajectDB and check them
   node src/cli.ts check <folder>            the same, for every runs file in the folder
   node src/cli.ts check --project <name>    check runs TrajectDB already holds for a project
+                                            (a file's runs are stored as project ff-<file name>-<6 characters>,
+                                            or under <name> when --project is given with the file)
   node src/cli.ts check --run <id>          check one run TrajectDB already holds
   node src/cli.ts check --all               check every run TrajectDB holds
   node src/cli.ts promote <findings.json>   save confirmed findings as regression cases
@@ -219,7 +221,13 @@ const main = async (): Promise<void> => {
   } else {
     return fail(USAGE);
   }
-  if (runIds.length === 0) fail(`No runs found in ${source}.`);
+  if (runIds.length === 0) {
+    // A file's runs are stored under a project named after the file, so the name to ask for is not obvious.
+    const held = typeof args.flags.get("--project") === "string" && args.file === null
+      ? (await db.query("SELECT DISTINCT project_id FROM spans")).rows.map((row) => String(row["project_id"] ?? "")).filter((name) => name !== "").sort()
+      : [];
+    fail(`No runs found in ${source}.` + (held.length > 0 ? ` TrajectDB at ${url} holds these projects: ${held.slice(0, 20).join(", ")}${held.length > 20 ? ", …" : ""}. Runs loaded from a file are stored as ff-<file name>-<6 characters> unless --project is given with the file.` : ""));
+  }
 
   const model = (args.flags.get("--model") as string | undefined) ?? process.env["FIRSTFAULT_MODEL"] ?? "";
   if (args.flags.has("--with-stored") && args.flags.has("--no-stored")) fail("Give --with-stored or --no-stored, not both.");

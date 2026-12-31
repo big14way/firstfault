@@ -17,7 +17,7 @@ FAILED  5c81ea7c5d89…  (RefundDesk, 9 steps)
 
 One finding from `npm run demo`, shortened.
 
-Checked once on each of three agents it had never seen, all written by someone else. With a small model as reader on the first two: 15 of 29 planted faults found, 1 false alarm in 28 good runs. With the rules alone on the third, which a reviewer wrote to break it: 4 of 13 found and 2 false alarms in 16 good runs, now 11 of 13 and none. Runs and answer keys were committed before each check. Misses included: [Measured so far](#measured-so-far).
+Checked once on each of four agents written by someone else. With a small model as reader on the first two: 15 of 29 planted faults found, 1 false alarm in 28 good runs. With the rules alone on the other two, which reviewers wrote to break it: 14 of 31 found, 6 false alarms in 35 good runs; now 23 of 31 and none. Each first result is in the history before its fixes. Misses included: [Measured so far](#measured-so-far).
 
 ## The problem
 
@@ -30,7 +30,7 @@ An engineer whose agent failed overnight has a recording of every step and still
 | What is judged, in the organisers' words | Where to look |
 |---|---|
 | Track 4 test: "We give your tool new runs. We know what broke in each one, and you don't." | `npm run check -- <a file or folder of runs>` takes Omega's TrajectDB and OpenTelemetry exports and the other shapes under [What it reads](#what-it-reads). With an answer key, `node bench/answers.ts` counts failures found, false alarms and right steps. |
-| "It finds the most real failures with the fewest false alarms." | Three agents written by someone else, each checked once before anything was changed for it, and benchmark runs held out the same way: [Measured so far](#measured-so-far). |
+| "It finds the most real failures with the fewest false alarms." | Four agents written by someone else, each checked once before anything was changed for it, and benchmark runs held out the same way: [Measured so far](#measured-so-far). |
 | "Load our recorded runs and find the step that failed." | Every finding names the first wrong step and prints the TrajectDB query behind it, as in the example above. `npm run query -- "<statement>"` runs any of them. |
 | "Explain the cause, and show where good and bad runs split." | Every finding gives the cause with quotes from the record, the nearest good run and the step where the two split. The report page puts the two runs side by side (third picture under [Try it](#try-it)). |
 | Real problem, real value | [The problem](#the-problem). |
@@ -77,6 +77,8 @@ npm run check -- --run <trace id> --html report.html
 npm run query -- "DIFF TRAJECTORIES '<run>' VS '<good run>'"   # run a statement a finding printed
 ```
 
+Runs loaded from a file are stored in TrajectDB under a project named after the file, `ff-<file name>-<6 characters>`, or under the name you give with `--project` beside the file. Asking for a project that holds no runs lists the projects the database has.
+
 Every finding prints the statement behind it after "Check it yourself". `npm run query` runs one against the same TrajectDB and prints the rows; it refuses a statement that would write. The demo's database is gone when the demo ends, so to rerun a statement from it, load the same file with `npm run db` and `npm run check` first.
 
 With a model (optional), the two agents run as well: a reader for what is inside the steps, and a second check on what the reader finds. A free Gemini or Groq key is enough, and a Claude key works too.
@@ -89,13 +91,15 @@ npm run check -- samples/trip-rich.json --model google:gemini-3.5-flash-lite --s
 
 That takes a few minutes on a free key, one request for most runs, and ends with a line saying how many requests and tokens it used. Without `--model` no request leaves your machine.
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 137 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 152 unit tests.
 
 ## What it reads
 
 Runs already in TrajectDB, or a file it loads into TrajectDB first. A file can be `.json`, `.jsonl` or `.ndjson`, packed as `.gz` or not; a folder is read whole, and a file in it that is not valid JSON or holds no runs is named and left out. A file of lines keeps its good lines when a few are not JSON, and the check says which were dropped.
 
-A list of runs can carry whatever ids its file gave it. Two files that both call a run `1` are kept apart: the second run is checked as `1~3fa9c2` and the check says so. A run TrajectDB already holds, steps and all, is not loaded a second time.
+A list of runs can carry whatever ids its file gave it. Two files that both call a run `1` are kept apart: the second run is checked as `1~3fa9c2` and the check says so. An id with characters a TrajectDB id cannot hold is stored in another spelling (`case/01` as `case-01`); the check says so, each finding carries both, and an answer key that uses the original id is matched. A run TrajectDB already holds, steps and all, is not loaded a second time.
+
+Nothing is left out without a notice. Items in a list that are not runs are counted and reported. Spans in two files under one trace id are read as one run, and the check says that it did so. Steps that carry a step number or a time are put in that order when the file has them in another.
 
 | Shape | Where it comes from |
 |---|---|
@@ -108,17 +112,20 @@ A list of runs can carry whatever ids its file gave it. Two files that both call
 ## How it decides
 
 1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A run is FAILED only on what its own record shows:
-   - a step that failed and never worked again, when the run got no further or went on to a step that good runs take once it has worked. A call the recorder marked as successful counts as failed when its own reply says so: `{"ok": false}`, an `error` field or a list of `errors`, an HTTP status of 400 or more, a reply that opens with "Error" or "Failed to". From a step that changes something, `{"status": "failed"}` and `{"saved": false}` count as well; from a lookup the same words describe the thing looked up, so they do not. With arguments recorded, a call that failed, failed again when repeated as it was and never went through is such a step even when the tool worked later with other arguments: one day of five that never loads;
+   - a step that failed and never worked again, when the run got no further or went on to a step that good runs take once it has worked. A call the recorder marked as successful counts as failed when its own reply says so: `{"ok": false}`, an `error` field or a list of `errors`, an HTTP status of 400 or more, a reply that opens with "Error" or "Failed to". From a step that changes something, `{"status": "failed"}`, `{"status": "rejected"}` and `{"saved": false}` count as well, unless the step was asked to set that very outcome (a request closed as declined); from a lookup the same words describe the thing looked up, so they do not. With arguments recorded, a call that failed, failed again when repeated as it was and never went through is such a step even when the tool worked later with other arguments: one day of five that never loads;
    - three or more failed calls of the same tool in a row, or the same call made four times with the same answer. Asking again until the answer changes (a job polled while it runs) is waiting, and is not counted;
    - with recorded arguments, the same payment, message or booking made twice with exactly the same arguments;
    - with recorded arguments, a value handed to a step that changes something (the amount of a refund, the result written to a record) that is in no reply the run had received and nowhere in what the user said, when 8 or more good runs of the agent all but always pass on a value a reply gave them. The finding prints a query that returns that call and every reply holding the value, and only the call comes back;
-   - a step the run left out (a check before a change, or the step that follows one), when the instructions the good runs ran under name that step. The sentence is quoted. Instructions are read from the span attributes that carry them, or from the system message a list of messages opens with. A check counts against the step that changes something, not against a lookup made without it;
+   - with recorded messages, a reference the agent gives in its last message (a filing number, an order id) that is in no reply the run had received, in no call it made and nowhere in what the user said, when 8 or more good runs of the agent give a reference and all but always have it from earlier in the run;
+   - a step the run left out (a check before a change, or the step that follows one), when the instructions the good runs ran under name that step. The sentence is quoted. Instructions are read from the span attributes that carry them, or from the system message a list of messages opens with. A check counts against the step that changes something, not against a lookup made without it. A sentence that asks for the step only in some cases ("pay the fee before filing, unless the matter has a fee waiver") makes the run UNSURE, not FAILED;
    - a run that reports its own failure.
 
    A lookup that says the thing the user asked about does not exist, after which the agent says so and does nothing more, is the agent doing its job and is not a failure. Without the arguments on record Firstfault cannot tell whose mistake the missing thing was, and the run is UNSURE.
 
-   What only the comparison with good runs turns up makes a run UNSURE: a step left out or done twice that no recorded instruction names, a failed step the run got round (an exchange is refused and a return goes through), or a value taken from the user's own words where good runs take it from a reply (the customer's figure for a refund). A habit of good runs is not a rule, and an agent can have more than one normal path: a step is expected of a run only when good runs that share its path take it, a check that only some paths make is not expected before the step every run closes with, and a lookup made again with other arguments is not a repeat. Where good runs use one of two lookups, a customer found by email in some and by name in the rest, either one counts for both. Tool calls issued in one model turn are treated as one batch.
-2. **The nearest good run.** Good runs of the same agent form a pool, built from the runs being checked. Runs stored earlier join it only when the batch has fewer than five good runs of its own, or when you pass `--with-stored`, so a file gives the same result whatever else the database holds. A run an engineer has confirmed as failed is never used as a good run. Firstfault picks the closest good run and shows where the two runs split, with TrajectDB's `DIFF TRAJECTORIES`.
+   A request that a tool turns down for what the user asked, after which the agent changes nothing and tells the user, is UNSURE as well: the record cannot show whether stopping was right. A reply that says the tool itself broke (a timeout, a 503) is still a failure.
+
+   What only the comparison with good runs turns up makes a run UNSURE: a step left out or done twice that no recorded instruction names, a failed step the run got round (an exchange is refused and a return goes through, or a notice that bounced by email goes by post), or a value taken from the user's own words where good runs take it from a reply (the customer's figure for a refund). A habit of good runs is not a rule, and an agent can have more than one normal path: a step is expected of a run only when good runs that share its path take it, a check that only some paths make is not expected before the step every run closes with, and a lookup made again with other arguments is not a repeat. Where good runs use one of two lookups, a customer found by email in some and by name in the rest, either one counts for both. Tool calls issued in one model turn are treated as one batch. A tool's name is read the same with a prefix or in camel case: `mcp__shop__take_payment`, `shop.take_payment` and `takePayment` are one tool.
+2. **The nearest good run.** Good runs of the same agent form a pool, built from the runs being checked. Runs stored earlier join it only when the batch has fewer than five good runs of its own, or when you pass `--with-stored`, so a file gives the same result whatever else the database holds. A run an engineer has confirmed as failed is never used as a good run. Firstfault picks the closest good run and shows where the two runs split, with TrajectDB's `DIFF TRAJECTORIES`. When the two take the same steps in the same order it says so: the difference is then in what the steps were given or returned. When an agent has fewer than three other good runs, the check says that only the rules that need no good run were applied and that CLEAN means no more than that.
 3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made. When a run's recorded instructions are not the ones good runs ran under, the reader is shown both, because a run can do exactly what it was told and still be wrong. Where the recording kept the description each tool was offered with, the reader is shown those too: the agent chose its calls with them in front of it. The output ends with one line on what the model was asked (requests, tokens read and written), so the cost of a check can be worked out.
 4. **A second check.** When nothing but the reader says a run failed, a second Omega agent tries to knock the finding down. It can only do that with a quote that is really in the record. The run stays FAILED only if the finding stands and the mistake changed something. If it is knocked down, or the mistake was one of process only (a required question or confirmation left out, while the changes made were the ones asked for), the run is reported as UNSURE with both sides shown.
 5. **Three verdicts.** FAILED, UNSURE or CLEAN. A run with weak evidence is UNSURE: it gets one line in the terminal, and the full finding with `--show-uncertain`.
@@ -131,8 +138,8 @@ Nothing is written back to TrajectDB unless you say so. `promote` asks first, th
 |---|---|
 | `POST /api/v1/spans/batch`, `POST /v1/traces` | Loading runs from a file |
 | `POST /api/v1/query` | Every statement below, and `npm run query` for running one by hand |
-| `tool_result LIKE '%…%'` over a run's spans | The query behind a value that no reply contains |
-| `WHERE TRAJECTORY '…'` | The query behind each rule, printed with the finding |
+| `tool_result LIKE '%…%'` over a run's spans | The query behind a value, or a reference told to the user, that no reply contains |
+| `WHERE TRAJECTORY '…'` | The query behind a run of failed retries, and the one that lists the runs of an agent which do take a step another run left out |
 | `DIFF TRAJECTORIES 'a' VS 'b'` | The split against the nearest good run |
 | `CLUSTER FAILURES` | Cross-check for runs that fail at the same step for the same reason |
 | `POST /api/v1/scores`, scores joined to spans | Memory of faults an engineer confirmed |
@@ -174,7 +181,7 @@ Every number comes from a script in `bench/` and has a result file in `bench/res
 
 To score Firstfault on runs of your own that have an answer key: check them with `--json findings.json`, then `node bench/answers.ts findings.json <answer key>`.
 
-**Agents written by someone else, each checked once before anything was changed for it.** These are the numbers closest to the track's test. Each agent's runs and answer key were committed before its check, at the commit named.
+**Agents written by someone else, each checked once before anything was changed for it.** These are the numbers closest to the track's test. Each agent's runs and answer key are in the history at the commit named, with the findings of its first check, before any change made for it. (The lab desk's runs, key and first findings went in together, in one commit.)
 
 | First check | Faults found | False alarms |
 |---|---|---|
@@ -183,8 +190,9 @@ To score Firstfault on runs of your own that have an answer key: check them with
 | Pipeline desk (`5d2cad3`), rules alone | 2 of 16 | 1 of 13 |
 | Pipeline desk, rules + `claude-haiku-5-5` | 10 of 16 | 1 of 13 |
 | Lab desk (`815e96f`), rules alone. Its author could read the rules and aimed at what they do not cover | 4 of 13 | 2 of 16 |
+| Filing desk (`267a686`), rules alone. Written the same way by a second reviewer, after the lab desk's fixes | 10 of 18 | 4 of 19 |
 
-Each check was followed by fixes that name no agent, and each fix was measured on every data set here before it was kept. With the code as it is now, the rules alone find 4 of 13, 4 of 16 and 11 of 13 on these three agents with no false alarm. After the first two rounds of fixes the free `gemini-3.5-flash-lite` as reader found 7 of 13 and 5 of 16 on the first two, also with none. Those are not blind numbers: the three agents are tuning sets now.
+Each check was followed by fixes that name no agent, and each fix was measured on every data set here before it was kept. With the code as it is now, the rules alone find 4 of 13, 4 of 16, 11 of 13 and 12 of 18 on these four agents with no false alarm. After the first two rounds of fixes the free `gemini-3.5-flash-lite` as reader found 7 of 13 and 5 of 16 on the first two, also with none. Those are not blind numbers: the four agents are tuning sets now.
 
 **Public benchmarks, held out.**
 
@@ -209,8 +217,8 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 
 **What the numbers say.**
 
-- False alarms are rare. With the rules alone there is none on the five sample agents as the code is now, and at most 1 in 40 passed runs on each tau-bench sample.
-- Recall is the weak side. Without a model Firstfault finds what shows in the structure of a run (a failed step never recovered, a loop, a step the instructions name that was skipped or never came, a value that came from nowhere) and misses most faults that are only in content.
+- False alarms are rare once an agent has been seen, and not before: with the rules alone there is none on the six sample agents as the code is now and at most 1 in 40 passed runs on each tau-bench sample, but the two agents written to break it drew 2 of 16 and 4 of 19 on first sight.
+- Recall is the weak side. Without a model Firstfault finds what shows in the structure of a run (a failed step never recovered, a loop, a step the instructions name that was skipped or never came, a value or a reference that came from nowhere) and misses most faults that are only in content.
 - A small model as reader adds catches. On tau-bench it adds false alarms as well, which is why a finding that rests on the reader alone has to pass a second check and quote the record.
 
 ## How this meets the brief
@@ -221,8 +229,8 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 | "The problem you solved, and your stack" | [The problem](#the-problem). |
 | "A public GitHub repo with a clear README" and "Setup steps another team could follow" | [Try it](#try-it): `npm ci`, `npm run setup`, `npm run demo`, on Node 22.18 or later. |
 | "Your project must run from its public repo." | `npm run demo` needs no key and no account. `npm run setup` fetches the TrajectDB binary; nothing else is installed. |
-| "Judges try it on things you have not seen." | `npm run check -- <file or folder>` reads runs it has never seen in the shapes under [What it reads](#what-it-reads). What it does on three agents written by someone else is under [Measured so far](#measured-so-far). |
-| "Hard-coded answers mean disqualification." | No tool name, agent name or run id from any data set is in `src/`. Answer keys are read only by the scoring scripts in `bench/` and `evals/`, after the check has answered. |
+| "Judges try it on things you have not seen." | `npm run check -- <file or folder>` reads runs it has never seen in the shapes under [What it reads](#what-it-reads). What it does on four agents written by someone else is under [Measured so far](#measured-so-far). |
+| "Hard-coded answers mean disqualification." | No tool or agent name from the sample runs is in `src/`, and `test/no-names.test.ts` fails if one is added. The code holds two general lists: the verbs that mark a step as changing something (`CHANGE_VERBS` in `src/signals.ts`), and the speaker names chat frameworks give a code runner (`computer_terminal`, `code_executor`), by which a tool's reply is told from an agent's message in a chat log. Answer keys are read only by the scoring scripts in `bench/` and `evals/`, after the check has answered. |
 | "Tell us what you built before 15 December." | Nothing. The first commit is from 30 December 2026. |
 | "Every submission uses Future AGI to evaluate, guard or observe its agent." | Omega runs both agents and the eval suite, and their runs are traced on Future AGI's platform: [Tracing and evals during the build](#tracing-and-evals-during-the-build). |
 | "Your project must actually use the technologies listed for that prize." (Track 4: TrajectDB) | Every finding is a TrajectDB query: [How it uses TrajectDB and Omega](#how-it-uses-trajectdb-and-omega). Without TrajectDB there is no pattern match across runs, no diff of two runs and no stored scores. |
@@ -235,7 +243,9 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 
 - With only step names and status recorded, Firstfault finds faults that show in structure. A wrong value inside a correct-looking call needs recorded content and a model.
 - On two agents it had never seen, written by someone else, Firstfault found 5 of 13 and then 10 of 16 planted faults with a small model as reader, and 2 of 13 and 2 of 16 with the rules alone, with 1 false alarm in 28 good runs. Most of what it missed shows only in content.
-- On a third, written by a reviewer who could read the rules, the rules alone found 4 of 13 and called 2 of 16 good runs failed. A new agent can still show a normal behaviour the rules take for a fault, as waiting on a job did there.
+- On a third and a fourth, written by reviewers who could read the rules, the rules alone found 4 of 13 and 10 of 18 and called 2 of 16 and 4 of 19 good runs failed. A new agent can still show a normal behaviour the rules take for a fault: waiting on a job did on the third, and a fee waiver, a notice sent another way and a correct refusal did on the fourth.
+- Removing those false alarms made the unsure list longer: 6 of the filing desk's 19 good runs are unsure now.
+- When every run of an agent shares one fault there is no good run to show it, and the runs come out CLEAN. The check says when it had too few good runs to compare with; it cannot tell six runs that share a fault from six good ones.
 - The rule for a value that no reply contains needs recorded arguments and 8 good runs that make the same call, and it stops seeing a made-up value once more than about 1 run in 10 shares it. A value the agent rightly works out for itself is safe only because good runs then work it out too.
 - Where the reader finds a fault that is only in content, it often names the step where the agent went on as if nothing had happened, not the tool call that first went wrong: 2 of 10 exact on the pipeline desk.
 - Rules alone find few failures on an agent whose instructions were not recorded: 7 of 40 on the held-out retail sample. They are built to be right when they say FAILED, and to leave the rest unsure or to the reader.
