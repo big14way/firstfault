@@ -19,7 +19,7 @@ export const effectWords = (effect: string | null | undefined): string =>
 
 export const findingLines = (finding: Finding): string[] => {
   const lines: string[] = [];
-  lines.push(`${finding.verdict.padEnd(7)} ${finding.runId}  (${finding.agent}, ${finding.stepCount} steps)`);
+  lines.push(`${finding.verdict.padEnd(7)} ${finding.runId}  (${finding.sourceId !== undefined ? `given as ${finding.sourceId}, ` : ""}${finding.agent}, ${finding.stepCount} steps)`);
   if (finding.verdict === "CLEAN") return lines;
   lines.push(`  First wrong step: ${finding.firstWrongStep === null ? "not located" : stepLabel(finding)}`);
   lines.push(`  Why: ${finding.cause}`);
@@ -31,6 +31,7 @@ export const findingLines = (finding: Finding): string[] => {
     : undefined;
   for (const item of finding.evidence) lines.push(`  Evidence: step ${item.position} ${item.field}: "${item.quote}"`);
   if (lead) lines.push(`  Check it yourself: ${lead.query}`);
+  if (lead?.usualQuery) lines.push(`  The runs of this agent that do take the step: ${lead.usualQuery}`);
   else if (at !== undefined) {
     lines.push(`  Check it yourself: SELECT step_index, agent_name, output_text, tool_args, tool_result FROM spans WHERE trace_id = '${finding.runId.replaceAll("'", "''")}' AND span_id = '${finding.firstWrongStep!.spanId}'`);
   }
@@ -56,7 +57,9 @@ export const findingLines = (finding: Finding): string[] => {
   const others = finding.signals.filter((signal) => signal !== lead && signal.rule !== "declared_failed" && signal.position !== finding.surfacedAt?.position);
   for (const signal of others) lines.push(`  Also: ${signal.summary}`);
   if (finding.split) {
-    const where = finding.split.position === null
+    const where = finding.split.sameSteps
+      ? "the two runs take the same steps in the same order, so the difference is in what the steps were given or returned"
+      : finding.split.position === null
       ? "this run does the same steps and then stops early"
       : finding.split.position === 1
         ? "the two runs differ from the first step"
@@ -69,7 +72,7 @@ export const findingLines = (finding: Finding): string[] => {
 
 export const summaryLine = (findings: Finding[]): string => {
   const count = (verdict: string): number => findings.filter((finding) => finding.verdict === verdict).length;
-  return `${findings.length} runs checked: ${count("FAILED")} failed, ${count("UNSURE")} unsure, ${count("CLEAN")} clean`;
+  return `${findings.length} ${findings.length === 1 ? "run" : "runs"} checked: ${count("FAILED")} failed, ${count("UNSURE")} unsure, ${count("CLEAN")} clean`;
 };
 
 const UNSURE_SHOWN = 20;

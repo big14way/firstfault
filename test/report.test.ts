@@ -87,3 +87,22 @@ test("rows are printed as a plain table, with long values cut to one line", () =
   const long = table([], [{ text: "a\nb ".repeat(40) }], 12);
   assert.equal(long.split("\n")[2], "a b a b a b…");
 });
+
+test("one run is one run, a respelled id is shown with the one the file gave, and two runs with the same steps are said to have them", () => {
+  const one = finding("case-01", "FAILED", "pay_fee was given amount 992 at step 12.");
+  one.sourceId = "case/01";
+  one.split = { goodRunId: "case-02", position: null, sameSteps: true, poolSize: 18, rows: [], query: "DIFF TRAJECTORIES 'case-01' VS 'case-02'" };
+  const text = terminalReport([one], false);
+  assert.match(text, /^1 run checked: 1 failed, 0 unsure, 0 clean/);
+  assert.match(text, /FAILED  case-01  \(given as case\/01, desk, 4 steps\)/);
+  assert.match(text, /the two runs take the same steps in the same order/);
+  assert.doesNotMatch(text, /stops early/);
+});
+
+test("a step that was left out prints the run's own steps, and the good runs beside them", () => {
+  const one = finding("run-1", "FAILED", "issue_refund ran at step 3 without read_policy before it.");
+  one.signals = [{ rule: "prerequisite_skipped", position: 3, strength: "hard", summary: one.cause, evidence: [], query: "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'run-1' AND tool_name IN ('read_policy', 'issue_refund') ORDER BY start_ns", usualQuery: "SELECT trace_id FROM spans WHERE agent_name = 'desk' AND TRAJECTORY 'TOOL(read_policy) >> TOOL(issue_refund)' GROUP BY trace_id" }];
+  const lines = findingLines(one).join("\n");
+  assert.match(lines, /Check it yourself: SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'run-1'/);
+  assert.match(lines, /The runs of this agent that do take the step: SELECT trace_id FROM spans WHERE agent_name = 'desk' AND TRAJECTORY/);
+});

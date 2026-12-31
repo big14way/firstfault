@@ -227,6 +227,7 @@ export const splitAgainst = async (db: TrajectDb, run: Run, good: Run, poolSize:
   return {
     goodRunId: good.id,
     position: same < mine.length ? mine[same]!.position : null,
+    sameSteps: same === mine.length && same === theirs.length,
     poolSize,
     rows: diff.rows.map((row) => ({
       op: String(row["op"] ?? ""),

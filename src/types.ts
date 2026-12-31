@@ -90,8 +90,10 @@ export interface Signal {
   strength: "hard" | "soft";
   summary: string;
   evidence: Evidence[];
-  /** The TrajectDB query that shows the same thing, for the engineer to rerun. */
+  /** The TrajectDB query that shows the same thing in this run, for the engineer to rerun. */
   query: string;
+  /** For a comparison with good runs: the query that lists the runs of the agent that do take the step. */
+  usualQuery?: string;
   /**
    * What the rule says beyond where: "without check_consent", "same arguments". Two findings of one
    * rule at one step are the same fault only when this matches too.
@@ -105,6 +107,8 @@ export interface Split {
   goodRunId: string;
   /** Position in the failed run where it stops matching the good run. */
   position: number | null;
+  /** True when the two runs take the same steps in the same order from first to last: the fault is not in the order of steps. */
+  sameSteps?: boolean;
   /** How many good runs of this agent were compared. */
   poolSize: number;
   rows: { op: string; a: string; b: string; stepA: number | null; stepB: number | null; detail: string }[];
@@ -113,6 +117,8 @@ export interface Split {
 
 export interface Finding {
   runId: string;
+  /** The id the input file gave the run, when it is stored and checked under another (case/01 as case-01). An answer key will use this one. */
+  sourceId?: string;
   agent: string;
   verdict: Verdict;
   /** Null when the run is clean. */

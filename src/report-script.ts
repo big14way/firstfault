@@ -76,6 +76,7 @@ const locate = (box, view) => {
   if (f.surfacedAt) box.append(el("p", "note", "It showed later, at step " + f.surfacedAt.position + ": " + f.surfacedAt.summary));
   box.append(el("p", "note", "Check it yourself in TrajectDB:"));
   if (lead) box.append(copyRow(lead.query));
+  if (lead && lead.usualQuery) box.append(el("p", "note", "The runs of this agent that do take the step:"), copyRow(lead.usualQuery));
   else if (step) box.append(copyRow("SELECT step_index, agent_name, output_text, tool_args, tool_result FROM spans WHERE trace_id = '" + f.runId.replaceAll("'", "''") + "' AND span_id = '" + step.spanId + "'"));
   for (const signal of f.signals) if (signal !== lead && signal.rule !== "declared_failed") { box.append(el("p", "note", "Also: " + signal.summary), copyRow(signal.query)); }
   const group = f.verdict === "FAILED" ? data.groups.find((g) => g.runIds.includes(f.runId)) : null;
@@ -100,7 +101,7 @@ const compare = (box, view) => {
     box.append(el("small", "", "Nearest good run"), el("h3", "", "Not compared"), el("p", "say", "This run was not set against a good run of the same agent."), el("small", "", "No comparison"));
     return;
   }
-  const where = f.split.position === null ? "This run does the same steps and then stops early." : f.split.position === 1 ? "The two runs differ from the first step." : "The two runs match up to step " + (f.split.position - 1) + " and differ at step " + f.split.position + ".";
+  const where = f.split.sameSteps ? "The two runs take the same steps in the same order, so the difference is in what the steps were given or returned." : f.split.position === null ? "This run does the same steps and then stops early." : f.split.position === 1 ? "The two runs differ from the first step." : "The two runs match up to step " + (f.split.position - 1) + " and differ at step " + f.split.position + ".";
   box.append(el("small", "", "Nearest good run"), el("h3", "", f.split.position === null ? "Stops early" : "Splits at step " + f.split.position));
   const good = prop("good run", short(f.split.goodRunId));
   good.title = f.split.goodRunId;

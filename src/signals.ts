@@ -15,6 +15,10 @@ const errorEvidence = (step: Step): Evidence =>
     ? { position: step.position, field: "error", quote: clip(step.error) }
     : { position: step.position, field: "status", quote: "ERROR" };
 
+/** This run's own calls of the tools named, in order: what a step that was left out looks like in the record is its absence here. */
+const ownSteps = (run: Run, tools: string[]): string =>
+  `SELECT step_index, tool_name, status FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name IN (${[...new Set(tools)].map(lit).join(", ")}) ORDER BY start_ns`;
+
 const stepsQuery = (run: Run, tool: string): string =>
   `SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name = ${lit(tool)} ORDER BY start_ns`;
 
@@ -534,7 +538,8 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
             ? `${step.name} ran at step ${step.position} although ${need.tool} had not succeeded. In ${need.support} of ${need.total} good runs ${need.tool} succeeds first.`
             : `${step.name} ran at step ${step.position} without ${need.tool} before it. In ${need.support} of ${need.total} good runs ${need.tool} comes first.`) + said,
           evidence: [{ position: step.position, field: "name", quote: step.name }],
-          query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${need.tool}) >> TOOL(${step.name})' GROUP BY trace_id`
+          query: ownSteps(run, [need.tool, step.name]),
+          usualQuery: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${need.tool}) >> TOOL(${step.name})' GROUP BY trace_id`
         });
       }
       if (step.status !== "ERROR") {
@@ -604,7 +609,8 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
             (last === done ? "" : ` The run's last action is ${last.name} at step ${last.position}.`) +
             ` In ${next.support} of ${next.total} good runs ${next.tool} follows ${name}.` + said,
           evidence: [{ position: done.position, field: "name", quote: name }],
-          query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${name}) >> TOOL(${next.tool})' GROUP BY trace_id`
+          query: ownSteps(run, [name, next.tool]),
+          usualQuery: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${name}) >> TOOL(${next.tool})' GROUP BY trace_id`
         });
       }
     }
@@ -644,7 +650,8 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         strength: "soft",
         summary: `The run stopped after ${last.name} at step ${last.position}. ${Math.round(usual.share * 100)}% of good runs go on to ${usual.tool}.`,
         evidence: [{ position: last.position, field: "name", quote: last.name }],
-        query: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND tool_name = ${lit(usual.tool)} GROUP BY trace_id`
+        query: ownSteps(run, [last.name, usual.tool]),
+        usualQuery: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND tool_name = ${lit(usual.tool)} GROUP BY trace_id`
       });
     }
   }
