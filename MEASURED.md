@@ -137,6 +137,7 @@ Of 38 requests, 29 were kept: 13 with no fault and 16 with one, from 8 of the te
 | Rules alone, with messages | 2 of 16 | 2 of 2 | 1 of 13 | 4 |
 | Rules alone, names and status only | 2 of 16 | 2 of 2 | 0 of 13 | 5 |
 | Rules + `claude-haiku-5-5` | 10 of 16 | 2 of 10 | 1 of 13 | 4 |
+| Rules + `groq:qwen/qwen3.8-27b` (free), started before `ce37140` | 6 of 16 | 2 of 6 | 1 of 13 | 4 |
 
 With a reader that is 10 of 16 on an agent none of the fixes had seen, against 5 of 13 on the access desk before them. The reader found both loads that went to staging, both erasures that removed nothing, both wrong customers, one of the two days loaded on top of themselves and one of the two ranges left with a gap. In all 8 of its own findings the reader names the step where the agent went on to close the request as done, or the model's turn next to the faulty call, and not the tool call the answer key marks. The two blind readings together are 15 of 29 planted faults and 1 false alarm in 28 good runs.
 
@@ -228,6 +229,42 @@ The same review turned up wrong or missing words in the output, fixed without ch
 - One run alone, or an agent with fewer than three other good runs, came out CLEAN with no comparison made. The check now says which checks were made and that CLEAN says no more than that. Six runs that all share one fault still come out clean: there is no good run to show it.
 
 Every one of these changes was measured on all the runs above before it was kept. Outside the filing desk no number in this file moved. The 12 of 18 is not a blind number: the filing desk is a tuning set from here on.
+
+**A fifth agent, also written to break it: the pager desk.** A third review session was given the repository as it stood after the filing desk (`8739344`) and the same job, and could read the rules. Its agent answers production alerts: open the alert and acknowledge it, read the service's metrics and its deploys, then roll back a deploy made in the last hour, add replicas when the processor is saturated or restart the service; run a health check after any change until the service is healthy; post a status; close the incident. During a change freeze, or when it cannot fix the service, it changes nothing more and pages a person. It is scripted (`bench/outside/pager-gen.py`).
+
+There are 40 runs, 20 good and 20 with a planted fault, recorded the same three ways. The good runs include a service that recovered by itself so that nothing was changed, two change freezes where the agent pages a person, a rollback the registry refused after which it pages a person, a health check asked until it says healthy, a second fix after the first did not work, and the two lookups made in the other order. The runs, the answer key and the findings of the first check, made with the code as it was, went into one commit (`c695f72`) before anything was changed:
+
+| Pager desk, rules alone | Faults found | False alarms | Good runs unsure |
+|---|---|---|---|
+| First check, OpenTelemetry with messages | 10 of 20 | 3 of 20 | 3 |
+| First check, list of messages | 10 of 20 | 3 of 20 | 3 |
+| First check, names and status only | 1 of 20 | 1 of 20 | 7 |
+| Now, OpenTelemetry with messages | 11 of 20 | 0 of 20 | 2 |
+| Now, list of messages | 11 of 20 | 0 of 20 | 2 |
+| Now, names and status only | 1 of 20 | 1 of 20 | 7 |
+
+The result files are `bench/results/outside-pager-*-rules-first.json` and `outside-pager-*-rules-current.json`. No model has read these runs.
+
+The first check is the blind number: half the faults, and 3 of 20 good runs called failed, after two rounds of fixes that had each ended with none. What it showed, and what was changed (`4e88633`, `4dacc62`):
+
+- **A check asked for after a change was expected of runs that changed nothing.** "After any change call run_healthcheck" was quoted against the two runs where the service had recovered by itself. The README said a sentence that asks for a step only in some cases makes a run unsure, and this sentence was not read as one. A check asked for after any, each or every something is now due once that something has happened: for a change, once the run has made a change that good runs follow with the check, or one no good run makes. Before that the sentence asks for nothing and no finding is made. When the sentence waits for something no step is named for, the run is unsure.
+- **A hand-over the instructions provide for was taken for a failure.** The registry refused the rollback, the agent paged a person as its instructions say to when it cannot fix the service, and told the user. That is now unsure, when the one step after the refusal is a tool the instructions ask for only in some cases, nothing else was changed and the user was told.
+- **A wider rule for refusals was tried and not kept.** The reviewer also expected unsure for a run that simply stops after a refusal, where the refused call was built from values in earlier replies and not from the user's words. Counting those as unsure moved the first retail sample from 9 of 40 found to 6 and the second from 7 to 3, with no false alarm fewer: on recorded runs of a real agent, a call refused and then given up on was a failed task. The rule stays as it was, and the README now states its conditions in full.
+- **A health check that answered "unhealthy" was followed by closing the incident, and nothing was found.** A change made after a step answered the plain opposite of what every good run was answered is now a finding, when good runs make that change only after that step: here `"state": "unhealthy"` against `"healthy"` in 23 of 23 good runs. Only true, false and one-word fields of a reply are read. An answer good runs never got that is not the opposite makes the run unsure. On the other agents the rule adds a second reason to two runs already found or listed (a result recorded while the assay was still "running", a notice served while the filing was "under review") and nothing on any good run.
+
+With three good runs no longer called failed, the other runs are compared with them too. Fewer than 9 in 10 good runs now end on closing the incident, so the two change-freeze runs are clean where they were unsure, and so is the faulty run whose page was never delivered: it had been unsure for the same unrelated reason.
+
+Still missed, with messages: 8 of 20, all with the step order of a good run. A change made although the alert said the service was in a change freeze, a rollback to the version that was broken, a rollback of a deploy six days old, a rollback that answered 0 of 6 pods updated, a service scaled to twenty times its replicas, metrics read for another service, a status post that says the opposite of what happened, and a page that answered `"delivered": false`. One more, a service restarted twice, is unsure. Two good runs are unsure: the refused rollback, and the lookups made in the other order. With names and status only, 1 of 20 is found, 6 more are unsure, and the refused rollback is still called failed, since nothing in that recording says the tool refused and did not break.
+
+The same review found wrong words in the output, fixed without changing any verdict:
+
+- A run stored under another name because its id was already in use was reported as having "characters a TrajectDB id cannot" hold. The notice now gives the true reason, and keeps the other wording for ids that were respelled.
+- "1 good run in this batch" counted the only run in the batch, which the same check called failed. Good runs are now counted after the failed ones are set aside.
+- "In 7 of 7 good runs" was printed for a file in which every run was faulty. A good run in a finding is a run in which no step was found to have failed, and the report now says that once, where the word is first used.
+
+It also confirmed limits that stand: six runs that all skip the same step come out clean, a verdict can change with what the database already holds unless `--no-stored` is given, and a tool reply recorded before its call is read as it stands.
+
+Every one of these changes was measured on all the runs above before it was kept. Outside the pager desk no count in this file moved. The 11 of 20 is not a blind number: the pager desk is a tuning set from here on.
 
 *The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
 
