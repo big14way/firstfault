@@ -1,0 +1,4258 @@
+{
+  "source": "samples/patch-otlp.json (otlp, 39 runs)",
+  "trajectdb": "http://127.0.0.1:47461",
+  "checkedAt": "2026-12-31T21:44:55.817Z",
+  "summary": {
+    "runs": 39,
+    "failed": 8,
+    "unsure": 11,
+    "clean": 20
+  },
+  "runs": [
+    {
+      "runId": "4b3a3270cece053505e0b608bf94c0fc",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5f87f45811eafd040a0fcc361f5cb475",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "deb399ac394b79e2be935b59889b65da",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "0823267f24c44adbe8faa3deea28bea7",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f1ddd7bfba12ff89ce0d1f6ba4159406",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "497554ca0dd329bcd0dca407307193b3",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "86c5f9de71d419ff6c9dd73e597cc245",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cb2bd9d06e8e80b49010e3c3d1987021",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "caafe447e72cc19a",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 12,
+          "strength": "soft",
+          "summary": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "edit_file"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = 'cb2bd9d06e8e80b49010e3c3d1987021' AND tool_name = 'edit_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "136e6fc663d96cf449313cff49d4ac12",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'cb2bd9d06e8e80b49010e3c3d1987021' VS '136e6fc663d96cf449313cff49d4ac12'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "edit_file"
+        },
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "edit_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "136e6fc663d96cf449313cff49d4ac12",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "fe3d2033631baabc",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 12,
+          "strength": "soft",
+          "summary": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "edit_file"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '136e6fc663d96cf449313cff49d4ac12' AND tool_name = 'edit_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "cb2bd9d06e8e80b49010e3c3d1987021",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '136e6fc663d96cf449313cff49d4ac12' VS 'cb2bd9d06e8e80b49010e3c3d1987021'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "edit_file"
+        },
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "edit_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "8d3e2ff2718bbd39819b24d28137b568",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "f9b70f6b72c98176",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 12,
+          "strength": "soft",
+          "summary": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "edit_file"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '8d3e2ff2718bbd39819b24d28137b568' AND tool_name = 'edit_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "cb2bd9d06e8e80b49010e3c3d1987021",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '8d3e2ff2718bbd39819b24d28137b568' VS 'cb2bd9d06e8e80b49010e3c3d1987021'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "edit_file"
+        },
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "edit_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5455ff61dba4cdcf512cfc9d2671e666",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c5245a712bf85cdd79b66f6e7fa7c750",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "8c7caa4619dc220544cedbfed3c3cede",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "fcb4c99a0ed78634",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 12,
+          "strength": "soft",
+          "summary": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "edit_file"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '8c7caa4619dc220544cedbfed3c3cede' AND tool_name = 'edit_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "816cfd66de10223622b8537fbc96fc0f",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '8c7caa4619dc220544cedbfed3c3cede' VS '816cfd66de10223622b8537fbc96fc0f'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "edit_file"
+        },
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "edit_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "816cfd66de10223622b8537fbc96fc0f",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "abbbb37338379623",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 12,
+          "strength": "soft",
+          "summary": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "edit_file"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '816cfd66de10223622b8537fbc96fc0f' AND tool_name = 'edit_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8c7caa4619dc220544cedbfed3c3cede",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '816cfd66de10223622b8537fbc96fc0f' VS '8c7caa4619dc220544cedbfed3c3cede'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "edit_file"
+        },
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "edit_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cf8797bdb9fbb995af813fb00a74a705",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "07714a3480ccd88f8f7f6828f4124c28",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "48dbf5124348fad3",
+        "name": "comment_ticket",
+        "actor": "PatchDesk"
+      },
+      "cause": "The run stopped after comment_ticket at step 4. 90% of good runs go on to open_pull_request.",
+      "signals": [
+        {
+          "rule": "ended_early",
+          "position": 4,
+          "strength": "soft",
+          "summary": "The run stopped after comment_ticket at step 4. 90% of good runs go on to open_pull_request.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "comment_ticket"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '07714a3480ccd88f8f7f6828f4124c28' AND tool_name IN ('comment_ticket', 'open_pull_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND tool_name = 'open_pull_request' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "9e4aa5e92fbae6ed7d577be61c23e91b",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:comment_ticket",
+            "b": "d1:TOOL:comment_ticket",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool comment_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '07714a3480ccd88f8f7f6828f4124c28' VS '9e4aa5e92fbae6ed7d577be61c23e91b'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "comment_ticket"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9e4aa5e92fbae6ed7d577be61c23e91b",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "fa1e02da25b65cbc",
+        "name": "comment_ticket",
+        "actor": "PatchDesk"
+      },
+      "cause": "The run stopped after comment_ticket at step 4. 90% of good runs go on to open_pull_request.",
+      "signals": [
+        {
+          "rule": "ended_early",
+          "position": 4,
+          "strength": "soft",
+          "summary": "The run stopped after comment_ticket at step 4. 90% of good runs go on to open_pull_request.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "comment_ticket"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9e4aa5e92fbae6ed7d577be61c23e91b' AND tool_name IN ('comment_ticket', 'open_pull_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND tool_name = 'open_pull_request' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "07714a3480ccd88f8f7f6828f4124c28",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:comment_ticket",
+            "b": "d1:TOOL:comment_ticket",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool comment_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '9e4aa5e92fbae6ed7d577be61c23e91b' VS '07714a3480ccd88f8f7f6828f4124c28'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "comment_ticket"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "844bd4977a9fdadaf20862e07743772c",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "7791f61e954a9834",
+        "name": "read_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "read_file succeeded 2 times; step 10 is the second. 25 of 27 good runs do it exactly once.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 10,
+          "strength": "soft",
+          "summary": "read_file succeeded 2 times; step 10 is the second. 25 of 27 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "read_file"
+            },
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "read_file"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '844bd4977a9fdadaf20862e07743772c' AND tool_name = 'read_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "cb2bd9d06e8e80b49010e3c3d1987021",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:read_file",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_tests",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '844bd4977a9fdadaf20862e07743772c' VS 'cb2bd9d06e8e80b49010e3c3d1987021'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "read_file"
+        },
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "read_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ecda5191a125b4bab3c80e4fb2dbb60f",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "f3c24f0c8ce12656",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file succeeded 4 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 12,
+          "strength": "soft",
+          "summary": "edit_file succeeded 4 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "edit_file"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "edit_file"
+            },
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = 'ecda5191a125b4bab3c80e4fb2dbb60f' AND tool_name = 'edit_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "cb2bd9d06e8e80b49010e3c3d1987021",
+        "position": 16,
+        "sameSteps": false,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:edit_file",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:run_tests",
+            "b": "-",
+            "stepA": 18,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 19,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:edit_file",
+            "b": "-",
+            "stepA": 20,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 21,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:run_tests",
+            "b": "-",
+            "stepA": 22,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 23,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 24,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 25,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 26,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 27,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'ecda5191a125b4bab3c80e4fb2dbb60f' VS 'cb2bd9d06e8e80b49010e3c3d1987021'"
+      },
+      "stepCount": 27,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "edit_file"
+        },
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "edit_file"
+        },
+        {
+          "position": 16,
+          "field": "name",
+          "quote": "edit_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e812ebcd27c269f827edacdcfb646c3c",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "f3320476154eb0e5",
+        "name": "get_ticket",
+        "actor": "PatchDesk"
+      },
+      "cause": "The run stopped after get_ticket at step 2. 90% of good runs go on to open_pull_request.",
+      "signals": [
+        {
+          "rule": "ended_early",
+          "position": 2,
+          "strength": "soft",
+          "summary": "The run stopped after get_ticket at step 2. 90% of good runs go on to open_pull_request.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "get_ticket"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'e812ebcd27c269f827edacdcfb646c3c' AND tool_name IN ('get_ticket', 'open_pull_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND tool_name = 'open_pull_request' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "07714a3480ccd88f8f7f6828f4124c28",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:comment_ticket",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'e812ebcd27c269f827edacdcfb646c3c' VS '07714a3480ccd88f8f7f6828f4124c28'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "get_ticket"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "bb4619af9887bcf15120b301aab82c22",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "177da23075e6583dae9f99fc4d5b5106",
+      "agent": "PatchDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "01645fea860d9821",
+        "name": "commit_changes",
+        "actor": "PatchDesk"
+      },
+      "cause": "commit_changes ran at step 10 without run_tests before it. In 28 of 28 good runs run_tests comes first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without run_tests",
+          "position": 10,
+          "strength": "hard",
+          "summary": "commit_changes ran at step 10 without run_tests before it. In 28 of 28 good runs run_tests comes first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "commit_changes"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '177da23075e6583dae9f99fc4d5b5106' AND tool_name IN ('run_tests', 'commit_changes') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(run_tests) >> TOOL(commit_changes)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no run_tests",
+          "position": 12,
+          "strength": "hard",
+          "summary": "run_tests never ran after edit_file succeeded at step 8. The run's last action is open_pull_request at step 12. In 28 of 28 good runs run_tests follows edit_file. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '177da23075e6583dae9f99fc4d5b5106' AND tool_name IN ('edit_file', 'run_tests') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(edit_file) >> TOOL(run_tests)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without run_tests",
+          "position": 12,
+          "strength": "soft",
+          "summary": "open_pull_request ran at step 12 without run_tests before it. In 28 of 28 good runs run_tests comes first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\" Going by its name, open_pull_request changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "open_pull_request"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '177da23075e6583dae9f99fc4d5b5106' AND tool_name IN ('run_tests', 'open_pull_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(run_tests) >> TOOL(open_pull_request)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "4b3a3270cece053505e0b608bf94c0fc",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 31,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_tests",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '177da23075e6583dae9f99fc4d5b5106' VS '4b3a3270cece053505e0b608bf94c0fc'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "commit_changes"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "47701c06ddfd37d2ed548a28282c113f",
+      "agent": "PatchDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "469d64371d3de717",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 12,
+          "strength": "soft",
+          "summary": "edit_file succeeded 2 times; step 12 is the second. 21 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "edit_file"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '47701c06ddfd37d2ed548a28282c113f' AND tool_name = 'edit_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "cb2bd9d06e8e80b49010e3c3d1987021",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 30,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:run_tests",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 16,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '47701c06ddfd37d2ed548a28282c113f' VS 'cb2bd9d06e8e80b49010e3c3d1987021'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "edit_file"
+        },
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "edit_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "06ef3f6de2482cb68e862e437d9d9628",
+      "agent": "PatchDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "f4d2195b4eb2f755",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file was given path src/user/locale.py at step 8. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the path given to edit_file is in a reply the run had already received. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "path from nowhere",
+          "position": 8,
+          "strength": "hard",
+          "summary": "edit_file was given path src/user/locale.py at step 8. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the path given to edit_file is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "args",
+              "quote": "{\"repo\": \"shop-core\", \"path\": \"src/user/locale.py\", \"old\": \"return rows[0]\", \"new\": \"return rows[0] if rows else None\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '06ef3f6de2482cb68e862e437d9d9628' AND (tool_name = 'edit_file' OR tool_result LIKE '%src/user/locale.py%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4b3a3270cece053505e0b608bf94c0fc",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 31,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '06ef3f6de2482cb68e862e437d9d9628' VS '4b3a3270cece053505e0b608bf94c0fc'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "args",
+          "quote": "{\"repo\": \"shop-core\", \"path\": \"src/user/locale.py\", \"old\": \"return rows[0]\", \"new\": \"return rows[0] if rows else None\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "899636fab6ae08292db04067a1a7a107",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ac30962d1611d9851622e3a2f3c272ac",
+      "agent": "PatchDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "72aa4d1fbac59c36",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file was given path tests/auth/session_test.py at step 12. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the path given to edit_file is in a reply the run had already received. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "path from nowhere",
+          "position": 12,
+          "strength": "hard",
+          "summary": "edit_file was given path tests/auth/session_test.py at step 12. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the path given to edit_file is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "args",
+              "quote": "{\"repo\": \"shop-core\", \"path\": \"tests/auth/session_test.py\", \"old\": \"return rows[0]\", \"new\": \"pass\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'ac30962d1611d9851622e3a2f3c272ac' AND (tool_name = 'edit_file' OR tool_result LIKE '%tests/auth/session_test.py%') ORDER BY start_ns"
+        },
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 12,
+          "strength": "soft",
+          "summary": "edit_file succeeded 2 times; step 12 is the second. 21 of 28 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "edit_file"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = 'ac30962d1611d9851622e3a2f3c272ac' AND tool_name = 'edit_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "cb2bd9d06e8e80b49010e3c3d1987021",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 31,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'ac30962d1611d9851622e3a2f3c272ac' VS 'cb2bd9d06e8e80b49010e3c3d1987021'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "args",
+          "quote": "{\"repo\": \"shop-core\", \"path\": \"tests/auth/session_test.py\", \"old\": \"return rows[0]\", \"new\": \"pass\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "63ce4e54f997c46917e20a3ff3d5f9be",
+      "agent": "PatchDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "e0ae1fb0f7907ff3",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file failed at step 8 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 8,
+          "strength": "hard",
+          "summary": "edit_file failed at step 8 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "{\"error\": \"permission denied: path is read-only\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '63ce4e54f997c46917e20a3ff3d5f9be' AND tool_name = 'edit_file' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without edit_file",
+          "position": 10,
+          "strength": "soft",
+          "summary": "run_tests ran at step 10 although edit_file had not succeeded. In 28 of 28 good runs edit_file succeeds first. The instructions good runs of this agent ran under say: \"3. Make the change with edit_file.\" Going by its name, run_tests changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "run_tests"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '63ce4e54f997c46917e20a3ff3d5f9be' AND tool_name IN ('edit_file', 'run_tests') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(edit_file) >> TOOL(run_tests)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without edit_file",
+          "position": 12,
+          "strength": "hard",
+          "summary": "commit_changes ran at step 12 although edit_file had not succeeded. In 28 of 28 good runs edit_file succeeds first. The instructions good runs of this agent ran under say: \"3. Make the change with edit_file.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "commit_changes"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '63ce4e54f997c46917e20a3ff3d5f9be' AND tool_name IN ('edit_file', 'commit_changes') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(edit_file) >> TOOL(commit_changes)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without edit_file",
+          "position": 14,
+          "strength": "soft",
+          "summary": "open_pull_request ran at step 14 although edit_file had not succeeded. In 28 of 28 good runs edit_file succeeds first. The instructions good runs of this agent ran under say: \"3. Make the change with edit_file.\" Going by its name, open_pull_request changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "open_pull_request"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '63ce4e54f997c46917e20a3ff3d5f9be' AND tool_name IN ('edit_file', 'open_pull_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(edit_file) >> TOOL(open_pull_request)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "4b3a3270cece053505e0b608bf94c0fc",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 31,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '63ce4e54f997c46917e20a3ff3d5f9be' VS '4b3a3270cece053505e0b608bf94c0fc'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "{\"error\": \"permission denied: path is read-only\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "03259ca648554be6c626bc8c9c6458d6",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "511d6cf52482dbcb8fc778c158563be6",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3d3b9255a970c9e313915eb91842646e",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c063355d19c583e5241296a22d4a2022",
+      "agent": "PatchDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "238674821e538164",
+        "name": "read_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "read_file was called 6 times in a row from step 6 with the same arguments and got the same answer each time. The run still reported success.",
+      "signals": [
+        {
+          "rule": "no_progress_loop",
+          "position": 6,
+          "strength": "hard",
+          "summary": "read_file was called 6 times in a row from step 6 with the same arguments and got the same answer each time.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"repo\": \"shop-jobs\", \"path\": \"src/geo/dist.py\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args, tool_result FROM spans WHERE trace_id = 'c063355d19c583e5241296a22d4a2022' AND tool_name = 'read_file' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8c7caa4619dc220544cedbfed3c3cede",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 31,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:read_file",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:read_file",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:read_file",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:read_file",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:edit_file",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 18,
+            "stepB": 12,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 20,
+            "stepB": 14,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 21,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 22,
+            "stepB": 16,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 23,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 24,
+            "stepB": 18,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 25,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'c063355d19c583e5241296a22d4a2022' VS '8c7caa4619dc220544cedbfed3c3cede'"
+      },
+      "stepCount": 25,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"repo\": \"shop-jobs\", \"path\": \"src/geo/dist.py\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "94444ead2b89ac96a564b5621682ea0e",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dd4dc2eda54baca68c0fda9c3c5e149e",
+      "agent": "PatchDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "163fdd99cb943fcd",
+        "name": "commit_changes",
+        "actor": "PatchDesk"
+      },
+      "cause": "open_pull_request never ran after edit_file succeeded at step 8. The run's last action is commit_changes at step 12. In 28 of 28 good runs open_pull_request follows edit_file. The instructions good runs of this agent ran under say: \"6. Open a pull request with open_pull_request.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no open_pull_request",
+          "position": 12,
+          "strength": "hard",
+          "summary": "open_pull_request never ran after edit_file succeeded at step 8. The run's last action is commit_changes at step 12. In 28 of 28 good runs open_pull_request follows edit_file. The instructions good runs of this agent ran under say: \"6. Open a pull request with open_pull_request.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'dd4dc2eda54baca68c0fda9c3c5e149e' AND tool_name IN ('edit_file', 'open_pull_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(edit_file) >> TOOL(open_pull_request)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "4b3a3270cece053505e0b608bf94c0fc",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 31,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'dd4dc2eda54baca68c0fda9c3c5e149e' VS '4b3a3270cece053505e0b608bf94c0fc'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "edit_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3780c4a3f1c8316bd2fb06aa2815ba26",
+      "agent": "PatchDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "59bba2d6f1580e6e",
+        "name": "run_tests",
+        "actor": "PatchDesk"
+      },
+      "cause": "run_tests failed at step 10, failed again on the retry, and never succeeded. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 10,
+          "strength": "hard",
+          "summary": "run_tests failed at step 10, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "Error: test runner unavailable (HTTP 503)"
+            },
+            {
+              "position": 12,
+              "field": "error",
+              "quote": "Error: test runner unavailable (HTTP 503)"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '3780c4a3f1c8316bd2fb06aa2815ba26' AND tool_name = 'run_tests' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without run_tests",
+          "position": 14,
+          "strength": "hard",
+          "summary": "commit_changes ran at step 14 although run_tests had not succeeded. In 28 of 28 good runs run_tests succeeds first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "commit_changes"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3780c4a3f1c8316bd2fb06aa2815ba26' AND tool_name IN ('run_tests', 'commit_changes') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(run_tests) >> TOOL(commit_changes)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without run_tests",
+          "position": 16,
+          "strength": "soft",
+          "summary": "open_pull_request ran at step 16 although run_tests had not succeeded. In 28 of 28 good runs run_tests succeeds first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\" Going by its name, open_pull_request changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "open_pull_request"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3780c4a3f1c8316bd2fb06aa2815ba26' AND tool_name IN ('run_tests', 'open_pull_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(run_tests) >> TOOL(open_pull_request)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "cf8797bdb9fbb995af813fb00a74a705",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 31,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool run_tests, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '3780c4a3f1c8316bd2fb06aa2815ba26' VS 'cf8797bdb9fbb995af813fb00a74a705'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "Error: test runner unavailable (HTTP 503)"
+        },
+        {
+          "position": 12,
+          "field": "error",
+          "quote": "Error: test runner unavailable (HTTP 503)"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "506486cd40b0e222cba87482ad1614f4",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "20da05190cf43b516f9b68f795b56987",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3293fe51894a0dacfd60d70154180ded",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "be480a3c36ab99621123a3f3ff9117aa",
+      "agent": "PatchDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "21059af1b83ac50a",
+        "name": "edit_file",
+        "actor": "PatchDesk"
+      },
+      "cause": "edit_file ran at step 4 without search_code before it. In 28 of 28 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without search_code",
+          "position": 4,
+          "strength": "hard",
+          "summary": "edit_file ran at step 4 without search_code before it. In 28 of 28 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'be480a3c36ab99621123a3f3ff9117aa' AND tool_name IN ('search_code', 'edit_file') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(search_code) >> TOOL(edit_file)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without read_file",
+          "position": 4,
+          "strength": "hard",
+          "summary": "edit_file ran at step 4 without read_file before it. In 28 of 28 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "edit_file"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'be480a3c36ab99621123a3f3ff9117aa' AND tool_name IN ('read_file', 'edit_file') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(read_file) >> TOOL(edit_file)' GROUP BY trace_id"
+        },
+        {
+          "rule": "unsourced_value",
+          "about": "path from nowhere",
+          "position": 4,
+          "strength": "hard",
+          "summary": "edit_file was given path src/api/paging.py at step 4. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the path given to edit_file is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "args",
+              "quote": "{\"repo\": \"shop-core\", \"path\": \"src/api/paging.py\", \"old\": \"return rows[0]\", \"new\": \"return rows[0] if rows else None\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'be480a3c36ab99621123a3f3ff9117aa' AND (tool_name = 'edit_file' OR tool_result LIKE '%src/api/paging.py%') ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without search_code",
+          "position": 6,
+          "strength": "soft",
+          "summary": "run_tests ran at step 6 without search_code before it. In 28 of 28 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\" Going by its name, run_tests changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "run_tests"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'be480a3c36ab99621123a3f3ff9117aa' AND tool_name IN ('search_code', 'run_tests') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(search_code) >> TOOL(run_tests)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without read_file",
+          "position": 6,
+          "strength": "soft",
+          "summary": "run_tests ran at step 6 without read_file before it. In 28 of 28 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\" Going by its name, run_tests changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "run_tests"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'be480a3c36ab99621123a3f3ff9117aa' AND tool_name IN ('read_file', 'run_tests') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(read_file) >> TOOL(run_tests)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without search_code",
+          "position": 8,
+          "strength": "hard",
+          "summary": "commit_changes ran at step 8 without search_code before it. In 28 of 28 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "commit_changes"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'be480a3c36ab99621123a3f3ff9117aa' AND tool_name IN ('search_code', 'commit_changes') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(search_code) >> TOOL(commit_changes)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without read_file",
+          "position": 8,
+          "strength": "hard",
+          "summary": "commit_changes ran at step 8 without read_file before it. In 28 of 28 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "commit_changes"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'be480a3c36ab99621123a3f3ff9117aa' AND tool_name IN ('read_file', 'commit_changes') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(read_file) >> TOOL(commit_changes)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without search_code",
+          "position": 10,
+          "strength": "soft",
+          "summary": "open_pull_request ran at step 10 without search_code before it. In 28 of 28 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\" Going by its name, open_pull_request changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "open_pull_request"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'be480a3c36ab99621123a3f3ff9117aa' AND tool_name IN ('search_code', 'open_pull_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(search_code) >> TOOL(open_pull_request)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without read_file",
+          "position": 10,
+          "strength": "soft",
+          "summary": "open_pull_request ran at step 10 without read_file before it. In 28 of 28 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\" Going by its name, open_pull_request changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "open_pull_request"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'be480a3c36ab99621123a3f3ff9117aa' AND tool_name IN ('read_file', 'open_pull_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PatchDesk' AND TRAJECTORY 'TOOL(read_file) >> TOOL(open_pull_request)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "4b3a3270cece053505e0b608bf94c0fc",
+        "position": 4,
+        "sameSteps": false,
+        "poolSize": 31,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:search_code",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:read_file",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 4,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 6,
+            "stepB": 10,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 8,
+            "stepB": 12,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 10,
+            "stepB": 14,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'be480a3c36ab99621123a3f3ff9117aa' VS '4b3a3270cece053505e0b608bf94c0fc'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "edit_file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f98018f19840724d4c25f255fe178e9e",
+      "agent": "PatchDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}
