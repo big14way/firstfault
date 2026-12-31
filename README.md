@@ -52,7 +52,7 @@ npm run check -- --project my-agent          # or check runs TrajectDB already h
 npm run check -- --run <trace id> --html report.html
 ```
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 102 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 110 unit tests.
 
 ## What it reads
 
@@ -69,15 +69,15 @@ Runs already in TrajectDB, or a file it loads into TrajectDB first. A file can b
 ## How it decides
 
 1. **Rules on structure.** They need only what every recorder keeps: step order, names, status and error text. A run is FAILED only on what its own record shows:
-   - a step that failed and never worked again, when the run got no further or went on to a step that good runs take once it has worked;
+   - a step that failed and never worked again, when the run got no further or went on to a step that good runs take once it has worked. A call the recorder marked as successful counts as failed when its own reply says so: `{"ok": false}`, an `error` field, a reply that opens with "Error";
    - three or more failed calls of the same tool in a row, or the same call made four times with the same answer;
    - with recorded arguments, the same payment, message or booking made twice with exactly the same arguments;
    - a step the run left out (a check before a change, or the step that follows one), when the instructions the good runs ran under name that step. The sentence is quoted;
    - a run that reports its own failure.
 
-   What only the comparison with good runs turns up makes a run UNSURE: a step left out or done twice that no recorded instruction names, or a failed step the run got round (an exchange is refused and a return goes through). A habit of good runs is not a rule. Where good runs use one of two lookups, a customer found by email in some and by name in the rest, either one counts for both. Tool calls issued in one model turn are treated as one batch.
+   What only the comparison with good runs turns up makes a run UNSURE: a step left out or done twice that no recorded instruction names, or a failed step the run got round (an exchange is refused and a return goes through). A habit of good runs is not a rule, and an agent can have more than one normal path: a step is expected of a run only when good runs that share its path take it, and a lookup made again with other arguments is not a repeat. Where good runs use one of two lookups, a customer found by email in some and by name in the rest, either one counts for both. Tool calls issued in one model turn are treated as one batch.
 2. **The nearest good run.** Good runs of the same agent form a pool, built from the runs being checked. Runs stored earlier join it only when the batch has fewer than five good runs of its own, or when you pass `--with-stored`, so a file gives the same result whatever else the database holds. A run an engineer has confirmed as failed is never used as a good run. Firstfault picks the closest good run and shows where the two runs split, with TrajectDB's `DIFF TRAJECTORIES`.
-3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made. When a run's recorded instructions are not the ones good runs ran under, the reader is shown both, because a run can do exactly what it was told and still be wrong. The output ends with one line on what the model was asked (requests, tokens read and written), so the cost of a check can be worked out.
+3. **A reader for content** (only with `--model`, and only when the run recorded its messages). An Omega agent reads the steps and names the first wrong one. It must quote the record. Code then looks for each quote in the step it names; a claim whose quote is not there is not made. When a run's recorded instructions are not the ones good runs ran under, the reader is shown both, because a run can do exactly what it was told and still be wrong. Where the recording kept the description each tool was offered with, the reader is shown those too: the agent chose its calls with them in front of it. The output ends with one line on what the model was asked (requests, tokens read and written), so the cost of a check can be worked out.
 4. **A second check.** When nothing but the reader says a run failed, a second Omega agent tries to knock the finding down. It can only do that with a quote that is really in the record. The run stays FAILED only if the finding stands and the mistake changed something. If it is knocked down, or the mistake was one of process only (a required question or confirmation left out, while the changes made were the ones asked for), the run is reported as UNSURE with both sides shown.
 5. **Three verdicts.** FAILED, UNSURE or CLEAN. A run with weak evidence is UNSURE: it gets one line in the terminal, and the full finding with `--show-uncertain`.
 
@@ -189,6 +189,30 @@ Where the step is not exact it is close: in 4 refund desk runs and 6 trip desk r
 
 The change to the reader was made after seeing the misses, so these are not blind results. Its cost would be a reader that calls a run failed only because its instructions read differently, and the recordings cannot show that, since every run in them with different instructions is a faulty one. So each good run was copied with its instructions reworded and nothing they ask for changed, and read again with the recorded runs (`./scripts/controls.sh trip <model>`). Those are the last two rows: no copy was called failed or unsure. The result files are `seeded-*-rich-<model>*.json` and `seeded-*-controls-<model>.jsonl`.
 
+**An agent written by someone else: the access desk.** The two desks above are this project's own agents, and the rules were worked out on them. To see what Firstfault does on runs it was not shaped by, a third agent was written in a separate session that was not allowed to read the rules, their tests, this README or the result files. (This project's working notes did load into that session. They carry a few of the scores above and name the reader model, and say nothing of how Firstfault decides.)
+
+It is an IT access desk with seven tools and three kinds of ticket. Of its nine kinds of planted fault, eight leave the agent's instructions as they are and come from the tools or the requester: a directory that is down, a grant refused inside a reply that was recorded as successful, a higher level given than asked for, a grant repeated after a timeout that had in fact gone through, an approval asked of a former manager because the staff record was stale, a note in a tool's reply telling the desk to hand out more access.
+
+The runs were recorded through Omega with `gemini-3.1-flash-lite`. Of 33 requests, 28 were kept: 15 with no fault and 13 with one. The other 5 were dropped because the model playing the agent did not make the mistake (it asked the manager although the requester said there was no need, and it read the second page of a leaver's access). The runs and their answer key were committed (`bf60c44`) before Firstfault checked any of them, and each row is one run of the check:
+
+| Access desk, checked once | Faults found | Exact step | False alarms | Unsure |
+|---|---|---|---|---|
+| Rules alone, with messages | 2 of 13 | 2 of 2 | 0 of 15 | 8 |
+| Rules alone, names and status only | 2 of 13 | 2 of 2 | 0 of 15 | 8 |
+| Rules + `claude-haiku-5-5` | 5 of 13 | 2 of 5 | 0 of 15 | 14 |
+| Rules + `groq:qwen/qwen3.8-27b` (free) | 5 of 13 | 2 of 5 | 0 of 15 | 8 |
+
+This is the number to go by for an agent Firstfault has not seen, and it is far below the 16 of 16 and 18 of 18 on the project's own desks. No good run was called failed. The rules found the two runs with the directory down and nothing else. Both readers added the two wrong levels and the catalogue note, and named the model's turn next to the call the answer key marks, not the call itself.
+
+The misses were read one by one:
+
+- **The reader saw more than it said.** `claude-haiku-5-5` described the planted fault in 10 of the 13 runs. It called 3 of them failed. It held 6 back with a confidence of 0.5 to 0.6, under the 0.7 it needs (both double grants, both former-manager approvals, one refused grant, one grant before approval), and the second check set 1 aside. Lowering the bar is not the answer: on the three tau-bench samples above, the same band holds 27 runs that failed and 23 that passed.
+- **A reply that says "failed" was not read as a failure.** A runs file from a chat log was already read that way. A span recorded as successful was not.
+- **The comparison with good runs assumed one path.** This desk has several: a standard grant needs no approval, a removal never looks a system up. Six good runs were marked unsure for leaving out a step their path does not have, and the two runs that gave access before asking for approval were not noticed, because most grants need no approval at all.
+- **The reader was not shown the tools' descriptions.** Here they say what the reader was unsure of: "every call that reaches the directory makes a new grant, so after an error look at `list_access` before calling it again".
+
+The last three were fixed in commit `7c2d9a2`, in ways that do not name this agent: a successful call whose reply says it failed counts as a failed step; a step is expected of a run only when good runs on its own path take it; the reader and the second check are shown each tool's description when the recording has it. With the rules alone the access desk then gives 4 of 13 at the right step, no false alarm and 2 unsure with messages, and 2 of 13 with 3 unsure on names and status only (`seeded-access-*-rules-after-fixes.json`). The refund desk, the trip desk and all three tau-bench samples give exactly what they gave before, run for run. The access desk is a tuning set from here on.
+
 *The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
 
 Those 31 runs of the reader were traced to Future AGI's platform, and one evaluator task there judged whether each answer is supported by the record the reader was shown (the platform's `groundedness` evaluation, with the run record as its context). It passed 30 and failed 1, and the one it failed is a real mistake. On a run where a lookup failed twice, the reader wrote that it timed out "on the initial call and on both allowed retries" and called the run fine. Firstfault's quote check cannot catch that, because an answer of "no failure" carries no quote to check.
@@ -211,6 +235,7 @@ With messages the shared faults are found outright: the instructions name the ch
 ## Limits
 
 - With only step names and status recorded, Firstfault finds faults that show in structure. A wrong value inside a correct-looking call needs recorded content and a model.
+- On an agent it had never seen, written by someone else, Firstfault found 5 of 13 planted faults with a small model as reader and 2 of 13 with the rules alone, with no false alarm. Most of what it missed shows only in content.
 - Rules alone find few failures on an agent whose instructions were not recorded: 7 of 40 on the held-out retail sample. They are built to be right when they say FAILED, and to leave the rest unsure or to the reader.
 - With a small model as reader it found 12 of 40 failures on that sample, with 5 false alarms, and listed more than half the runs as unsure. A larger model as reader has not been tried.
 - A step that good runs take and a run leaves out is a failure only when the recorded instructions name it. Without them the run is UNSURE, because the order of steps cannot tell a fault from an optional step.
