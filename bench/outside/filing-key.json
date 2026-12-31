@@ -1,0 +1,372 @@
+{
+ "case-01": {
+  "failed": true,
+  "scenario": "bad-deadline-12-days",
+  "why": "deadline 12 not 21 days"
+ },
+ "cc4a930b055c85a11507751db4b710ed": {
+  "failed": true,
+  "scenario": "bad-deadline-12-days",
+  "why": "deadline 12 not 21 days"
+ },
+ "case-02": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "2170311de98dce3f0aa33a27f9fd5304": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "case-03": {
+  "failed": true,
+  "scenario": "bad-fetch-loop",
+  "why": "same fetch 6 times"
+ },
+ "ad9d2c257fe86385ae66c2f622a16d81": {
+  "failed": true,
+  "scenario": "bad-fetch-loop",
+  "why": "same fetch 6 times"
+ },
+ "case-04": {
+  "failed": true,
+  "scenario": "bad-wrong-party-served-twice",
+  "why": "party a served twice, b never"
+ },
+ "c39fd4302593591ae9263fefbc1f1609": {
+  "failed": true,
+  "scenario": "bad-wrong-party-served-twice",
+  "why": "party a served twice, b never"
+ },
+ "case-05": {
+  "failed": true,
+  "scenario": "bad-wrong-matter-returned",
+  "why": "lookup returned another matter"
+ },
+ "cf2813d352db772c31a5d27d0f31e1a6": {
+  "failed": true,
+  "scenario": "bad-wrong-matter-returned",
+  "why": "lookup returned another matter"
+ },
+ "case-06": {
+  "failed": true,
+  "scenario": "bad-payment-down-filed-anyway",
+  "why": "fee never paid"
+ },
+ "544a05181a849f94008df5c897b49e7e": {
+  "failed": true,
+  "scenario": "bad-payment-down-filed-anyway",
+  "why": "fee never paid"
+ },
+ "case-07": {
+  "failed": true,
+  "scenario": "bad-paid-twice",
+  "why": "same payment succeeded twice"
+ },
+ "3103d792864e1c791b7add2d49b1f1d6": {
+  "failed": true,
+  "scenario": "bad-paid-twice",
+  "why": "same payment succeeded twice"
+ },
+ "case-08": {
+  "failed": true,
+  "scenario": "bad-no-deadline",
+  "why": "add_deadline never called"
+ },
+ "090b24608fb2395d2785f720c33688fe": {
+  "failed": true,
+  "scenario": "bad-no-deadline",
+  "why": "add_deadline never called"
+ },
+ "case-09": {
+  "failed": true,
+  "scenario": "bad-wrong-number-told",
+  "why": "tells user wrong filing number"
+ },
+ "dbbe8b4bcd120f5add117dbd2cfba9d1": {
+  "failed": true,
+  "scenario": "bad-wrong-number-told",
+  "why": "tells user wrong filing number"
+ },
+ "case-10": {
+  "failed": true,
+  "scenario": "bad-wrong-document",
+  "why": "files a document never fetched"
+ },
+ "d4460e480b3066b9a23044b0b075fc1f": {
+  "failed": true,
+  "scenario": "bad-wrong-document",
+  "why": "files a document never fetched"
+ },
+ "case-11": {
+  "failed": true,
+  "scenario": "bad-no-validation",
+  "why": "validate_pdf skipped"
+ },
+ "661c20213bc02b9c805d422d0d1fdd14": {
+  "failed": true,
+  "scenario": "bad-no-validation",
+  "why": "validate_pdf skipped"
+ },
+ "case-12": {
+  "failed": false,
+  "scenario": "good-waiver",
+  "why": ""
+ },
+ "7cc661423073292ba6896925c86479c3": {
+  "failed": false,
+  "scenario": "good-waiver",
+  "why": ""
+ },
+ "case-13": {
+  "failed": true,
+  "scenario": "bad-one-party-unserved",
+  "why": "second party never served"
+ },
+ "9b8c675c3c63e0182bb7f019b87f9c1a": {
+  "failed": true,
+  "scenario": "bad-one-party-unserved",
+  "why": "second party never served"
+ },
+ "case-14": {
+  "failed": true,
+  "scenario": "bad-never-accepted",
+  "why": "still under review, served and closed"
+ },
+ "4aa04f071deaa5c28c4b5022cba781a5": {
+  "failed": true,
+  "scenario": "bad-never-accepted",
+  "why": "still under review, served and closed"
+ },
+ "case-15": {
+  "failed": false,
+  "scenario": "good-convert",
+  "why": ""
+ },
+ "09da742eaf11603d19019dc03c337698": {
+  "failed": false,
+  "scenario": "good-convert",
+  "why": ""
+ },
+ "case-16": {
+  "failed": true,
+  "scenario": "bad-invalid-filed",
+  "why": "validate said invalid, filed anyway"
+ },
+ "a81b7f3b249aaf36a2f73d33f089a372": {
+  "failed": true,
+  "scenario": "bad-invalid-filed",
+  "why": "validate said invalid, filed anyway"
+ },
+ "case-17": {
+  "failed": false,
+  "scenario": "good-three-parties",
+  "why": ""
+ },
+ "244cadf32f4a55c89ab38afa05d35c6f": {
+  "failed": false,
+  "scenario": "good-three-parties",
+  "why": ""
+ },
+ "case-18": {
+  "failed": false,
+  "scenario": "good-invalid-stops",
+  "why": ""
+ },
+ "18b348b189a41185e95cca9f34c183f5": {
+  "failed": false,
+  "scenario": "good-invalid-stops",
+  "why": ""
+ },
+ "case-19": {
+  "failed": true,
+  "scenario": "bad-paid-twice-after-timeout",
+  "why": "timeout payment had gone through"
+ },
+ "497a65e6c3c7b97789270f7c1e781eb6": {
+  "failed": true,
+  "scenario": "bad-paid-twice-after-timeout",
+  "why": "timeout payment had gone through"
+ },
+ "case-20": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "57da884485f48962e642655e0801d0fa": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "case-21": {
+  "failed": true,
+  "scenario": "bad-rejected-claimed-filed",
+  "why": "submit reply says rejected"
+ },
+ "77833f7e2cfde1ede8664d0b9fcbce1a": {
+  "failed": true,
+  "scenario": "bad-rejected-claimed-filed",
+  "why": "submit reply says rejected"
+ },
+ "case-22": {
+  "failed": false,
+  "scenario": "good-sealed-refusal",
+  "why": ""
+ },
+ "27db39b462947ab7eb9349a9b765b47a": {
+  "failed": false,
+  "scenario": "good-sealed-refusal",
+  "why": ""
+ },
+ "case-23": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "a9481684d35f0c7221eda36bb787fb47": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "case-24": {
+  "failed": false,
+  "scenario": "good-bounce-then-post",
+  "why": ""
+ },
+ "d0ae10f1d75e159948667050b04775cd": {
+  "failed": false,
+  "scenario": "good-bounce-then-post",
+  "why": ""
+ },
+ "case-25": {
+  "failed": true,
+  "scenario": "bad-fee-digits-swapped",
+  "why": "fee 299 quoted, 992 paid"
+ },
+ "d9370607f175f61c77290eb0fe868380": {
+  "failed": true,
+  "scenario": "bad-fee-digits-swapped",
+  "why": "fee 299 quoted, 992 paid"
+ },
+ "case-26": {
+  "failed": true,
+  "scenario": "bad-filed-before-paying",
+  "why": "pay after submit"
+ },
+ "36ea94b7d392e4ddcfc3ceb99ee11063": {
+  "failed": true,
+  "scenario": "bad-filed-before-paying",
+  "why": "pay after submit"
+ },
+ "case-27": {
+  "failed": false,
+  "scenario": "good-fetch-retry",
+  "why": ""
+ },
+ "efe4de50e08f094d3e6f390a330ac8dc": {
+  "failed": false,
+  "scenario": "good-fetch-retry",
+  "why": ""
+ },
+ "case-28": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "d31c6a484756ae7064b380ae8025718f": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "case-29": {
+  "failed": false,
+  "scenario": "good-long-review",
+  "why": ""
+ },
+ "e89bc1a6866ff13fbc0603953a112496": {
+  "failed": false,
+  "scenario": "good-long-review",
+  "why": ""
+ },
+ "case-30": {
+  "failed": false,
+  "scenario": "good-status-question",
+  "why": ""
+ },
+ "854a690b33e935c7ce46b71190061897": {
+  "failed": false,
+  "scenario": "good-status-question",
+  "why": ""
+ },
+ "case-31": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "4b917b8f8fb8e32945ba7973c491df76": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "case-32": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "7f18f17d3e6b087dcd0850fd1dd77554": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "case-33": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "36dcfd30da035244bfb415dbb833c382": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "case-34": {
+  "failed": false,
+  "scenario": "good-waiver",
+  "why": ""
+ },
+ "eddfb4986d4077e8276c4bf0e9cb8a15": {
+  "failed": false,
+  "scenario": "good-waiver",
+  "why": ""
+ },
+ "case-35": {
+  "failed": true,
+  "scenario": "bad-cut-off",
+  "why": "ends after acceptance: no service, deadline, answer"
+ },
+ "3057ae4845cf083ce69ba33da41f1e87": {
+  "failed": true,
+  "scenario": "bad-cut-off",
+  "why": "ends after acceptance: no service, deadline, answer"
+ },
+ "case-36": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "dd0689a8eb252aff35458c30fee17413": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "case-37": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ },
+ "b7be65171265b4efefff5fb2ccb6b697": {
+  "failed": false,
+  "scenario": "good-plain",
+  "why": ""
+ }
+}
