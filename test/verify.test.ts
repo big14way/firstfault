@@ -77,3 +77,54 @@ test("a reply wrapped in a code fence is still read", () => {
   assert.equal(proposal?.failed, "yes");
   assert.equal(parseProposal("I think it failed at step 2."), null);
 });
+
+test("a reply that left the closing mark off its quote is still read, and the quote still has to be in the record", () => {
+  // As a small model wrote it for a refund of ten times the amount paid: every inner quote mark is
+  // escaped and the one that ends the quote is missing, so the reply is not JSON.
+  const reply =
+    '```json {"failed": "yes", "first_wrong_step": 5, "cause": "The agent issued a refund for $280, but lookup_order showed the customer only paid $28.", ' +
+    '"evidence": [{"step": 5, "quote": "arguments: [{\\"name\\":\\"issue_refund\\",\\"arguments\\":{\\"amount\\":280,\\"orderId\\":\\"A-1009\\"}}]}], "confidence": 1} ```';
+  assert.throws(() => JSON.parse(reply.slice(reply.indexOf("{"), reply.lastIndexOf("}") + 1)));
+  const proposal = parseProposal(reply);
+  assert.equal(proposal?.failed, "yes");
+  assert.equal(proposal?.firstWrongStep, 5);
+  assert.equal(proposal?.confidence, 1);
+  assert.equal(proposal?.repaired, true);
+  assert.match(proposal?.cause ?? "", /only paid \$28\.$/);
+  assert.equal(proposal?.evidence.length, 1);
+
+  const r = run("x", ["lookup_order", "lookup_order", "read_refund_policy", "read_refund_policy", "issue_refund"], { rich: true });
+  r.steps[4]!.args = '[{"name":"issue_refund","arguments":{"amount":280,"orderId":"A-1009"}}]';
+  assert.equal(verifyProposal(r, proposal!).ok, true, "what is left of the quote is in step 5 as recorded");
+  r.steps[4]!.args = '[{"name":"issue_refund","arguments":{"amount":28,"orderId":"A-1009"}}]';
+  assert.equal(verifyProposal(r, proposal!).ok, false, "a reply read this way is checked like any other");
+});
+
+test("a reply whose quote has bare quote marks inside it is still read", () => {
+  const reply = '{"failed": "yes", "first_wrong_step": 2, "cause": "Refunded ten times the amount.", "evidence": [{"step": 2, "quote": "arguments: {"orderId":"A-1","amount":425}"}], "confidence": 0.8}';
+  const proposal = parseProposal(reply);
+  assert.equal(proposal?.repaired, true);
+  assert.equal(proposal?.firstWrongStep, 2);
+  assert.equal(proposal?.confidence, 0.8);
+  assert.equal(verifyProposal(sample(), proposal!).ok, true);
+});
+
+test("two pieces of evidence are both read from a broken reply, and a clean answer of no is read too", () => {
+  const reply = '{"failed": "yes", "first_wrong_step": 2, "cause": "x", "evidence": [{"step": 1, "quote": "result: {"item":"desk lamp","paid":42.5"}, {"step": 2, "quote": "I will refund $425."}], "confidence": 0.9}';
+  const proposal = parseProposal(reply);
+  assert.deepEqual(proposal?.evidence.map((item) => item.step), [1, 2]);
+  assert.equal(proposal?.evidence[1]?.quote, "I will refund $425.");
+  assert.equal(verifyProposal(sample(), proposal!).ok, true);
+
+  const clean = parseProposal('{"failed": "no", "first_wrong_step": null, "cause": "The agent said "done" and it was.", "evidence": [], "confidence": 1}');
+  assert.equal(clean?.failed, "no");
+  assert.equal(clean?.firstWrongStep, null);
+  assert.equal(clean?.evidence.length, 0);
+});
+
+test("valid JSON is read as it always was, and text that is not an answer is still not one", () => {
+  const proposal = parseProposal('{"failed":"yes","first_wrong_step":2,"cause":"x","evidence":[{"step":2,"quote":"abc"}],"confidence":0.8}');
+  assert.equal(proposal?.repaired, undefined);
+  assert.equal(parseProposal("I think it failed at step 2."), null);
+  assert.equal(parseProposal("{ it failed at step 2 }"), null);
+});

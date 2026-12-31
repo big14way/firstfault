@@ -12,7 +12,7 @@
 // investigator's own runs went wrong" is one query, printed at the end.
 //
 //   set -a; . ./.env; set +a
-//   node evals/investigator.ts --pack refund|trip [--model google:gemini-3.1-flash-lite] [--limit N]
+//   node evals/investigator.ts --pack refund|trip [--model google:gemini-3.1-flash-lite] [--limit N] [--tag name]
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { agent, createOmega, createProviderFromModel, flushDefaultTrajectDbEgress } from "@future-agi/omega-core";
 import { convert, parseInput } from "../src/formats.ts";
@@ -38,6 +38,8 @@ const flag = (name: string, fallback: string): string => {
 const pack = flag("--pack", "refund");
 const model = flag("--model", "google:gemini-3.1-flash-lite");
 const limit = Number(flag("--limit", "0"));
+// Kept beside the result of an earlier run, so a change to the investigator can be compared with what came before it.
+const tag = flag("--tag", "");
 const db = new TrajectDb(process.env["TRAJECTDB_URL"] ?? "http://127.0.0.1:4318");
 if (!(await db.healthy())) throw new Error(`No TrajectDB at ${db.baseUrl}.`);
 
@@ -89,12 +91,14 @@ const scores: Record<string, unknown>[] = [];
 const lines: Record<string, unknown>[] = [];
 let quoted = 0;
 let claimed = 0;
+let repaired = 0;
 for (const item of result.caseResults) {
   const label = labels.find((candidate) => candidate.scenario === item.id)!;
   const run = runs.get(label.rich.runId)!;
   const text = typeof item.output.content === "string" ? item.output.content : JSON.stringify(item.output.content);
   const proposal = parseProposal(text);
   let quoteOk: boolean | null = null;
+  if (proposal?.repaired) repaired++;
   if (proposal && proposal.failed === "yes") {
     claimed++;
     quoteOk = verifyProposal(run, proposal).ok;
@@ -105,7 +109,7 @@ for (const item of result.caseResults) {
   const traceId = traced.rows[0] ? String(traced.rows[0]["trace_id"]) : null;
   const failedJudges = item.judgeResults.filter((judge) => !judge.passed).map((judge) => judge.id);
   console.log(`${item.passed ? "PASS" : "FAIL"}  ${item.id.padEnd(36)} score ${item.score.toFixed(2)}${failedJudges.length > 0 ? `  failed: ${failedJudges.join(", ")}` : ""}${quoteOk === false ? "  quote not in the record" : ""}`);
-  lines.push({ case: item.id, seeded: label.fault, seededStep: label.rich.firstWrongStep, passed: item.passed, score: item.score, failedJudges, quoteOk, answered: proposal ? { failed: proposal.failed, step: proposal.firstWrongStep } : null, investigatorTrace: traceId, error: item.error ?? null });
+  lines.push({ case: item.id, seeded: label.fault, seededStep: label.rich.firstWrongStep, passed: item.passed, score: item.score, failedJudges, quoteOk, answered: proposal ? { failed: proposal.failed, step: proposal.firstWrongStep } : null, repaired: proposal?.repaired === true, investigatorTrace: traceId, error: item.error ?? null });
   if (traceId === null) continue;
   for (const judge of item.judgeResults) {
     scores.push({
@@ -136,11 +140,12 @@ if (scores.length > 0) await db.putScores(scores);
 
 console.log(`\n${result.id}: ${result.passedCases} of ${result.caseResults.length} cases passed, score ${result.score.toFixed(2)}`);
 console.log(`Quotes found in the record: ${quoted} of ${claimed} answers that claimed a failure.`);
+if (repaired > 0) console.log(`Replies that were not valid JSON and were read all the same: ${repaired}.`);
 console.log(`${scores.length} scores stored in TrajectDB on the investigator's own traces. The cases it got wrong:`);
 console.log(`  SELECT trace_id, name, rationale FROM scores WHERE evaluator_version = ${lit(`omega-eval:${result.id}`)} AND value_bool = false`);
 
 await mkdir("evals/results", { recursive: true });
-const out = `evals/results/${result.id}-${model.replace(/[^A-Za-z0-9.-]+/g, "_")}.json`;
-await writeFile(out, `${JSON.stringify({ suite: result.id, model, ranAt: new Date().toISOString(), passed: result.passedCases, cases: result.caseResults.length, score: result.score, quotesFound: quoted, claims: claimed, lines }, null, 2)}\n`);
+const out = `evals/results/${result.id}-${model.replace(/[^A-Za-z0-9.-]+/g, "_")}${tag !== "" ? `-${tag}` : ""}.json`;
+await writeFile(out, `${JSON.stringify({ suite: result.id, model, ranAt: new Date().toISOString(), passed: result.passedCases, cases: result.caseResults.length, score: result.score, quotesFound: quoted, claims: claimed, repaired, lines }, null, 2)}\n`);
 console.log(`Written to ${out}`);
 process.exit(0);

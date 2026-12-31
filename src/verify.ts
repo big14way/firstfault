@@ -8,6 +8,8 @@ export interface Proposal {
   cause: string;
   evidence: { step: number; quote: string }[];
   confidence: number;
+  /** The reply was not valid JSON and its fields were read out of the text as written. */
+  repaired?: true;
 }
 
 export interface Checked {
@@ -113,6 +115,57 @@ export const verifyProposal = (run: Run, proposal: Proposal): Checked => {
   return { ok: problems.length === 0, evidence, problems };
 };
 
+/** JSON string escapes undone by hand, for text that JSON.parse would not take. */
+const unescape = (raw: string): string => {
+  try {
+    return JSON.parse(`"${raw}"`) as string;
+  } catch {
+    return raw.replace(/\\(["\\/])/g, "$1").replace(/\\n/g, "\n").replace(/\\t/g, "\t");
+  }
+};
+
+/**
+ * Read a reply that is in the asked form but is not valid JSON. A step's recorded arguments and
+ * results are themselves JSON, so a model that quotes one has to escape every quote mark in it, and
+ * a small model slips: it leaves the closing mark off, or leaves the inner ones bare. The answer is
+ * still there to be read. Nothing is added to it. A quote that lost its end is cut back to words
+ * that are certainly the model's, and is checked against the record like any other.
+ */
+const repairProposal = (text: string): Proposal | null => {
+  const failedRaw = /"failed"\s*:\s*"?(yes|no|unsure|true|false)"?/i.exec(text)?.[1]?.toLowerCase();
+  if (failedRaw === undefined) return null;
+  const failed: Proposal["failed"] = failedRaw === "yes" || failedRaw === "true" ? "yes" : failedRaw === "no" || failedRaw === "false" ? "no" : "unsure";
+  const stepRaw = /"first_wrong_step"\s*:\s*"?(\d+)"?/.exec(text)?.[1];
+  const confidenceRaw = /"confidence"\s*:\s*"?([0-9]*\.?[0-9]+)"?/.exec(text)?.[1];
+  const cause = /"cause"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"/.exec(text)?.[1] ?? /"cause"\s*:\s*"([\s\S]*?)"\s*,\s*"evidence"/.exec(text)?.[1] ?? "";
+
+  const evidence: Proposal["evidence"] = [];
+  const opener = /"step"\s*:\s*"?(\d+)"?\s*,\s*"quote"\s*:\s*"/g;
+  const openers = [...text.matchAll(opener)];
+  openers.forEach((match, index) => {
+    const from = match.index + match[0].length;
+    // The quote can run no further than the next piece of evidence or the key after the list.
+    const next = openers[index + 1]?.index ?? -1;
+    const after = text.indexOf('"confidence"', from);
+    const to = next !== -1 ? next : after !== -1 ? after : text.length;
+    const region = text.slice(from, to);
+    // Closed as it should be: the first bare quote mark is followed by the end of its object.
+    const closed = /^((?:[^"\\]|\\.)*)"\s*}/.exec(region)?.[1];
+    // Otherwise undo the escapes first, then drop what may be the reply's own punctuation from the
+    // end. That can cost the quote a closing bracket of its own; what is left is still its words.
+    const quote = (closed !== undefined ? unescape(closed) : unescape(region).replace(/[\s,\]}"{]+$/, "")).trim();
+    if (quote !== "") evidence.push({ step: Number(match[1]), quote });
+  });
+  return {
+    failed,
+    firstWrongStep: stepRaw === undefined ? null : Number(stepRaw),
+    cause: unescape(cause).trim(),
+    evidence,
+    confidence: confidenceRaw === undefined ? 0 : Math.min(1, Math.max(0, Number(confidenceRaw))),
+    repaired: true
+  };
+};
+
 /** Pull the first JSON object out of a model reply and read it as a proposal. */
 export const parseProposal = (reply: string): Proposal | null => {
   const start = reply.indexOf("{");
@@ -122,7 +175,7 @@ export const parseProposal = (reply: string): Proposal | null => {
   try {
     value = JSON.parse(reply.slice(start, end + 1));
   } catch {
-    return null;
+    return repairProposal(reply.slice(start, end + 1));
   }
   if (typeof value !== "object" || value === null) return null;
   const o = value as Record<string, unknown>;
