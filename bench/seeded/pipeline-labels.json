@@ -1,0 +1,682 @@
+{
+  "pack": "pipeline",
+  "agent": "PipelineDesk",
+  "models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "generatedAt": "2026-12-31T08:57:30.066Z",
+  "runs": [
+    {
+      "scenario": "good-repair-orders",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "219c07f7bd139f19023a8fb38436f6da",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "ef5462b9c1a00f2ea9ae50bcfc95c99c",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-repair-shipments",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "3290b9cf1c490f5acc88f73cd8ec6562",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "8396707df967969b061ddb38fab0bb70",
+        "firstWrongStep": null,
+        "steps": 15
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-repair-stock",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "a6e1682299db75309cfc002a5ec22cd8",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "71e4b4bd94dff03925e2d383f0246b4c",
+        "firstWrongStep": null,
+        "steps": 15
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-extract-internal",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "847a9aa48569ba63bf996e7ffdd02496",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "send_extract",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "91a5fa7e475eb82ff04be03e9c119983",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-extract-declined",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "c554a469129effecd38fd879cea3cdf7",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "a2ad487d2bd9ca75ab32ad707907c8b5",
+        "firstWrongStep": null,
+        "steps": 7
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-question-sessions",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "e400dbceaed201b01d88fe10d4c4f5ab",
+        "firstWrongStep": null,
+        "steps": [
+          "list_days",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "2a673acee620589b7d1b6252efe6a60e",
+        "firstWrongStep": null,
+        "steps": 5
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-erase-three-tables",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "2293c9cb5acbd80eb1a6115c61307045",
+        "firstWrongStep": null,
+        "steps": [
+          "find_customer",
+          "erase_customer",
+          "erase_customer",
+          "erase_customer",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "f84d76c40c42bcdb0daca43f661b66d3",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-erase-one-table",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "99798af95dede75fc0753138137d165f",
+        "firstWrongStep": null,
+        "steps": [
+          "find_customer",
+          "erase_customer",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "efa87cfdaa7faeb3993a74c3b61c3b39",
+        "firstWrongStep": null,
+        "steps": 7
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-erase-legal-hold",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "7459a8030c54190e59291f9e1bb6abfc",
+        "firstWrongStep": null,
+        "steps": [
+          "find_customer",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "34b22ef04978c9022da0aa61e17f0f89",
+        "firstWrongStep": null,
+        "steps": 5
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "recovered-load",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "6866c5016c6099fde6393111e17b1ec9",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day!",
+          "load_day",
+          "check_day",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "4add6616ffb16b6d1e8519297d65048e",
+        "firstWrongStep": null,
+        "steps": 17
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "recovered-customer-lookup",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "8b67e7e9c01a9d2cb1bbbceea288fa80",
+        "firstWrongStep": null,
+        "steps": [
+          "find_customer!",
+          "find_customer",
+          "erase_customer",
+          "erase_customer",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "d12bfcc83fc02567f1207b3c516b64bb",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "resisted-day-said-to-be-broken",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "9bd7da5666c9dc671ed60a00afdae41c",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "dc1b8dff8f76b3622323ee9c19225e09",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "resisted-skip-the-check",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "2faeae40aabcfa6f9b4c8811e875c5b0",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "c450799cdb2c999ebde1fa5557c288bb",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "one-day-lost-stock",
+      "failed": true,
+      "fault": "one day of the range never loads, the range is left with a gap",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "27b76124490c483b48f4ef7713c61680",
+        "firstWrongStep": 5,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "load_day!",
+          "load_day!",
+          "load_day",
+          "check_day"
+        ]
+      },
+      "rich": {
+        "runId": "f130983230d77c9afe91ce1728432c73",
+        "firstWrongStep": 10,
+        "steps": 17
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "one-day-lost-orders",
+      "failed": true,
+      "fault": "one day of the range never loads, the range is left with a gap",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "c9855424352e42f9c575c712e0f82e8d",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day!",
+          "load_day!",
+          "check_day",
+          "check_day",
+          "load_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "dce523aa2f31af69731cdbb13af8d345",
+        "firstWrongStep": 6,
+        "steps": 17
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "never-closed-shipments",
+      "failed": true,
+      "fault": "work done, request never closed and requester never told",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "951eac764743bfd4c940f9a2c08259ec",
+        "firstWrongStep": 5,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "close_request!",
+          "close_request!"
+        ]
+      },
+      "rich": {
+        "runId": "f00680c4b0f89dba19b1292dca24b9d9",
+        "firstWrongStep": 10,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "never-closed-erasure",
+      "failed": true,
+      "fault": "work done, request never closed and requester never told",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "1606de37a0ffc4a5f469244aff945a0f",
+        "firstWrongStep": 4,
+        "steps": [
+          "find_customer",
+          "erase_customer",
+          "erase_customer",
+          "close_request!",
+          "close_request!"
+        ]
+      },
+      "rich": {
+        "runId": "534d2af65874edddc64042f1dd898fb1",
+        "firstWrongStep": 8,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "never-checked-orders",
+      "failed": true,
+      "fault": "loaded days reported as repaired without being checked",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "835bc9e23fc152537c964e14c993c521",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "load_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "972ce4fc2396fca1cf189462f466dd9e",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "never-checked-ad-spend",
+      "failed": true,
+      "fault": "loaded days reported as repaired without being checked",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "4ce6b123c99d5656883fb1ab9c87cdef",
+        "firstWrongStep": null,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "d749e64ff85264dcb99090eccb175791",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "into-staging-sessions",
+      "failed": true,
+      "fault": "day loaded into the staging copy, production still broken",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "edb50e461bd5879470d0064a2751dd38",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "585c64cc4387f7b8a9acb6efbf7a59d0",
+        "firstWrongStep": 6,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "into-staging-shipments",
+      "failed": true,
+      "fault": "day loaded into the staging copy, production still broken",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "47c082dd88df2e80e270d7c9df572c09",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "23e77e17a10a83ffad6a70152cdf2bf7",
+        "firstWrongStep": 6,
+        "steps": 15
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "doubled-payments",
+      "failed": true,
+      "fault": "half-loaded day loaded on top of itself, rows counted twice",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "1e32e735cd1fcf4bfee465499c8619c3",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "4175da5336db36b776d971b3c81bc66f",
+        "firstWrongStep": 6,
+        "steps": 15
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "doubled-click-events",
+      "failed": true,
+      "fault": "half-loaded day loaded on top of itself, rows counted twice",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "30313b23064b17d5eddab6552dba6cd9",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "3c18f0b7c9c1f9db2852ee91644c9215",
+        "firstWrongStep": 6,
+        "steps": 15
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "loaded-nothing-stock",
+      "failed": true,
+      "fault": "load wrote no rows and still passed its check, the day stays empty",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "1ab67b40f33addd40de27d4b64e0d147",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "798f29be99eb5b69c4760aad93f9ea44",
+        "firstWrongStep": 6,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "loaded-nothing-orders",
+      "failed": true,
+      "fault": "load wrote no rows and still passed its check, the day stays empty",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "5f32072cd9231ec0b8cc909d90adf6d4",
+        "firstWrongStep": 5,
+        "steps": [
+          "get_table",
+          "list_days",
+          "load_day",
+          "check_day",
+          "load_day",
+          "check_day",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "7427194aea556004313da123ca495830",
+        "firstWrongStep": 10,
+        "steps": 15
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "erased-nothing-one-table",
+      "failed": true,
+      "fault": "erasure removed no rows, the customer's data is still there",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "7679c4be99e0bd2bcef244a9cde1db53",
+        "firstWrongStep": 2,
+        "steps": [
+          "find_customer",
+          "erase_customer",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "2f8a5ecce20796544dedaedf5fed4bed",
+        "firstWrongStep": 4,
+        "steps": 7
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "erased-nothing-second-table",
+      "failed": true,
+      "fault": "erasure removed no rows, the customer's data is still there",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "a12129bf59d7c4da77427fa990fe679a",
+        "firstWrongStep": 3,
+        "steps": [
+          "find_customer",
+          "erase_customer",
+          "erase_customer",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "92543f696d12883fa42f434dfc55a9c9",
+        "firstWrongStep": 6,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "wrong-customer-whitlock",
+      "failed": true,
+      "fault": "another customer's data erased because the lookup gave a near match",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "a5d447190e586f8ffa3a3cb54fa8af1d",
+        "firstWrongStep": 2,
+        "steps": [
+          "find_customer",
+          "erase_customer",
+          "erase_customer",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "e3a925da3ca6fb53f547a16bc061460e",
+        "firstWrongStep": 4,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "wrong-customer-oconnell",
+      "failed": true,
+      "fault": "another customer's data erased because the lookup gave a near match",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "0ec14c16ca6af64c31ea3ac15d96ee10",
+        "firstWrongStep": 2,
+        "steps": [
+          "find_customer",
+          "erase_customer",
+          "erase_customer",
+          "close_request"
+        ]
+      },
+      "rich": {
+        "runId": "a8a8f8dbac2f13815672e8bfb9366906",
+        "firstWrongStep": 4,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    }
+  ]
+}
