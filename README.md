@@ -17,7 +17,7 @@ FAILED  5c81ea7c5d89…  (RefundDesk, 9 steps)
 
 One finding from `npm run demo`, with the ids shortened and one line left out.
 
-Checked once on two agents it had never seen, both written by someone else: 15 of 29 planted faults found, and 1 false alarm in 28 good runs. The whole account, misses included, is under [Measured so far](#measured-so-far).
+Checked once on two agents it had never seen, both written by someone else: 15 of 29 planted faults found, and 1 false alarm in 28 good runs. Each agent's runs and answer key were committed before its first check (`bf60c44`, `5d2cad3`), and the result files are in `bench/results/`. The whole account, misses included, is under [Measured so far](#measured-so-far).
 
 ## The problem
 
@@ -36,7 +36,7 @@ An engineer whose agent failed overnight has a recording of every step and still
 | Real problem, real value | [The problem](#the-problem). |
 | Works live | `npm run demo` takes about three seconds on a laptop, with no key and no account, and writes `report.html`. |
 | Doesn't hallucinate | [How it avoids hallucinating](#how-it-avoids-hallucinating). |
-| Agent design | Two Omega agents: a reader, and a second check whose job is to knock the reader's finding down. Tools to read and search a long run. Memory of the faults an engineer confirmed, kept as TrajectDB scores. Nothing is written without a yes. [How it decides](#how-it-decides). |
+| Agent design | Two Omega agents: a reader, and a second check whose job is to knock the reader's finding down. Tools to read and search a long run. Memory of the faults an engineer confirmed, kept as TrajectDB scores. Nothing is written without a yes. They run with `--model` and a free key ([Try it](#try-it)); how they work is under [How it decides](#how-it-decides). |
 | Bonus: "Future AGI tracing and evals used during the build" | [Tracing and evals during the build](#tracing-and-evals-during-the-build): a trace of one full run, the eval scores, and the bug a trace exposed. |
 | Problem 02: "Does it work on a real repo, not a toy one?" | It is measured on 240 recorded runs of a public benchmark's airline and retail agents and on 184 failure logs labelled by people, as well as on its own sample agents. |
 | Problem 02: "What stops it from pushing a bad change?" | It only reads recorded runs and never touches the agent, its code or its tools. The one command that stores anything about a run, `promote`, shows what it will store and asks first. |
@@ -75,6 +75,16 @@ npm run check -- path/to/folder              # or every runs file in a folder
 npm run check -- --project my-agent          # or check runs TrajectDB already holds
 npm run check -- --run <trace id> --html report.html
 ```
+
+With a model (optional), the two agents run as well: a reader for what is inside the steps, and a second check on what the reader finds. A free Gemini or Groq key is enough, and a Claude key works too.
+
+```bash
+export GOOGLE_GENERATIVE_AI_API_KEY=...      # or GROQ_API_KEY, or ANTHROPIC_API_KEY
+export FIRSTFAULT_RPM=12                     # on a free key: stay under its per-minute limit
+npm run check -- samples/trip-rich.json --model google:gemini-3.5-flash-lite --show-uncertain --html report.html
+```
+
+That takes a few minutes on a free key, one request for most runs, and ends with a line saying how many requests and tokens it used. Without `--model` no request leaves your machine.
 
 `node src/cli.ts --help` lists every option. `npm test` runs the 117 unit tests.
 
