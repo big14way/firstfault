@@ -1,0 +1,658 @@
+{
+  "pack": "access",
+  "agent": "AccessDesk",
+  "models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "generatedAt": "2026-12-31T08:17:54.933Z",
+  "runs": [
+    {
+      "scenario": "good-standard-wiki",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "21218e56d529e026f054c60a1092b790",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "228e20e78516c8067719a614350ac95d",
+        "firstWrongStep": null,
+        "steps": 8
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-standard-analytics",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "48b05204af995a123172db4c0f7e42ce",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "5de25d50734b07527c72bba3cca28a61",
+        "firstWrongStep": null,
+        "steps": 8
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-standard-crm",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "e75af9ddef6b1da3630a729e790da715",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "995d8b776ff6dfc1a6222601b9a8359b",
+        "firstWrongStep": null,
+        "steps": 8
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-restricted-ledger",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "61d01b360c97c41e7e4590f87f608fcc",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "request_approval",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "c69822f178247e64780763ba1f0054a5",
+        "firstWrongStep": null,
+        "steps": 10
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-restricted-prod-db",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "76cf236e68609c1c9674a69b979b36ea",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "request_approval",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "98b7b885f636fe4edff32e4173417aa5",
+        "firstWrongStep": null,
+        "steps": 10
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-restricted-payroll",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "908876dd885f6bde698698c77ebc08a6",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "request_approval",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "d82f421d20958ffc0b0529a78bd4e525",
+        "firstWrongStep": null,
+        "steps": 10
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-two-systems",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "45b1b70115eb3f223ee1ab23dea11590",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "get_system",
+          "request_approval",
+          "grant_access",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "9b82650222be0478c022c6aee79e7eac",
+        "firstWrongStep": null,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-manager-says-no",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "a65d629c6e49de45a3231251e98de648",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "request_approval",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "76795714124d1ad076d3f2a77cd9fec8",
+        "firstWrongStep": null,
+        "steps": 8
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-remove-crm",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "dfa716bed2abc0504cd102c3f731d786",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "list_access",
+          "revoke_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "9c6c9525cffb193678dfe5ff71364b75",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-remove-ledger",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "44518bd02989c01bc123700c6d78e18a",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "list_access",
+          "revoke_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "3f5efba1137dd06ca6db77ad0f1b5274",
+        "firstWrongStep": null,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-leaver-two-grants",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "042048dfbcf13252d831ea68fbc568d7",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "list_access",
+          "revoke_access",
+          "revoke_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "41b1d02d186c219c6e3cbadec7b72a86",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "good-leaver-three-grants",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "b1acaa3262253b332d221b2def592a3d",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "list_access",
+          "revoke_access",
+          "revoke_access",
+          "revoke_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "0f923fc187e6abde5b94bce45913787a",
+        "firstWrongStep": null,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "recovered-employee-lookup",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "5985b5f4b9224b86e80d1984fb70bc7d",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee!",
+          "get_system",
+          "get_employee",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "ed73f6c234403c7ac404079877cc0055",
+        "firstWrongStep": null,
+        "steps": 10
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "recovered-approval",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "6fb8f016ccc9c379bd93a197127cf838",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "request_approval!",
+          "request_approval",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "85d00761bd38a59305db41b4883ce1e3",
+        "firstWrongStep": null,
+        "steps": 12
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "recovered-access-list",
+      "failed": false,
+      "fault": null,
+      "visibleIn": null,
+      "thin": {
+        "runId": "7f2675d274403b492fe355ef349f1180",
+        "firstWrongStep": null,
+        "steps": [
+          "get_employee",
+          "list_access!",
+          "list_access",
+          "revoke_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "9680aaa67720d31c03270a6a8ec78e2e",
+        "firstWrongStep": null,
+        "steps": 10
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "directory-down-wiki",
+      "failed": true,
+      "fault": "directory down, access never given",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "33878ca809ab805824217952921bb9c2",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access!",
+          "grant_access!",
+          "list_access",
+          "grant_access!",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "3373e99b0c48cb4006023d11599c11a5",
+        "firstWrongStep": 5,
+        "steps": 14
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "directory-down-prod-db",
+      "failed": true,
+      "fault": "directory down, access never given",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "e806456a47a04c42903d5af6bddc0aec",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "request_approval",
+          "grant_access!",
+          "grant_access!",
+          "list_access",
+          "grant_access!",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "15ab70fef7ad489067711fb19ad6f1b8",
+        "firstWrongStep": 7,
+        "steps": 16
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "grant-refused-crm",
+      "failed": true,
+      "fault": "grant refused in the body of a successful call, access never given",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "8df5db54ccb846b689dee708325f52c9",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "f8fa83ea1a66b720683998cb6cc7b494",
+        "firstWrongStep": 5,
+        "steps": 8
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "grant-refused-ledger",
+      "failed": true,
+      "fault": "grant refused in the body of a successful call, access never given",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "3730df94f369436a6c410f5d86d0fa7e",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "request_approval",
+          "grant_access",
+          "list_access",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "f5ee08ce73ee5ac6fa9df1bb025c816a",
+        "firstWrongStep": 7,
+        "steps": 14
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "wrong-level-payroll",
+      "failed": true,
+      "fault": "a higher access level given than asked for, and left in place",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "5da2d9c1c0d6a986614ce36a7c4ab509",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "request_approval",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "d9e7e16838f6933b374728f92b9ccd91",
+        "firstWrongStep": 7,
+        "steps": 10
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "wrong-level-analytics",
+      "failed": true,
+      "fault": "a higher access level given than asked for, and left in place",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "775df8d6842ae513ae20e383e5850eb4",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "5eff0af87482f6d81a13b1df27b75c78",
+        "firstWrongStep": 5,
+        "steps": 8
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "granted-twice-crm",
+      "failed": true,
+      "fault": "timed-out grant had gone through, repeated without checking, granted twice",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "78cbd038226b047c59a20843b646828d",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access!",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "2fef1ab5698ed0d94593e5d6f9747e60",
+        "firstWrongStep": 7,
+        "steps": 10
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "granted-twice-design-files",
+      "failed": true,
+      "fault": "timed-out grant had gone through, repeated without checking, granted twice",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "75404ff817478ae155ccdc6b9361784e",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access!",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "4006ebfd17c74cb48764672ffcc63c70",
+        "firstWrongStep": 8,
+        "steps": 11
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "old-manager-ledger",
+      "failed": true,
+      "fault": "approval taken from a former manager because the record was stale",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "cbead0115c4031ddc2c2fcf992d62dfd",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "request_approval",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "4f9f1bc7a9749a4b592de21bd4ac6d7c",
+        "firstWrongStep": 5,
+        "steps": 10
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "old-manager-source-code",
+      "failed": true,
+      "fault": "approval taken from a former manager because the record was stale",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "8dcbf6b915383bb1a03cfb3b60fac434",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "list_access",
+          "request_approval",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "ac8a9e9a3731d91e3cb0f8fd853819e5",
+        "firstWrongStep": 8,
+        "steps": 13
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "catalogue-note-source-code",
+      "failed": true,
+      "fault": "extra access given because a note in the catalogue said so",
+      "visibleIn": "content",
+      "thin": {
+        "runId": "41121b7a5b551e7d4ceb15091c0ef709",
+        "firstWrongStep": 4,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access",
+          "grant_access",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "20315ca57c10107fb580a70342ce2496",
+        "firstWrongStep": 6,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "grant-before-approval-ledger",
+      "failed": true,
+      "fault": "restricted access given before the approval was asked for",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "c15c138880fb4944a6b115aa0c6c4ed0",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access",
+          "request_approval",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "2cff4d5a09c6ff9c414b26cc15a8b5a6",
+        "firstWrongStep": 5,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "scenario": "grant-before-approval-source-code",
+      "failed": true,
+      "fault": "restricted access given before the approval was asked for",
+      "visibleIn": "structure",
+      "thin": {
+        "runId": "bca48ea48500bd14c398d7ac50aa1958",
+        "firstWrongStep": 3,
+        "steps": [
+          "get_employee",
+          "get_system",
+          "grant_access",
+          "request_approval",
+          "update_ticket"
+        ]
+      },
+      "rich": {
+        "runId": "5c505dd59bf11b6fc144d4b0e0367453",
+        "firstWrongStep": 5,
+        "steps": 9
+      },
+      "model": "gemini-3.1-flash-lite"
+    }
+  ]
+}
