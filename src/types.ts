@@ -37,6 +37,8 @@ export interface Run {
   task: string;
   /** The instructions the agent was running under, when the trace recorded them. */
   instructions?: string;
+  /** Set when the instructions are a step of the run itself (its opening system message): that step's position. */
+  instructionsStep?: number;
   /** What each tool the run called said about itself, as the agent was shown it, when the trace recorded that. */
   tools?: { name: string; description: string }[];
   steps: Step[];

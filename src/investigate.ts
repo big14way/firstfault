@@ -131,7 +131,8 @@ export const question = (run: Run, options: Pick<InvestigateOptions, "knownFaile
   if (options.knownFailed) lines.push("This run is known to have failed: its final result was wrong. Find the first wrong step.");
   else lines.push("It is not known whether this run failed. Decide that first, then find the first wrong step if it did.");
   if (options.mustLocate) lines.push('Name the most likely step even if you are not certain, and say so with "confidence". Do not answer "unsure".');
-  if (run.instructions) lines.push(`\nInstructions the agent was running under:\n${run.instructions.slice(0, 6000)}`);
+  // Instructions that are a step of the run are in the listing below already.
+  if (run.instructions && run.instructionsStep === undefined) lines.push(`\nInstructions the agent was running under:\n${run.instructions.slice(0, 6000)}`);
   if (options.usualInstructions) lines.push(`${otherInstructions(options.usualInstructions)} If you name such a step, say in the cause that this run's instructions led to it.`);
   if (toolNotes(run) !== "") lines.push(`\nWhat the description of each tool it called told the agent:\n${toolNotes(run)}`);
   if (run.task !== "") lines.push(`\nTask given to the agent:\n${run.task.slice(0, 4000)}`);
@@ -341,7 +342,7 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
   lines.push(`Run ${run.id}, ${run.steps.length} steps.`);
   lines.push(`\nThe claim: the run failed, and step ${proposal.firstWrongStep} is the first wrong step. ${proposal.cause}`);
   for (const item of proposal.evidence) lines.push(`Quoted from step ${item.step}: "${item.quote.slice(0, 300)}"`);
-  if (run.instructions) lines.push(`\nInstructions the agent was running under (step 0):\n${run.instructions.slice(0, 6000)}`);
+  if (run.instructions && run.instructionsStep === undefined) lines.push(`\nInstructions the agent was running under (step 0):\n${run.instructions.slice(0, 6000)}`);
   if (options.usualInstructions) lines.push(otherInstructions(options.usualInstructions));
   if (toolNotes(run) !== "") lines.push(`\nWhat the description of each tool it called told the agent (step 0):\n${toolNotes(run)}`);
   if (run.task !== "") lines.push(`\nTask given to the agent (step 0):\n${run.task.slice(0, 4000)}`);

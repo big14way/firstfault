@@ -238,6 +238,21 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     if (system.length > 0 && user.length > 0 && (task === "" || task === str(firstTurn["input_text"]))) task = user[0]!;
   }
 
+  // A run that came as a list of messages keeps its instructions where the agent got them: in the
+  // system message it opens with. Only the opening counts; a system note in mid-run is not the brief.
+  let instructionsStep: number | undefined;
+  if (instructions === "") {
+    const opening: Step[] = [];
+    for (const step of steps) {
+      if (step.kind !== "CUSTOM" || (step.name !== "system" && step.name !== "user")) break;
+      if (step.name === "system" && step.text.trim() !== "") opening.push(step);
+    }
+    if (opening.length > 0) {
+      instructions = opening.map((step) => step.text).join("\n");
+      instructionsStep = opening[0]!.position;
+    }
+  }
+
   // OpenTelemetry GenAI tool spans carry the description the tool was offered to the agent with.
   const described = new Map<string, string>();
   for (const row of ordered) {
@@ -252,6 +267,7 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     declared,
     task,
     ...(instructions !== "" ? { instructions } : {}),
+    ...(instructionsStep !== undefined ? { instructionsStep } : {}),
     ...(described.size > 0 ? { tools: [...described].map(([name, description]) => ({ name, description })) } : {}),
     steps,
     anomalies,

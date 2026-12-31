@@ -198,3 +198,28 @@ test("a control run's instructions are reworded without touching what they ask f
   assert.match(other, /tell the client what happened/);
   assert.equal(reword("Nothing here to swap."), "Nothing here to swap.");
 });
+
+test("the system message a list of messages opens with is read as the run's instructions; one in mid-run is not", () => {
+  const out = convert([
+    {
+      id: "r1",
+      messages: [
+        { role: "system", content: "Always call read_policy before issue_refund." },
+        { role: "user", content: "Refund order 7" },
+        { role: "assistant", content: "", tool_calls: [{ id: "c1", function: { name: "issue_refund", arguments: '{"id":"7"}' } }] },
+        { role: "tool", tool_call_id: "c1", content: '{"refunded":true}' },
+        { role: "system", content: "Reminder: be brief." },
+        { role: "assistant", content: "Done." }
+      ]
+    },
+    { id: "r2", messages: [{ role: "user", content: "Hello" }, { role: "assistant", content: "Hi." }, { role: "system", content: "A note added later." }, { role: "assistant", content: "Anything else?" }] }
+  ]);
+  const rowsOf = (id: string) => out.spans.filter((span) => span.trace_id === id).map((span) => ({ ...span, parent_span_id: span.parent_span_id ?? "" })) as unknown as Record<string, unknown>[];
+  const first = buildRun("r1", rowsOf("r1"), []);
+  assert.equal(first.instructions, "Always call read_policy before issue_refund.");
+  assert.equal(first.instructionsStep, 1);
+  assert.equal(first.task, "Refund order 7");
+  const second = buildRun("r2", rowsOf("r2"), []);
+  assert.equal(second.instructions, undefined);
+  assert.equal(second.instructionsStep, undefined);
+});
