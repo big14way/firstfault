@@ -36,6 +36,8 @@ export interface Converted {
   skipped: number;
   /** Runs left out because the same run, same id and same steps, was already in the input. */
   repeated: number;
+  /** Runs given as a list in which a tool's reply stands before the call that asked for it: the list is not in the order things happened. */
+  outOfOrder?: number;
 }
 
 type Json = Record<string, unknown>;
@@ -430,6 +432,25 @@ const inOrder = (items: unknown[]): unknown[] => {
 };
 
 /** Turn one run written as a list of messages or steps into spans: one list item, one step. */
+/** True when a list of messages holds a tool's reply before the call it answers, going by the call ids. */
+export const replyBeforeCall = (items: unknown[]): boolean => {
+  const asked = new Set<string>();
+  const answered = new Set<string>();
+  for (const raw of items) {
+    if (!isObject(raw)) continue;
+    const calls = Array.isArray(raw["tool_calls"]) ? (raw["tool_calls"] as unknown[]) : [];
+    for (const call of calls) {
+      const id = isObject(call) && typeof call["id"] === "string" ? call["id"] : "";
+      if (id === "") continue;
+      if (answered.has(id)) return true;
+      asked.add(id);
+    }
+    const reply = typeof raw["tool_call_id"] === "string" ? raw["tool_call_id"] : "";
+    if (reply !== "" && !asked.has(reply)) answered.add(reply);
+  }
+  return false;
+};
+
 const runToSpans = (run: Json, used: Map<string, string>, projectId: string): RunSpans | null => {
   const listKey = LIST_KEYS.find((key) => Array.isArray(run[key])) as string;
   const items = inOrder(run[listKey] as unknown[]);
@@ -616,19 +637,22 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
   const roots = new Map<string, string>();
   const given = new Map<string, string>();
   let repeated = 0;
+  let outOfOrder = 0;
   for (const run of runs) {
     const converted = runToSpans(run, used, projectId);
     if (converted === null) {
       repeated++;
       continue;
     }
+    const listed = isObject(run) ? LIST_KEYS.map((key) => run[key]).find(Array.isArray) : undefined;
+    if (Array.isArray(listed) && replyBeforeCall(listed)) outOfOrder++;
     spans.push(...converted.spans);
     runIds.push(converted.runId);
     roots.set(converted.runId, converted.rootId);
     if (converted.givenId !== "" && converted.givenId !== converted.runId) given.set(converted.runId, converted.givenId);
     if (converted.label) labels.set(converted.runId, converted.label);
   }
-  return { format: "run-list", spans, otlp: [], runIds, labels, roots, given, skipped: list.length - runs.length, repeated };
+  return { format: "run-list", spans, otlp: [], runIds, labels, roots, given, skipped: list.length - runs.length, repeated, ...(outOfOrder > 0 ? { outOfOrder } : {}) };
 };
 
 /** The attributes TrajectDB reads a project's name from, on an OpenTelemetry resource. */

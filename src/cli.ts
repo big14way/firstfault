@@ -158,6 +158,7 @@ const main = async (): Promise<void> => {
     let repeated = 0;
     let inParts = 0;
     let notRuns = 0;
+    let outOfOrder = 0;
     for (const file of files) {
       let converted;
       let parsed;
@@ -189,6 +190,7 @@ const main = async (): Promise<void> => {
       repeated += stored.repeated + (converted.format === "run-list" ? again : 0);
       inParts += converted.format === "run-list" ? 0 : again;
       notRuns += converted.skipped;
+      outOfOrder += converted.outOfOrder ?? 0;
       for (const [id, was] of stored.given) given.set(id, was);
       for (const id of stored.runIds) found.add(id);
       formats.add(converted.format);
@@ -196,6 +198,7 @@ const main = async (): Promise<void> => {
     if (notJson.length > 0) console.error(`Left out, not valid JSON: ${notJson.join(", ")}`);
     if (leftOut.length > 0) console.error(`Left out, no runs in them: ${leftOut.join(", ")}`);
     if (notRuns > 0) console.error(`${notRuns} ${notRuns === 1 ? "item in the input is" : "items in the input are"} not a run Firstfault can read (no list of steps under a name it knows) and ${notRuns === 1 ? "was" : "were"} left out.`);
+    if (outOfOrder > 0) console.error(`${outOfOrder} ${outOfOrder === 1 ? "run has" : "runs have"} a tool's reply listed before the call that asked for it, so ${outOfOrder === 1 ? "its" : "their"} steps are not in the order they happened. A list has no order but its own: what is found in ${outOfOrder === 1 ? "that run" : "those runs"} rests on the order given and is not to be relied on.`);
     if (repeated > 0) console.error(`${repeated} ${repeated === 1 ? "run is" : "runs are"} in the input more than once, with the same id and the same steps, and ${repeated === 1 ? "is" : "are"} checked once.`);
     if (inParts > 0) console.error(`${inParts} ${inParts === 1 ? "run has" : "runs have"} steps in more than one file under the same trace id. Each is read as one run with all of those steps: a trace can be recorded in parts. If they are different runs that share an id, check the files one at a time.`);
     const other = [...given].filter(([id, was]) => !renamed.some((one) => one.to === id) && id !== was);

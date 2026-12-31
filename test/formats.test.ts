@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { convert, parseInput, parseLines, resultLooksFailed, underProject } from "../src/formats.ts";
+import { convert, parseInput, parseLines, resultLooksFailed, replyBeforeCall, underProject } from "../src/formats.ts";
 import { buildRun } from "../src/runs.ts";
 
 test("TrajectDB spans pass through unchanged", () => {
@@ -336,4 +336,16 @@ test("a state that says the change was not made marks the step failed, unless th
   // set_delivery({"state": "not_delivered"}) answering "not_delivered" did what it was asked.
   assert.equal(resultLooksFailed('{"state": "not_delivered"}', true, "set_delivery", '{"state":"not_delivered"}'), false);
   assert.equal(resultLooksFailed('{"state": "open"}', true, "open_pull_request", "{}"), false);
+});
+
+test("a list with a tool's reply before its call is counted as out of order", () => {
+  const call = { role: "assistant", content: "", tool_calls: [{ id: "c1", function: { name: "get_job", arguments: "{}" } }] };
+  const reply = { role: "tool", tool_call_id: "c1", content: '{"job": 1}' };
+  const closing = { role: "assistant", content: "Done." };
+  assert.equal(replyBeforeCall([call, reply, closing]), false);
+  assert.equal(replyBeforeCall([closing, reply, call]), true);
+  // No call ids to go by: nothing can be said.
+  assert.equal(replyBeforeCall([{ role: "tool", content: "x" }, { role: "assistant", content: "y" }]), false);
+  assert.equal(convert([{ id: "a", messages: [call, reply, closing] }, { id: "b", messages: [reply, closing, call] }]).outOfOrder, 1);
+  assert.equal(convert([{ id: "a", messages: [call, reply, closing] }]).outOfOrder, undefined);
 });
