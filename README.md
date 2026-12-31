@@ -223,7 +223,7 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 
 **What the numbers say.**
 
-- False alarms are rare once an agent has been seen, and not before: with the rules alone there is none on the six sample agents as the code is now and at most 1 in 40 passed runs on each tau-bench sample, but the two agents written to break it drew 2 of 16 and 4 of 19 on first sight.
+- False alarms are rare once an agent has been seen, and not before: with the rules alone, as the code is now, there is none on the seven agents above where their messages were recorded, 1 in 20 on the pager desk recorded with names and status only, and at most 1 in 40 passed runs on each tau-bench sample. But the three agents written to break it drew 2 of 16, 4 of 19 and 3 of 20 on first sight.
 - Recall is the weak side. Without a model Firstfault finds what shows in the structure of a run (a failed step never recovered, a loop, a step the instructions name that was skipped or never came, a value or a reference that came from nowhere) and misses most faults that are only in content.
 - A small model as reader adds catches. On tau-bench it adds false alarms as well, which is why a finding that rests on the reader alone has to pass a second check and quote the record.
 
