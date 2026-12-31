@@ -1,0 +1,4726 @@
+{
+  "source": "samples/filing-thin.json (otlp, 37 runs)",
+  "trajectdb": "http://127.0.0.1:47461",
+  "checkedAt": "2026-12-31T13:30:59.282Z",
+  "summary": {
+    "runs": 37,
+    "failed": 3,
+    "unsure": 14,
+    "clean": 20
+  },
+  "runs": [
+    {
+      "runId": "cc4a930b055c85a11507751db4b710ed",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "2170311de98dce3f0aa33a27f9fd5304",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ad9d2c257fe86385ae66c2f622a16d81",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "4cc103bf45eb4041",
+        "name": "fetch_document",
+        "actor": "FilingClerk"
+      },
+      "cause": "fetch_document succeeded 6 times; step 6 is the second. 31 of 31 good runs do it exactly once.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 6,
+          "strength": "soft",
+          "summary": "fetch_document succeeded 6 times; step 6 is the second. 31 of 31 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "fetch_document"
+            },
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "fetch_document"
+            },
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "fetch_document"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'ad9d2c257fe86385ae66c2f622a16d81' AND tool_name = 'fetch_document' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "efe4de50e08f094d3e6f390a330ac8dc",
+        "position": 4,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool fetch_document, status OK -> ERROR, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:fetch_document",
+            "b": "-",
+            "stepA": 8,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:fetch_document",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:fetch_document",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:fetch_document",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 16,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 18,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 19,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 20,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 21,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 22,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 23,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 24,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 25,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 26,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 27,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 28,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 29,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'ad9d2c257fe86385ae66c2f622a16d81' VS 'efe4de50e08f094d3e6f390a330ac8dc'"
+      },
+      "stepCount": 29,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "fetch_document"
+        },
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "fetch_document"
+        },
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "fetch_document"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c39fd4302593591ae9263fefbc1f1609",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cf2813d352db772c31a5d27d0f31e1a6",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "544a05181a849f94008df5c897b49e7e",
+      "agent": "FilingClerk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "b453b03cdc7413b1",
+        "name": "pay_fee",
+        "actor": "FilingClerk"
+      },
+      "cause": "pay_fee failed at step 10 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 10,
+          "strength": "hard",
+          "summary": "pay_fee failed at step 10 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "payment gateway unavailable (HTTP 503)"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '544a05181a849f94008df5c897b49e7e' AND tool_name = 'pay_fee' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 12,
+          "strength": "soft",
+          "summary": "submit_filing ran at step 12 although pay_fee had not succeeded. In 29 of 32 good runs pay_fee succeeds first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "submit_filing"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 14,
+          "strength": "soft",
+          "summary": "filing_status ran at step 14 although pay_fee had not succeeded. In 29 of 32 good runs pay_fee succeeds first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 16,
+          "strength": "soft",
+          "summary": "serve_party ran at step 16 although pay_fee had not succeeded. In 29 of 31 good runs pay_fee succeeds first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "serve_party"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(serve_party)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 18,
+          "strength": "soft",
+          "summary": "add_deadline ran at step 18 although pay_fee had not succeeded. In 28 of 30 good runs pay_fee succeeds first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "add_deadline"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "cc4a930b055c85a11507751db4b710ed",
+        "position": 10,
+        "poolSize": 34,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool pay_fee, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '544a05181a849f94008df5c897b49e7e' VS 'cc4a930b055c85a11507751db4b710ed'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "payment gateway unavailable (HTTP 503)"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3103d792864e1c791b7add2d49b1f1d6",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "5b3c990ea50c3a99",
+        "name": "pay_fee",
+        "actor": "FilingClerk"
+      },
+      "cause": "pay_fee succeeded 2 times; step 12 is the second. 29 of 29 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 12,
+          "strength": "soft",
+          "summary": "pay_fee succeeded 2 times; step 12 is the second. 29 of 29 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "pay_fee"
+            },
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "pay_fee"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '3103d792864e1c791b7add2d49b1f1d6' AND tool_name = 'pay_fee' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "c39fd4302593591ae9263fefbc1f1609",
+        "position": 12,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:pay_fee",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 14,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 18,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 19,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 20,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 21,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 22,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 23,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '3103d792864e1c791b7add2d49b1f1d6' VS 'c39fd4302593591ae9263fefbc1f1609'"
+      },
+      "stepCount": 23,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "pay_fee"
+        },
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "pay_fee"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "090b24608fb2395d2785f720c33688fe",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 18,
+        "recordedIndex": null,
+        "spanId": "efad8c08267af09f",
+        "name": "serve_party",
+        "actor": "FilingClerk"
+      },
+      "cause": "add_deadline never ran after pay_fee succeeded at step 10. The run's last action is serve_party at step 18. In 28 of 29 good runs add_deadline follows pay_fee. Nothing recorded says add_deadline is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no add_deadline",
+          "position": 18,
+          "strength": "soft",
+          "summary": "add_deadline never ran after pay_fee succeeded at step 10. The run's last action is serve_party at step 18. In 28 of 29 good runs add_deadline follows pay_fee. Nothing recorded says add_deadline is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "pay_fee"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "c39fd4302593591ae9263fefbc1f1609",
+        "position": null,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '090b24608fb2395d2785f720c33688fe' VS 'c39fd4302593591ae9263fefbc1f1609'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "pay_fee"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dbbe8b4bcd120f5add117dbd2cfba9d1",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d4460e480b3066b9a23044b0b075fc1f",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "661c20213bc02b9c805d422d0d1fdd14",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "6711b36de41d044c",
+        "name": "quote_fee",
+        "actor": "FilingClerk"
+      },
+      "cause": "quote_fee ran at step 6 without validate_pdf before it. In 29 of 29 good runs validate_pdf comes first. Nothing recorded says validate_pdf is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without validate_pdf",
+          "position": 6,
+          "strength": "soft",
+          "summary": "quote_fee ran at step 6 without validate_pdf before it. In 29 of 29 good runs validate_pdf comes first. Nothing recorded says validate_pdf is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "quote_fee"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(quote_fee)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without validate_pdf",
+          "position": 8,
+          "strength": "soft",
+          "summary": "pay_fee ran at step 8 without validate_pdf before it. In 29 of 29 good runs validate_pdf comes first. Nothing recorded says validate_pdf is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "pay_fee"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(pay_fee)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without validate_pdf",
+          "position": 10,
+          "strength": "soft",
+          "summary": "submit_filing ran at step 10 without validate_pdf before it. In 31 of 31 good runs validate_pdf comes first. Nothing recorded says validate_pdf is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "submit_filing"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(submit_filing)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without validate_pdf",
+          "position": 12,
+          "strength": "soft",
+          "summary": "filing_status ran at step 12 without validate_pdf before it. In 30 of 31 good runs validate_pdf comes first. Nothing recorded says validate_pdf is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without validate_pdf",
+          "position": 14,
+          "strength": "soft",
+          "summary": "serve_party ran at step 14 without validate_pdf before it. In 30 of 30 good runs validate_pdf comes first. Nothing recorded says validate_pdf is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "serve_party"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(serve_party)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without validate_pdf",
+          "position": 16,
+          "strength": "soft",
+          "summary": "add_deadline ran at step 16 without validate_pdf before it. In 29 of 29 good runs validate_pdf comes first. Nothing recorded says validate_pdf is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "add_deadline"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(add_deadline)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "cc4a930b055c85a11507751db4b710ed",
+        "position": 6,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 16,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '661c20213bc02b9c805d422d0d1fdd14' VS 'cc4a930b055c85a11507751db4b710ed'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "quote_fee"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7cc661423073292ba6896925c86479c3",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "e0453f97f30bbfd6",
+        "name": "submit_filing",
+        "actor": "FilingClerk"
+      },
+      "cause": "submit_filing ran at step 8 without quote_fee before it. In 29 of 31 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 8,
+          "strength": "soft",
+          "summary": "submit_filing ran at step 8 without quote_fee before it. In 29 of 31 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "submit_filing"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 8,
+          "strength": "soft",
+          "summary": "submit_filing ran at step 8 without pay_fee before it. In 29 of 31 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "submit_filing"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 10,
+          "strength": "soft",
+          "summary": "filing_status ran at step 10 without quote_fee before it. In 29 of 31 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 10,
+          "strength": "soft",
+          "summary": "filing_status ran at step 10 without pay_fee before it. In 29 of 31 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 12,
+          "strength": "soft",
+          "summary": "serve_party ran at step 12 without quote_fee before it. In 29 of 30 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "serve_party"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(serve_party)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 12,
+          "strength": "soft",
+          "summary": "serve_party ran at step 12 without pay_fee before it. In 29 of 30 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "serve_party"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(serve_party)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 16,
+          "strength": "soft",
+          "summary": "add_deadline ran at step 16 without quote_fee before it. In 28 of 29 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "add_deadline"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 16,
+          "strength": "soft",
+          "summary": "add_deadline ran at step 16 without pay_fee before it. In 28 of 29 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "add_deadline"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "eddfb4986d4077e8276c4bf0e9cb8a15",
+        "position": 14,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:serve_party",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '7cc661423073292ba6896925c86479c3' VS 'eddfb4986d4077e8276c4bf0e9cb8a15'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "submit_filing"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9b8c675c3c63e0182bb7f019b87f9c1a",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4aa04f071deaa5c28c4b5022cba781a5",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "37a78b2bf3960547",
+        "name": "filing_status",
+        "actor": "FilingClerk"
+      },
+      "cause": "filing_status succeeded 3 times; step 16 is the second. 30 of 31 good runs do it exactly once.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 16,
+          "strength": "soft",
+          "summary": "filing_status succeeded 3 times; step 16 is the second. 30 of 31 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "filing_status"
+            },
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "filing_status"
+            },
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '4aa04f071deaa5c28c4b5022cba781a5' AND tool_name = 'filing_status' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "c39fd4302593591ae9263fefbc1f1609",
+        "position": 16,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:filing_status",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:filing_status",
+            "b": "-",
+            "stepA": 18,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 19,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 20,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 21,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 22,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 23,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 24,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 25,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '4aa04f071deaa5c28c4b5022cba781a5' VS 'c39fd4302593591ae9263fefbc1f1609'"
+      },
+      "stepCount": 25,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "filing_status"
+        },
+        {
+          "position": 16,
+          "field": "name",
+          "quote": "filing_status"
+        },
+        {
+          "position": 18,
+          "field": "name",
+          "quote": "filing_status"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "09da742eaf11603d19019dc03c337698",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "a779553ecebb77f4",
+        "name": "validate_pdf",
+        "actor": "FilingClerk"
+      },
+      "cause": "validate_pdf succeeded 2 times; step 10 is the second. 30 of 30 good runs do it exactly once.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 10,
+          "strength": "soft",
+          "summary": "validate_pdf succeeded 2 times; step 10 is the second. 30 of 30 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "validate_pdf"
+            },
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "validate_pdf"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '09da742eaf11603d19019dc03c337698' AND tool_name = 'validate_pdf' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "c39fd4302593591ae9263fefbc1f1609",
+        "position": 8,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:convert_pdf",
+            "b": "-",
+            "stepA": 8,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 12,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 14,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 16,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 18,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 19,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 20,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 21,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 22,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 23,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 24,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 25,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '09da742eaf11603d19019dc03c337698' VS 'c39fd4302593591ae9263fefbc1f1609'"
+      },
+      "stepCount": 25,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "validate_pdf"
+        },
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "validate_pdf"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "a81b7f3b249aaf36a2f73d33f089a372",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "244cadf32f4a55c89ab38afa05d35c6f",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 23,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "18b348b189a41185e95cca9f34c183f5",
+      "agent": "FilingClerk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "18c9b166e829b395",
+        "name": "convert_pdf",
+        "actor": "FilingClerk"
+      },
+      "cause": "convert_pdf failed at step 8 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 8,
+          "strength": "hard",
+          "summary": "convert_pdf failed at step 8 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "cannot convert an encrypted file"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = '18b348b189a41185e95cca9f34c183f5' AND tool_name = 'convert_pdf' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "eddfb4986d4077e8276c4bf0e9cb8a15",
+        "position": 8,
+        "poolSize": 34,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:convert_pdf",
+            "b": "-",
+            "stepA": 8,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:filing_status",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:serve_party",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '18b348b189a41185e95cca9f34c183f5' VS 'eddfb4986d4077e8276c4bf0e9cb8a15'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "cannot convert an encrypted file"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "497a65e6c3c7b97789270f7c1e781eb6",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "57da884485f48962e642655e0801d0fa",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "77833f7e2cfde1ede8664d0b9fcbce1a",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "b9069a9592414682",
+        "name": "serve_party",
+        "actor": "FilingClerk"
+      },
+      "cause": "serve_party ran at step 14 without filing_status before it. In 30 of 30 good runs filing_status comes first. Nothing recorded says filing_status is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without filing_status",
+          "position": 14,
+          "strength": "soft",
+          "summary": "serve_party ran at step 14 without filing_status before it. In 30 of 30 good runs filing_status comes first. Nothing recorded says filing_status is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "serve_party"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(filing_status) >> TOOL(serve_party)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without filing_status",
+          "position": 18,
+          "strength": "soft",
+          "summary": "add_deadline ran at step 18 without filing_status before it. In 29 of 29 good runs filing_status comes first. Nothing recorded says filing_status is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "add_deadline"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(filing_status) >> TOOL(add_deadline)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no filing_status",
+          "position": 18,
+          "strength": "soft",
+          "summary": "filing_status never ran after pay_fee succeeded at step 10. The run's last action is add_deadline at step 18. In 29 of 29 good runs filing_status follows pay_fee. Nothing recorded says filing_status is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "pay_fee"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "c39fd4302593591ae9263fefbc1f1609",
+        "position": 14,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:filing_status",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 16,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 18,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 19,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '77833f7e2cfde1ede8664d0b9fcbce1a' VS 'c39fd4302593591ae9263fefbc1f1609'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "serve_party"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "27db39b462947ab7eb9349a9b765b47a",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "6a34c071736b8be2",
+        "name": "get_matter",
+        "actor": "FilingClerk"
+      },
+      "cause": "The run stopped after get_matter at step 2. 91% of good runs go on to add_deadline.",
+      "signals": [
+        {
+          "rule": "ended_early",
+          "position": 2,
+          "strength": "soft",
+          "summary": "The run stopped after get_matter at step 2. 91% of good runs go on to add_deadline.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "get_matter"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND tool_name = 'add_deadline' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "eddfb4986d4077e8276c4bf0e9cb8a15",
+        "position": null,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:filing_status",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:serve_party",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '27db39b462947ab7eb9349a9b765b47a' VS 'eddfb4986d4077e8276c4bf0e9cb8a15'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "get_matter"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "a9481684d35f0c7221eda36bb787fb47",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d0ae10f1d75e159948667050b04775cd",
+      "agent": "FilingClerk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "5dc4644139730ceb",
+        "name": "serve_party",
+        "actor": "FilingClerk"
+      },
+      "cause": "serve_party failed at step 16 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 16,
+          "strength": "hard",
+          "summary": "serve_party failed at step 16 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "error",
+              "quote": "mailbox full"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'd0ae10f1d75e159948667050b04775cd' AND tool_name = 'serve_party' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without serve_party",
+          "position": 20,
+          "strength": "soft",
+          "summary": "add_deadline ran at step 20 although serve_party had not succeeded. In 30 of 30 good runs serve_party succeeds first. Nothing recorded says serve_party is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 20,
+              "field": "name",
+              "quote": "add_deadline"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(serve_party) >> TOOL(add_deadline)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "cc4a930b055c85a11507751db4b710ed",
+        "position": 16,
+        "poolSize": 34,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool serve_party, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:serve_party_by_post",
+            "b": "-",
+            "stepA": 18,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 19,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 20,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 21,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'd0ae10f1d75e159948667050b04775cd' VS 'cc4a930b055c85a11507751db4b710ed'"
+      },
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 16,
+          "field": "error",
+          "quote": "mailbox full"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d9370607f175f61c77290eb0fe868380",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "36ea94b7d392e4ddcfc3ceb99ee11063",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "9c834f861f457b93",
+        "name": "submit_filing",
+        "actor": "FilingClerk"
+      },
+      "cause": "submit_filing ran at step 8 without quote_fee before it. In 29 of 31 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 8,
+          "strength": "soft",
+          "summary": "submit_filing ran at step 8 without quote_fee before it. In 29 of 31 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "submit_filing"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 8,
+          "strength": "soft",
+          "summary": "submit_filing ran at step 8 without pay_fee before it. In 29 of 31 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "submit_filing"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no submit_filing",
+          "position": 18,
+          "strength": "soft",
+          "summary": "submit_filing never ran after pay_fee succeeded at step 12. The run's last action is add_deadline at step 18. In 29 of 29 good runs submit_filing follows pay_fee. Nothing recorded says submit_filing is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "pay_fee"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "cc4a930b055c85a11507751db4b710ed",
+        "position": 8,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:submit_filing",
+            "b": "-",
+            "stepA": 8,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 10,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 12,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '36ea94b7d392e4ddcfc3ceb99ee11063' VS 'cc4a930b055c85a11507751db4b710ed'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "submit_filing"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "efe4de50e08f094d3e6f390a330ac8dc",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d31c6a484756ae7064b380ae8025718f",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e89bc1a6866ff13fbc0603953a112496",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "1d2210264bebc667",
+        "name": "filing_status",
+        "actor": "FilingClerk"
+      },
+      "cause": "filing_status succeeded 8 times; step 16 is the second. 30 of 31 good runs do it exactly once.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 16,
+          "strength": "soft",
+          "summary": "filing_status succeeded 8 times; step 16 is the second. 30 of 31 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "filing_status"
+            },
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "filing_status"
+            },
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, status_message FROM spans WHERE trace_id = 'e89bc1a6866ff13fbc0603953a112496' AND tool_name = 'filing_status' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4aa04f071deaa5c28c4b5022cba781a5",
+        "position": 20,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:filing_status",
+            "b": "-",
+            "stepA": 20,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 21,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:filing_status",
+            "b": "-",
+            "stepA": 22,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 23,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:filing_status",
+            "b": "-",
+            "stepA": 24,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 25,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:filing_status",
+            "b": "-",
+            "stepA": 26,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 27,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:filing_status",
+            "b": "-",
+            "stepA": 28,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:chat m",
+            "b": "-",
+            "stepA": 29,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 30,
+            "stepB": 20,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 31,
+            "stepB": 21,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 32,
+            "stepB": 22,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 33,
+            "stepB": 23,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 34,
+            "stepB": 24,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 35,
+            "stepB": 25,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'e89bc1a6866ff13fbc0603953a112496' VS '4aa04f071deaa5c28c4b5022cba781a5'"
+      },
+      "stepCount": 35,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "filing_status"
+        },
+        {
+          "position": 16,
+          "field": "name",
+          "quote": "filing_status"
+        },
+        {
+          "position": 18,
+          "field": "name",
+          "quote": "filing_status"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "854a690b33e935c7ce46b71190061897",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "e1e6bc35ad6d1cd6",
+        "name": "filing_status",
+        "actor": "FilingClerk"
+      },
+      "cause": "filing_status ran at step 2 without get_matter before it. In 31 of 31 good runs get_matter comes first. Nothing recorded says get_matter is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without get_matter",
+          "position": 2,
+          "strength": "soft",
+          "summary": "filing_status ran at step 2 without get_matter before it. In 31 of 31 good runs get_matter comes first. Nothing recorded says get_matter is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(get_matter) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without fetch_document",
+          "position": 2,
+          "strength": "soft",
+          "summary": "filing_status ran at step 2 without fetch_document before it. In 31 of 31 good runs fetch_document comes first. Nothing recorded says fetch_document is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(fetch_document) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without validate_pdf",
+          "position": 2,
+          "strength": "soft",
+          "summary": "filing_status ran at step 2 without validate_pdf before it. In 30 of 31 good runs validate_pdf comes first. Nothing recorded says validate_pdf is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(validate_pdf) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 2,
+          "strength": "soft",
+          "summary": "filing_status ran at step 2 without quote_fee before it. In 29 of 31 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 2,
+          "strength": "soft",
+          "summary": "filing_status ran at step 2 without pay_fee before it. In 29 of 31 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without submit_filing",
+          "position": 2,
+          "strength": "soft",
+          "summary": "filing_status ran at step 2 without submit_filing before it. In 31 of 31 good runs submit_filing comes first. Nothing recorded says submit_filing is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(submit_filing) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "ended_early",
+          "position": 2,
+          "strength": "soft",
+          "summary": "The run stopped after filing_status at step 2. 91% of good runs go on to add_deadline.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND tool_name = 'add_deadline' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "eddfb4986d4077e8276c4bf0e9cb8a15",
+        "position": 2,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:get_matter",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 2,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:serve_party",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '854a690b33e935c7ce46b71190061897' VS 'eddfb4986d4077e8276c4bf0e9cb8a15'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "filing_status"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4b917b8f8fb8e32945ba7973c491df76",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7f18f17d3e6b087dcd0850fd1dd77554",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "36dcfd30da035244bfb415dbb833c382",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "eddfb4986d4077e8276c4bf0e9cb8a15",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "25c99a5d88e0fe5f",
+        "name": "submit_filing",
+        "actor": "FilingClerk"
+      },
+      "cause": "submit_filing ran at step 8 without quote_fee before it. In 29 of 31 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 8,
+          "strength": "soft",
+          "summary": "submit_filing ran at step 8 without quote_fee before it. In 29 of 31 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "submit_filing"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 8,
+          "strength": "soft",
+          "summary": "submit_filing ran at step 8 without pay_fee before it. In 29 of 31 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "submit_filing"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(submit_filing)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 10,
+          "strength": "soft",
+          "summary": "filing_status ran at step 10 without quote_fee before it. In 29 of 31 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 10,
+          "strength": "soft",
+          "summary": "filing_status ran at step 10 without pay_fee before it. In 29 of 31 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(filing_status)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 12,
+          "strength": "soft",
+          "summary": "serve_party ran at step 12 without quote_fee before it. In 29 of 30 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "serve_party"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(serve_party)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 12,
+          "strength": "soft",
+          "summary": "serve_party ran at step 12 without pay_fee before it. In 29 of 30 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "serve_party"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(serve_party)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without quote_fee",
+          "position": 14,
+          "strength": "soft",
+          "summary": "add_deadline ran at step 14 without quote_fee before it. In 28 of 29 good runs quote_fee comes first. Nothing recorded says quote_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "add_deadline"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(quote_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without pay_fee",
+          "position": 14,
+          "strength": "soft",
+          "summary": "add_deadline ran at step 14 without pay_fee before it. In 28 of 29 good runs pay_fee comes first. Nothing recorded says pay_fee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "add_deadline"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "7cc661423073292ba6896925c86479c3",
+        "position": 14,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:serve_party",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'eddfb4986d4077e8276c4bf0e9cb8a15' VS '7cc661423073292ba6896925c86479c3'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "submit_filing"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3057ae4845cf083ce69ba33da41f1e87",
+      "agent": "FilingClerk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "c3ddface61f5ade0",
+        "name": "filing_status",
+        "actor": "FilingClerk"
+      },
+      "cause": "serve_party never ran after pay_fee succeeded at step 10. The run's last action is filing_status at step 14. In 29 of 29 good runs serve_party follows pay_fee. Nothing recorded says serve_party is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no serve_party",
+          "position": 14,
+          "strength": "soft",
+          "summary": "serve_party never ran after pay_fee succeeded at step 10. The run's last action is filing_status at step 14. In 29 of 29 good runs serve_party follows pay_fee. Nothing recorded says serve_party is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "pay_fee"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(serve_party)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no add_deadline",
+          "position": 14,
+          "strength": "soft",
+          "summary": "add_deadline never ran after pay_fee succeeded at step 10. The run's last action is filing_status at step 14. In 28 of 29 good runs add_deadline follows pay_fee. Nothing recorded says add_deadline is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "pay_fee"
+            }
+          ],
+          "query": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "cc4a930b055c85a11507751db4b710ed",
+        "position": null,
+        "poolSize": 33,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:serve_party",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": null,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:chat m",
+            "stepA": null,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '3057ae4845cf083ce69ba33da41f1e87' VS 'cc4a930b055c85a11507751db4b710ed'"
+      },
+      "stepCount": 14,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "pay_fee"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dd0689a8eb252aff35458c30fee17413",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b7be65171265b4efefff5fb2ccb6b697",
+      "agent": "FilingClerk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}
