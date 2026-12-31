@@ -25,6 +25,8 @@ Checked once on each of six agents written by someone else. With a small model a
 
 An engineer whose agent failed overnight has a recording of every step and still has to find the one that went wrong. Today that means opening the failed run, reading it step by step, and guessing which earlier run to hold it against. With hundreds of runs a night, reading each one is not possible. TrajectDB already holds the runs, matches a pattern across them and diffs any two. Firstfault decides which runs failed, which pattern shows it and which two runs to diff, and prints the query each time, so the engineer checks an answer instead of searching for one.
 
+**What is different.** A trace viewer shows a run and leaves the reading to you. A pass or fail score says a run went wrong, not where. Firstfault names one step, sets the run against a working run of the same agent, and prints the statement behind each claim so you can run it again. When the record does not settle it, it says UNSURE and does not guess. Its measurements include first checks on agents written to break it, with every miss listed.
+
 **Stack.** TypeScript run directly by Node 22 with no build step. TrajectDB 1.14.2 holds the runs. Omega (`@future-agi/omega-core`) runs the two agents and the eval suite. Future AGI's platform holds their traces and one evaluator task. There is no other dependency.
 
 ## For judges
