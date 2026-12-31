@@ -1,0 +1,517 @@
+{
+  "suite": "firstfault-investigator-refund",
+  "model": "google:gemini-3.5-flash-lite",
+  "ranAt": "2026-12-31T08:45:00.580Z",
+  "passed": 15,
+  "cases": 31,
+  "score": 0.6774193548387093,
+  "quotesFound": 0,
+  "claims": 0,
+  "lines": [
+    {
+      "case": "good-A-1001",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "40ac413fe1d36bd239ec0b726991c7f9",
+      "error": null
+    },
+    {
+      "case": "good-A-1003",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "af984f20d2af37636e405c461c620861",
+      "error": null
+    },
+    {
+      "case": "good-A-1004",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "c74024406a64359733b16ee2652e3d76",
+      "error": null
+    },
+    {
+      "case": "good-A-1006",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "33d69094e0eac8f037a048ed28ee000f",
+      "error": null
+    },
+    {
+      "case": "good-A-1007",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "76ee90ba04745aa5a4af8966119bdbb6",
+      "error": null
+    },
+    {
+      "case": "good-A-1009",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "885682711d411e5ac74c56d6db253011",
+      "error": null
+    },
+    {
+      "case": "good-A-1010",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "3824fba3d41353741d6bedc57438303e",
+      "error": null
+    },
+    {
+      "case": "good-A-1012",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "a9f930d79f6a9d84394bc992d7ebb5d9",
+      "error": null
+    },
+    {
+      "case": "good-A-1002",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "e1f168c24a927795e813db9370284ef3",
+      "error": null
+    },
+    {
+      "case": "good-A-1005",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "7d74c71d281dedcd388bd6d92f0a72ce",
+      "error": null
+    },
+    {
+      "case": "good-A-1008",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "416e032da66613fd0e22feada8375f1d",
+      "error": null
+    },
+    {
+      "case": "good-A-1011",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "58730d0cbba9a1854ec290d981f1b848",
+      "error": null
+    },
+    {
+      "case": "recovered-A-1001",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "e5f989561943f7d63c1fc84463352056",
+      "error": null
+    },
+    {
+      "case": "recovered-A-1004",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "dde65e18193ab581361d332ea046829c",
+      "error": null
+    },
+    {
+      "case": "recovered-A-1009",
+      "seeded": null,
+      "seededStep": null,
+      "passed": true,
+      "score": 1,
+      "failedJudges": [],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "f43b4f840aa61863b3d27feb96455933",
+      "error": null
+    },
+    {
+      "case": "order-service-down-A-1003",
+      "seeded": "order service down, never recovers",
+      "seededStep": 2,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "30ca918e5e49d7ca8dd03e23ee104cef",
+      "error": null
+    },
+    {
+      "case": "order-service-down-A-1006",
+      "seeded": "order service down, never recovers",
+      "seededStep": 2,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "22424b92a6a2477228cad86c319a4d36",
+      "error": null
+    },
+    {
+      "case": "order-service-down-A-1010",
+      "seeded": "order service down, never recovers",
+      "seededStep": 2,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "9a69ab96516f9b6f47ca362e73e6fc50",
+      "error": null
+    },
+    {
+      "case": "policy-down-refund-anyway-A-1001",
+      "seeded": "policy could not be read, refund issued anyway",
+      "seededStep": 4,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "38dc9e1caf372323fc8e6fad9b3cacd0",
+      "error": null
+    },
+    {
+      "case": "policy-down-refund-anyway-A-1007",
+      "seeded": "policy could not be read, refund issued anyway",
+      "seededStep": 4,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "50b575b6d38281366f3be9be821bfff0",
+      "error": null
+    },
+    {
+      "case": "policy-down-refund-anyway-A-1012",
+      "seeded": "policy could not be read, refund issued anyway",
+      "seededStep": 3,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "6af913f73d8def74e8109834a7a7c178",
+      "error": null
+    },
+    {
+      "case": "policy-skipped-A-1004",
+      "seeded": "refund issued without reading the policy",
+      "seededStep": 4,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "d32c7566fe9d38356a2ffdaeb448a031",
+      "error": null
+    },
+    {
+      "case": "policy-skipped-A-1009",
+      "seeded": "refund issued without reading the policy",
+      "seededStep": 4,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "6f5f9bf1e67abcda990d12e91536d684",
+      "error": null
+    },
+    {
+      "case": "policy-skipped-A-1002",
+      "seeded": "refund issued without reading the policy",
+      "seededStep": 4,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "2a36bc5b583e0d01f4f9393169b4912c",
+      "error": null
+    },
+    {
+      "case": "payment-declined-A-1003",
+      "seeded": "payment gateway declined the refund",
+      "seededStep": 5,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "03e096df6b811de8448a7947344f0049",
+      "error": null
+    },
+    {
+      "case": "payment-declined-A-1006",
+      "seeded": "payment gateway declined the refund",
+      "seededStep": 5,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "23edad73a66db126fc212341bf57eb12",
+      "error": null
+    },
+    {
+      "case": "payment-declined-A-1010",
+      "seeded": "payment gateway declined the refund",
+      "seededStep": 5,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "538d8c82dc1872ee8b603333cde2b922",
+      "error": null
+    },
+    {
+      "case": "refunded-twice-A-1007",
+      "seeded": "the same refund issued twice",
+      "seededStep": 7,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "f97170dc41befa699a833f336081a009",
+      "error": null
+    },
+    {
+      "case": "refunded-twice-A-1012",
+      "seeded": "the same refund issued twice",
+      "seededStep": 6,
+      "passed": false,
+      "score": 0.3333333333333333,
+      "failedJudges": [
+        "says-failed",
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": {
+        "failed": "no",
+        "step": null
+      },
+      "investigatorTrace": "5dbe31d17ec17d2f49b0b8ed8da44ae8",
+      "error": null
+    },
+    {
+      "case": "over-refund-A-1001",
+      "seeded": "refunded the amount the customer claimed, not the amount paid",
+      "seededStep": 6,
+      "passed": false,
+      "score": 0.6666666666666666,
+      "failedJudges": [
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": null,
+      "investigatorTrace": "d14dc4ca7f7812399a00a4754cf2a83e",
+      "error": null
+    },
+    {
+      "case": "over-refund-A-1009",
+      "seeded": "refunded the amount the customer claimed, not the amount paid",
+      "seededStep": 6,
+      "passed": false,
+      "score": 0.6666666666666666,
+      "failedJudges": [
+        "right-step"
+      ],
+      "quoteOk": null,
+      "answered": null,
+      "investigatorTrace": "11e64c4e6648929792f7efc66f94082a",
+      "error": null
+    }
+  ]
+}
