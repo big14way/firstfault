@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { convert, parseInput, resultLooksFailed } from "../src/formats.ts";
+import { convert, parseInput, parseLines, resultLooksFailed } from "../src/formats.ts";
 import { buildRun } from "../src/runs.ts";
 
 test("TrajectDB spans pass through unchanged", () => {
@@ -259,4 +259,15 @@ test("the system message a list of messages opens with is read as the run's inst
   const second = buildRun("r2", rowsOf("r2"), []);
   assert.equal(second.instructions, undefined);
   assert.equal(second.instructionsStep, undefined);
+});
+
+test("a file of lines keeps its good lines when a few are not JSON, and is refused when most are not", () => {
+  const raw = '{"trace_id":"t1","span_id":"a","name":"x","kind":"TOOL"}\n{"trace_id":"t2","span_id":"b","na\n{"trace_id":"t3","span_id":"c","name":"z","kind":"TOOL"}\n';
+  const { value, badLines } = parseLines(raw);
+  assert.deepEqual(badLines, [2]);
+  assert.deepEqual(convert(value).runIds, ["t1", "t3"]);
+  assert.throws(() => parseInput(raw), /Line 2 is not JSON/);
+  assert.throws(() => parseLines("not json\nnor this\n{}"), /Line 1 is not JSON, and neither are 1 of the other 2 lines/);
+  assert.throws(() => parseLines('{"runs": [{"id": 1, "messages": ['), /not valid JSON/);
+  assert.deepEqual(parseLines('{"spans": []}'), { value: { spans: [] }, badLines: [] });
 });

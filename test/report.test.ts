@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { heldUp } from "../src/check.ts";
-import { findingLines, modelUseLine, terminalReport } from "../src/report.ts";
+import { findingLines, modelUseLine, table, terminalReport } from "../src/report.ts";
 import type { Finding } from "../src/types.ts";
 
 const finding = (runId: string, verdict: Finding["verdict"], cause = ""): Finding => ({
@@ -79,4 +79,11 @@ test("different instructions are noted once", () => {
   // Said by one of the other findings on the run: not said again on a line of its own.
   const also = { ...told, signals: [...told.signals, { rule: "prerequisite_skipped" as const, position: 3, strength: "hard" as const, summary: "issue_refund ran at step 3 although read_policy had not succeeded. This run was given different instructions.", evidence: [], query: "" }] };
   assert.doesNotMatch(findingLines(also).join("\n"), /from the good runs of this agent/);
+});
+
+test("rows are printed as a plain table, with long values cut to one line", () => {
+  const out = table(["trace_id", "n"], [{ trace_id: "run-1", n: 3 }, { trace_id: "run-22", n: null }]);
+  assert.equal(out, ["trace_id  n", "--------  -", "run-1     3", "run-22"].join("\n"));
+  const long = table([], [{ text: "a\nb ".repeat(40) }], 12);
+  assert.equal(long.split("\n")[2], "a b a b a b…");
 });

@@ -245,21 +245,40 @@ const traceIdsOf = (body: Json): string[] => {
   return [...ids];
 };
 
-/** Parse a file's text as JSON, or as one JSON value per line. */
-export const parseInput = (raw: string): unknown => {
+/**
+ * Parse a file's text as JSON, or as one JSON value per line. A file of lines where a few are not
+ * JSON (a recorder that stopped in mid-line) keeps its good lines; `badLines` says which were left out.
+ * When most lines are not JSON the file is not this kind of file at all, and that is an error.
+ */
+export const parseLines = (raw: string): { value: unknown; badLines: number[] } => {
   const trimmed = raw.trim();
   try {
-    return JSON.parse(trimmed);
+    return { value: JSON.parse(trimmed), badLines: [] };
   } catch {
-    const lines = trimmed.split(/\r?\n/).filter((line) => line.trim() !== "");
-    return lines.map((line, i) => {
+    const lines = trimmed.split(/\r?\n/).map((line, i) => ({ line, number: i + 1 })).filter(({ line }) => line.trim() !== "");
+    const good: unknown[] = [];
+    const badLines: number[] = [];
+    for (const { line, number } of lines) {
       try {
-        return JSON.parse(line);
+        good.push(JSON.parse(line));
       } catch {
-        throw new Error(`Line ${i + 1} is not JSON, and the file as a whole is not JSON either.`);
+        badLines.push(number);
       }
-    });
+    }
+    if (good.length === 0 || badLines.length * 2 > lines.length) {
+      throw new Error(lines.length <= 1 || good.length === 0
+        ? "The file is not valid JSON, and its lines are not JSON either."
+        : `Line ${badLines[0]!} is not JSON, and neither are ${badLines.length - 1} of the other ${lines.length - 1} lines.`);
+    }
+    return { value: good, badLines };
   }
+};
+
+/** The same, for a file that has to be whole: any line that is not JSON is an error. */
+export const parseInput = (raw: string): unknown => {
+  const { value, badLines } = parseLines(raw);
+  if (badLines.length > 0) throw new Error(`Line ${badLines[0]!} is not JSON, and the file as a whole is not JSON either.`);
+  return value;
 };
 
 const ERROR_STARTS = [

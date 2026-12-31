@@ -3,15 +3,15 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { checkRuns } from "./check.ts";
 import { readRuns, runFiles } from "./files.ts";
-import { convert, parseInput } from "./formats.ts";
+import { convert, parseLines } from "./formats.ts";
 import { errorClusters, groupFindings, groupLines } from "./groups.ts";
 import { reportPage } from "./html.ts";
 import { pageData } from "./page.ts";
 import { applyPromotion, askYes, describePlan, planPromotion, SCORE_NAME } from "./promote.ts";
-import { jsonReport, modelUseLine, terminalReport } from "./report.ts";
+import { jsonReport, modelUseLine, table, terminalReport } from "./report.ts";
 import { listRunIds } from "./runs.ts";
 import { store } from "./store.ts";
-import { lit, TrajectDb } from "./trajectdb.ts";
+import { isReadOnly, lit, TrajectDb } from "./trajectdb.ts";
 import type { Finding } from "./types.ts";
 
 const USAGE = `Firstfault: find the first step where a recorded agent run went wrong.
@@ -23,6 +23,7 @@ const USAGE = `Firstfault: find the first step where a recorded agent run went w
   node src/cli.ts check --all               check every run TrajectDB holds
   node src/cli.ts promote <findings.json>   save confirmed findings as regression cases
                                             (asks first; nothing is written without a yes)
+  node src/cli.ts query "<statement>"       run one of the statements a finding prints, read-only
 
 Options
   --db <url>           TrajectDB address (default: $TRAJECTDB_URL or http://127.0.0.1:4318)
@@ -82,7 +83,7 @@ const fail = (message: string): never => {
 
 const main = async (): Promise<void> => {
   const args = parseArgs(process.argv.slice(2));
-  if ((args.command !== "check" && args.command !== "promote") || args.flags.has("--help")) {
+  if (!["check", "promote", "query"].includes(args.command) || args.flags.has("--help")) {
     console.log(USAGE);
     process.exit(args.command === "" || args.flags.has("--help") ? 0 : 2);
   }
@@ -91,6 +92,17 @@ const main = async (): Promise<void> => {
   const db = new TrajectDb(url, process.env["TRAJECTDB_API_KEY"]);
   if (!(await db.healthy())) {
     fail(`No TrajectDB answering at ${url}. Start one with "npm run db" or pass --db <url>.`);
+  }
+
+  if (args.command === "query") {
+    // Every finding prints the statement behind it. This runs one, so the finding can be checked by hand.
+    const statement = args.file;
+    if (statement === null) return fail('Give the statement in quotes, for example: node src/cli.ts query "SELECT trace_id, status FROM traces LIMIT 5"');
+    if (!isReadOnly(statement)) fail("query only reads from TrajectDB. This statement would write, so it was not sent.");
+    const result = await db.query(statement).catch((error: unknown) => fail(`TrajectDB refused the statement: ${error instanceof Error ? error.message : String(error)}`));
+    console.log(table(result.columns, result.rows));
+    console.log(`\n${result.rows.length} ${result.rows.length === 1 ? "row" : "rows"} from TrajectDB at ${url}`);
+    process.exit(0);
   }
 
   if (args.command === "promote") {
@@ -130,12 +142,26 @@ const main = async (): Promise<void> => {
     const found = new Set<string>();
     const formats = new Set<string>();
     const leftOut: string[] = [];
+    const notJson: string[] = [];
     const renamed: { from: string; to: string }[] = [];
     let repeated = 0;
     for (const file of files) {
       let converted;
+      let parsed;
       try {
-        converted = convert(parseInput(file.raw), project);
+        parsed = parseLines(file.raw);
+      } catch (error) {
+        // In a folder, a file that cannot be read is named and left out; the rest are still checked.
+        if (files.length === 1) throw error;
+        notJson.push(basename(file.path));
+        continue;
+      }
+      if (parsed.badLines.length > 0) {
+        const n = parsed.badLines.length;
+        console.error(`${basename(file.path)}: ${n} ${n === 1 ? "line is" : "lines are"} not JSON and ${n === 1 ? "was" : "were"} left out (line ${parsed.badLines.slice(0, 5).join(", ")}${n > 5 ? ", …" : ""}). A run that lost a step this way is checked without it.`);
+      }
+      try {
+        converted = convert(parsed.value, project);
       } catch (error) {
         // In a folder, a file that holds no runs (an answer key, a readme in JSON) is named and left out.
         if (files.length === 1) throw error;
@@ -148,6 +174,7 @@ const main = async (): Promise<void> => {
       for (const id of stored.runIds) found.add(id);
       formats.add(converted.format);
     }
+    if (notJson.length > 0) console.error(`Left out, not valid JSON: ${notJson.join(", ")}`);
     if (leftOut.length > 0) console.error(`Left out, no runs in them: ${leftOut.join(", ")}`);
     if (repeated > 0) console.error(`${repeated} ${repeated === 1 ? "run is" : "runs are"} in the input more than once, with the same id and the same steps, and ${repeated === 1 ? "is" : "are"} checked once.`);
     if (renamed.length > 0) {
@@ -156,7 +183,7 @@ const main = async (): Promise<void> => {
         `${renamed.slice(0, 5).map((one) => `${one.from} as ${one.to}`).join(", ")}${renamed.length > 5 ? ", …" : ""}`);
     }
     runIds = [...found];
-    const read = files.length - leftOut.length;
+    const read = files.length - leftOut.length - notJson.length;
     source = files.length === 1 ? `${target} (${[...formats][0]}, ${runIds.length} runs)` : `${target} (${read} files, ${[...formats].join(" + ")}, ${runIds.length} runs)`;
     pageSource = files.length === 1 ? basename(target) : `${basename(target)} (${read} files)`;
   } else if (typeof args.flags.get("--run") === "string") {

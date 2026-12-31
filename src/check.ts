@@ -64,6 +64,12 @@ export const wantsStored = (asked: boolean | undefined, goodInBatch: number): bo
 export const decide = (run: Run, signals: Signal[]): Pick<Finding, "verdict" | "firstWrongStep" | "cause"> => {
   const hard = signals.filter((signal) => signal.strength === "hard");
   const considered = hard.length > 0 ? hard : signals;
+  // A run with no steps gives nothing to check. Calling it clean would say more than is known.
+  if (run.steps.length === 0) {
+    return run.declared === "failed"
+      ? { verdict: "FAILED", firstWrongStep: null, cause: "The run reported that it failed and recorded no steps, so there is no step to point at." }
+      : { verdict: "UNSURE", firstWrongStep: null, cause: "Nothing was recorded for this run: it has no steps, so there is nothing to check. The agent may never have started, or the recording may have been lost." };
+  }
   if (considered.length === 0) return { verdict: "CLEAN", firstWrongStep: null, cause: "" };
   const verdict: Verdict = hard.length > 0 ? "FAILED" : "UNSURE";
   const earliest = Math.min(...considered.map((signal) => signal.position));

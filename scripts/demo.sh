@@ -4,7 +4,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# The first argument is the runs file or folder; anything after it is passed on to the check
+# (npm run demo -- samples/trip-rich.json --show-uncertain --json findings.json).
 RUNS="${1:-samples/refund-rich.json}"
+[ $# -gt 0 ] && shift
 PORT="${FIRSTFAULT_DEMO_PORT:-47411}"
 [ -x .tools/tdb/trajectdb ] || ./scripts/setup.sh
 
@@ -22,7 +25,7 @@ curl -fs "http://127.0.0.1:$PORT/healthz" >/dev/null || { echo "TrajectDB did no
 # The checker exits 1 when it finds failed runs, which is what the sample runs are for.
 # Anything above 1 is a real error.
 STATUS=0
-node src/cli.ts check "$RUNS" --db "http://127.0.0.1:$PORT" --no-memory --html report.html || STATUS=$?
+node src/cli.ts check "$RUNS" --db "http://127.0.0.1:$PORT" --no-memory --html report.html ${@+"$@"} || STATUS=$?
 [ "$STATUS" -le 1 ] || exit "$STATUS"
 echo
 echo "Report page: $(pwd)/report.html"

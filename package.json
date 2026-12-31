@@ -13,6 +13,7 @@
     "db": "./scripts/db.sh",
     "demo": "./scripts/demo.sh",
     "check": "node src/cli.ts check",
+    "query": "node src/cli.ts query",
     "test": "node --test test/",
     "typecheck": "tsc --noEmit"
   },

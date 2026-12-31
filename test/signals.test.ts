@@ -581,3 +581,13 @@ test("a lookup that finds nothing for what the user asked about, after which the
   refused.steps.push({ ...answer });
   assert.equal(structuralSignals(refused, null)[0]?.rule, "unrecovered_error");
 });
+
+test("a run with no steps is not called clean: there was nothing to check", () => {
+  const empty = run("x", []);
+  const decision = decide(empty, structuralSignals(empty, null));
+  assert.equal(decision.verdict, "UNSURE");
+  assert.equal(decision.firstWrongStep, null);
+  assert.match(decision.cause, /no steps/);
+  const saidSo = run("y", [], { declared: "failed" });
+  assert.equal(decide(saidSo, structuralSignals(saidSo, null)).verdict, "FAILED");
+});

@@ -120,3 +120,17 @@ export const jsonReport = (findings: Finding[], meta: Record<string, unknown>): 
     null,
     2
   );
+
+/** Rows as a plain table. Long values are cut so a row stays on one line. */
+export const table = (columns: string[], rows: Record<string, unknown>[], widest = 64): string => {
+  const names = columns.length > 0 ? columns : [...new Set(rows.flatMap((row) => Object.keys(row)))];
+  if (names.length === 0) return "(no columns)";
+  const cell = (value: unknown): string => {
+    const text = (value === null || value === undefined ? "" : typeof value === "string" ? value : JSON.stringify(value)).replace(/\s+/g, " ");
+    return text.length > widest ? `${text.slice(0, widest - 1)}…` : text;
+  };
+  const body = rows.map((row) => names.map((name) => cell(row[name])));
+  const widths = names.map((name, i) => Math.max(name.length, ...body.map((line) => line[i]!.length)));
+  const line = (cells: string[]): string => cells.map((text, i) => text.padEnd(widths[i]!)).join("  ").trimEnd();
+  return [line(names), line(widths.map((width) => "-".repeat(width))), ...body.map(line)].join("\n");
+};
