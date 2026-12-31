@@ -327,3 +327,13 @@ test("runs that came as spans are put under the file's project, and keep one the
   const list = convert([{ id: "r1", messages: [{ role: "user", content: "hi" }, { role: "assistant", content: "hello" }] }], "ff-list");
   assert.equal(underProject(list, "other", true), list);
 });
+
+test("a state that says the change was not made marks the step failed, unless the call asked for that state", () => {
+  assert.equal(resultLooksFailed('{"message": "branch has no commits", "number": null, "state": "not_created"}', true, "open_pull_request", '{"branch":"fix/1"}'), true);
+  assert.equal(resultLooksFailed('{"status": "not sent"}', true, "send_notice", '{"to":"a"}'), true);
+  // A lookup that reports the same words is describing the thing it looked up.
+  assert.equal(resultLooksFailed('{"state": "not_created"}', false, "get_pull_request", '{"number":4}'), false);
+  // set_delivery({"state": "not_delivered"}) answering "not_delivered" did what it was asked.
+  assert.equal(resultLooksFailed('{"state": "not_delivered"}', true, "set_delivery", '{"state":"not_delivered"}'), false);
+  assert.equal(resultLooksFailed('{"state": "open"}', true, "open_pull_request", "{}"), false);
+});

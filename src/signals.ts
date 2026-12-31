@@ -186,7 +186,9 @@ export const toldSometimes = (instructions: string, tool: string): string | null
 
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
 const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue|serve|deliver)/;
-const addsEachTime = (name: string): boolean => ADDS_EACH_TIME.test(bareName(name));
+/** Opening one of these makes a new one: a pull request, a ticket, an account. Opening a file, a page or an alert reads it. */
+const OPENS_NEW = /^open_(?:an?_|new_)?(pull_request|pr|merge_request|mr|change_request|ticket|issue|case|incident|dispute|claim|account|order|position|task|bug|thread)(?![a-z])/;
+const addsEachTime = (name: string): boolean => ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name));
 
 const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|archive|assign|attach|ban|block|book|buy|cancel|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|dispatch|drop|edit|email|enable|enqueue|enroll|erase|escalate|exchange|finalize|flag|forward|grant|insert|install|invite|issue|kill|launch|lock|mark|merge|migrate|modify|move|notify|overwrite|patch|pause|pay|place|post|promote|provision|publish|purchase|purge|push|put|reboot|record|redeem|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|transfer|trigger|truncate|unblock|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|wipe|withdraw|write)(?![a-z])/;
 
@@ -194,9 +196,10 @@ const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|a
  * True when a step's name suggests it changes something outside the agent: money, messages, records.
  * The name has to open with the verb as a whole word (cancel_order, cancelOrder), so emails_list
  * and settings_get are not taken for changes. A server or namespace in front of the name is left
- * out first (mcp__billing__cancel_order).
+ * out first (mcp__billing__cancel_order). "open" is a change only with a thing that opening creates
+ * (open_ticket, open_dispute): open_file and open_alert look something up.
  */
-export const changesSomething = (name: string): boolean => CHANGE_VERBS.test(bareName(name));
+export const changesSomething = (name: string): boolean => CHANGE_VERBS.test(bareName(name)) || OPENS_NEW.test(bareName(name));
 
 export const MIN_POOL_HARD = 5;
 export const MIN_POOL_SOFT = 3;

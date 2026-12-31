@@ -298,6 +298,8 @@ const FAILED_WORD = /^(error|errored|failed|failure|fail)$/i;
 const TURNED_DOWN: Record<string, string> = { rejected: "reject", declined: "decline", denied: "deny", refused: "refuse", aborted: "abort", unsuccessful: "" };
 /** What a tool that changes something says it did. `false` under one of these says it did not. */
 const DONE_KEYS = ["saved", "sent", "created", "updated", "deleted", "removed", "written", "stored", "applied", "committed", "posted", "submitted", "booked", "paid", "refunded", "issued", "cancelled", "canceled", "delivered", "recorded", "completed", "done"];
+/** A state that says the change was not made, in the words of the list above: "not_created", "not sent". */
+const NOT_DONE = new RegExp(`^not[_ -]?(?:${DONE_KEYS.join("|")})$`);
 
 /**
  * Does a recorded tool result say the call failed? Deliberately narrow.
@@ -330,6 +332,7 @@ export const resultLooksFailed = (result: string, changes = false, tool = "", ar
           for (const key of ["status", "state", "result", "outcome"]) {
             const word = typeof parsed[key] === "string" ? (parsed[key] as string).trim().toLowerCase() : "";
             if (FAILED_WORD.test(word)) return true;
+            if (NOT_DONE.test(word) && !args.toLowerCase().includes(word)) return true;
             const verb = TURNED_DOWN[word];
             // close_ticket({"outcome": "declined"}) answering "declined" repeats what it was told to set.
             if (verb !== undefined && (verb === "" || !own.startsWith(verb)) && !args.toLowerCase().includes(word)) return true;

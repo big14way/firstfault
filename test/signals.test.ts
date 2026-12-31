@@ -893,3 +893,12 @@ test("a change made after a check answered the opposite of what every good run w
   const thin = run("t", ["read_gauge", "reset_unit", "test_unit", "close_case"]);
   assert.deepEqual(structuralSignals(thin, guided.statsWithout("t")), []);
 });
+
+test("opening a pull request or a ticket makes one; opening a file or an alert reads it", () => {
+  for (const name of ["open_pull_request", "openPullRequest", "github__open_pr", "open_ticket", "open_a_dispute", "open_new_account", "open_incident"]) {
+    assert.equal(changesSomething(name), true, name);
+  }
+  for (const name of ["open_file", "open_alert", "open_document", "open_page", "open_url", "opened_tickets_list", "open_orders_get"]) {
+    assert.equal(changesSomething(name), false, name);
+  }
+});
