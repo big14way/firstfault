@@ -64,7 +64,7 @@
    "max_speed": 1.6,
    "head": "The first wrong step, and the good run it split from",
    "sub": "The report page the same command writes, opened on the refund agent's first failed run.",
-   "vo": "The same findings, as a page. This run reported success. But the order lookup timed out at step two, timed out again on the retry, and the agent sent a confirmation anyway. Firstfault then picks the nearest good run of the same agent and shows where the two part ways. That comparison is TrajectDB's own trajectory diff."
+   "vo": "The same findings, as a page. In this run the order lookup timed out at step two, timed out again on the retry, and never succeeded. The agent messaged the customer anyway. Firstfault then picks the nearest good run of the same agent and shows where the two part ways. That comparison is TrajectDB's own trajectory diff."
   },
   {
    "id": "s3",
@@ -130,26 +130,26 @@
    "id": "s6",
    "kind": "slide",
    "label": "Measured",
-   "head": "Tested on agents it had not seen",
+   "head": "Tested on 12 agents it had not seen",
    "bullets": [
     {
-     "k": "10 agents",
-     "v": "written in separate sessions, each checked once before any fix"
+     "k": "First check of the ten written to break it",
+     "v": "115 of 222 faults found, 37 of 250 good runs wrongly failed"
     },
     {
-     "k": "First check of the eight written to break it",
-     "v": "81 of 167 faults found, 20 of 185 good runs wrongly failed"
+     "k": "The newest of them, with every earlier fix in place",
+     "v": "13 of 28 faults found, 4 of 32 good runs wrongly failed"
     },
     {
-     "k": "Now",
-     "v": "106 of 167 found, no good run wrongly failed"
+     "k": "Now, after the fixes each check led to",
+     "v": "145 of 222 found, no good run wrongly failed"
     },
     {
-     "k": "Kept aside to the end",
-     "v": "80 benchmark runs, run once: 8 of 40 failures caught, 1 false alarm in 40"
+     "k": "80 benchmark runs kept aside, run once",
+     "v": "8 of 40 failures caught, 1 false alarm in 40 good runs"
     }
    ],
-   "vo": "Track four judges this on runs the tool has never seen, so I tested it that way. Ten agents were written in separate sessions, eight of them by reviewers trying to break it. On first sight the rules found just under half of those planted faults and wrongly failed twenty good runs. The first results are in the history as they were. After fixing what they showed, it finds more than six in ten and wrongly fails none. On eighty benchmark runs kept aside until the last change, it wrongly failed one. It still misses faults that leave no mark in the record."
+   "vo": "Track four judges this on runs the tool has never seen, so I tested it that way. Twelve agents were written in separate sessions, ten of them by reviewers trying to break it. On first sight the rules found just over half of those planted faults and wrongly failed thirty-seven good runs. The newest one, checked with every earlier fix in place, still had under half its faults found and four good runs wrongly failed. The first results are in the history as they were. With the fixes each check led to, it now finds almost two in three and wrongly fails none. On eighty benchmark runs kept aside and run once, it wrongly failed one. It still misses faults that leave no mark in the record."
   },
   {
    "id": "s7",

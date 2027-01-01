@@ -4,7 +4,7 @@ Firstfault tells an engineer the first step where a failed agent run went wrong 
 
 Two sample reports, nothing to install. Read by the rules alone: [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app). Read by the two agents as well: [firstfaulthq.vercel.app/reader](https://firstfaulthq.vercel.app/reader/).
 
-A demo video, 2 minutes 30 seconds: [youtu.be/vSbNexSd7HM](https://youtu.be/vSbNexSd7HM). It was made when ten outside agents had been checked, and its figures are the ones for those ten. The eleventh and the twelfth, and what was changed after each, are below.
+A demo video, 2 minutes 37 seconds: [youtu.be/Rl3-6nHWDRQ](https://youtu.be/Rl3-6nHWDRQ).
 
 Built for Future AGI Hacks: Track 4 (Best use of TrajectDB), Problem 02 (Engineering at enterprise scale). All code was written from 30 December 2026 on.
 
@@ -305,7 +305,7 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 | "Your project must actually use the technologies listed for that prize." (Track 4: TrajectDB) | Every finding is a TrajectDB query: [How it uses TrajectDB and Omega](#how-it-uses-trajectdb-and-omega). Without TrajectDB there is no pattern match across runs, no diff of two runs and no stored scores. |
 | "One paragraph: how your agent avoids hallucinating" | [How it avoids hallucinating](#how-it-avoids-hallucinating). |
 | "Screenshots of your Future AGI traces and evals" | [Tracing and evals during the build](#tracing-and-evals-during-the-build): one traced run, the eval scores and the platform's evaluator task. |
-| "A demo video, up to 3 minutes" | [youtu.be/vSbNexSd7HM](https://youtu.be/vSbNexSd7HM), 2 minutes 30 seconds. The narration is an AI voice; the script and the scene list are in [docs/video](docs/video/NARRATION.md). |
+| "A demo video, up to 3 minutes" | [youtu.be/Rl3-6nHWDRQ](https://youtu.be/Rl3-6nHWDRQ), 2 minutes 37 seconds. The narration is an AI voice; the script and the scene list are in [docs/video](docs/video/NARRATION.md). |
 | "Commit often" and "Keep your keys in .env" | The history runs from the first commit on 30 December. `.env` is not in the repo; `.env.example` lists the names. |
 
 ## Limits and what is not done
