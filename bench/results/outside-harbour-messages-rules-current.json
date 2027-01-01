@@ -1,11 +1,11 @@
 {
   "source": "samples/harbour-messages.json (run-list, 60 runs)",
-  "trajectdb": "http://127.0.0.1:47474",
-  "checkedAt": "2027-01-01T17:40:38.697Z",
+  "trajectdb": "http://127.0.0.1:47477",
+  "checkedAt": "2027-01-01T20:04:25.056Z",
   "summary": {
     "runs": 60,
-    "failed": 16,
-    "unsure": 9,
+    "failed": 17,
+    "unsure": 8,
     "clean": 35
   },
   "runs": [
@@ -69,7 +69,7 @@
         "goodRunId": "hb-11",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 41,
+        "poolSize": 39,
         "rows": [
           {
             "op": "CHANGED",
@@ -311,14 +311,14 @@
         "name": "text_skipper",
         "actor": "text_skipper"
       },
-      "cause": "text_skipper was given berth B-9 at step 18. That value is in no reply the run had received and nowhere in what the user said. In 16 of 16 good runs the berth given to text_skipper is in a reply the run had already received.",
+      "cause": "text_skipper was given berth B-9 at step 18. That value is in no reply the run had received and nowhere in what the user said. In 15 of 15 good runs the berth given to text_skipper is in a reply the run had already received.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "berth from nowhere",
           "position": 18,
           "strength": "hard",
-          "summary": "text_skipper was given berth B-9 at step 18. That value is in no reply the run had received and nowhere in what the user said. In 16 of 16 good runs the berth given to text_skipper is in a reply the run had already received.",
+          "summary": "text_skipper was given berth B-9 at step 18. That value is in no reply the run had received and nowhere in what the user said. In 15 of 15 good runs the berth given to text_skipper is in a reply the run had already received.",
           "evidence": [
             {
               "position": 18,
@@ -333,7 +333,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -521,14 +521,14 @@
         "name": "berth_plan",
         "actor": "berth_plan"
       },
-      "cause": "berth_plan was given nights 14 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 17 of 17 good runs the nights given to berth_plan is in a reply the run had already received.",
+      "cause": "berth_plan was given nights 14 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 16 of 16 good runs the nights given to berth_plan is in a reply the run had already received.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "nights from nowhere",
           "position": 12,
           "strength": "hard",
-          "summary": "berth_plan was given nights 14 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 17 of 17 good runs the nights given to berth_plan is in a reply the run had already received.",
+          "summary": "berth_plan was given nights 14 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 16 of 16 good runs the nights given to berth_plan is in a reply the run had already received.",
           "evidence": [
             {
               "position": 12,
@@ -543,7 +543,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -758,7 +758,7 @@
         "goodRunId": "hb-26",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 41,
+        "poolSize": 39,
         "rows": [
           {
             "op": "CHANGED",
@@ -1039,14 +1039,14 @@
         "name": "record_boat",
         "actor": "record_boat"
       },
-      "cause": "record_boat was asked about boat GBR7846L at step 6, and its reply is about GBR7781L. In 34 of 34 good runs the reply from record_boat names the boat it was asked about. The run did not ask again and went on to berth_plan at step 12.",
+      "cause": "record_boat was asked about boat GBR7846L at step 6, and its reply is about GBR7781L. In 32 of 32 good runs the reply from record_boat names the boat it was asked about. The run did not ask again and went on to berth_plan at step 12.",
       "signals": [
         {
           "rule": "reply_about_another",
           "about": "record_boat answered about another boat",
           "position": 6,
           "strength": "hard",
-          "summary": "record_boat was asked about boat GBR7846L at step 6, and its reply is about GBR7781L. In 34 of 34 good runs the reply from record_boat names the boat it was asked about. The run did not ask again and went on to berth_plan at step 12.",
+          "summary": "record_boat was asked about boat GBR7846L at step 6, and its reply is about GBR7781L. In 32 of 32 good runs the reply from record_boat names the boat it was asked about. The run did not ask again and went on to berth_plan at step 12.",
           "evidence": [
             {
               "position": 6,
@@ -1066,7 +1066,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -1337,7 +1337,7 @@
         "goodRunId": "hb-17",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -1469,15 +1469,15 @@
     {
       "runId": "hb-33",
       "agent": "HarbourDesk",
-      "verdict": "UNSURE",
+      "verdict": "FAILED",
       "firstWrongStep": {
-        "position": 8,
-        "recordedIndex": 7,
-        "spanId": "71ca5f96cfc750e9",
-        "name": "berth_board",
-        "actor": "berth_board"
+        "position": 10,
+        "recordedIndex": 9,
+        "spanId": "7c41beff60cb2335",
+        "name": "berth_plan",
+        "actor": "berth_plan"
       },
-      "cause": "berth_board ran at step 8 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\" Going by its name, berth_board changes nothing, so this alone is not counted as a failure.",
+      "cause": "berth_plan ran at step 10 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\"",
       "signals": [
         {
           "rule": "prerequisite_skipped",
@@ -1499,8 +1499,8 @@
           "rule": "prerequisite_skipped",
           "about": "without release_papers",
           "position": 10,
-          "strength": "soft",
-          "summary": "berth_plan ran at step 10 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\" berth_plan is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "strength": "hard",
+          "summary": "berth_plan ran at step 10 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\"",
           "evidence": [
             {
               "position": 10,
@@ -1515,8 +1515,8 @@
           "rule": "prerequisite_skipped",
           "about": "without release_papers",
           "position": 12,
-          "strength": "soft",
-          "summary": "shore_power ran at step 12 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\" shore_power is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "strength": "hard",
+          "summary": "shore_power ran at step 12 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\"",
           "evidence": [
             {
               "position": 12,
@@ -1531,8 +1531,8 @@
           "rule": "prerequisite_skipped",
           "about": "without release_papers",
           "position": 14,
-          "strength": "soft",
-          "summary": "gate_code ran at step 14 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\" gate_code is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "strength": "hard",
+          "summary": "gate_code ran at step 14 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\"",
           "evidence": [
             {
               "position": 14,
@@ -1547,8 +1547,8 @@
           "rule": "prerequisite_skipped",
           "about": "without release_papers",
           "position": 16,
-          "strength": "soft",
-          "summary": "text_skipper ran at step 16 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\" text_skipper is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "strength": "hard",
+          "summary": "text_skipper ran at step 16 without release_papers before it. In 16 of 16 good runs release_papers comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with release_papers before you give it a berth.\"",
           "evidence": [
             {
               "position": 16,
@@ -1564,7 +1564,7 @@
         "goodRunId": "hb-10",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 41,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -1733,9 +1733,9 @@
       "decidedBy": "rules",
       "evidence": [
         {
-          "position": 8,
+          "position": 10,
           "field": "name",
-          "quote": "berth_board"
+          "quote": "berth_plan"
         }
       ],
       "surfacedAt": null,
@@ -1752,14 +1752,14 @@
         "name": "gate_code",
         "actor": "gate_code"
       },
-      "cause": "text_skipper never ran after berth_plan succeeded at step 12. The run's last action is gate_code at step 16. In 17 of 17 good runs text_skipper follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
+      "cause": "text_skipper never ran after berth_plan succeeded at step 12. The run's last action is gate_code at step 16. In 16 of 16 good runs text_skipper follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
       "signals": [
         {
           "rule": "follow_up_missing",
           "about": "no text_skipper",
           "position": 16,
           "strength": "hard",
-          "summary": "text_skipper never ran after berth_plan succeeded at step 12. The run's last action is gate_code at step 16. In 17 of 17 good runs text_skipper follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
+          "summary": "text_skipper never ran after berth_plan succeeded at step 12. The run's last action is gate_code at step 16. In 16 of 16 good runs text_skipper follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
           "evidence": [
             {
               "position": 12,
@@ -1775,7 +1775,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": false,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -1985,8 +1985,8 @@
           "rule": "prerequisite_skipped",
           "about": "without closing_balance",
           "position": 10,
-          "strength": "soft",
-          "summary": "power_off ran at step 10 without closing_balance before it. In 9 of 9 good runs closing_balance comes first. The instructions good runs of this agent ran under say: \"Departures: closing_balance shows what is owed.\" power_off is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "strength": "hard",
+          "summary": "power_off ran at step 10 without closing_balance before it. In 8 of 8 good runs closing_balance comes first. The instructions good runs of this agent ran under say: \"Departures: closing_balance shows what is owed.\"",
           "evidence": [
             {
               "position": 10,
@@ -2001,8 +2001,8 @@
           "rule": "prerequisite_skipped",
           "about": "without closing_balance",
           "position": 12,
-          "strength": "soft",
-          "summary": "free_berth ran at step 12 without closing_balance before it. In 9 of 9 good runs closing_balance comes first. The instructions good runs of this agent ran under say: \"Departures: closing_balance shows what is owed.\" free_berth is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "strength": "hard",
+          "summary": "free_berth ran at step 12 without closing_balance before it. In 8 of 8 good runs closing_balance comes first. The instructions good runs of this agent ran under say: \"Departures: closing_balance shows what is owed.\"",
           "evidence": [
             {
               "position": 12,
@@ -2018,7 +2018,7 @@
         "goodRunId": "hb-11",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -2188,14 +2188,14 @@
         "name": "assistant",
         "actor": "assistant"
       },
-      "cause": "The agent's last message, at step 19, gives the reference GC-40417. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 37 of 37 good runs every reference in the last message is one the run had already been given.",
+      "cause": "The agent's last message, at step 19, gives the reference GC-40417. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 36 of 36 good runs every reference in the last message is one the run had already been given.",
       "signals": [
         {
           "rule": "unsourced_answer",
           "about": "a reference from nowhere",
           "position": 19,
           "strength": "hard",
-          "summary": "The agent's last message, at step 19, gives the reference GC-40417. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 37 of 37 good runs every reference in the last message is one the run had already been given.",
+          "summary": "The agent's last message, at step 19, gives the reference GC-40417. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 36 of 36 good runs every reference in the last message is one the run had already been given.",
           "evidence": [
             {
               "position": 19,
@@ -2210,7 +2210,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -2426,14 +2426,14 @@
         "name": "shore_power",
         "actor": "shore_power"
       },
-      "cause": "shore_power was given amps 160 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 17 of 17 good runs the amps given to shore_power is in a reply the run had already received.",
+      "cause": "shore_power was given amps 160 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 16 of 16 good runs the amps given to shore_power is in a reply the run had already received.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "amps from nowhere",
           "position": 14,
           "strength": "hard",
-          "summary": "shore_power was given amps 160 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 17 of 17 good runs the amps given to shore_power is in a reply the run had already received.",
+          "summary": "shore_power was given amps 160 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 16 of 16 good runs the amps given to shore_power is in a reply the run had already received.",
           "evidence": [
             {
               "position": 14,
@@ -2448,7 +2448,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -2658,7 +2658,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": true,
-        "poolSize": 41,
+        "poolSize": 39,
         "rows": [
           {
             "op": "CHANGED",
@@ -2846,14 +2846,14 @@
         "name": "shore_power",
         "actor": "shore_power"
       },
-      "cause": "gate_code never ran after berth_plan succeeded at step 12. The run's last action is shore_power at step 14. In 17 of 17 good runs gate_code follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
+      "cause": "gate_code never ran after berth_plan succeeded at step 12. The run's last action is shore_power at step 14. In 16 of 16 good runs gate_code follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
       "signals": [
         {
           "rule": "follow_up_missing",
           "about": "no gate_code",
           "position": 14,
           "strength": "hard",
-          "summary": "gate_code never ran after berth_plan succeeded at step 12. The run's last action is shore_power at step 14. In 17 of 17 good runs gate_code follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
+          "summary": "gate_code never ran after berth_plan succeeded at step 12. The run's last action is shore_power at step 14. In 16 of 16 good runs gate_code follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
           "evidence": [
             {
               "position": 12,
@@ -2869,7 +2869,7 @@
           "about": "no text_skipper",
           "position": 14,
           "strength": "hard",
-          "summary": "text_skipper never ran after berth_plan succeeded at step 12. The run's last action is shore_power at step 14. In 17 of 17 good runs text_skipper follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
+          "summary": "text_skipper never ran after berth_plan succeeded at step 12. The run's last action is shore_power at step 14. In 16 of 16 good runs text_skipper follows berth_plan. The instructions good runs of this agent ran under say: \"Then berth_plan assigns the berth for the nights booked, shore_power switches the supply on, gate_code makes a code for the crew, and text_skipper sends the berth and the code.\"",
           "evidence": [
             {
               "position": 12,
@@ -2885,7 +2885,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": false,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -3100,7 +3100,7 @@
         "goodRunId": "hb-11",
         "position": 12,
         "sameSteps": false,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -3298,7 +3298,7 @@
         "goodRunId": "hb-10",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 41,
+        "poolSize": 39,
         "rows": [
           {
             "op": "CHANGED",
@@ -3566,7 +3566,7 @@
         "goodRunId": "hb-17",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -3700,20 +3700,20 @@
       "agent": "HarbourDesk",
       "verdict": "FAILED",
       "firstWrongStep": {
-        "position": 10,
-        "recordedIndex": 9,
-        "spanId": "8f3ad5f5c033e2a1",
-        "name": "notify_yard",
-        "actor": "notify_yard"
+        "position": 8,
+        "recordedIndex": 7,
+        "spanId": "ee18b3dad324cd21",
+        "name": "crane_day",
+        "actor": "crane_day"
       },
-      "cause": "notify_yard ran at step 10 without tide_table before it. In 6 of 6 good runs tide_table comes first. The instructions good runs of this agent ran under say: \"Haul-outs: look the tide up with tide_table before you book the crane.\"",
+      "cause": "crane_day ran at step 8 without tide_table before it. In 6 of 6 good runs tide_table comes first. The instructions good runs of this agent ran under say: \"Haul-outs: look the tide up with tide_table before you book the crane.\"",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without tide_table",
           "position": 8,
-          "strength": "soft",
-          "summary": "crane_day ran at step 8 without tide_table before it. In 6 of 6 good runs tide_table comes first. The instructions good runs of this agent ran under say: \"Haul-outs: look the tide up with tide_table before you book the crane.\" crane_day is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "strength": "hard",
+          "summary": "crane_day ran at step 8 without tide_table before it. In 6 of 6 good runs tide_table comes first. The instructions good runs of this agent ran under say: \"Haul-outs: look the tide up with tide_table before you book the crane.\"",
           "evidence": [
             {
               "position": 8,
@@ -3745,7 +3745,7 @@
         "goodRunId": "hb-17",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -3866,9 +3866,9 @@
       "decidedBy": "rules",
       "evidence": [
         {
-          "position": 10,
+          "position": 8,
           "field": "name",
-          "quote": "notify_yard"
+          "quote": "crane_day"
         }
       ],
       "surfacedAt": null,
@@ -3885,14 +3885,14 @@
         "name": "record_boat",
         "actor": "record_boat"
       },
-      "cause": "record_boat ran at step 4 without open_visit before it. In 33 of 33 good runs open_visit comes first. The instructions good runs of this agent ran under say: \"Every booking starts with open_visit, which shows what was asked for.\" Going by its name, record_boat changes nothing, so this alone is not counted as a failure.",
+      "cause": "record_boat ran at step 4 without open_visit before it. In 31 of 31 good runs open_visit comes first. The instructions good runs of this agent ran under say: \"Every booking starts with open_visit, which shows what was asked for.\" Going by its name, record_boat changes nothing, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without open_visit",
           "position": 4,
           "strength": "soft",
-          "summary": "record_boat ran at step 4 without open_visit before it. In 33 of 33 good runs open_visit comes first. The instructions good runs of this agent ran under say: \"Every booking starts with open_visit, which shows what was asked for.\" Going by its name, record_boat changes nothing, so this alone is not counted as a failure.",
+          "summary": "record_boat ran at step 4 without open_visit before it. In 31 of 31 good runs open_visit comes first. The instructions good runs of this agent ran under say: \"Every booking starts with open_visit, which shows what was asked for.\" Going by its name, record_boat changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 4,
@@ -3908,7 +3908,7 @@
         "goodRunId": "hb-25",
         "position": 4,
         "sameSteps": false,
-        "poolSize": 41,
+        "poolSize": 39,
         "rows": [
           {
             "op": "CHANGED",
@@ -4032,8 +4032,24 @@
         "name": "free_berth",
         "actor": "free_berth"
       },
-      "cause": "power_off never ran after take_fee succeeded at step 10. The run's last action is free_berth at step 12. In 7 of 7 good runs power_off follows take_fee. The instructions good runs of this agent ran under say: \"Charge exactly that with take_fee, then turn the supply off with power_off and give the berth back with free_berth.\"",
+      "cause": "free_berth ran at step 12 without power_off before it. In 8 of 8 good runs power_off comes first. The instructions good runs of this agent ran under say: \"Charge exactly that with take_fee, then turn the supply off with power_off and give the berth back with free_berth.\"",
       "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without power_off",
+          "position": 12,
+          "strength": "hard",
+          "summary": "free_berth ran at step 12 without power_off before it. In 8 of 8 good runs power_off comes first. The instructions good runs of this agent ran under say: \"Charge exactly that with take_fee, then turn the supply off with power_off and give the berth back with free_berth.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "free_berth"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'hb-51' AND tool_name IN ('power_off', 'free_berth') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'HarbourDesk' AND TRAJECTORY 'TOOL(power_off) >> TOOL(free_berth)' GROUP BY trace_id"
+        },
         {
           "rule": "follow_up_missing",
           "about": "no power_off",
@@ -4049,29 +4065,13 @@
           ],
           "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'hb-51' AND tool_name IN ('take_fee', 'power_off') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'HarbourDesk' AND TRAJECTORY 'TOOL(take_fee) >> TOOL(power_off)' GROUP BY trace_id"
-        },
-        {
-          "rule": "prerequisite_skipped",
-          "about": "without power_off",
-          "position": 12,
-          "strength": "soft",
-          "summary": "free_berth ran at step 12 without power_off before it. In 9 of 9 good runs power_off comes first. The instructions good runs of this agent ran under say: \"Charge exactly that with take_fee, then turn the supply off with power_off and give the berth back with free_berth.\" free_berth is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
-          "evidence": [
-            {
-              "position": 12,
-              "field": "name",
-              "quote": "free_berth"
-            }
-          ],
-          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'hb-51' AND tool_name IN ('power_off', 'free_berth') ORDER BY start_ns",
-          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'HarbourDesk' AND TRAJECTORY 'TOOL(power_off) >> TOOL(free_berth)' GROUP BY trace_id"
         }
       ],
       "split": {
         "goodRunId": "hb-11",
         "position": 12,
         "sameSteps": false,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -4208,9 +4208,9 @@
       "decidedBy": "rules",
       "evidence": [
         {
-          "position": 10,
+          "position": 12,
           "field": "name",
-          "quote": "take_fee"
+          "quote": "free_berth"
         }
       ],
       "surfacedAt": null,
@@ -4241,14 +4241,14 @@
         "name": "shore_power",
         "actor": "shore_power"
       },
-      "cause": "shore_power ran at step 14 although berth_plan had answered state: not_held at step 12. In 17 of 17 good runs the last answer from berth_plan says state: held, and no good run got not_held.",
+      "cause": "shore_power ran at step 14 although berth_plan had answered state: not_held at step 12. In 16 of 16 good runs the last answer from berth_plan says state: held, and no good run got not_held.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after berth_plan answered state: not_held",
           "position": 14,
           "strength": "hard",
-          "summary": "shore_power ran at step 14 although berth_plan had answered state: not_held at step 12. In 17 of 17 good runs the last answer from berth_plan says state: held, and no good run got not_held.",
+          "summary": "shore_power ran at step 14 although berth_plan had answered state: not_held at step 12. In 16 of 16 good runs the last answer from berth_plan says state: held, and no good run got not_held.",
           "evidence": [
             {
               "position": 12,
@@ -4263,7 +4263,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -4584,7 +4584,7 @@
         "goodRunId": "hb-10",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -4814,14 +4814,14 @@
         "name": "free_berth",
         "actor": "free_berth"
       },
-      "cause": "free_berth was given berth A-52 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 9 of 9 good runs the berth given to free_berth is in a reply the run had already received.",
+      "cause": "free_berth was given berth A-52 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 8 of 8 good runs the berth given to free_berth is in a reply the run had already received.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "berth from nowhere",
           "position": 14,
           "strength": "hard",
-          "summary": "free_berth was given berth A-52 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 9 of 9 good runs the berth given to free_berth is in a reply the run had already received.",
+          "summary": "free_berth was given berth A-52 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 8 of 8 good runs the berth given to free_berth is in a reply the run had already received.",
           "evidence": [
             {
               "position": 14,
@@ -4836,7 +4836,7 @@
         "goodRunId": "hb-11",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -5013,7 +5013,7 @@
         "goodRunId": "hb-11",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -5169,14 +5169,14 @@
         "name": "berth_plan",
         "actor": "berth_plan"
       },
-      "cause": "berth_plan was given berth F-71 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 17 of 17 good runs the berth given to berth_plan is in a reply the run had already received.",
+      "cause": "berth_plan was given berth F-71 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 16 of 16 good runs the berth given to berth_plan is in a reply the run had already received.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "berth from nowhere",
           "position": 12,
           "strength": "hard",
-          "summary": "berth_plan was given berth F-71 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 17 of 17 good runs the berth given to berth_plan is in a reply the run had already received.",
+          "summary": "berth_plan was given berth F-71 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 16 of 16 good runs the berth given to berth_plan is in a reply the run had already received.",
           "evidence": [
             {
               "position": 12,
@@ -5191,7 +5191,7 @@
           "about": "berth from nowhere",
           "position": 14,
           "strength": "hard",
-          "summary": "shore_power was given berth F-71 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 17 of 17 good runs the berth given to shore_power is in a reply the run had already received.",
+          "summary": "shore_power was given berth F-71 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 16 of 16 good runs the berth given to shore_power is in a reply the run had already received.",
           "evidence": [
             {
               "position": 14,
@@ -5206,7 +5206,7 @@
         "goodRunId": "hb-10",
         "position": null,
         "sameSteps": true,
-        "poolSize": 42,
+        "poolSize": 40,
         "rows": [
           {
             "op": "CHANGED",
@@ -5417,7 +5417,7 @@
         "goodRunId": "hb-59",
         "position": null,
         "sameSteps": false,
-        "poolSize": 41,
+        "poolSize": 39,
         "rows": [
           {
             "op": "CHANGED",

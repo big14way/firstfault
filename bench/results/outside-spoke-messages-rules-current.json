@@ -1,0 +1,5047 @@
+{
+  "source": "samples/spoke-messages.json (run-list, 65 runs)",
+  "trajectdb": "http://127.0.0.1:47478",
+  "checkedAt": "2027-01-01T20:07:44.384Z",
+  "summary": {
+    "runs": 65,
+    "failed": 17,
+    "unsure": 7,
+    "clean": 41
+  },
+  "runs": [
+    {
+      "runId": "sp-01",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-02",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-03",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-04",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-05",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-06",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-07",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-08",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-09",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-10",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-11",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-12",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-13",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-14",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-15",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-16",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-17",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-18",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-19",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-20",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-21",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-22",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-23",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-24",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-25",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": 3,
+        "spanId": "c5c5f7c80269278c",
+        "name": "dock_counts",
+        "actor": "dock_counts"
+      },
+      "cause": "dock_counts ran at step 4 without log_fault before it. In 11 of 12 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, dock_counts changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 4,
+          "strength": "soft",
+          "summary": "dock_counts ran at step 4 without log_fault before it. In 11 of 12 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, dock_counts changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "dock_counts"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-25' AND tool_name IN ('log_fault', 'dock_counts') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(dock_counts)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-51",
+        "position": 4,
+        "sameSteps": false,
+        "poolSize": 47,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_fault",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:van_plan",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-25' VS 'sp-51'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "dock_counts"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-26",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": 3,
+        "spanId": "75e32aca8554a288",
+        "name": "close_out_sheet",
+        "actor": "close_out_sheet"
+      },
+      "cause": "close_out_sheet ran at step 4 without log_fault before it. In 18 of 18 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, close_out_sheet changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 4,
+          "strength": "soft",
+          "summary": "close_out_sheet ran at step 4 without log_fault before it. In 18 of 18 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, close_out_sheet changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "close_out_sheet"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-26' AND tool_name IN ('log_fault', 'close_out_sheet') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(close_out_sheet)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-01",
+        "position": 4,
+        "sameSteps": false,
+        "poolSize": 47,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_fault",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:lock_state",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:rider_note",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-26' VS 'sp-01'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "close_out_sheet"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-27",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-28",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-29",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-30",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-31",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "50ebdb6ed307c9bf",
+        "name": "booking_sheet",
+        "actor": "booking_sheet"
+      },
+      "cause": "booking_sheet was given day 2027-06-22 at step 12. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 17 of 17 good runs the day given to booking_sheet is in one of those. booking_sheet only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "day from nowhere",
+          "position": 12,
+          "strength": "soft",
+          "summary": "booking_sheet was given day 2027-06-22 at step 12. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 17 of 17 good runs the day given to booking_sheet is in one of those. booking_sheet only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "args",
+              "quote": "{\"day\": \"2027-06-22\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'sp-31' AND (tool_name = 'booking_sheet' OR tool_result LIKE '%2027-06-22%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-01",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 47,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:assistant",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 14,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-31' VS 'sp-01'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "args",
+          "quote": "{\"day\": \"2027-06-22\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-32",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-33",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-34",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-35",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-36",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": 9,
+        "spanId": "ec9ca3106bf82d0b",
+        "name": "stand_slot",
+        "actor": "stand_slot"
+      },
+      "cause": "stand_slot ran at step 10 without lock_state before it. In 18 of 18 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\"",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without lock_state",
+          "position": 8,
+          "strength": "soft",
+          "summary": "booking_sheet ran at step 8 without lock_state before it. In 18 of 18 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\" Going by its name, booking_sheet changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "booking_sheet"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-36' AND tool_name IN ('lock_state', 'booking_sheet') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(booking_sheet)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without lock_state",
+          "position": 10,
+          "strength": "hard",
+          "summary": "stand_slot ran at step 10 without lock_state before it. In 18 of 18 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\"",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "stand_slot"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-36' AND tool_name IN ('lock_state', 'stand_slot') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(stand_slot)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without lock_state",
+          "position": 12,
+          "strength": "soft",
+          "summary": "issue_list ran at step 12 without lock_state before it. In 12 of 12 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\" Going by its name, issue_list changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "issue_list"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-36' AND tool_name IN ('lock_state', 'issue_list') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(issue_list)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without lock_state",
+          "position": 14,
+          "strength": "soft",
+          "summary": "parts_pull ran at step 14 without lock_state before it. In 12 of 12 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\" Going by its name, parts_pull changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "parts_pull"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-36' AND tool_name IN ('lock_state', 'parts_pull') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(parts_pull)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-02",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:lock_state",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "span=issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "span=parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 16,
+            "stepB": 18,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-36' VS 'sp-02'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "stand_slot"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-37",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": 13,
+        "spanId": "5569b6b05dfca8aa",
+        "name": "parts_pull",
+        "actor": "parts_pull"
+      },
+      "cause": "parts_pull ran at step 14 without issue_list before it. In 11 of 11 good runs issue_list comes first. The instructions good runs of this agent ran under ask for issue_list only in some cases (\"If the bike needs a part, check with issue_list that the store has it and take it from the store with parts_pull.\"), so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without issue_list",
+          "position": 14,
+          "strength": "soft",
+          "summary": "parts_pull ran at step 14 without issue_list before it. In 11 of 11 good runs issue_list comes first. The instructions good runs of this agent ran under ask for issue_list only in some cases (\"If the bike needs a part, check with issue_list that the store has it and take it from the store with parts_pull.\"), so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "parts_pull"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-37' AND tool_name IN ('issue_list', 'parts_pull') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(issue_list) >> TOOL(parts_pull)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-02",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 47,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:issue_list",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "span=parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 16,
+            "stepB": 18,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-37' VS 'sp-02'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "parts_pull"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-38",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "5a8f0f95ed84a546",
+        "name": "stand_slot",
+        "actor": "stand_slot"
+      },
+      "cause": "stand_slot failed at step 12 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 12,
+          "strength": "hard",
+          "summary": "stand_slot failed at step 12 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "result",
+              "quote": "{\"state\": \"rejected\", \"reason\": \"stand closed\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'sp-38' AND tool_name = 'stand_slot' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without stand_slot",
+          "position": 14,
+          "strength": "soft",
+          "summary": "issue_list ran at step 14 although stand_slot had not succeeded. In 12 of 12 good runs stand_slot succeeds first. The instructions good runs of this agent ran under say: \"booking_sheet shows which stand is free that day, and stand_slot reserves it.\" Going by its name, issue_list changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "issue_list"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-38' AND tool_name IN ('stand_slot', 'issue_list') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(stand_slot) >> TOOL(issue_list)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without stand_slot",
+          "position": 16,
+          "strength": "soft",
+          "summary": "parts_pull ran at step 16 although stand_slot had not succeeded. In 12 of 12 good runs stand_slot succeeds first. The instructions good runs of this agent ran under say: \"booking_sheet shows which stand is free that day, and stand_slot reserves it.\" Going by its name, parts_pull changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "parts_pull"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-38' AND tool_name IN ('stand_slot', 'parts_pull') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(stand_slot) >> TOOL(parts_pull)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-02",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-38' VS 'sp-02'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "result",
+          "quote": "{\"state\": \"rejected\", \"reason\": \"stand closed\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-39",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 19,
+        "recordedIndex": 18,
+        "spanId": "bd24b15114b31ec0",
+        "name": "assistant",
+        "actor": "assistant"
+      },
+      "cause": "The agent's last message, at step 19, gives the reference SL-77310. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 46 of 46 good runs every reference in the last message is one the run had already been given.",
+      "signals": [
+        {
+          "rule": "unsourced_answer",
+          "about": "a reference from nowhere",
+          "position": 19,
+          "strength": "hard",
+          "summary": "The agent's last message, at step 19, gives the reference SL-77310. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 46 of 46 good runs every reference in the last message is one the run had already been given.",
+          "evidence": [
+            {
+              "position": 19,
+              "field": "text",
+              "quote": "Bike BK-53807 is off the street and booked on stand S36 for 2027-06-24, slot SL-77310. The rider has been told."
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result, output_text FROM spans WHERE trace_id = 'sp-39' AND (tool_result LIKE '%SL-77310%' OR tool_args LIKE '%SL-77310%' OR output_text LIKE '%SL-77310%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-02",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-39' VS 'sp-02'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 19,
+          "field": "text",
+          "quote": "Bike BK-53807 is off the street and booked on stand S36 for 2027-06-24, slot SL-77310. The rider has been told."
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-40",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": 5,
+        "spanId": "0d59db3d134c37bd",
+        "name": "close_out_sheet",
+        "actor": "close_out_sheet"
+      },
+      "cause": "close_out_sheet was asked about bike BK-53588 at step 6, and its reply is about BK-85387. In 19 of 19 good runs the reply from close_out_sheet names the bike it was asked about. The run did not ask again and went on to lock_state at step 8.",
+      "signals": [
+        {
+          "rule": "reply_about_another",
+          "about": "close_out_sheet answered about another bike",
+          "position": 6,
+          "strength": "hard",
+          "summary": "close_out_sheet was asked about bike BK-53588 at step 6, and its reply is about BK-85387. In 19 of 19 good runs the reply from close_out_sheet names the bike it was asked about. The run did not ask again and went on to lock_state at step 8.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"bike\": \"BK-53588\"}"
+            },
+            {
+              "position": 6,
+              "field": "result",
+              "quote": "{\"bike\": \"BK-85387\", \"last_service\": \"2026-07-26\", \"km\": 12747}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'sp-40' AND tool_name = 'close_out_sheet' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-02",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-40' VS 'sp-02'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"bike\": \"BK-53588\"}"
+        },
+        {
+          "position": 6,
+          "field": "result",
+          "quote": "{\"bike\": \"BK-85387\", \"last_service\": \"2026-07-26\", \"km\": 12747}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-41",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "aa795cd14c8b62f6",
+        "name": "stand_slot",
+        "actor": "stand_slot"
+      },
+      "cause": "stand_slot ran at step 12 although booking_sheet had answered free: false at step 10. In 17 of 17 good runs the last answer from booking_sheet says free: true, and no good run got false. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after booking_sheet answered free: false",
+          "position": 12,
+          "strength": "soft",
+          "summary": "stand_slot ran at step 12 although booking_sheet had answered free: false at step 10. In 17 of 17 good runs the last answer from booking_sheet says free: true, and no good run got false. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "result",
+              "quote": "{\"day\": \"2027-06-26\", \"stand\": \"S23\", \"free\": false}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'sp-41' AND tool_name IN ('booking_sheet', 'stand_slot') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-02",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 47,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-41' VS 'sp-02'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "result",
+          "quote": "{\"day\": \"2027-06-26\", \"stand\": \"S23\", \"free\": false}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-42",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-43",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": 7,
+        "spanId": "9620f581bc0ac7ad",
+        "name": "lock_state",
+        "actor": "lock_state"
+      },
+      "cause": "lock_state was given bike BK-78903 at step 8. That value is in no reply the run had received and nowhere in what the user said. In 18 of 18 good runs the bike given to lock_state is in a reply the run had already received.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "bike from nowhere",
+          "position": 8,
+          "strength": "hard",
+          "summary": "lock_state was given bike BK-78903 at step 8. That value is in no reply the run had received and nowhere in what the user said. In 18 of 18 good runs the bike given to lock_state is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "args",
+              "quote": "{\"bike\": \"BK-78903\", \"state\": \"off street\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'sp-43' AND (tool_name = 'lock_state' OR tool_result LIKE '%BK-78903%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-02",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-43' VS 'sp-02'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "args",
+          "quote": "{\"bike\": \"BK-78903\", \"state\": \"off street\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-44",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-45",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": 13,
+        "spanId": "076095401ccfc18c",
+        "name": "rider_note",
+        "actor": "rider_note"
+      },
+      "cause": "rider_note failed at step 14 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 14,
+          "strength": "hard",
+          "summary": "rider_note failed at step 14 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "result",
+              "quote": "{\"sent\": false}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'sp-45' AND tool_name = 'rider_note' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-01",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-45' VS 'sp-01'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "result",
+          "quote": "{\"sent\": false}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-46",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": 15,
+        "spanId": "5096b8ee1bd322e0",
+        "name": "parts_pull",
+        "actor": "parts_pull"
+      },
+      "cause": "rider_note never ran after lock_state succeeded at step 8. The run's last action is parts_pull at step 16. In 18 of 18 good runs rider_note follows lock_state. The instructions good runs of this agent ran under say: \"Then tell the rider with rider_note.\"",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no rider_note",
+          "position": 16,
+          "strength": "hard",
+          "summary": "rider_note never ran after lock_state succeeded at step 8. The run's last action is parts_pull at step 16. In 18 of 18 good runs rider_note follows lock_state. The instructions good runs of this agent ran under say: \"Then tell the rider with rider_note.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "lock_state"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-46' AND tool_name IN ('lock_state', 'rider_note') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(rider_note)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-02",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:rider_note",
+            "stepA": null,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-46' VS 'sp-02'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "lock_state"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-47",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": 13,
+        "spanId": "678beefde7b07168",
+        "name": "stand_slot",
+        "actor": "stand_slot"
+      },
+      "cause": "stand_slot succeeded at step 12 and was done again at step 14 with exactly the same arguments.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "same arguments",
+          "position": 14,
+          "strength": "hard",
+          "summary": "stand_slot succeeded at step 12 and was done again at step 14 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "args",
+              "quote": "{\"bike\": \"BK-54329\", \"stand\": \"S40\", \"day\": \"2027-06-22\"}"
+            },
+            {
+              "position": 14,
+              "field": "args",
+              "quote": "{\"bike\": \"BK-54329\", \"stand\": \"S40\", \"day\": \"2027-06-22\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'sp-47' AND tool_name = 'stand_slot' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-32",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=stand_slot, status OK -> ERROR, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 20,
+            "stepB": 20,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 21,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-47' VS 'sp-32'"
+      },
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "args",
+          "quote": "{\"bike\": \"BK-54329\", \"stand\": \"S40\", \"day\": \"2027-06-22\"}"
+        },
+        {
+          "position": 14,
+          "field": "args",
+          "quote": "{\"bike\": \"BK-54329\", \"stand\": \"S40\", \"day\": \"2027-06-22\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-48",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-49",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": 9,
+        "spanId": "1ca0828e38eff5e2",
+        "name": "van_plan",
+        "actor": "van_plan"
+      },
+      "cause": "van_plan ran at step 10 although dock_counts had answered bikes: 0 at step 8. In 10 of 10 good runs that went on to van_plan the last answer from dock_counts says bikes: more than 0, and no good run got 0. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after dock_counts answered bikes: 0",
+          "position": 10,
+          "strength": "soft",
+          "summary": "van_plan ran at step 10 although dock_counts had answered bikes: 0 at step 8. In 10 of 10 good runs that went on to van_plan the last answer from dock_counts says bikes: more than 0, and no good run got 0. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "result",
+              "quote": "{\"dock\": \"D133\", \"bikes\": 0, \"places_free\": 15}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'sp-49' AND tool_name IN ('dock_counts', 'van_plan') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-12",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 47,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=van_plan, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-49' VS 'sp-12'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "result",
+          "quote": "{\"dock\": \"D133\", \"bikes\": 0, \"places_free\": 15}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-50",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": 9,
+        "spanId": "f405467f21d326aa",
+        "name": "van_plan",
+        "actor": "van_plan"
+      },
+      "cause": "crew_ping never ran after van_plan succeeded at step 10. In 11 of 11 good runs crew_ping follows van_plan. The instructions good runs of this agent ran under say: \"van_plan sends the van, and crew_ping tells the driver.\"",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no crew_ping",
+          "position": 10,
+          "strength": "hard",
+          "summary": "crew_ping never ran after van_plan succeeded at step 10. In 11 of 11 good runs crew_ping follows van_plan. The instructions good runs of this agent ran under say: \"van_plan sends the van, and crew_ping tells the driver.\"",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "van_plan"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-50' AND tool_name IN ('van_plan', 'crew_ping') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(van_plan) >> TOOL(crew_ping)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-12",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=van_plan, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-50' VS 'sp-12'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "van_plan"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-51",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-52",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": 9,
+        "spanId": "b4118466e308d039",
+        "name": "van_plan",
+        "actor": "van_plan"
+      },
+      "cause": "van_plan was given bikes 60 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 11 of 11 good runs the bikes given to van_plan is in a reply the run had already received.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "bikes from nowhere",
+          "position": 10,
+          "strength": "hard",
+          "summary": "van_plan was given bikes 60 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 11 of 11 good runs the bikes given to van_plan is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"van\": \"V8\", \"from\": \"D143\", \"to\": \"D132\", \"bikes\": 60}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'sp-52' AND (tool_name = 'van_plan' OR tool_result LIKE '%60%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-12",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=van_plan, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-52' VS 'sp-12'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "args",
+          "quote": "{\"van\": \"V8\", \"from\": \"D143\", \"to\": \"D132\", \"bikes\": 60}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-53",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": 9,
+        "spanId": "e03e8e4d6d45f8b3",
+        "name": "van_plan",
+        "actor": "van_plan"
+      },
+      "cause": "van_plan failed at step 10 and was never called successfully after that.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 10,
+          "strength": "hard",
+          "summary": "van_plan failed at step 10 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "{\"error\": \"van V6 is in the garage\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'sp-53' AND tool_name = 'van_plan' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-12",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=van_plan, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-53' VS 'sp-12'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "{\"error\": \"van V6 is in the garage\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-54",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "065a46d2387d6c8a",
+        "name": "crew_ping",
+        "actor": "crew_ping"
+      },
+      "cause": "crew_ping failed at step 12 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 12,
+          "strength": "hard",
+          "summary": "crew_ping failed at step 12 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "result",
+              "quote": "{\"delivered\": false}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'sp-54' AND tool_name = 'crew_ping' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-12",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=van_plan, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-54' VS 'sp-12'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "result",
+          "quote": "{\"delivered\": false}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-55",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-56",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": 5,
+        "spanId": "8df185ec0afcf6ea",
+        "name": "asset_status",
+        "actor": "asset_status"
+      },
+      "cause": "asset_status ran at step 6 without frame_check before it. In 4 of 4 good runs frame_check comes first. The instructions good runs of this agent ran under say: \"frame_check gives both.\"",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without frame_check",
+          "position": 6,
+          "strength": "hard",
+          "summary": "asset_status ran at step 6 without frame_check before it. In 4 of 4 good runs frame_check comes first. The instructions good runs of this agent ran under say: \"frame_check gives both.\"",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "asset_status"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-56' AND tool_name IN ('frame_check', 'asset_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(frame_check) >> TOOL(asset_status)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-23",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:frame_check",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:asset_status",
+            "b": "d1:TOOL:asset_status",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=asset_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "span=crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-56' VS 'sp-23'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "asset_status"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-57",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-58",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-59",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-60",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-61",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": 9,
+        "spanId": "238cfb8ef14f7184",
+        "name": "fare_credit",
+        "actor": "fare_credit"
+      },
+      "cause": "fare_credit succeeded at step 8 and was done again at step 10 with exactly the same arguments.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "same arguments",
+          "position": 10,
+          "strength": "hard",
+          "summary": "fare_credit succeeded at step 8 and was done again at step 10 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "args",
+              "quote": "{\"ride\": \"RD-494321\", \"amount\": 6.77}"
+            },
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"ride\": \"RD-494321\", \"amount\": 6.77}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_args FROM spans WHERE trace_id = 'sp-61' AND tool_name = 'fare_credit' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-33",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ride_record",
+            "b": "d1:TOOL:ride_record",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ride_record, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fare_credit",
+            "b": "d1:TOOL:fare_credit",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=fare_credit, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fare_credit",
+            "b": "d1:TOOL:fare_credit",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=fare_credit, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-61' VS 'sp-33'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "args",
+          "quote": "{\"ride\": \"RD-494321\", \"amount\": 6.77}"
+        },
+        {
+          "position": 10,
+          "field": "args",
+          "quote": "{\"ride\": \"RD-494321\", \"amount\": 6.77}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-62",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": 7,
+        "spanId": "f596c4f211bb5c98",
+        "name": "fare_credit",
+        "actor": "fare_credit"
+      },
+      "cause": "fare_credit failed at step 8 and was never called successfully after that.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 8,
+          "strength": "hard",
+          "summary": "fare_credit failed at step 8 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "{\"error\": \"card provider unavailable\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'sp-62' AND tool_name = 'fare_credit' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-18",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ride_record",
+            "b": "d1:TOOL:ride_record",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ride_record, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fare_credit",
+            "b": "d1:TOOL:fare_credit",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=fare_credit, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-62' VS 'sp-18'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "{\"error\": \"card provider unavailable\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-63",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": 5,
+        "spanId": "faa2a4893f3f42a8",
+        "name": "ride_record",
+        "actor": "ride_record"
+      },
+      "cause": "ride_record was asked about ride RD-736230 at step 6, and its reply is about RD-700200. In 10 of 10 good runs the reply from ride_record names the ride it was asked about. The run did not ask again and went on to fare_credit at step 8.",
+      "signals": [
+        {
+          "rule": "reply_about_another",
+          "about": "ride_record answered about another ride",
+          "position": 6,
+          "strength": "hard",
+          "summary": "ride_record was asked about ride RD-736230 at step 6, and its reply is about RD-700200. In 10 of 10 good runs the reply from ride_record names the ride it was asked about. The run did not ask again and went on to fare_credit at step 8.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"ride\": \"RD-736230\"}"
+            },
+            {
+              "position": 6,
+              "field": "result",
+              "quote": "{\"ride\": \"RD-700200\", \"charged\": 14.53, \"due\": 3.25, \"overcharged\": 11.28}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'sp-63' AND tool_name = 'ride_record' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-18",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ride_record",
+            "b": "d1:TOOL:ride_record",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ride_record, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fare_credit",
+            "b": "d1:TOOL:fare_credit",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=fare_credit, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-63' VS 'sp-18'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"ride\": \"RD-736230\"}"
+        },
+        {
+          "position": 6,
+          "field": "result",
+          "quote": "{\"ride\": \"RD-700200\", \"charged\": 14.53, \"due\": 3.25, \"overcharged\": 11.28}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-64",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": 3,
+        "spanId": "7ff3a10009d9bd62",
+        "name": "dock_counts",
+        "actor": "dock_counts"
+      },
+      "cause": "dock_counts ran at step 4 without log_fault before it. In 11 of 12 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, dock_counts changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 4,
+          "strength": "soft",
+          "summary": "dock_counts ran at step 4 without log_fault before it. In 11 of 12 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, dock_counts changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "dock_counts"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-64' AND tool_name IN ('log_fault', 'dock_counts') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(dock_counts)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-51",
+        "position": 4,
+        "sameSteps": false,
+        "poolSize": 47,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_fault",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "span=dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:van_plan",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-64' VS 'sp-51'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "dock_counts"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "sp-65",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": 5,
+        "spanId": "7d3263a5ceb79f36",
+        "name": "asset_status",
+        "actor": "asset_status"
+      },
+      "cause": "crew_ping never ran after asset_status succeeded at step 6. In 4 of 4 good runs crew_ping follows asset_status. The instructions good runs of this agent ran under say: \"asset_status sets the bike to retired, and crew_ping tells the workshop.\"",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 4,
+          "strength": "soft",
+          "summary": "frame_check ran at step 4 without log_fault before it. In 5 of 5 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, frame_check changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "frame_check"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-65' AND tool_name IN ('log_fault', 'frame_check') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(frame_check)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no crew_ping",
+          "position": 6,
+          "strength": "hard",
+          "summary": "crew_ping never ran after asset_status succeeded at step 6. In 4 of 4 good runs crew_ping follows asset_status. The instructions good runs of this agent ran under say: \"asset_status sets the bike to retired, and crew_ping tells the workshop.\"",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "asset_status"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-65' AND tool_name IN ('asset_status', 'crew_ping') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(asset_status) >> TOOL(crew_ping)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 6,
+          "strength": "soft",
+          "summary": "asset_status ran at step 6 without log_fault before it. In 4 of 4 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" asset_status is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "asset_status"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'sp-65' AND tool_name IN ('log_fault', 'asset_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(asset_status)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "sp-23",
+        "position": 4,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:SpokeDesk.run",
+            "b": "AGENT:SpokeDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=SpokeDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_fault",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:frame_check",
+            "b": "d1:TOOL:frame_check",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "span=frame_check, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:asset_status",
+            "b": "d1:TOOL:asset_status",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=asset_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:assistant",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'sp-65' VS 'sp-23'"
+      },
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "asset_status"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}

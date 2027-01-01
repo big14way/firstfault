@@ -1,7 +1,7 @@
 {
   "source": "samples/harbour-thin.json (otlp, 60 runs)",
-  "trajectdb": "http://127.0.0.1:47474",
-  "checkedAt": "2027-01-01T17:40:50.130Z",
+  "trajectdb": "http://127.0.0.1:47477",
+  "checkedAt": "2027-01-01T20:04:37.093Z",
   "summary": {
     "runs": 60,
     "failed": 1,

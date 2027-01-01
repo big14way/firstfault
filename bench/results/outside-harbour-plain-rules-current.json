@@ -1,7 +1,7 @@
 {
   "source": "bench/outside/harbour/var/plain.json.gz (run-list, 60 runs)",
-  "trajectdb": "http://127.0.0.1:47474",
-  "checkedAt": "2027-01-01T17:40:53.912Z",
+  "trajectdb": "http://127.0.0.1:47477",
+  "checkedAt": "2027-01-01T20:04:40.936Z",
   "summary": {
     "runs": 60,
     "failed": 17,
@@ -1547,8 +1547,8 @@
           "rule": "prerequisite_skipped",
           "about": "without check_insurance",
           "position": 16,
-          "strength": "soft",
-          "summary": "text_skipper ran at step 16 without check_insurance before it. In 16 of 16 good runs check_insurance comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with check_insurance before you give it a berth.\" text_skipper is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "strength": "hard",
+          "summary": "text_skipper ran at step 16 without check_insurance before it. In 16 of 16 good runs check_insurance comes first. The instructions good runs of this agent ran under say: \"Arrivals: make sure the boat is insured with check_insurance before you give it a berth.\"",
           "evidence": [
             {
               "position": 16,

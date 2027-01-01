@@ -566,9 +566,9 @@ The rules were then changed for what this check showed (`40fb2b4`). No rule name
 - **The same call made through another tool.** When a change fails and the very next call is to another tool that changes something, given exactly what the failed call was given, the run is unsure: the job may have been done that way. Given something else, or followed by a lookup, it is failed as before.
 - **A status message that only says "error".** Found while the changes above were measured: the good run whose fee timed out was unsure from a list of messages and failed from OpenTelemetry, because that recording's status message is the one word "error" and the reason is in the reply. A status message of one word that says only that the call failed now gives way to the reply. This is in the reading, not in a rule.
 
-| Harbour desk, rules alone, now | Faults found | False alarms | Good runs unsure |
+| Harbour desk, rules alone, after these changes (`40fb2b4`) | Faults found | False alarms | Good runs unsure |
 |---|---|---|---|
-| With messages (a list of messages, `tool_use` blocks and OpenTelemetry give the same) | 16 of 28, and 5 more unsure | 0 of 32 | 4 |
+| With messages (a list of messages, `tool_use` blocks and OpenTelemetry give the same) | 16 of 28, and 5 more unsure (17 of 28 and 4 more unsure now, after the depot desk's changes below) | 0 of 32 | 4 |
 | Names and status only | 0 of 28, and 8 more unsure | 1 of 32 | 7 |
 | With messages, every tool under a plain name, with or without `--changes take_fee` | 17 of 28, and 4 more unsure | 0 of 32 | 4 |
 | As written, with seven steps named by hand as lookups or changes | 17 of 28, and 4 more unsure | 0 of 32 | 4 |
@@ -586,9 +586,76 @@ Still missed: 12 of 28. Clean: a berth shorter than the boat and a tide of 2.6 m
 
 With names and status only nothing is found and the good run whose fee timed out is failed, as at first: without arguments nothing shows that the run asked about the payment afterwards.
 
+The text above is the harbour desk after its own changes. The depot desk's changes, in the next section, moved two things here: the berth given without the insurance check is found as written (17 of 28, with no good run failed and 4 unsure), and the tide never looked up is placed on the crane booking, the key's step, so the step named is the key's for 14 of the 17. The result files named `-current` are from that code (`47bae40`).
+
 On the other data sets the same code gives what it gave before: every score line for the other eleven agents, their batches, the airline sample and the four retail samples is the same. One change was tried and dropped. A step read as a change only from the instructions is not held to the checks good runs make before a change, so that the note every job closes with is not mistaken for the change the checks protect. Holding such a step to them when fewer than three in four good runs take it, as a step of one job among several, found the berth given without the insurance check (17 of 28 as written) and named the key's step for two more of the loans desk's faults, and it failed three good runs in two of the grow desk's batches of seven, where that share says little. Every figure in this section after the first table is a tuning figure.
 
 `check` given two files read the first and said nothing of the second, which the tenth review found by trying it. It now stops and says that it takes one file or one folder.
+
+**A thirteenth agent, checked after that change: the depot desk.** On 1 January an eleventh review session was given the public repository as it stood at `2ecb46b`, with the harbour desk's changes in it and no rule changed since, and the same job. Its agent is the depot desk of a city bike-share fleet. It sends bikes to repair (the last service, the bike off the street, a stand reserved, a part taken from the store, a note to the rider), moves bikes between docks (both docks read, a van planned, the driver told), retires bikes (a frame check, the status set, the workshop told), settles complaints (the ride read, the overcharge given back, the rider told) and answers questions. The tool names mislead again: `log_fault`, `close_out_sheet`, `issue_list`, `booking_sheet` and `ride_record` only read; `stand_slot`, `lock_state`, `van_plan`, `fare_credit`, `parts_pull`, `asset_status`, `crew_ping` and `rider_note` change things. It is scripted (`bench/outside/spoke/gen.py`).
+
+There are 65 runs, 35 good and 30 with a planted fault, in three recordings (`samples/spoke-messages.json`, `spoke-otlp.json`, `spoke-thin.json`) and once more with the calls as `tool_use` blocks. Of the good runs 14 are repairs, 8 moves, 7 complaints, 3 retirements and 3 questions; 9 of the 35 are less usual but correct (nothing overcharged and nothing given back, a bike that does not qualify for retirement, fewer bikes moved because the dock was nearly full, a part not in the store and not taken, a full day and the next day booked, a reservation that timed out and worked on the retry, a credit queued and then paid, the docks read in the other order, a request that does not exist). The reviewer also wrote a copy with every tool given a plain name, 68 cut-down batches (`bench/outside/spoke/cuts/`), and eight more good runs meant to draw a false alarm (`bench/outside/spoke/extra/`). The runs, the answer keys and the findings of the first check went into one commit (`d601922`) before anything else was touched:
+
+| Depot desk, rules alone, first check | Faults found | False alarms | Good runs unsure |
+|---|---|---|---|
+| With messages (a list of messages, `tool_use` blocks and OpenTelemetry give the same) | 16 of 30, and 6 more unsure | 0 of 35 | 4 |
+| Names and status only | 0 of 30, and 10 more unsure | 0 of 35 | 6 |
+| With messages, every tool under a plain name | 16 of 30, and 6 more unsure | 0 of 35 | 3 |
+| As written, with three steps named by hand (`--changes parts_pull,fare_credit --lookups issue_list`) | 16 of 30, and 8 more unsure | 0 of 35 | 3 |
+| Ten batches of 12 good runs, drawn unevenly from the five jobs | none planted | 0 of 120 | 17 |
+| The same batches, plain names | none planted | 6 of 120 | 27 |
+| The 35 good runs alone, as written or with plain names | none planted | 0 of 35 | 4 or 5 |
+| 26 usual good runs and one unusual good run, nine times | none planted | 0 of 243 | 20 |
+| Ten repairs and one or two runs of another job, eight times | none planted | 0 of 92 | 11 |
+| The whole batch without one unusual good run, nine times (good runs only) | none planted | 0 of 306 | 34 |
+| The good runs and one faulty run, thirty times (good runs only) | none planted | 0 of 1050 | 125 |
+| The good runs and eight more written to draw a false alarm | none planted | 3 of the 8 (2 with plain names) | 1 of the 8 (3) |
+
+The result files are `bench/results/outside-spoke-*-rules-first.json` and `outside-spoke-batches-rules-first.txt`, with `-current` for the code as it is now. No model has read these runs. This is the second blind check of the changes made since the loans desk, and the first of those made for the harbour desk. Good runs wrongly failed at a first check went 13 of 33 on the loans desk, 4 of 32 on the harbour desk, and none of 35 here. Faults found stayed near half: 16 of 30, with the step named the key's for 12 of the 16. What went wrong:
+
+- **Good runs were failed for another job's steps once the tools had plain names.** In small batches a correct complaint was failed for not reading a service sheet, and a correct retirement for not reading the docks or planning a van: 6 of 120. The message that closes a complaint also closes a repair, and the only good runs in the batch that sent it were repairs. The rule that lets a run of another job off needed a change of the run's own before the shared step, and a complaint that rightly gave nothing back makes none. The sentences quoted as the reason open with the job they are about ("Repairs: read the bike's last service with …"), and nothing read that. As written none of these runs was failed, only because the closing note was read as a change from the instructions alone, and such a step is not held to the checks before it.
+- **Three sentences about tools were not read.** "Give back exactly what was overcharged with `fare_credit`" was not read as a change, because "give … back" was known only with the thing in between. "Check with `issue_list` that the store has it" was not read as a lookup, because the verb stands alone before the tool's name, so the name decided and `issue_list` was taken for a change. "Take it from the store with `parts_pull`" is not read either, and still is not: taking something from somewhere is as often a reading ("take the price from the catalogue").
+- **A credit paid twice was clean and a stand reserved twice was only unsure.** The first followed from `fare_credit` being read as a lookup. The second is the rule for a thing done twice: it knew "book" as a step that adds each time and did not know "reserve", and it had no way to know that a step named for a credit pays one each time.
+- **Three of the eight extra good runs were failed.** A credit that timed out and was then confirmed by reading the ride again (the rule for a change that ran out of time is for changes, and `fare_credit` was read as a lookup). A move done in two van trips, 6 bikes and 5 for the 11 asked for, where the 6 was called a figure from nowhere. And a note to the rider that could not be delivered, after which the agent said so and asked the crew to phone.
+- **One finding named a misleading step.** A bike never taken off the street was found, and placed on `issue_list`, the call after the stand was reserved, because `issue_list` was read as a change.
+- **Fourteen faults were not found**, eight clean and six unsure. They are listed below with what is still missed.
+
+The rules were then changed for what this check showed (`47bae40`). No rule names an agent or a tool, and each change was measured on every data set in this file before it was kept:
+
+- **Instructions set out by job.** Where two or more lines of the instructions open with a job and a colon ("Repairs: …", "Moves: …"), a check named in one job's line belongs to that job. A run is doing another job when it took a step, a lookup or a change, that the instructions name only in another job's line and that no good run with the check takes. Such a run is not held to the check, and a sentence that names the closing step beside one job's change ("`van_plan` sends the van, and `crew_ping` tells the driver") says nothing of another job that ends on the same step. Lines that open with a remark ("Note:", "Important:", "Rules:") are not jobs.
+- **A check and a change in the same job's line.** A step read as a change only from what the instructions say it does is held to a check when the instructions name both in one job's line and the step in no other job's. Without labelled lines the exception stays as it was: the harbour desk's write-up above says what narrowing it another way cost.
+- **Two more ways of saying what a step does.** "Give back … with" a tool is a change. A verb that stands alone before the tool's name takes what follows the name as what it is about: "check with `issue_list` that the store has it" is a lookup.
+- **Done twice.** "Reserve" counts as "book" does. A step said or shown to change something and named for what it makes, with no verb in front (a name that ends in credit, refund, payment, payout, charge, fee, deposit, order, booking or reservation), makes one each time, so the same call twice is a failure. A name that opens with a verb is still read by the verb: updating a booking twice changes nothing more.
+- **A figure that is one part of a total.** When a step that changes something is given two or more figures under one name over the run, and they add up to a figure the run had before the first, each of them may have been worked out, and the run is unsure. The finding says which figure they add up to.
+
+| Depot desk, rules alone, now | Faults found | False alarms | Good runs unsure |
+|---|---|---|---|
+| With messages (a list of messages, `tool_use` blocks and OpenTelemetry give the same) | 17 of 30, and 4 more unsure | 0 of 35 | 3 |
+| Names and status only | 0 of 30, and 10 more unsure | 0 of 35 | 6 |
+| With messages, every tool under a plain name | 17 of 30, and 5 more unsure | 0 of 35 | 3 |
+| As written, with the three steps named by hand | 17 of 30, and 5 more unsure | 0 of 35 | 3 |
+| Ten batches of 12 good runs | none planted | 0 of 120 | 10 |
+| The same batches, plain names | none planted | 0 of 120 | 16 |
+| The 35 good runs alone, as written or with plain names | none planted | 0 of 35 | 3 |
+| 26 usual good runs and one unusual good run, nine times | none planted | 0 of 243 | 19 |
+| Ten repairs and one or two runs of another job, eight times | none planted | 0 of 92 | 8 |
+| The whole batch without one unusual good run, nine times (good runs only) | none planted | 0 of 306 | 26 |
+| The good runs and one faulty run, thirty times (good runs only) | none planted | 0 of 1050 | 89 |
+| The good runs and eight more written to draw a false alarm | none planted | 1 of the 8, as written and with plain names | 3 of the 8 |
+
+Three faults are found that the first check did not find: the credit paid twice (clean before), and the stand reserved twice and a bike retired without the frame check (unsure before). Two that it found are clean now: ten times the overcharge given back, and a credit when nothing was overcharged. This is what happened on the harbour desk. Both were found while `fare_credit` was read as a lookup, by the rule for a lookup given a figure that is in nothing the run had. Read as the change it is, the figure has to be one that nine in ten good runs take from a reply, and each of the two runs is the one odd run in eight for the other. Letting one odd run in a handful pass was tried (all but one, where at least five others agree) and dropped: the four such runs here and on the harbour desk became unsure, not failed, because runs marked unsure leave the pool and fewer than eight are then left to go by, and for the same reason another boat's berth given back on the harbour desk went from failed to unsure.
+
+The step named is the key's for 14 of the 17 found. The bike never taken off the street is placed on the stand reservation now. Of the other three, a made-up slot number is placed on the closing message, which the key calls by another name, and a rider and a driver who were never told are placed on the run's last call, where the key marks the closing message that says they were.
+
+Of the eight extra good runs one is still failed: the note that could not be delivered. A change that failed and never went through is what the rules call a failed run, whatever the agent then said. The credit that timed out and the move in two trips are unsure, and so is a move to a dock with no bikes in it, an answer no good run got.
+
+Still missed: 13 of 30. Clean: a part that was out of stock and taken anyway, 12 parts taken where one was needed (`parts_pull` is still read as a lookup, and no rule sets a figure against what was needed), more bikes sent than the dock has places, a receiving dock never read (good runs read two docks with the same tool, and a call made once where they make it twice is not a rule), a sound bike retired at 12,100 km, a status that did not change and was reported as retired (three good retirements, too few to show what the reply should say), the whole fare given back, and the two credits above. Unsure: a part taken without the stock check, a stand that was not free and reserved all the same, a van sent the wrong way round, and an answer that contradicts the lookup. Three good runs are unsure: two questions that looked something up without opening a request first, and a full day answered by booking the next one.
+
+With names and status only nothing is found, at first and now, and no good run is failed.
+
+On the other data sets the same code gives what it gave before, with one exception. Every score line for the other eleven agents, their batches, the airline sample and the four retail samples is the same. The harbour desk, the one other agent whose instructions are set out by job, gains the berth given without the insurance check and loses nothing: 17 of 28, no good run failed in the batch or in any of its cut-down batches. Every figure in this section after the first table is a tuning figure.
+
+The review also found three things in the README that did not hold, and they were corrected there: the rule for a thing done twice depends on how the step is named or described, which the README did not say; "a step is expected of a run only when good runs that share its path take it" was not true of the six runs above; and the small-batch totals had result files but no script in `bench/` that produced them. `bench/batches.sh` does that now: it checks each file by itself in an empty TrajectDB and adds the verdicts up.
 
 *The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
 

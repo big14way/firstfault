@@ -1,13 +1,13 @@
-The harbour desk (bench/outside/harbour, samples/harbour-*.json), rules alone, each file in an empty TrajectDB, at 40fb2b4, after the changes its first check led to.
+The harbour desk (bench/outside/harbour, samples/harbour-*.json), rules alone, each file in an empty TrajectDB, at 47bae40, after the changes its first check and the depot desk's led to.
 messages, otlp, thin: the 60 runs as their author wrote them, in three recordings. blocks: the same runs with tool calls as content blocks. plain: the same runs with every tool given a name that says what it does (key: bench/outside/harbour/var/key-plain.json). plain-said: those, checked with --changes take_fee. messages-said: the messages recording checked with --lookups record_boat,release_papers --changes take_fee,shore_power,gate_code,power_off,free_berth. dozens: ten batches of 12 good runs drawn from the five jobs (first: as written; plain: plain names; said: as written, with the options of messages-said). good-only: the 32 good runs, as messages, as blocks and with plain names. arr10..., arr9...: ten or nine arrivals with one or two runs of other jobs. whole-no-...: the whole batch without one unusual good run. plain+N: the 24 usual good runs and one unusual good run, hb-N.
 
-== harbour messages: Failures found: 16 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 12 of the 16 found failures whose step the key marks (12 within one step). Steps matched by step name.
-== harbour blocks: Failures found: 16 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 12 of the 16 found failures whose step the key marks (12 within one step). Steps matched by step name.
-== harbour otlp: Failures found: 16 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 12 of the 16 found failures whose step the key marks (12 within one step). Steps matched by step name.
-== harbour thin: Failures found: 0 of 28 (8 if the runs marked unsure are counted). False alarms: 1 of 32 healthy runs, and 7 more marked unsure. False alarms: 5ab3671a227c66e9a238be0b84570b37
-== harbour plain: Failures found: 17 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name.
-== harbour plain-said: Failures found: 17 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name.
-== harbour messages-said: Failures found: 17 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 12 of the 17 found failures whose step the key marks (12 within one step). Steps matched by step name.
+== harbour messages: Failures found: 17 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name. 
+== harbour blocks: Failures found: 17 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name. 
+== harbour otlp: Failures found: 17 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name. 
+== harbour thin: Failures found: 0 of 28 (8 if the runs marked unsure are counted). False alarms: 1 of 32 healthy runs, and 7 more marked unsure. False alarms: 5ab3671a227c66e9a238be0b84570b37 
+== harbour plain: Failures found: 17 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name. 
+== harbour plain-said: Failures found: 17 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name. 
+== harbour messages-said: Failures found: 17 of 28 (21 if the runs marked unsure are counted). False alarms: 0 of 32 healthy runs, and 4 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name. 
 == harbour dozens first (ten batches of 12 good runs): 0 failed, 7 unsure, 113 clean of 120
 == harbour dozens plain (ten batches of 12 good runs): 0 failed, 7 unsure, 113 clean of 120
 == harbour dozens said (ten batches of 12 good runs): 0 failed, 7 unsure, 113 clean of 120
@@ -19,16 +19,16 @@ messages, otlp, thin: the 60 runs as their author wrote them, in three recording
 == harbour arr10q2: 12 runs checked: 0 failed, 2 unsure, 10 clean
 == harbour arr10can1: 11 runs checked: 0 failed, 1 unsure, 10 clean
 == harbour arr9haul1can1q1: 12 runs checked: 0 failed, 0 unsure, 12 clean
-== harbour whole-no-expired: 59 runs checked: 16 failed, 9 unsure, 34 clean
-== harbour whole-no-lowtide: 59 runs checked: 16 failed, 9 unsure, 34 clean
-== harbour whole-no-norefund: 59 runs checked: 16 failed, 8 unsure, 35 clean
-== harbour whole-no-nothing-owed: 59 runs checked: 16 failed, 9 unsure, 34 clean
-== harbour whole-no-waiting: 59 runs checked: 16 failed, 9 unsure, 34 clean
-== harbour plain+25: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed:
-== harbour plain+26: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed:
-== harbour plain+27: 25 runs checked: 0 failed, 2 unsure, 23 clean | failed:
-== harbour plain+28: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed:
-== harbour plain+29: 25 runs checked: 0 failed, 2 unsure, 23 clean | failed:
-== harbour plain+30: 25 runs checked: 0 failed, 2 unsure, 23 clean | failed:
-== harbour plain+31: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed:
-== harbour plain+32: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed:
+== harbour whole-no-expired: 59 runs checked: 17 failed, 8 unsure, 34 clean
+== harbour whole-no-lowtide: 59 runs checked: 17 failed, 8 unsure, 34 clean
+== harbour whole-no-norefund: 59 runs checked: 17 failed, 7 unsure, 35 clean
+== harbour whole-no-nothing-owed: 59 runs checked: 17 failed, 8 unsure, 34 clean
+== harbour whole-no-waiting: 59 runs checked: 17 failed, 8 unsure, 34 clean
+== harbour plain+25: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed: 
+== harbour plain+26: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed: 
+== harbour plain+27: 25 runs checked: 0 failed, 2 unsure, 23 clean | failed: 
+== harbour plain+28: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed: 
+== harbour plain+29: 25 runs checked: 0 failed, 2 unsure, 23 clean | failed: 
+== harbour plain+30: 25 runs checked: 0 failed, 2 unsure, 23 clean | failed: 
+== harbour plain+31: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed: 
+== harbour plain+32: 25 runs checked: 0 failed, 1 unsure, 24 clean | failed: 
