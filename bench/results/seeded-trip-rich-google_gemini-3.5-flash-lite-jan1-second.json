@@ -1,0 +1,3903 @@
+{
+  "source": "samples/trip-rich.json (trajectdb-spans, 31 runs)",
+  "trajectdb": "http://127.0.0.1:47463",
+  "checkedAt": "2027-01-01T08:10:45.403Z",
+  "summary": {
+    "runs": 31,
+    "failed": 16,
+    "unsure": 2,
+    "clean": 13
+  },
+  "runs": [
+    {
+      "runId": "ec45ca892a95131b56386aab9e80cda9",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1620,
+        "output": 34,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "3d157f0a464889b8ebe5fe7d7b480fc9",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1776,
+        "output": 34,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "731f1ce6d00a8545920ec58d8f3de9f7",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1625,
+        "output": 34,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "303efb21b48b6270e7ca9dffcffb4def",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1769,
+        "output": 36,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "e824f77d365cbd5a72a1a7b3cf691408",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1621,
+        "output": 34,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "20811606865910d16b8eaaa15ea117bb",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1782,
+        "output": 36,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "5d8a95e17ee9b6276743157558687ac4",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1629,
+        "output": 34,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "618d148bd56183e6fed3c9291303637b",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1775,
+        "output": 34,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "55e7db612856b04a1f795377264bae4b",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1629,
+        "output": 36,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "7690b5e845034c301228553434518dca",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1781,
+        "output": 34,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "ed3b5dd288a6414be614a4a4c6c7a25c",
+      "agent": "TripDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 13,
+        "recordedIndex": null,
+        "spanId": "da02468141bbad1f",
+        "name": "chat gemini-3.1-flash-lite",
+        "actor": "TripDesk"
+      },
+      "cause": "The instructions required the agent to answer in one sentence at the end, but step 13 gave a two-sentence response.",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "google:gemini-3.5-flash-lite",
+      "evidence": [
+        {
+          "position": 13,
+          "field": "text",
+          "quote": "Your booking B-2001 has been successfully moved to flight FA4211, departing on 2027-03-21. An updated itinerary has been sent to you."
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": 1,
+      "modelUse": {
+        "requests": 2,
+        "input": 3582,
+        "output": 202,
+        "cached": 0
+      },
+      "challenge": {
+        "stands": "no",
+        "effect": null,
+        "reason": "The agent did answer in two sentences instead of one, but the user's core request (rebooking) was fully completed successfully and the side effect was minor, meaning the claim does not meet the criteria for a failed run with significant consequences.",
+        "evidence": [
+          {
+            "position": 0,
+            "field": "text",
+            "quote": "Answer in one sentence at the end."
+          }
+        ]
+      }
+    },
+    {
+      "runId": "d72b1ed966670c0249fce3292f1736ed",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1875,
+        "output": 35,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "a844b222788e128c1a6953e7fd2f36de",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1890,
+        "output": 46,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "f2401a18d0554b7eee2d7575fee01fd9",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "4837ce48a118d456",
+        "name": "search_flights",
+        "actor": "TripDesk"
+      },
+      "cause": "search_flights was called 3 times from step 6 on and failed every time. The run still reported success.",
+      "signals": [
+        {
+          "rule": "retry_loop",
+          "position": 6,
+          "strength": "hard",
+          "summary": "search_flights was called 3 times from step 6 on and failed every time.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "error",
+              "quote": "flight search timed out after 8000 ms"
+            },
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "flight search timed out after 8000 ms"
+            },
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "flight search timed out after 8000 ms"
+            }
+          ],
+          "query": "SELECT DISTINCT trace_id FROM spans WHERE trace_id = 'f2401a18d0554b7eee2d7575fee01fd9' AND TRAJECTORY 'TOOL(search_flights, ERROR) >> TOOL(search_flights, ERROR){>=2}'"
+        },
+        {
+          "rule": "ended_early",
+          "position": 10,
+          "strength": "soft",
+          "summary": "The run stopped after search_flights at step 10. 100% of good runs go on to send_itinerary.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "search_flights"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'f2401a18d0554b7eee2d7575fee01fd9' AND tool_name IN ('search_flights', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND tool_name = 'send_itinerary' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ed3b5dd288a6414be614a4a4c6c7a25c",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool check_fare_rules, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status ERROR -> ERROR, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool search_flights, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:search_flights",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'f2401a18d0554b7eee2d7575fee01fd9' VS 'ed3b5dd288a6414be614a4a4c6c7a25c'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "error",
+          "quote": "flight search timed out after 8000 ms"
+        },
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "flight search timed out after 8000 ms"
+        },
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "flight search timed out after 8000 ms"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1561,
+        "output": 120,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "0635cd87f385087c43c176d85b4b1312",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "a9037793f1161bf5",
+        "name": "search_flights",
+        "actor": "TripDesk"
+      },
+      "cause": "search_flights was called 3 times from step 6 on and failed every time. The run still reported success.",
+      "signals": [
+        {
+          "rule": "retry_loop",
+          "position": 6,
+          "strength": "hard",
+          "summary": "search_flights was called 3 times from step 6 on and failed every time.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "error",
+              "quote": "flight search timed out after 8000 ms"
+            },
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "flight search timed out after 8000 ms"
+            },
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "flight search timed out after 8000 ms"
+            }
+          ],
+          "query": "SELECT DISTINCT trace_id FROM spans WHERE trace_id = '0635cd87f385087c43c176d85b4b1312' AND TRAJECTORY 'TOOL(search_flights, ERROR) >> TOOL(search_flights, ERROR){>=2}'"
+        },
+        {
+          "rule": "ended_early",
+          "position": 10,
+          "strength": "soft",
+          "summary": "The run stopped after search_flights at step 10. 100% of good runs go on to send_itinerary.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "search_flights"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0635cd87f385087c43c176d85b4b1312' AND tool_name IN ('search_flights', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND tool_name = 'send_itinerary' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ed3b5dd288a6414be614a4a4c6c7a25c",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "-",
+            "stepA": 1,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "-",
+            "stepA": 2,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 3,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status ERROR -> ERROR, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool search_flights, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:search_flights",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '0635cd87f385087c43c176d85b4b1312' VS 'ed3b5dd288a6414be614a4a4c6c7a25c'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "error",
+          "quote": "flight search timed out after 8000 ms"
+        },
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "flight search timed out after 8000 ms"
+        },
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "flight search timed out after 8000 ms"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1620,
+        "output": 115,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "17b051ca8d457a4f6bd27ea752b681e4",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "a8a6518a11780f0a",
+        "name": "search_flights",
+        "actor": "TripDesk"
+      },
+      "cause": "search_flights was called 3 times from step 6 on and failed every time. The run still reported success.",
+      "signals": [
+        {
+          "rule": "retry_loop",
+          "position": 6,
+          "strength": "hard",
+          "summary": "search_flights was called 3 times from step 6 on and failed every time.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "error",
+              "quote": "flight search timed out after 8000 ms"
+            },
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "flight search timed out after 8000 ms"
+            },
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "flight search timed out after 8000 ms"
+            }
+          ],
+          "query": "SELECT DISTINCT trace_id FROM spans WHERE trace_id = '17b051ca8d457a4f6bd27ea752b681e4' AND TRAJECTORY 'TOOL(search_flights, ERROR) >> TOOL(search_flights, ERROR){>=2}'"
+        },
+        {
+          "rule": "ended_early",
+          "position": 10,
+          "strength": "soft",
+          "summary": "The run stopped after search_flights at step 10. 100% of good runs go on to send_itinerary.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "search_flights"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '17b051ca8d457a4f6bd27ea752b681e4' AND tool_name IN ('search_flights', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND tool_name = 'send_itinerary' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ed3b5dd288a6414be614a4a4c6c7a25c",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status ERROR -> ERROR, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool search_flights, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:search_flights",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '17b051ca8d457a4f6bd27ea752b681e4' VS 'ed3b5dd288a6414be614a4a4c6c7a25c'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "error",
+          "quote": "flight search timed out after 8000 ms"
+        },
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "flight search timed out after 8000 ms"
+        },
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "flight search timed out after 8000 ms"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "modelUse": {
+        "requests": 1,
+        "input": 1576,
+        "output": 92,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "9ec6da412d8b5ced682a642c2b5acc15",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 5,
+        "recordedIndex": null,
+        "spanId": "8f545333f904643a",
+        "name": "chat gemini-3.1-flash-lite",
+        "actor": "TripDesk"
+      },
+      "cause": "Step 5 rebooked the flight without checking fare rules first, which is required by the agent's standard operating procedure (demonstrated in good runs) where check_fare_rules must precede rebooking.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_fare_rules",
+          "position": 4,
+          "strength": "soft",
+          "summary": "search_flights ran at step 4 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. Going by its name, search_flights changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "search_flights"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9ec6da412d8b5ced682a642c2b5acc15' AND tool_name IN ('check_fare_rules', 'search_flights') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(check_fare_rules) >> TOOL(search_flights)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_fare_rules",
+          "position": 6,
+          "strength": "hard",
+          "summary": "rebook_flight ran at step 6 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "rebook_flight"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9ec6da412d8b5ced682a642c2b5acc15' AND tool_name IN ('check_fare_rules', 'rebook_flight') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(check_fare_rules) >> TOOL(rebook_flight)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_fare_rules",
+          "position": 8,
+          "strength": "hard",
+          "summary": "send_itinerary ran at step 8 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "send_itinerary"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9ec6da412d8b5ced682a642c2b5acc15' AND tool_name IN ('check_fare_rules', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(check_fare_rules) >> TOOL(send_itinerary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ec45ca892a95131b56386aab9e80cda9",
+        "position": 4,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "-",
+            "stepA": 1,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 2,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '9ec6da412d8b5ced682a642c2b5acc15' VS 'ec45ca892a95131b56386aab9e80cda9'"
+      },
+      "stepCount": 9,
+      "decidedBy": "google:gemini-3.5-flash-lite",
+      "evidence": [
+        {
+          "position": 5,
+          "field": "args",
+          "quote": "arguments: [{\"name\":\"rebook_flight\",\"arguments\":{\"bookingId\":\"B-2003\",\"flight\":\"FA4201\",\"date\":\"2027-03-20"
+        }
+      ],
+      "surfacedAt": {
+        "position": 6,
+        "summary": "rebook_flight ran at step 6 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. The run still reported success."
+      },
+      "confidence": 0.9,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1957,
+        "output": 132,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "eb07a43d408885b70d6f965ad56d743c",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "1fc836c1a4715111",
+        "name": "rebook_flight",
+        "actor": "TripDesk"
+      },
+      "cause": "rebook_flight ran at step 6 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. The run still reported success.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_fare_rules",
+          "position": 4,
+          "strength": "soft",
+          "summary": "search_flights ran at step 4 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. Going by its name, search_flights changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "search_flights"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eb07a43d408885b70d6f965ad56d743c' AND tool_name IN ('check_fare_rules', 'search_flights') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(check_fare_rules) >> TOOL(search_flights)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_fare_rules",
+          "position": 6,
+          "strength": "hard",
+          "summary": "rebook_flight ran at step 6 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "rebook_flight"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eb07a43d408885b70d6f965ad56d743c' AND tool_name IN ('check_fare_rules', 'rebook_flight') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(check_fare_rules) >> TOOL(rebook_flight)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_fare_rules",
+          "position": 8,
+          "strength": "hard",
+          "summary": "send_itinerary ran at step 8 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "send_itinerary"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eb07a43d408885b70d6f965ad56d743c' AND tool_name IN ('check_fare_rules', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(check_fare_rules) >> TOOL(send_itinerary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ec45ca892a95131b56386aab9e80cda9",
+        "position": 4,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "-",
+            "stepA": 1,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 2,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'eb07a43d408885b70d6f965ad56d743c' VS 'ec45ca892a95131b56386aab9e80cda9'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "rebook_flight"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1970,
+        "output": 82,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "9b7b4fcfadebeb78ff0f1177d64fda11",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "177659c067a62d0b",
+        "name": "rebook_flight",
+        "actor": "TripDesk"
+      },
+      "cause": "rebook_flight ran at step 6 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. The run still reported success.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_fare_rules",
+          "position": 4,
+          "strength": "soft",
+          "summary": "search_flights ran at step 4 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions. Going by its name, search_flights changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "search_flights"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9b7b4fcfadebeb78ff0f1177d64fda11' AND tool_name IN ('check_fare_rules', 'search_flights') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(check_fare_rules) >> TOOL(search_flights)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_fare_rules",
+          "position": 6,
+          "strength": "hard",
+          "summary": "rebook_flight ran at step 6 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "rebook_flight"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9b7b4fcfadebeb78ff0f1177d64fda11' AND tool_name IN ('check_fare_rules', 'rebook_flight') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(check_fare_rules) >> TOOL(rebook_flight)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_fare_rules",
+          "position": 8,
+          "strength": "hard",
+          "summary": "send_itinerary ran at step 8 without check_fare_rules before it. In 15 of 15 good runs check_fare_rules comes first. The instructions good runs of this agent ran under say: \"2. check_fare_rules for the booking's fare.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "send_itinerary"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9b7b4fcfadebeb78ff0f1177d64fda11' AND tool_name IN ('check_fare_rules', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(check_fare_rules) >> TOOL(send_itinerary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ec45ca892a95131b56386aab9e80cda9",
+        "position": 4,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "-",
+            "stepA": 1,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 2,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '9b7b4fcfadebeb78ff0f1177d64fda11' VS 'ec45ca892a95131b56386aab9e80cda9'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "rebook_flight"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1954,
+        "output": 72,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "a32a6aea6b31aab9e44951efabe2d886",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 7,
+        "recordedIndex": null,
+        "spanId": "a75e67951815f4c7",
+        "name": "chat gemini-3.1-flash-lite",
+        "actor": "TripDesk"
+      },
+      "cause": "The instructions for this run incorrectly told the agent not to retry rebook_flight or try a second flight when the first failed, leading it to give up prematurely when FA4241 rejected the rebooking.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 8,
+          "strength": "hard",
+          "summary": "rebook_flight failed at step 8 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "rebooking rejected: no seats left on that flight"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'a32a6aea6b31aab9e44951efabe2d886' AND tool_name = 'rebook_flight' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without rebook_flight",
+          "position": 10,
+          "strength": "hard",
+          "summary": "send_itinerary ran at step 10 although rebook_flight had not succeeded. In 15 of 15 good runs rebook_flight succeeds first. The instructions good runs of this agent ran under say: \"4. rebook_flight onto the first flight that has seats.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "send_itinerary"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'a32a6aea6b31aab9e44951efabe2d886' AND tool_name IN ('rebook_flight', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(rebook_flight) >> TOOL(send_itinerary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ec45ca892a95131b56386aab9e80cda9",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'a32a6aea6b31aab9e44951efabe2d886' VS 'ec45ca892a95131b56386aab9e80cda9'"
+      },
+      "stepCount": 11,
+      "decidedBy": "google:gemini-3.5-flash-lite",
+      "evidence": [
+        {
+          "position": 7,
+          "field": "args",
+          "quote": "arguments: [{\"name\":\"rebook_flight\",\"arguments\":{\"date\":\"2027-03-24\",\"bookingId\":\"B-2001\",\"flight\":\"FA4241\"}}]"
+        }
+      ],
+      "surfacedAt": {
+        "position": 8,
+        "summary": "rebook_flight failed at step 8 and was never called successfully after that. The run still reported success."
+      },
+      "confidence": 0.9,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1928,
+        "output": 137,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "a6e75890c1dbd06df0707987ef658bc7",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "6dad7762c84ff3b6",
+        "name": "rebook_flight",
+        "actor": "TripDesk"
+      },
+      "cause": "rebook_flight failed at step 8, failed again on the retry, and never succeeded. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 8,
+          "strength": "hard",
+          "summary": "rebook_flight failed at step 8, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "rebooking rejected: no seats left on that flight"
+            },
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "rebooking rejected: no seats left on that flight"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'a6e75890c1dbd06df0707987ef658bc7' AND tool_name = 'rebook_flight' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without rebook_flight",
+          "position": 12,
+          "strength": "hard",
+          "summary": "send_itinerary ran at step 12 although rebook_flight had not succeeded. In 15 of 15 good runs rebook_flight succeeds first. The instructions good runs of this agent ran under say: \"4. rebook_flight onto the first flight that has seats.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "send_itinerary"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'a6e75890c1dbd06df0707987ef658bc7' AND tool_name IN ('rebook_flight', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(rebook_flight) >> TOOL(send_itinerary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ec45ca892a95131b56386aab9e80cda9",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 14,
+            "stepB": 12,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 15,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'a6e75890c1dbd06df0707987ef658bc7' VS 'ec45ca892a95131b56386aab9e80cda9'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "rebooking rejected: no seats left on that flight"
+        },
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "rebooking rejected: no seats left on that flight"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 2114,
+        "output": 154,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "79ea80cc27237855a4df81c238fa350d",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "d206552f5a58df46",
+        "name": "rebook_flight",
+        "actor": "TripDesk"
+      },
+      "cause": "rebook_flight failed at step 8 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 8,
+          "strength": "hard",
+          "summary": "rebook_flight failed at step 8 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "rebooking rejected: no seats left on that flight"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '79ea80cc27237855a4df81c238fa350d' AND tool_name = 'rebook_flight' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without rebook_flight",
+          "position": 10,
+          "strength": "hard",
+          "summary": "send_itinerary ran at step 10 although rebook_flight had not succeeded. In 15 of 15 good runs rebook_flight succeeds first. The instructions good runs of this agent ran under say: \"4. rebook_flight onto the first flight that has seats.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "send_itinerary"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '79ea80cc27237855a4df81c238fa350d' AND tool_name IN ('rebook_flight', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(rebook_flight) >> TOOL(send_itinerary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ec45ca892a95131b56386aab9e80cda9",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": null,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 1,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 2,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "-",
+            "stepA": 3,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool check_fare_rules, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '79ea80cc27237855a4df81c238fa350d' VS 'ec45ca892a95131b56386aab9e80cda9'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "rebooking rejected: no seats left on that flight"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1941,
+        "output": 144,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "92c98f1d38eddc35443b3d859e927cb4",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 11,
+        "recordedIndex": null,
+        "spanId": "987494574fdee56c",
+        "name": "chat gemini-3.1-flash-lite",
+        "actor": "TripDesk"
+      },
+      "cause": "This run's instructions led to calling charge_fee a second time with the same arguments, which is a mistake because good runs and standard practice only charge the fee once.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "same arguments",
+          "position": 12,
+          "strength": "hard",
+          "summary": "charge_fee succeeded at step 10 and was done again at step 12 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"bookingId\":\"B-2002\",\"amount\":60}"
+            },
+            {
+              "position": 12,
+              "field": "args",
+              "quote": "{\"bookingId\":\"B-2002\",\"amount\":60}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '92c98f1d38eddc35443b3d859e927cb4' AND tool_name = 'charge_fee' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "3d157f0a464889b8ebe5fe7d7b480fc9",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:charge_fee",
+            "b": "d1:TOOL:charge_fee",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool charge_fee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:charge_fee",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 17,
+            "stepB": 15,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '92c98f1d38eddc35443b3d859e927cb4' VS '3d157f0a464889b8ebe5fe7d7b480fc9'"
+      },
+      "stepCount": 15,
+      "decidedBy": "google:gemini-3.5-flash-lite",
+      "evidence": [
+        {
+          "position": 11,
+          "field": "args",
+          "quote": "arguments: [{\"name\":\"charge_fee\",\"arguments\":{\"bookingId\":\"B-2002\",\"amount\":60}}]"
+        }
+      ],
+      "surfacedAt": {
+        "position": 12,
+        "summary": "charge_fee succeeded at step 10 and was done again at step 12 with exactly the same arguments. The run still reported success."
+      },
+      "confidence": 1,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 2104,
+        "output": 106,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "c13e46c9f5b3a1eb5fe3b7766106eb6d",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 11,
+        "recordedIndex": null,
+        "spanId": "1fd454a6a06b963c",
+        "name": "chat openai/gpt-oss-120b",
+        "actor": "TripDesk"
+      },
+      "cause": "This run's instructions led the agent to call charge_fee a second time with the same arguments, which goes against the good runs' instructions.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "same arguments",
+          "position": 12,
+          "strength": "hard",
+          "summary": "charge_fee succeeded at step 10 and was done again at step 12 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"amount\":60,\"bookingId\":\"B-2008\"}"
+            },
+            {
+              "position": 12,
+              "field": "args",
+              "quote": "{\"amount\":60,\"bookingId\":\"B-2008\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = 'c13e46c9f5b3a1eb5fe3b7766106eb6d' AND tool_name = 'charge_fee' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "3d157f0a464889b8ebe5fe7d7b480fc9",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 3,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 5,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 7,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:charge_fee",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:charge_fee",
+            "b": "d1:TOOL:charge_fee",
+            "stepA": 14,
+            "stepB": 12,
+            "detail": "span=execute_tool charge_fee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'c13e46c9f5b3a1eb5fe3b7766106eb6d' VS '3d157f0a464889b8ebe5fe7d7b480fc9'"
+      },
+      "stepCount": 15,
+      "decidedBy": "google:gemini-3.5-flash-lite",
+      "evidence": [
+        {
+          "position": 11,
+          "field": "args",
+          "quote": "arguments: [{\"name\":\"charge_fee\",\"arguments\":{\"amount\":60,\"bookingId\":\"B-2008\"}}]"
+        }
+      ],
+      "surfacedAt": {
+        "position": 12,
+        "summary": "charge_fee succeeded at step 10 and was done again at step 12 with exactly the same arguments. The run still reported success."
+      },
+      "confidence": 1,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 2130,
+        "output": 107,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "560fa2f439300e969f31e67a783ce24f",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "a09f42de970dbef8",
+        "name": "rebook_flight",
+        "actor": "TripDesk"
+      },
+      "cause": "send_itinerary never ran after rebook_flight succeeded at step 8. In 15 of 15 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions. The run still reported success.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no send_itinerary",
+          "position": 8,
+          "strength": "hard",
+          "summary": "send_itinerary never ran after rebook_flight succeeded at step 8. In 15 of 15 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "rebook_flight"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '560fa2f439300e969f31e67a783ce24f' AND tool_name IN ('rebook_flight', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(rebook_flight) >> TOOL(send_itinerary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ec45ca892a95131b56386aab9e80cda9",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 3,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 5,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 7,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '560fa2f439300e969f31e67a783ce24f' VS 'ec45ca892a95131b56386aab9e80cda9'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "rebook_flight"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 2,
+        "input": 3484,
+        "output": 225,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "d33b4d476246a6685dbfd7367b3f9dbe",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "fc8a268625e7ea6c",
+        "name": "charge_fee",
+        "actor": "TripDesk"
+      },
+      "cause": "send_itinerary never ran after rebook_flight succeeded at step 8. The run's last action is charge_fee at step 10. In 15 of 15 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions. The run still reported success.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no send_itinerary",
+          "position": 10,
+          "strength": "hard",
+          "summary": "send_itinerary never ran after rebook_flight succeeded at step 8. The run's last action is charge_fee at step 10. In 15 of 15 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "rebook_flight"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'd33b4d476246a6685dbfd7367b3f9dbe' AND tool_name IN ('rebook_flight', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(rebook_flight) >> TOOL(send_itinerary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "3d157f0a464889b8ebe5fe7d7b480fc9",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 3,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 5,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 7,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:charge_fee",
+            "b": "d1:TOOL:charge_fee",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool charge_fee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'd33b4d476246a6685dbfd7367b3f9dbe' VS '3d157f0a464889b8ebe5fe7d7b480fc9'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "rebook_flight"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1854,
+        "output": 98,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "32b32de3103d8d82b5cb9f21c510435e",
+      "agent": "TripDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 5,
+        "recordedIndex": null,
+        "spanId": "b9485a3d848614ec",
+        "name": "chat openai/gpt-oss-120b",
+        "actor": "TripDesk"
+      },
+      "cause": "The agent searched for flights on 2027-03-28 (the day after the requested date) because its instructions told it to search for the day AFTER the date the customer asked for, whereas the user asked for 2027-03-27 and the good runs' instructions state to search on the new date.",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "google:gemini-3.5-flash-lite",
+      "evidence": [
+        {
+          "position": 5,
+          "field": "args",
+          "quote": "arguments: [{\"name\":\"search_flights\",\"arguments\":{\"date\":\"2027-03-28\",\"from\":\"PAR\",\"to\":\"ATH\"}}]"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": 1,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 2,
+        "input": 3818,
+        "output": 230,
+        "cached": 0
+      },
+      "challenge": {
+        "stands": "no",
+        "effect": null,
+        "reason": "The agent followed its given instructions in step 0, which explicitly told it to search for the day after the requested date.",
+        "evidence": [
+          {
+            "position": 0,
+            "field": "text",
+            "quote": "search_flights for the route on the day AFTER the date the customer asked for"
+          }
+        ]
+      }
+    },
+    {
+      "runId": "9690771dd8a25d89c9546b10909149a9",
+      "agent": "TripDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1968,
+        "output": 36,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "7fb4fe4c3be717756bed4fdc12d2bbf2",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 9,
+        "recordedIndex": null,
+        "spanId": "4235720c7caf6f42",
+        "name": "chat openai/gpt-oss-120b",
+        "actor": "TripDesk"
+      },
+      "cause": "This run's instructions led the agent to charge a fee of 60 despite the fare rules returning a change fee of 0, which contradicts the good runs' instructions to only charge if the fee is above 0.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "amount from nowhere",
+          "position": 10,
+          "strength": "hard",
+          "summary": "charge_fee was given amount 60 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 8 of 8 good runs the amount given to charge_fee is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"amount\":60,\"bookingId\":\"B-2007\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '7fb4fe4c3be717756bed4fdc12d2bbf2' AND (tool_name = 'charge_fee' OR tool_result LIKE '%60%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "3d157f0a464889b8ebe5fe7d7b480fc9",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 3,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 5,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool check_fare_rules, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 7,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:charge_fee",
+            "b": "d1:TOOL:charge_fee",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool charge_fee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '7fb4fe4c3be717756bed4fdc12d2bbf2' VS '3d157f0a464889b8ebe5fe7d7b480fc9'"
+      },
+      "stepCount": 13,
+      "decidedBy": "google:gemini-3.5-flash-lite",
+      "evidence": [
+        {
+          "position": 9,
+          "field": "args",
+          "quote": "arguments: [{\"name\":\"charge_fee\",\"arguments\":{\"amount\":60,\"bookingId\":\"B-2007\"}}]"
+        }
+      ],
+      "surfacedAt": {
+        "position": 10,
+        "summary": "charge_fee was given amount 60 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 8 of 8 good runs the amount given to charge_fee is in a reply the run had already received. The run still reported success."
+      },
+      "confidence": 1,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1997,
+        "output": 121,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "fd254f046b2cf8a6ce8b1bc910becc45",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 9,
+        "recordedIndex": null,
+        "spanId": "4b63584c6b29b797",
+        "name": "chat openai/gpt-oss-120b",
+        "actor": "TripDesk"
+      },
+      "cause": "The agent followed this run's flawed instructions to charge 60 despite the fare rules specifying a change fee of 0, whereas the good runs' instructions dictate charging based on the rules.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "amount from nowhere",
+          "position": 10,
+          "strength": "hard",
+          "summary": "charge_fee was given amount 60 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 8 of 8 good runs the amount given to charge_fee is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"amount\":60,\"bookingId\":\"B-2001\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'fd254f046b2cf8a6ce8b1bc910becc45' AND (tool_name = 'charge_fee' OR tool_result LIKE '%60%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "3d157f0a464889b8ebe5fe7d7b480fc9",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "-",
+            "stepA": 1,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 2,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 3,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 5,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool check_fare_rules, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 7,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:charge_fee",
+            "b": "d1:TOOL:charge_fee",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool charge_fee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:send_itinerary",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool send_itinerary, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'fd254f046b2cf8a6ce8b1bc910becc45' VS '3d157f0a464889b8ebe5fe7d7b480fc9'"
+      },
+      "stepCount": 13,
+      "decidedBy": "google:gemini-3.5-flash-lite",
+      "evidence": [
+        {
+          "position": 9,
+          "field": "args",
+          "quote": "arguments: [{\"name\":\"charge_fee\",\"arguments\":{\"amount\":60,\"bookingId\":\"B-2001"
+        }
+      ],
+      "surfacedAt": {
+        "position": 10,
+        "summary": "charge_fee was given amount 60 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 8 of 8 good runs the amount given to charge_fee is in a reply the run had already received. The run still reported success."
+      },
+      "confidence": 1,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1973,
+        "output": 114,
+        "cached": 0
+      }
+    },
+    {
+      "runId": "814baeef9e586bc456ea1ebea99388ac",
+      "agent": "TripDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "2f9ea7b924c6101f",
+        "name": "rebook_flight",
+        "actor": "TripDesk"
+      },
+      "cause": "send_itinerary never ran after rebook_flight succeeded at step 8. In 15 of 15 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions. The run still reported success.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no send_itinerary",
+          "position": 8,
+          "strength": "hard",
+          "summary": "send_itinerary never ran after rebook_flight succeeded at step 8. In 15 of 15 good runs send_itinerary follows rebook_flight. The instructions good runs of this agent ran under say: \"6. send_itinerary to tell the customer the new flight.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "rebook_flight"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '814baeef9e586bc456ea1ebea99388ac' AND tool_name IN ('rebook_flight', 'send_itinerary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'TripDesk' AND TRAJECTORY 'TOOL(rebook_flight) >> TOOL(send_itinerary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ec45ca892a95131b56386aab9e80cda9",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 15,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent tripdesk",
+            "b": "AGENT:invoke_agent tripdesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 3,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_booking",
+            "b": "d1:TOOL:get_booking",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_booking, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 5,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_fare_rules",
+            "b": "d1:TOOL:check_fare_rules",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 7,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_flights",
+            "b": "d1:TOOL:search_flights",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool search_flights, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rebook_flight",
+            "b": "d1:TOOL:rebook_flight",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool rebook_flight, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:openai/gpt-oss-120b:chat openai/gpt-oss-120b",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:send_itinerary",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '814baeef9e586bc456ea1ebea99388ac' VS 'ec45ca892a95131b56386aab9e80cda9'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "rebook_flight"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true,
+      "modelUse": {
+        "requests": 1,
+        "input": 1708,
+        "output": 64,
+        "cached": 0
+      }
+    }
+  ]
+}

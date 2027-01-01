@@ -2,7 +2,7 @@
 
 Firstfault tells an engineer the first step where a failed agent run went wrong and the working run it split from. Every finding is a TrajectDB query you can rerun.
 
-A sample report, nothing to install: [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app).
+Two sample reports, nothing to install. Read by the rules alone: [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app). Read by the two agents as well: [firstfaulthq.vercel.app/reader](https://firstfaulthq.vercel.app/reader/).
 
 A demo video, 2 minutes 25 seconds: [youtu.be/lcy_8PljfNs](https://youtu.be/lcy_8PljfNs).
 
@@ -42,7 +42,7 @@ An engineer whose agent failed overnight has a recording of every step and still
 | Real problem, real value | [The problem](#the-problem). |
 | Works live | `npm run demo` takes about four seconds on a laptop, with no key and no account, and writes `report.html`. The page it writes for the sample runs is at [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app). |
 | Doesn't hallucinate | [How it avoids hallucinating](#how-it-avoids-hallucinating). |
-| Agent design | Two Omega agents: a reader, and a second check whose job is to knock the reader's finding down. Tools to read and search a long run. Memory of the faults an engineer confirmed, kept as TrajectDB scores. Nothing is written without a yes. They run with `--model` and a free key ([Try it](#try-it)); how they work is under [How it decides](#how-it-decides). |
+| Agent design | Two Omega agents: a reader, and a second check whose job is to knock the reader's finding down. Tools to read and search a long run. Memory of the faults an engineer confirmed, kept as TrajectDB scores. Nothing is written without a yes. They run with `--model` and a free key ([Try it](#try-it)), and a report they wrote is at [firstfaulthq.vercel.app/reader](https://firstfaulthq.vercel.app/reader/); how they work is under [How it decides](#how-it-decides). |
 | Bonus: "Future AGI tracing and evals used during the build" | [Tracing and evals during the build](#tracing-and-evals-during-the-build): a trace of one full run, the eval scores, and the bug a trace exposed. |
 | Problem 02: "Does it work on a real repo, not a toy one?" | It is measured on 240 recorded runs of a public benchmark's airline and retail agents and on 184 failure logs labelled by people, as well as on its own sample agents. |
 | Problem 02: "What stops it from pushing a bad change?" | It only reads recorded runs and never touches the agent, its code or its tools. The one command that stores anything about a run, `promote`, shows what it will store and asks first. |
@@ -100,6 +100,8 @@ npm run check -- samples/trip-rich.json --model google:gemini-3.5-flash-lite --s
 ```
 
 That takes a few minutes on a free key, one request for most runs, and ends with a line saying how many requests and tokens it used. Without `--model` no request leaves your machine.
+
+The report that check wrote on 1 January 2027, on a free key with 33 requests, is at [firstfaulthq.vercel.app/reader](https://firstfaulthq.vercel.app/reader/). Against the answer key it fails 16 of the trip desk's 18 faulty runs and none of the 13 good ones. Those are the same 16 the rules find alone. The reader's own find is a seventeenth, a rebooking onto the wrong day: the second check knocked it down, because the agent had done what its instructions said, so the run is listed as UNSURE with both sides shown. A model does not say the same thing twice. The sample was read three times that morning and the first reading failed one good run; what that showed and what was changed is in [MEASURED.md](MEASURED.md), under "Recorded sample agents".
 
 `node src/cli.ts --help` lists every option. `npm test` runs the 174 unit tests.
 
