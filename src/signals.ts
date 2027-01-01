@@ -1258,12 +1258,14 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       }
     }
 
-    // 6. The record ends on a step, with no word from the agent after it, where good runs end on the
-    // agent's own message: the run was cut off, or its recording was. Never a failure by itself.
+    // 6. The record ends on a call that got no reply, or on a lookup, with no word from the agent
+    // after it, where good runs end on the agent's own message: the run was cut off, or its recording
+    // was. Never a failure by itself. A run that ends on a step that changes something may have
+    // finished with it: a hand-off to a person, a message sent through a tool.
     const closes = reference.lastWord;
     const lastStep = actions.at(-1);
-    if (lastStep && hadLastWord(run) === false && closes.total >= MIN_POOL_HARD && closes.support >= 0.9 * closes.total) {
-      const open = lastStep.status !== "ERROR" && lastStep.args !== "" && lastStep.result === "" && lastStep.error === "";
+    const open = lastStep !== undefined && lastStep.status !== "ERROR" && lastStep.args !== "" && lastStep.result === "" && lastStep.error === "";
+    if (lastStep && (open || !changesSomething(lastStep.name)) && hadLastWord(run) === false && closes.total >= MIN_POOL_HARD && closes.support >= 0.9 * closes.total) {
       signals.push({
         rule: "no_last_word",
         position: lastStep.position,
