@@ -436,7 +436,9 @@ const holds = (text: string, leaf: Leaf): boolean => {
   if (text === "") return false;
   if (leaf.numeric) {
     const n = Number(leaf.value);
-    return [...new Set([String(n), n.toFixed(1), n.toFixed(2)])].some((form) => new RegExp(`(?<![\\d.])${escaped(form)}0*(?!\\d)(?!\\.\\d)`).test(text));
+    // "1,596.91" in a reply is 1596.91.
+    const read = Math.abs(n) >= 1000 ? `${text}\n${text.replace(/(?<![\d.,])(\d{1,3}(?:,\d{3})+)(?![\d,])/g, (found) => found.replace(/,/g, ""))}` : text;
+    return [...new Set([String(n), n.toFixed(1), n.toFixed(2)])].some((form) => new RegExp(`(?<![\\d.])${escaped(form)}0*(?!\\d)(?!\\.\\d)`).test(read));
   }
   return new RegExp(`(?<![A-Za-z0-9])${escaped(leaf.value.toLowerCase())}(?![A-Za-z0-9])`).test(text.toLowerCase());
 };
@@ -477,14 +479,17 @@ export interface ValueSource {
   stray: { value: string; position: number; step: string; inUserWords: boolean; workedOut?: string } | null;
   /** The first value that was in no reply, nowhere in the user's words and not in the agent's instructions either. */
   nowhere: { value: string; position: number; step: string; workedOut?: string } | null;
+  /** The call only looks something up. Of such a call only "nowhere" is kept: what the user typed is its usual input. */
+  lookup?: boolean;
 }
 
 /**
- * Where the values a run hands to its changing calls come from. For each named value of each
- * successful call that changes something ("make_payment.amount"): was it in a tool reply the run had
- * received by then? An agent mostly passes on what its tools told it: the amount on the order, the
- * value the analyser returned. A value that is in no earlier reply was typed by the user, worked
- * out, or made up.
+ * Where the values a run hands to its calls come from. For each named value of each successful
+ * call that changes something ("make_payment.amount"): was it in a tool reply the run had received
+ * by then? An agent mostly passes on what its tools told it: the amount on the order, the value
+ * the analyser returned. A value that is in no earlier reply was typed by the user, worked out, or
+ * made up. Of a call that only looks something up, one thing is kept: a value that is in nothing
+ * the run had been given.
  */
 export const valueSources = (run: Run): Map<string, ValueSource> => {
   const out = new Map<string, ValueSource>();
@@ -494,6 +499,20 @@ export const valueSources = (run: Run): Map<string, ValueSource> => {
     if (step.kind === "CUSTOM" && step.name === "user") said += `\n${step.text}`;
     if (step.heard !== undefined) said += `\n${step.heard}`;
     if (!isAction(step)) continue;
+    if (step.status !== "ERROR" && step.args !== "" && !changesSomething(step.name)) {
+      // A lookup is mostly given what the user typed, and an agent rewrites that freely: "#W5061109"
+      // for "W5061109", a first name read out of an e-mail address. So a lookup's value counts as
+      // given when it is anywhere in what the run had, inside a longer word too, and a figure it
+      // could have worked out counts as well. What is left was in nothing the run had been given.
+      const had = `${replies}\n${said}\n${run.instructions ?? ""}`;
+      for (const leaf of leavesOf(step.args)) {
+        const key = `${step.name}.${leaf.path}`;
+        const seen: ValueSource = out.get(key) ?? { fromReply: true, stray: null, nowhere: null, lookup: true };
+        const inside = !leaf.numeric && compact(leaf.value).length >= 4 && compact(had).includes(compact(leaf.value));
+        if (!holds(had, leaf) && !inside && !(leaf.numeric && workedOutFrom(leaf.value, had) !== null)) seen.nowhere ??= { value: leaf.value, position: step.position, step: step.name };
+        out.set(key, seen);
+      }
+    }
     if (step.status !== "ERROR" && step.args !== "" && changesSomething(step.name)) {
       for (const leaf of leavesOf(step.args)) {
         const key = `${step.name}.${leaf.path}`;
@@ -1149,17 +1168,21 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       const usual = reference.valueGiven.get(name);
       const lost = source.nowhere;
       if (!usual || lost === null || usual.total < MIN_POOL_HARD || usual.support < 0.9 * usual.total || strayAt.has(lost.position)) continue;
-      if (fromReply && fromReply.support >= 0.9 * fromReply.total) continue;
+      if (source.lookup !== true && fromReply && fromReply.support >= 0.9 * fromReply.total) continue;
       strayAt.add(lost.position);
       const field = name.slice(lost.step.length + 1);
+      // A lookup given a name that is nowhere earlier can be the agent reading one out of what it
+      // was told: an airport for a city, a function for a symptom. A figure or a reference cannot.
+      const aName = source.lookup === true && !/^-?\d+(\.\d+)?$/.test(lost.value) && referencesIn(lost.value).length === 0;
       signals.push({
         rule: "unsourced_value",
         about: lost.workedOut !== undefined ? `${field} worked out` : `${field} from nowhere`,
         position: lost.position,
-        strength: lost.workedOut === undefined && usual.total >= MIN_POOL_VALUES ? "hard" : "soft",
+        strength: lost.workedOut === undefined && !aName && usual.total >= MIN_POOL_VALUES ? "hard" : "soft",
         summary: `${lost.step} was given ${field} ${lost.value} at step ${lost.position}. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. ` +
           `In ${usual.support} of ${usual.total} good runs the ${field} given to ${lost.step} is in one of those.` +
           (lost.workedOut !== undefined ? ` It is ${lost.workedOut}, and the run had been given ${/ and | less /.test(lost.workedOut) ? "both figures" : "that figure"}, so it may have been worked out; this alone is not counted as a failure.` :
+          aName ? ` ${lost.step} only looks something up, and an agent can rightly work a name out from what it was told, so this alone is not counted as a failure.` :
           usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
         evidence: [{ position: lost.position, field: "args", quote: clip(run.steps.find((step) => step.position === lost.position)?.args ?? "") }],
         query: `SELECT ${columns(run, "tool_name", "tool_args", "tool_result")} FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_name = ${lit(lost.step)} OR tool_result LIKE ${lit(`%${lost.value}%`)}) ORDER BY start_ns`

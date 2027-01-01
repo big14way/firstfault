@@ -650,11 +650,41 @@ test("where a call's values come from: a reply the run had received, the user's 
   const claimed = valueSources(refundRun("4", 120, 425, "The order was 425, refund all of it.")).get("issue_refund.amount");
   assert.deepEqual(claimed, { fromReply: false, stray: { value: "425", position: 2, step: "issue_refund", inUserWords: true }, nowhere: null });
   assert.deepEqual(valueSources(refundRun("7", 120, 425)).get("issue_refund.amount")?.nowhere, { value: "425", position: 2, step: "issue_refund" });
-  // A lookup's arguments are not looked at, and neither is a call that failed.
-  assert.equal(valueSources(refundRun("5", 120, 120)).has("lookup_order.order"), false);
+  // Of a lookup only a value that is in nothing the run had is kept. A call that failed is not looked at.
+  assert.deepEqual(valueSources(refundRun("5", 120, 120)).get("lookup_order.order"), { fromReply: true, stray: null, nowhere: { value: "A-5", position: 1, step: "lookup_order" }, lookup: true });
+  assert.equal(valueSources(refundRun("5", 120, 120, "Please refund order A-5.")).get("lookup_order.order")?.nowhere, null);
   const failed = refundRun("6", 120, 999);
   failed.steps[1]!.status = "ERROR";
-  assert.equal(valueSources(failed).size, 0);
+  assert.equal(valueSources(failed).has("issue_refund.amount"), false);
+  // "1,596.91" in a reply is the figure 1596.91.
+  const comma = refundRun("8", 120, 1596.91);
+  comma.steps[0]!.result = '{"order":"A-8","total":"1,596.91"}';
+  assert.equal(valueSources(comma).get("issue_refund.amount")?.fromReply, true);
+});
+
+test("a lookup given a figure or a reference that is in nothing the run had is a failure; a name is unsure", () => {
+  const job = (id: string, asked: string, unit: string, level: number, read = level, site = "north"): Run => {
+    const r = run(id, ["read_gauge", "work_out", "reset_unit"], { task: `Please service unit ${asked}.` });
+    Object.assign(r.steps[0]!, { args: `{"unit":"${unit}"}`, result: `{"unit":"${unit}","level":${level},"site":"north"}` });
+    Object.assign(r.steps[1]!, { args: `{"level":${read},"site":"${site}"}`, result: '{"dose":3}' });
+    Object.assign(r.steps[2]!, { args: `{"unit":"${unit}","dose":3}`, result: '{"ok":true}' });
+    return r;
+  };
+  const pool = new ReferencePool(Array.from({ length: 9 }, (_, i) => job(`g${i}`, `U-100${i}`, `U-100${i}`, 40 + i)));
+  const from = (r: Run) => structuralSignals(r, pool.statsWithout(r.id)).filter((signal) => signal.rule === "unsourced_value");
+
+  // The gauge said 44 and the sum was done on 71.
+  const figure = from(job("x", "U-2001", "U-2001", 44, 71));
+  assert.deepEqual(figure.map((signal) => [signal.about, signal.strength, signal.position]), [["level from nowhere", "hard", 2]]);
+  assert.equal(figure[0]!.summary, "work_out was given level 71 at step 2. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 9 of 9 good runs the level given to work_out is in one of those.");
+  // A unit nobody named.
+  assert.deepEqual(from(job("y", "U-2001", "U-7777", 44)).map((signal) => [signal.about, signal.strength, signal.position]), [["unit from nowhere", "hard", 1]]);
+  // The user's unit written another way is still the user's unit.
+  assert.deepEqual(from(job("z", "U-2001", "#U2001", 44)), []);
+  // A name no reply gave: an agent can read one out of what it was told, so the run is unsure.
+  const name = from(job("w", "U-2001", "U-2001", 44, 44, "south"));
+  assert.deepEqual(name.map((signal) => [signal.about, signal.strength, signal.position]), [["site from nowhere", "soft", 2]]);
+  assert.match(name[0]!.summary, /work_out only looks something up, and an agent can rightly work a name out from what it was told, so this alone is not counted as a failure\.$/);
 });
 
 test("a value given to a changing call that is nowhere earlier in the run is a failure when good runs always pass on a reply's value", () => {
