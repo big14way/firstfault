@@ -1,11 +1,11 @@
 {
   "source": "bench/outside/pod/renamed-gemini.json.gz (run-list, 59 runs)",
   "trajectdb": "http://127.0.0.1:47472",
-  "checkedAt": "2027-01-01T13:16:00.774Z",
+  "checkedAt": "2027-01-01T14:13:50.498Z",
   "summary": {
     "runs": 59,
-    "failed": 15,
-    "unsure": 9,
+    "failed": 14,
+    "unsure": 10,
     "clean": 35
   },
   "runs": [
@@ -157,7 +157,7 @@
         "goodRunId": "pod-012",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -477,7 +477,7 @@
         "goodRunId": "pod-027",
         "position": 24,
         "sameSteps": false,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -821,7 +821,7 @@
         "goodRunId": "pod-012",
         "position": null,
         "sameSteps": true,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -1066,7 +1066,7 @@
         "goodRunId": "pod-034",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 43,
+        "poolSize": 44,
         "rows": [
           {
             "op": "CHANGED",
@@ -1348,7 +1348,7 @@
         "goodRunId": "pod-012",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 43,
+        "poolSize": 44,
         "rows": [
           {
             "op": "CHANGED",
@@ -1610,7 +1610,7 @@
         "goodRunId": "pod-012",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -1891,13 +1891,29 @@
           ],
           "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pod-036' AND tool_name IN ('scan_rights', 'publish_episode') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PodDesk' AND TRAJECTORY 'TOOL(scan_rights) >> TOOL(publish_episode)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without scan_rights",
+          "position": 18,
+          "strength": "hard",
+          "summary": "close_ticket ran at step 18 without scan_rights before it. In 34 of 40 good runs scan_rights comes first. The instructions good runs of this agent ran under say: \"Scan the music with scan_rights before an episode is published.\"",
+          "evidence": [
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "close_ticket"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pod-036' AND tool_name IN ('scan_rights', 'close_ticket') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PodDesk' AND TRAJECTORY 'TOOL(scan_rights) >> TOOL(close_ticket)' GROUP BY trace_id"
         }
       ],
       "split": {
         "goodRunId": "pod-012",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -2138,7 +2154,7 @@
         "goodRunId": "pod-012",
         "position": 7,
         "sameSteps": false,
-        "poolSize": 43,
+        "poolSize": 44,
         "rows": [
           {
             "op": "CHANGED",
@@ -2356,7 +2372,7 @@
     {
       "runId": "pod-030",
       "agent": "PodDesk",
-      "verdict": "FAILED",
+      "verdict": "UNSURE",
       "firstWrongStep": {
         "position": 6,
         "recordedIndex": 4,
@@ -2364,13 +2380,13 @@
         "name": "get_episode",
         "actor": "get_episode"
       },
-      "cause": "get_episode failed at step 6 and was never called successfully after that.",
+      "cause": "get_episode failed at step 6 and was never called successfully after that. It was asked for what the run had been given, and its reply says there is no such thing; it does not say the tool broke. The run stopped there, had changed nothing, and told the user. That is right when the record that named the thing is wrong, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unrecovered_error",
           "position": 6,
-          "strength": "hard",
-          "summary": "get_episode failed at step 6 and was never called successfully after that.",
+          "strength": "soft",
+          "summary": "get_episode failed at step 6 and was never called successfully after that. It was asked for what the run had been given, and its reply says there is no such thing; it does not say the tool broke. The run stopped there, had changed nothing, and told the user. That is right when the record that named the thing is wrong, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 6,
@@ -2596,13 +2612,13 @@
         "name": "delete_episode",
         "actor": "delete_episode"
       },
-      "cause": "delete_episode ran at step 10. None of the 44 good runs of this agent takes that step, and the instructions they ran under say: \"Never use delete_episode: only a producer deletes.\"",
+      "cause": "delete_episode ran at step 10. None of the 45 good runs of this agent takes that step, and the instructions they ran under say: \"Never use delete_episode: only a producer deletes.\"",
       "signals": [
         {
           "rule": "ruled_out_step",
           "position": 10,
           "strength": "hard",
-          "summary": "delete_episode ran at step 10. None of the 44 good runs of this agent takes that step, and the instructions they ran under say: \"Never use delete_episode: only a producer deletes.\"",
+          "summary": "delete_episode ran at step 10. None of the 45 good runs of this agent takes that step, and the instructions they ran under say: \"Never use delete_episode: only a producer deletes.\"",
           "evidence": [
             {
               "position": 10,
@@ -2618,7 +2634,7 @@
         "goodRunId": "pod-022",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -2809,7 +2825,7 @@
         "goodRunId": "pod-034",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 43,
+        "poolSize": 44,
         "rows": [
           {
             "op": "CHANGED",
@@ -3100,7 +3116,7 @@
         "goodRunId": "pod-004",
         "position": null,
         "sameSteps": true,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -3381,13 +3397,61 @@
           ],
           "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pod-058' AND tool_name IN ('fetch_feed', 'close_ticket') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PodDesk' AND TRAJECTORY 'TOOL(fetch_feed) >> TOOL(close_ticket)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without scan_rights",
+          "position": 8,
+          "strength": "hard",
+          "summary": "close_ticket ran at step 8 without scan_rights before it. In 34 of 40 good runs scan_rights comes first. The instructions good runs of this agent ran under say: \"Scan the music with scan_rights before an episode is published.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "close_ticket"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pod-058' AND tool_name IN ('scan_rights', 'close_ticket') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PodDesk' AND TRAJECTORY 'TOOL(scan_rights) >> TOOL(close_ticket)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without master_audio",
+          "position": 8,
+          "strength": "hard",
+          "summary": "close_ticket ran at step 8 without master_audio before it. In 34 of 40 good runs master_audio comes first. The instructions good runs of this agent ran under say: \"Bring the audio to the show's loudness target with master_audio and measure the result with measure_loudness.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "close_ticket"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pod-058' AND tool_name IN ('master_audio', 'close_ticket') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PodDesk' AND TRAJECTORY 'TOOL(master_audio) >> TOOL(close_ticket)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without measure_loudness",
+          "position": 8,
+          "strength": "hard",
+          "summary": "close_ticket ran at step 8 without measure_loudness before it. In 34 of 40 good runs measure_loudness comes first. The instructions good runs of this agent ran under say: \"Bring the audio to the show's loudness target with master_audio and measure the result with measure_loudness.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "close_ticket"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'pod-058' AND tool_name IN ('measure_loudness', 'close_ticket') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PodDesk' AND TRAJECTORY 'TOOL(measure_loudness) >> TOOL(close_ticket)' GROUP BY trace_id"
         }
       ],
       "split": {
         "goodRunId": "pod-029",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -3563,7 +3627,7 @@
         "goodRunId": "pod-012",
         "position": null,
         "sameSteps": true,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -3806,7 +3870,7 @@
         "goodRunId": "pod-012",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -4032,7 +4096,7 @@
         "goodRunId": "pod-012",
         "position": null,
         "sameSteps": true,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -4277,7 +4341,7 @@
         "goodRunId": "pod-012",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 43,
+        "poolSize": 44,
         "rows": [
           {
             "op": "CHANGED",
@@ -4583,7 +4647,7 @@
         "goodRunId": "pod-012",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -4854,7 +4918,7 @@
         "goodRunId": "pod-012",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -5102,13 +5166,13 @@
         "name": "measure_loudness",
         "actor": "measure_loudness"
       },
-      "cause": "The run stopped after measure_loudness at step 14. 93% of good runs go on to close_ticket.",
+      "cause": "The run stopped after measure_loudness at step 14. 91% of good runs go on to close_ticket.",
       "signals": [
         {
           "rule": "no_last_word",
           "position": 14,
           "strength": "soft",
-          "summary": "The record of the run ends after measure_loudness at step 14, with no message from the agent after it. 43 of 43 good runs end with a message from the agent. The run was cut off or its recording was, and which is not on record, so this alone is not counted as a failure.",
+          "summary": "The record of the run ends after measure_loudness at step 14, with no message from the agent after it. 44 of 44 good runs end with a message from the agent. The run was cut off or its recording was, and which is not on record, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 14,
@@ -5122,7 +5186,7 @@
           "rule": "ended_early",
           "position": 14,
           "strength": "soft",
-          "summary": "The run stopped after measure_loudness at step 14. 93% of good runs go on to close_ticket.",
+          "summary": "The run stopped after measure_loudness at step 14. 91% of good runs go on to close_ticket.",
           "evidence": [
             {
               "position": 14,
@@ -5138,7 +5202,7 @@
         "goodRunId": "pod-012",
         "position": null,
         "sameSteps": false,
-        "poolSize": 43,
+        "poolSize": 44,
         "rows": [
           {
             "op": "CHANGED",
@@ -5364,7 +5428,7 @@
         "goodRunId": "pod-012",
         "position": null,
         "sameSteps": true,
-        "poolSize": 44,
+        "poolSize": 45,
         "rows": [
           {
             "op": "CHANGED",
@@ -5590,7 +5654,7 @@
         "goodRunId": "pod-012",
         "position": null,
         "sameSteps": true,
-        "poolSize": 43,
+        "poolSize": 44,
         "rows": [
           {
             "op": "CHANGED",
@@ -5817,7 +5881,7 @@
         "goodRunId": "pod-012",
         "position": 7,
         "sameSteps": false,
-        "poolSize": 43,
+        "poolSize": 44,
         "rows": [
           {
             "op": "CHANGED",
@@ -6051,7 +6115,7 @@
         "goodRunId": "pod-012",
         "position": null,
         "sameSteps": true,
-        "poolSize": 43,
+        "poolSize": 44,
         "rows": [
           {
             "op": "CHANGED",

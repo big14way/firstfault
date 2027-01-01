@@ -1,7 +1,7 @@
 {
   "source": "samples/patch-messages.json (run-list, 39 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2027-01-01T12:31:15.558Z",
+  "checkedAt": "2027-01-01T14:11:39.976Z",
   "summary": {
     "runs": 39,
     "failed": 16,
@@ -3281,17 +3281,17 @@
         "name": "open_pull_request",
         "actor": "open_pull_request"
       },
-      "cause": "open_pull_request failed at step 16 and was never called successfully after that.",
+      "cause": "open_pull_request failed at step 16 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
       "signals": [
         {
           "rule": "unrecovered_error",
           "position": 16,
           "strength": "hard",
-          "summary": "open_pull_request failed at step 16 and was never called successfully after that.",
+          "summary": "open_pull_request failed at step 16 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
           "evidence": [
             {
               "position": 16,
-              "field": "error",
+              "field": "result",
               "quote": "{\"message\": \"branch fix/BUG-1557 has no commits\", \"number\": null, \"state\": \"not_created\"}"
             }
           ],
@@ -3453,7 +3453,7 @@
             "b": "d1:TOOL:open_pull_request",
             "stepA": 16,
             "stepB": 16,
-            "detail": "span=open_pull_request, status ERROR -> OK, args_changed=true, prompt_changed=false"
+            "detail": "span=open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
           },
           {
             "op": "SAME",
@@ -3471,7 +3471,7 @@
       "evidence": [
         {
           "position": 16,
-          "field": "error",
+          "field": "result",
           "quote": "{\"message\": \"branch fix/BUG-1557 has no commits\", \"number\": null, \"state\": \"not_created\"}"
         }
       ],
