@@ -1,7 +1,7 @@
 {
   "source": "samples/patch-messages.json (run-list, 39 runs)",
-  "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2027-01-01T09:17:53.252Z",
+  "trajectdb": "http://127.0.0.1:47466",
+  "checkedAt": "2027-01-01T10:32:17.303Z",
   "summary": {
     "runs": 39,
     "failed": 16,
@@ -837,6 +837,21 @@
             }
           ],
           "query": "SELECT step_index, tool_name, status FROM spans WHERE trace_id = 'job-23' AND tool_name IN ('edit_file', 'run_tests') ORDER BY start_ns"
+        },
+        {
+          "rule": "unusual_reply",
+          "about": "after run_tests answered failed: more than 0",
+          "position": 16,
+          "strength": "soft",
+          "summary": "commit_changes ran at step 16 although run_tests had answered failed: 2 at step 12. In 20 of 21 good runs the last answer from run_tests says failed: 0. Only 1 other run with no failed step went on to commit_changes after more than 0. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "result",
+              "quote": "{\"passed\": 84, \"failed\": 2, \"errors\": 0, \"seconds\": 20}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'job-23' AND tool_name IN ('run_tests', 'commit_changes') ORDER BY start_ns"
         }
       ],
       "split": {

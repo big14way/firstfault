@@ -1,12 +1,12 @@
 {
   "source": "samples/pager-messages.json (run-list, 40 runs)",
-  "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2027-01-01T09:17:37.951Z",
+  "trajectdb": "http://127.0.0.1:47466",
+  "checkedAt": "2027-01-01T10:32:06.940Z",
   "summary": {
     "runs": 40,
     "failed": 11,
-    "unsure": 3,
-    "clean": 26
+    "unsure": 4,
+    "clean": 25
   },
   "runs": [
     {
@@ -2612,14 +2612,210 @@
     {
       "runId": "pb-31",
       "agent": "PagerBot",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": 11,
+        "spanId": "1e0823f760fbb739",
+        "name": "rollback_deploy",
+        "actor": "rollback_deploy"
+      },
+      "cause": "rollback_deploy ran at step 12 although get_alert had answered change_freeze: true at step 4. In 15 of 15 good runs that went on to rollback_deploy the last answer from get_alert says change_freeze: false, and no good run that got true went on to rollback_deploy. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after get_alert answered change_freeze: true",
+          "position": 12,
+          "strength": "soft",
+          "summary": "rollback_deploy ran at step 12 although get_alert had answered change_freeze: true at step 4. In 15 of 15 good runs that went on to rollback_deploy the last answer from get_alert says change_freeze: false, and no good run that got true went on to rollback_deploy. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "result",
+              "quote": "{\"alert_id\": \"AL-71962\", \"service\": \"search-api\", \"incident\": \"INC-9030\", \"summary\": \"search-api error rate high\", \"fired_at\": \"14:20\", \"change_freeze\": true}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, status, tool_result FROM spans WHERE trace_id = 'pb-31' AND tool_name IN ('get_alert', 'rollback_deploy') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "pb-05",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 28,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PagerBot.run",
+            "b": "AGENT:PagerBot.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PagerBot.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_alert",
+            "b": "d1:TOOL:get_alert",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ack_alert",
+            "b": "d1:TOOL:ack_alert",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=ack_alert, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:query_metrics",
+            "b": "d1:TOOL:query_metrics",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=query_metrics, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_deploys",
+            "b": "d1:TOOL:list_deploys",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=list_deploys, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rollback_deploy",
+            "b": "d1:TOOL:rollback_deploy",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=rollback_deploy, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_healthcheck",
+            "b": "d1:TOOL:run_healthcheck",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=run_healthcheck, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:post_status",
+            "b": "d1:TOOL:post_status",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=post_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:resolve_incident",
+            "b": "d1:TOOL:resolve_incident",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=resolve_incident, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'pb-31' VS 'pb-05'"
+      },
       "stepCount": 19,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 4,
+          "field": "result",
+          "quote": "{\"alert_id\": \"AL-71962\", \"service\": \"search-api\", \"incident\": \"INC-9030\", \"summary\": \"search-api error rate high\", \"fired_at\": \"14:20\", \"change_freeze\": true}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },

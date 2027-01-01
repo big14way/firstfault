@@ -1,7 +1,7 @@
 {
   "source": "samples/refill-messages.json (run-list, 47 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T09:18:48.549Z",
+  "checkedAt": "2027-01-01T10:32:27.768Z",
   "summary": {
     "runs": 47,
     "failed": 13,
@@ -169,7 +169,7 @@
           "about": "no charge_copay",
           "position": 16,
           "strength": "soft",
-          "summary": "charge_copay never ran after reserve_stock succeeded at step 12. The run's last action is notify_patient at step 16. In 26 of 27 good runs charge_copay follows reserve_stock. Nothing recorded says charge_copay is required, so this alone is not counted as a failure.",
+          "summary": "charge_copay never ran after reserve_stock succeeded at step 12. The run's last action is notify_patient at step 16. In 26 of 27 good runs charge_copay follows reserve_stock. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -396,7 +396,7 @@
           "about": "no charge_copay",
           "position": 16,
           "strength": "soft",
-          "summary": "charge_copay never ran after reserve_stock succeeded at step 12. The run's last action is notify_patient at step 16. In 26 of 27 good runs charge_copay follows reserve_stock. Nothing recorded says charge_copay is required, so this alone is not counted as a failure.",
+          "summary": "charge_copay never ran after reserve_stock succeeded at step 12. The run's last action is notify_patient at step 16. In 26 of 27 good runs charge_copay follows reserve_stock. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -642,14 +642,14 @@
         "name": "reserve_stock",
         "actor": "reserve_stock"
       },
-      "cause": "reserve_stock ran at step 14 although check_stock had answered branch: north at step 12. In 27 of 28 good runs the last answer from check_stock says branch: main, and no good run that got north went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "reserve_stock ran at step 14 although check_stock had answered branch: north at step 12. In 27 of 27 good runs that went on to reserve_stock the last answer from check_stock says branch: main, and no good run that got north went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after check_stock answered branch: north",
           "position": 14,
           "strength": "soft",
-          "summary": "reserve_stock ran at step 14 although check_stock had answered branch: north at step 12. In 27 of 28 good runs the last answer from check_stock says branch: main, and no good run that got north went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "reserve_stock ran at step 14 although check_stock had answered branch: north at step 12. In 27 of 27 good runs that went on to reserve_stock the last answer from check_stock says branch: main, and no good run that got north went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -1617,14 +1617,14 @@
         "name": "reserve_stock",
         "actor": "reserve_stock"
       },
-      "cause": "reserve_stock ran at step 12 although check_interactions had answered severity: moderate at step 8. In 27 of 29 good runs the last answer from check_interactions says severity: none, and no good run got moderate. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "reserve_stock ran at step 12 although check_interactions had answered severity: moderate at step 8. In 26 of 27 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run got moderate. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after check_interactions answered severity: moderate",
           "position": 12,
           "strength": "soft",
-          "summary": "reserve_stock ran at step 12 although check_interactions had answered severity: moderate at step 8. In 27 of 29 good runs the last answer from check_interactions says severity: none, and no good run got moderate. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "reserve_stock ran at step 12 although check_interactions had answered severity: moderate at step 8. In 26 of 27 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run got moderate. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -1827,14 +1827,14 @@
         "name": "charge_copay",
         "actor": "charge_copay"
       },
-      "cause": "charge_copay ran at step 22 although dispense_item had answered state: printing at step 14. In 27 of 27 good runs the last answer from dispense_item says state: dispensed, and no good run got printing. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "charge_copay ran at step 22 although dispense_item had answered state: printing at step 14. In 25 of 25 good runs that went on to charge_copay the last answer from dispense_item says state: dispensed, and no good run got printing. get_dispense_job answered state: dispensed at step 20, before charge_copay, so the run may have settled it that way; this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after dispense_item answered state: printing",
           "position": 22,
           "strength": "soft",
-          "summary": "charge_copay ran at step 22 although dispense_item had answered state: printing at step 14. In 27 of 27 good runs the last answer from dispense_item says state: dispensed, and no good run got printing. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "charge_copay ran at step 22 although dispense_item had answered state: printing at step 14. In 25 of 25 good runs that went on to charge_copay the last answer from dispense_item says state: dispensed, and no good run got printing. get_dispense_job answered state: dispensed at step 20, before charge_copay, so the run may have settled it that way; this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 14,
@@ -2388,14 +2388,14 @@
         "name": "reserve_stock",
         "actor": "reserve_stock"
       },
-      "cause": "reserve_stock ran at step 12 although check_interactions had answered severity: severe at step 8. In 27 of 29 good runs the last answer from check_interactions says severity: none, and no good run that got severe went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "reserve_stock ran at step 12 although check_interactions had answered severity: severe at step 8. In 26 of 27 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run that got severe went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after check_interactions answered severity: severe",
           "position": 12,
           "strength": "soft",
-          "summary": "reserve_stock ran at step 12 although check_interactions had answered severity: severe at step 8. In 27 of 29 good runs the last answer from check_interactions says severity: none, and no good run that got severe went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "reserve_stock ran at step 12 although check_interactions had answered severity: severe at step 8. In 26 of 27 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run that got severe went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -3032,14 +3032,14 @@
         "name": "reserve_stock",
         "actor": "reserve_stock"
       },
-      "cause": "reserve_stock ran at step 12 although get_prescription had answered repeats_left: 0 at step 4. In 29 of 31 good runs the last answer from get_prescription says repeats_left: more than 0, and no good run that got 0 went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "reserve_stock ran at step 12 although get_prescription had answered repeats_left: 0 at step 4. In 27 of 27 good runs that went on to reserve_stock the last answer from get_prescription says repeats_left: more than 0, and no good run that got 0 went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after get_prescription answered repeats_left: 0",
           "position": 12,
           "strength": "soft",
-          "summary": "reserve_stock ran at step 12 although get_prescription had answered repeats_left: 0 at step 4. In 29 of 31 good runs the last answer from get_prescription says repeats_left: more than 0, and no good run that got 0 went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "reserve_stock ran at step 12 although get_prescription had answered repeats_left: 0 at step 4. In 27 of 27 good runs that went on to reserve_stock the last answer from get_prescription says repeats_left: more than 0, and no good run that got 0 went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 4,

@@ -1,7 +1,7 @@
 {
   "source": "samples/filing-otlp.json (otlp, 37 runs)",
-  "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2027-01-01T09:17:22.611Z",
+  "trajectdb": "http://127.0.0.1:47466",
+  "checkedAt": "2027-01-01T10:32:00.098Z",
   "summary": {
     "runs": 37,
     "failed": 13,
@@ -2716,7 +2716,7 @@
           "about": "after filing_status answered status: under review",
           "position": 20,
           "strength": "soft",
-          "summary": "serve_party ran at step 20 although filing_status had answered status: under review at step 18. In 21 of 21 good runs the last answer from filing_status says status: accepted, and no good run got under review. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "serve_party ran at step 20 although filing_status had answered status: under review at step 18. In 20 of 20 good runs that went on to serve_party the last answer from filing_status says status: accepted, and no good run got under review. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 18,
@@ -3013,14 +3013,14 @@
         "name": "pay_fee",
         "actor": "FilingClerk"
       },
-      "cause": "pay_fee ran at step 10 although validate_pdf had answered valid: false at step 6. In 21 of 22 good runs the last answer from validate_pdf says valid: true, and no good run that got false went on to pay_fee. The run still reported success.",
+      "cause": "pay_fee ran at step 10 although validate_pdf had answered valid: false at step 6. In 19 of 19 good runs that went on to pay_fee the last answer from validate_pdf says valid: true, and no good run that got false went on to pay_fee. The run still reported success.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after validate_pdf answered valid: false",
           "position": 10,
           "strength": "hard",
-          "summary": "pay_fee ran at step 10 although validate_pdf had answered valid: false at step 6. In 21 of 22 good runs the last answer from validate_pdf says valid: true, and no good run that got false went on to pay_fee.",
+          "summary": "pay_fee ran at step 10 although validate_pdf had answered valid: false at step 6. In 19 of 19 good runs that went on to pay_fee the last answer from validate_pdf says valid: true, and no good run that got false went on to pay_fee.",
           "evidence": [
             {
               "position": 6,

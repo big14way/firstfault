@@ -1,0 +1,18 @@
+Cut-down batches of the payroll desk's runs (bench/outside/payroll/cuts), rules alone, each in an empty TrajectDB, at d066169.
+Every run in the first eleven is a good run.
+
+bank3sal1      4 runs checked: 0 failed, 0 unsure, 4 clean | Failures found: 0 of 0. False alarms: 0 of 4 healthy runs. 
+bank5locked2   7 runs checked: 0 failed, 0 unsure, 7 clean | Failures found: 0 of 0. False alarms: 0 of 7 healthy runs. 
+bank5off3      8 runs checked: 0 failed, 0 unsure, 8 clean | Failures found: 0 of 0. False alarms: 0 of 8 healthy runs. 
+bank5sal3      8 runs checked: 0 failed, 0 unsure, 8 clean | Failures found: 0 of 0. False alarms: 0 of 8 healthy runs. 
+bank9sal1      11 runs checked: 0 failed, 0 unsure, 11 clean | Failures found: 0 of 0. False alarms: 0 of 11 healthy runs. 
+off10bank3     13 runs checked: 0 failed, 0 unsure, 13 clean | Failures found: 0 of 0. False alarms: 0 of 13 healthy runs. 
+off10sal3      13 runs checked: 0 failed, 0 unsure, 13 clean | Failures found: 0 of 0. False alarms: 0 of 13 healthy runs. 
+off5sal3       8 runs checked: 0 failed, 0 unsure, 8 clean | Failures found: 0 of 0. False alarms: 0 of 8 healthy runs. 
+sal8bank2      10 runs checked: 0 failed, 0 unsure, 10 clean | Failures found: 0 of 0. False alarms: 0 of 10 healthy runs. 
+sal8off2       10 runs checked: 0 failed, 0 unsure, 10 clean | Failures found: 0 of 0. False alarms: 0 of 10 healthy runs. 
+rand-5         10 runs checked: 0 failed, 0 unsure, 10 clean | Failures found: 0 of 0. False alarms: 0 of 10 healthy runs. 
+bank-video     13 runs checked: 0 failed, 1 unsure, 12 clean | Failures found: 0 of 0. False alarms: 0 of 13 healthy runs, and 1 more marked unsure. 
+good+28        27 runs checked: 0 failed, 5 unsure, 22 clean | Failures found: 0 of 1 (1 if the runs marked unsure are counted). False alarms: 0 of 26 healthy runs, and 4 more marked unsure. 
+pair29-48      28 runs checked: 0 failed, 6 unsure, 22 clean | Failures found: 0 of 2 (2 if the runs marked unsure are counted). False alarms: 0 of 26 healthy runs, and 4 more marked unsure. 
+twins29-75     28 runs checked: 0 failed, 6 unsure, 22 clean | Failures found: 0 of 2 (2 if the runs marked unsure are counted). False alarms: 0 of 26 healthy runs, and 4 more marked unsure. 
