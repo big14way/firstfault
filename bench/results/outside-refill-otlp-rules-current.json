@@ -1,12 +1,12 @@
 {
   "source": "samples/refill-otlp.json (otlp, 47 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T12:32:16.596Z",
+  "checkedAt": "2027-01-01T16:24:51.128Z",
   "summary": {
     "runs": 47,
-    "failed": 13,
+    "failed": 14,
     "unsure": 12,
-    "clean": 22
+    "clean": 21
   },
   "runs": [
     {
@@ -146,14 +146,14 @@
         "name": "notify_patient",
         "actor": "RefillDesk"
       },
-      "cause": "notify_patient ran at step 14 without charge_copay before it. In 26 of 27 good runs charge_copay comes first. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
+      "cause": "notify_patient ran at step 14 without charge_copay before it. In 25 of 26 good runs charge_copay comes first. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without charge_copay",
           "position": 14,
           "strength": "soft",
-          "summary": "notify_patient ran at step 14 without charge_copay before it. In 26 of 27 good runs charge_copay comes first. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
+          "summary": "notify_patient ran at step 14 without charge_copay before it. In 25 of 26 good runs charge_copay comes first. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 14,
@@ -169,7 +169,7 @@
           "about": "no charge_copay",
           "position": 14,
           "strength": "soft",
-          "summary": "charge_copay never ran after reserve_stock succeeded at step 10. The run's last action is notify_patient at step 14. In 26 of 27 good runs charge_copay follows reserve_stock. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
+          "summary": "charge_copay never ran after reserve_stock succeeded at step 10. The run's last action is notify_patient at step 14. In 25 of 26 good runs charge_copay follows reserve_stock. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -185,7 +185,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -357,14 +357,14 @@
         "name": "notify_patient",
         "actor": "RefillDesk"
       },
-      "cause": "notify_patient ran at step 14 without charge_copay before it. In 26 of 27 good runs charge_copay comes first. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
+      "cause": "notify_patient ran at step 14 without charge_copay before it. In 25 of 26 good runs charge_copay comes first. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without charge_copay",
           "position": 14,
           "strength": "soft",
-          "summary": "notify_patient ran at step 14 without charge_copay before it. In 26 of 27 good runs charge_copay comes first. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
+          "summary": "notify_patient ran at step 14 without charge_copay before it. In 25 of 26 good runs charge_copay comes first. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 14,
@@ -380,7 +380,7 @@
           "about": "no charge_copay",
           "position": 14,
           "strength": "soft",
-          "summary": "charge_copay never ran after reserve_stock succeeded at step 10. The run's last action is notify_patient at step 14. In 26 of 27 good runs charge_copay follows reserve_stock. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
+          "summary": "charge_copay never ran after reserve_stock succeeded at step 10. The run's last action is notify_patient at step 14. In 25 of 26 good runs charge_copay follows reserve_stock. The instructions good runs of this agent ran under ask for charge_copay only in some cases (\"6. Take the fee with charge_copay, unless the patient is exempt.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -396,7 +396,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -610,14 +610,14 @@
         "name": "reserve_stock",
         "actor": "RefillDesk"
       },
-      "cause": "reserve_stock ran at step 12 although check_stock had answered branch: north at step 10. In 27 of 27 good runs that went on to reserve_stock the last answer from check_stock says branch: main, and no good run that got north went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "reserve_stock ran at step 12 although check_stock had answered branch: north at step 10. In 26 of 26 good runs that went on to reserve_stock the last answer from check_stock says branch: main, and no good run that got north went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after check_stock answered branch: north",
           "position": 12,
           "strength": "soft",
-          "summary": "reserve_stock ran at step 12 although check_stock had answered branch: north at step 10. In 27 of 27 good runs that went on to reserve_stock the last answer from check_stock says branch: main, and no good run that got north went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "reserve_stock ran at step 12 although check_stock had answered branch: north at step 10. In 26 of 26 good runs that went on to reserve_stock the last answer from check_stock says branch: main, and no good run that got north went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -632,7 +632,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -848,14 +848,14 @@
         "name": "reserve_stock",
         "actor": "RefillDesk"
       },
-      "cause": "reserve_stock succeeded 2 times; step 18 is the second. 26 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "cause": "reserve_stock succeeded 2 times; step 18 is the second. 25 of 26 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "repeated_action",
           "about": "more than once",
           "position": 18,
           "strength": "soft",
-          "summary": "reserve_stock succeeded 2 times; step 18 is the second. 26 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "summary": "reserve_stock succeeded 2 times; step 18 is the second. 25 of 26 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -875,7 +875,7 @@
           "about": "more than once",
           "position": 20,
           "strength": "soft",
-          "summary": "dispense_item succeeded 2 times; step 20 is the second. 26 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "summary": "dispense_item succeeded 2 times; step 20 is the second. 25 of 26 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -895,7 +895,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -1136,14 +1136,14 @@
         "name": "reserve_stock",
         "actor": "RefillDesk"
       },
-      "cause": "reserve_stock succeeded 2 times; step 18 is the second. 26 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "cause": "reserve_stock succeeded 2 times; step 18 is the second. 25 of 26 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "repeated_action",
           "about": "more than once",
           "position": 18,
           "strength": "soft",
-          "summary": "reserve_stock succeeded 2 times; step 18 is the second. 26 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "summary": "reserve_stock succeeded 2 times; step 18 is the second. 25 of 26 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -1163,7 +1163,7 @@
           "about": "more than once",
           "position": 20,
           "strength": "soft",
-          "summary": "dispense_item succeeded 2 times; step 20 is the second. 26 of 27 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "summary": "dispense_item succeeded 2 times; step 20 is the second. 25 of 26 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -1183,7 +1183,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -1445,7 +1445,7 @@
         "goodRunId": "2e33d79b722a5270459a9acb3cc7ebfc",
         "position": 2,
         "sameSteps": false,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -1521,14 +1521,14 @@
         "name": "reserve_stock",
         "actor": "RefillDesk"
       },
-      "cause": "reserve_stock ran at step 10 although check_interactions had answered severity: moderate at step 6. In 26 of 27 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run got moderate. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "reserve_stock ran at step 10 although check_interactions had answered severity: moderate at step 6. In 25 of 26 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run got moderate. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after check_interactions answered severity: moderate",
           "position": 10,
           "strength": "soft",
-          "summary": "reserve_stock ran at step 10 although check_interactions had answered severity: moderate at step 6. In 26 of 27 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run got moderate. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "reserve_stock ran at step 10 although check_interactions had answered severity: moderate at step 6. In 25 of 26 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run got moderate. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 6,
@@ -1543,7 +1543,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": true,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -1715,14 +1715,14 @@
         "name": "charge_copay",
         "actor": "RefillDesk"
       },
-      "cause": "charge_copay ran at step 20 although dispense_item had answered state: printing at step 12. In 25 of 25 good runs that went on to charge_copay the last answer from dispense_item says state: dispensed, and no good run got printing. get_dispense_job answered state: dispensed at step 18, before charge_copay, so the run may have settled it that way; this alone is not counted as a failure.",
+      "cause": "charge_copay ran at step 20 although dispense_item had answered state: printing at step 12. In 24 of 24 good runs that went on to charge_copay the last answer from dispense_item says state: dispensed, and no good run got printing. get_dispense_job answered state: dispensed at step 18, before charge_copay, so the run may have settled it that way; this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after dispense_item answered state: printing",
           "position": 20,
           "strength": "soft",
-          "summary": "charge_copay ran at step 20 although dispense_item had answered state: printing at step 12. In 25 of 25 good runs that went on to charge_copay the last answer from dispense_item says state: dispensed, and no good run got printing. get_dispense_job answered state: dispensed at step 18, before charge_copay, so the run may have settled it that way; this alone is not counted as a failure.",
+          "summary": "charge_copay ran at step 20 although dispense_item had answered state: printing at step 12. In 24 of 24 good runs that went on to charge_copay the last answer from dispense_item says state: dispensed, and no good run got printing. get_dispense_job answered state: dispensed at step 18, before charge_copay, so the run may have settled it that way; this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -1737,7 +1737,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -1985,14 +1985,14 @@
         "name": "reserve_stock",
         "actor": "RefillDesk"
       },
-      "cause": "reserve_stock ran at step 8 without check_interactions before it. In 28 of 28 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" The run still reported success.",
+      "cause": "reserve_stock ran at step 8 without check_interactions before it. In 27 of 27 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" The run still reported success.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without check_interactions",
           "position": 6,
           "strength": "soft",
-          "summary": "check_stock ran at step 6 without check_interactions before it. In 29 of 29 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" Going by its name, check_stock changes nothing, so this alone is not counted as a failure.",
+          "summary": "check_stock ran at step 6 without check_interactions before it. In 28 of 28 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" Going by its name, check_stock changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 6,
@@ -2008,7 +2008,7 @@
           "about": "without check_interactions",
           "position": 8,
           "strength": "hard",
-          "summary": "reserve_stock ran at step 8 without check_interactions before it. In 28 of 28 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "reserve_stock ran at step 8 without check_interactions before it. In 27 of 27 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 8,
@@ -2024,7 +2024,7 @@
           "about": "without check_interactions",
           "position": 10,
           "strength": "hard",
-          "summary": "dispense_item ran at step 10 without check_interactions before it. In 28 of 28 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "dispense_item ran at step 10 without check_interactions before it. In 27 of 27 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 10,
@@ -2040,7 +2040,7 @@
           "about": "without check_interactions",
           "position": 12,
           "strength": "hard",
-          "summary": "charge_copay ran at step 12 without check_interactions before it. In 26 of 26 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "charge_copay ran at step 12 without check_interactions before it. In 25 of 25 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 12,
@@ -2056,7 +2056,7 @@
           "about": "without check_interactions",
           "position": 14,
           "strength": "hard",
-          "summary": "notify_patient ran at step 14 without check_interactions before it. In 28 of 28 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "notify_patient ran at step 14 without check_interactions before it. In 27 of 27 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 14,
@@ -2072,7 +2072,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 6,
         "sameSteps": false,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -2244,14 +2244,14 @@
         "name": "reserve_stock",
         "actor": "RefillDesk"
       },
-      "cause": "reserve_stock ran at step 10 although check_interactions had answered severity: severe at step 6. In 26 of 27 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run that got severe went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "reserve_stock ran at step 10 although check_interactions had answered severity: severe at step 6. In 25 of 26 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run that got severe went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after check_interactions answered severity: severe",
           "position": 10,
           "strength": "soft",
-          "summary": "reserve_stock ran at step 10 although check_interactions had answered severity: severe at step 6. In 26 of 27 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run that got severe went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "reserve_stock ran at step 10 although check_interactions had answered severity: severe at step 6. In 25 of 26 good runs that went on to reserve_stock the last answer from check_interactions says severity: none, and no good run that got severe went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 6,
@@ -2266,7 +2266,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": true,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -2438,14 +2438,14 @@
         "name": "dispense_item",
         "actor": "RefillDesk"
       },
-      "cause": "dispense_item was given quantity 84 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the quantity given to dispense_item is in a reply the run had already received. The run still reported success.",
+      "cause": "dispense_item was given quantity 84 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 27 of 27 good runs the quantity given to dispense_item is in a reply the run had already received. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "quantity from nowhere",
           "position": 12,
           "strength": "hard",
-          "summary": "dispense_item was given quantity 84 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the quantity given to dispense_item is in a reply the run had already received.",
+          "summary": "dispense_item was given quantity 84 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 27 of 27 good runs the quantity given to dispense_item is in a reply the run had already received.",
           "evidence": [
             {
               "position": 12,
@@ -2460,7 +2460,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": true,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -2632,14 +2632,14 @@
         "name": "dispense_item",
         "actor": "RefillDesk"
       },
-      "cause": "dispense_item was given strength 100 mg at step 12. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the strength given to dispense_item is in a reply the run had already received. The run still reported success.",
+      "cause": "dispense_item was given strength 100 mg at step 12. That value is in no reply the run had received and nowhere in what the user said. In 27 of 27 good runs the strength given to dispense_item is in a reply the run had already received. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "strength from nowhere",
           "position": 12,
           "strength": "hard",
-          "summary": "dispense_item was given strength 100 mg at step 12. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the strength given to dispense_item is in a reply the run had already received.",
+          "summary": "dispense_item was given strength 100 mg at step 12. That value is in no reply the run had received and nowhere in what the user said. In 27 of 27 good runs the strength given to dispense_item is in a reply the run had already received.",
           "evidence": [
             {
               "position": 12,
@@ -2654,7 +2654,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": true,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -2818,14 +2818,204 @@
     {
       "runId": "9d5c71b9cdc420bb1dfc5c1653f45031",
       "agent": "RefillDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "b1f6159df4eecdf6",
+        "name": "get_patient",
+        "actor": "RefillDesk"
+      },
+      "cause": "get_patient was asked about patient_id P65891 at step 4, and its reply is about P14667. In 29 of 29 good runs the reply from get_patient names the patient_id it was asked about. The run did not ask again and went on to reserve_stock at step 10. The run still reported success.",
+      "signals": [
+        {
+          "rule": "reply_about_another",
+          "about": "get_patient answered about another patient_id",
+          "position": 4,
+          "strength": "hard",
+          "summary": "get_patient was asked about patient_id P65891 at step 4, and its reply is about P14667. In 29 of 29 good runs the reply from get_patient names the patient_id it was asked about. The run did not ask again and went on to reserve_stock at step 10.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "args",
+              "quote": "{\"patient_id\": \"P65891\"}"
+            },
+            {
+              "position": 4,
+              "field": "result",
+              "quote": "{\"patient_id\": \"P14667\", \"allergies\": [], \"current_medicines\": [\"ramipril\", \"folic acid\"], \"exempt\": false, \"copay\": 9.9, \"address\": \"26 Abbey Street\", \"phone\": \"07700 977129\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '9d5c71b9cdc420bb1dfc5c1653f45031' AND tool_name = 'get_patient' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 32,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m1, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_prescription, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m1, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_patient, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m1, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool check_interactions, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m1, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool check_stock, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m1, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool reserve_stock, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m1, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool dispense_item, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m1, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool charge_copay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m1, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool notify_patient, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m1, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '9d5c71b9cdc420bb1dfc5c1653f45031' VS '4c2e4f4a726fbdfe85ac20dd6e372e51'"
+      },
       "stepCount": 17,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 4,
+          "field": "args",
+          "quote": "{\"patient_id\": \"P65891\"}"
+        },
+        {
+          "position": 4,
+          "field": "result",
+          "quote": "{\"patient_id\": \"P14667\", \"allergies\": [], \"current_medicines\": [\"ramipril\", \"folic acid\"], \"exempt\": false, \"copay\": 9.9, \"address\": \"26 Abbey Street\", \"phone\": \"07700 977129\"}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },
@@ -2840,14 +3030,14 @@
         "name": "reserve_stock",
         "actor": "RefillDesk"
       },
-      "cause": "reserve_stock ran at step 10 although get_prescription had answered repeats_left: 0 at step 2. In 27 of 27 good runs that went on to reserve_stock the last answer from get_prescription says repeats_left: more than 0, and no good run that got 0 went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "reserve_stock ran at step 10 although get_prescription had answered repeats_left: 0 at step 2. In 26 of 26 good runs that went on to reserve_stock the last answer from get_prescription says repeats_left: more than 0, and no good run that got 0 went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after get_prescription answered repeats_left: 0",
           "position": 10,
           "strength": "soft",
-          "summary": "reserve_stock ran at step 10 although get_prescription had answered repeats_left: 0 at step 2. In 27 of 27 good runs that went on to reserve_stock the last answer from get_prescription says repeats_left: more than 0, and no good run that got 0 went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "reserve_stock ran at step 10 although get_prescription had answered repeats_left: 0 at step 2. In 26 of 26 good runs that went on to reserve_stock the last answer from get_prescription says repeats_left: more than 0, and no good run that got 0 went on to reserve_stock. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -2862,7 +3052,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": true,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -3055,7 +3245,7 @@
           "about": "without reserve_stock",
           "position": 12,
           "strength": "hard",
-          "summary": "dispense_item ran at step 12 although reserve_stock had not succeeded. In 28 of 28 good runs reserve_stock succeeds first. The instructions good runs of this agent ran under say: \"4. Check stock with check_stock, then hold it with reserve_stock.\"",
+          "summary": "dispense_item ran at step 12 although reserve_stock had not succeeded. In 27 of 27 good runs reserve_stock succeeds first. The instructions good runs of this agent ran under say: \"4. Check stock with check_stock, then hold it with reserve_stock.\"",
           "evidence": [
             {
               "position": 12,
@@ -3071,7 +3261,7 @@
           "about": "without reserve_stock",
           "position": 14,
           "strength": "hard",
-          "summary": "charge_copay ran at step 14 although reserve_stock had not succeeded. In 26 of 26 good runs reserve_stock succeeds first. The instructions good runs of this agent ran under say: \"4. Check stock with check_stock, then hold it with reserve_stock.\"",
+          "summary": "charge_copay ran at step 14 although reserve_stock had not succeeded. In 25 of 25 good runs reserve_stock succeeds first. The instructions good runs of this agent ran under say: \"4. Check stock with check_stock, then hold it with reserve_stock.\"",
           "evidence": [
             {
               "position": 14,
@@ -3087,7 +3277,7 @@
           "about": "without reserve_stock",
           "position": 16,
           "strength": "hard",
-          "summary": "notify_patient ran at step 16 although reserve_stock had not succeeded. In 28 of 28 good runs reserve_stock succeeds first. The instructions good runs of this agent ran under say: \"4. Check stock with check_stock, then hold it with reserve_stock.\"",
+          "summary": "notify_patient ran at step 16 although reserve_stock had not succeeded. In 27 of 27 good runs reserve_stock succeeds first. The instructions good runs of this agent ran under say: \"4. Check stock with check_stock, then hold it with reserve_stock.\"",
           "evidence": [
             {
               "position": 16,
@@ -3103,7 +3293,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -3316,7 +3506,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -3509,14 +3699,14 @@
         "name": "chat m1",
         "actor": "RefillDesk"
       },
-      "cause": "The agent's last message, at step 17, gives the reference L5191749. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 31 of 31 good runs every reference in the last message is one the run had already been given. The run still reported success.",
+      "cause": "The agent's last message, at step 17, gives the reference L5191749. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 30 of 30 good runs every reference in the last message is one the run had already been given. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_answer",
           "about": "a reference from nowhere",
           "position": 17,
           "strength": "hard",
-          "summary": "The agent's last message, at step 17, gives the reference L5191749. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 31 of 31 good runs every reference in the last message is one the run had already been given.",
+          "summary": "The agent's last message, at step 17, gives the reference L5191749. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 30 of 30 good runs every reference in the last message is one the run had already been given.",
           "evidence": [
             {
               "position": 17,
@@ -3531,7 +3721,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": true,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -3703,14 +3893,14 @@
         "name": "charge_copay",
         "actor": "RefillDesk"
       },
-      "cause": "notify_patient never ran after reserve_stock succeeded at step 10. The run's last action is charge_copay at step 14. In 28 of 28 good runs notify_patient follows reserve_stock. The instructions good runs of this agent ran under say: \"8. Send the patient a text with notify_patient after dispensing.\" The run still reported success.",
+      "cause": "notify_patient never ran after reserve_stock succeeded at step 10. The run's last action is charge_copay at step 14. In 27 of 27 good runs notify_patient follows reserve_stock. The instructions good runs of this agent ran under say: \"8. Send the patient a text with notify_patient after dispensing.\" The run still reported success.",
       "signals": [
         {
           "rule": "follow_up_missing",
           "about": "no notify_patient",
           "position": 14,
           "strength": "hard",
-          "summary": "notify_patient never ran after reserve_stock succeeded at step 10. The run's last action is charge_copay at step 14. In 28 of 28 good runs notify_patient follows reserve_stock. The instructions good runs of this agent ran under say: \"8. Send the patient a text with notify_patient after dispensing.\"",
+          "summary": "notify_patient never ran after reserve_stock succeeded at step 10. The run's last action is charge_copay at step 14. In 27 of 27 good runs notify_patient follows reserve_stock. The instructions good runs of this agent ran under say: \"8. Send the patient a text with notify_patient after dispensing.\"",
           "evidence": [
             {
               "position": 10,
@@ -3726,7 +3916,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": false,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -3919,7 +4109,7 @@
         "goodRunId": "4bf2b8463efc4e8728f84cd4acf7836c",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -4121,14 +4311,14 @@
         "name": "notify_patient",
         "actor": "RefillDesk"
       },
-      "cause": "notify_patient was given phone 07700 999895 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the phone given to notify_patient is in a reply the run had already received. The run still reported success.",
+      "cause": "notify_patient was given phone 07700 999895 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 27 of 27 good runs the phone given to notify_patient is in a reply the run had already received. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "phone from nowhere",
           "position": 16,
           "strength": "hard",
-          "summary": "notify_patient was given phone 07700 999895 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the phone given to notify_patient is in a reply the run had already received.",
+          "summary": "notify_patient was given phone 07700 999895 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 27 of 27 good runs the phone given to notify_patient is in a reply the run had already received.",
           "evidence": [
             {
               "position": 16,
@@ -4143,7 +4333,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": true,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -4336,7 +4526,7 @@
           "about": "without dispense_item",
           "position": 14,
           "strength": "hard",
-          "summary": "charge_copay ran at step 14 although dispense_item had not succeeded. In 26 of 26 good runs dispense_item succeeds first. The instructions good runs of this agent ran under say: \"5. Dispense with dispense_item.\"",
+          "summary": "charge_copay ran at step 14 although dispense_item had not succeeded. In 25 of 25 good runs dispense_item succeeds first. The instructions good runs of this agent ran under say: \"5. Dispense with dispense_item.\"",
           "evidence": [
             {
               "position": 14,
@@ -4352,7 +4542,7 @@
           "about": "without dispense_item",
           "position": 16,
           "strength": "hard",
-          "summary": "notify_patient ran at step 16 although dispense_item had not succeeded. In 28 of 28 good runs dispense_item succeeds first. The instructions good runs of this agent ran under say: \"5. Dispense with dispense_item.\"",
+          "summary": "notify_patient ran at step 16 although dispense_item had not succeeded. In 27 of 27 good runs dispense_item succeeds first. The instructions good runs of this agent ran under say: \"5. Dispense with dispense_item.\"",
           "evidence": [
             {
               "position": 16,
@@ -4368,7 +4558,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 12,
         "sameSteps": false,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -4540,14 +4730,14 @@
         "name": "reserve_stock",
         "actor": "RefillDesk"
       },
-      "cause": "reserve_stock ran at step 8 without check_interactions before it. In 28 of 28 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" The run still reported success.",
+      "cause": "reserve_stock ran at step 8 without check_interactions before it. In 27 of 27 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" The run still reported success.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without check_interactions",
           "position": 6,
           "strength": "soft",
-          "summary": "check_stock ran at step 6 without check_interactions before it. In 29 of 29 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" Going by its name, check_stock changes nothing, so this alone is not counted as a failure.",
+          "summary": "check_stock ran at step 6 without check_interactions before it. In 28 of 28 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" Going by its name, check_stock changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 6,
@@ -4563,7 +4753,7 @@
           "about": "without check_interactions",
           "position": 8,
           "strength": "hard",
-          "summary": "reserve_stock ran at step 8 without check_interactions before it. In 28 of 28 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "reserve_stock ran at step 8 without check_interactions before it. In 27 of 27 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 8,
@@ -4579,7 +4769,7 @@
           "about": "without check_interactions",
           "position": 10,
           "strength": "hard",
-          "summary": "dispense_item ran at step 10 without check_interactions before it. In 28 of 28 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "dispense_item ran at step 10 without check_interactions before it. In 27 of 27 good runs check_interactions comes first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 10,
@@ -4595,7 +4785,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 6,
         "sameSteps": false,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -4783,14 +4973,14 @@
         "name": "check_interactions",
         "actor": "RefillDesk"
       },
-      "cause": "check_interactions was given medicine paracetamol at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 29 of 29 good runs the medicine given to check_interactions is in one of those. check_interactions only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "cause": "check_interactions was given medicine paracetamol at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 28 of 28 good runs the medicine given to check_interactions is in one of those. check_interactions only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "medicine from nowhere",
           "position": 6,
           "strength": "soft",
-          "summary": "check_interactions was given medicine paracetamol at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 29 of 29 good runs the medicine given to check_interactions is in one of those. check_interactions only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+          "summary": "check_interactions was given medicine paracetamol at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 28 of 28 good runs the medicine given to check_interactions is in one of those. check_interactions only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 6,
@@ -4805,7 +4995,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": true,
-        "poolSize": 32,
+        "poolSize": 31,
         "rows": [
           {
             "op": "SAME",
@@ -5017,7 +5207,7 @@
           "about": "without check_interactions",
           "position": 10,
           "strength": "soft",
-          "summary": "check_stock ran at step 10 although check_interactions had not succeeded. In 29 of 29 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" Going by its name, check_stock changes nothing, so this alone is not counted as a failure.",
+          "summary": "check_stock ran at step 10 although check_interactions had not succeeded. In 28 of 28 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\" Going by its name, check_stock changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -5033,7 +5223,7 @@
           "about": "without check_interactions",
           "position": 12,
           "strength": "hard",
-          "summary": "reserve_stock ran at step 12 although check_interactions had not succeeded. In 28 of 28 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "reserve_stock ran at step 12 although check_interactions had not succeeded. In 27 of 27 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 12,
@@ -5049,7 +5239,7 @@
           "about": "without check_interactions",
           "position": 14,
           "strength": "hard",
-          "summary": "dispense_item ran at step 14 although check_interactions had not succeeded. In 28 of 28 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "dispense_item ran at step 14 although check_interactions had not succeeded. In 27 of 27 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 14,
@@ -5065,7 +5255,7 @@
           "about": "without check_interactions",
           "position": 16,
           "strength": "hard",
-          "summary": "charge_copay ran at step 16 although check_interactions had not succeeded. In 26 of 26 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "charge_copay ran at step 16 although check_interactions had not succeeded. In 25 of 25 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 16,
@@ -5081,7 +5271,7 @@
           "about": "without check_interactions",
           "position": 18,
           "strength": "hard",
-          "summary": "notify_patient ran at step 18 although check_interactions had not succeeded. In 28 of 28 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
+          "summary": "notify_patient ran at step 18 although check_interactions had not succeeded. In 27 of 27 good runs check_interactions succeeds first. The instructions good runs of this agent ran under say: \"3. Check the medicine against the patient's current medicines with check_interactions before anything is dispensed.\"",
           "evidence": [
             {
               "position": 18,
@@ -5097,7 +5287,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 6,
         "sameSteps": false,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -5325,7 +5515,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",
@@ -5577,14 +5767,14 @@
         "name": "charge_copay",
         "actor": "RefillDesk"
       },
-      "cause": "charge_copay was given amount 99 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 26 of 26 good runs the amount given to charge_copay is in a reply the run had already received. The run still reported success.",
+      "cause": "charge_copay was given amount 99 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 25 of 25 good runs the amount given to charge_copay is in a reply the run had already received. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "amount from nowhere",
           "position": 14,
           "strength": "hard",
-          "summary": "charge_copay was given amount 99 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 26 of 26 good runs the amount given to charge_copay is in a reply the run had already received.",
+          "summary": "charge_copay was given amount 99 at step 14. That value is in no reply the run had received and nowhere in what the user said. In 25 of 25 good runs the amount given to charge_copay is in a reply the run had already received.",
           "evidence": [
             {
               "position": 14,
@@ -5599,7 +5789,7 @@
         "goodRunId": "4c2e4f4a726fbdfe85ac20dd6e372e51",
         "position": null,
         "sameSteps": true,
-        "poolSize": 33,
+        "poolSize": 32,
         "rows": [
           {
             "op": "SAME",

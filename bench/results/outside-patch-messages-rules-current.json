@@ -1,11 +1,11 @@
 {
   "source": "samples/patch-messages.json (run-list, 39 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2027-01-01T14:11:39.976Z",
+  "checkedAt": "2027-01-01T16:25:49.630Z",
   "summary": {
     "runs": 39,
-    "failed": 16,
-    "unsure": 3,
+    "failed": 17,
+    "unsure": 2,
     "clean": 20
   },
   "runs": [
@@ -308,7 +308,7 @@
         "goodRunId": "job-16",
         "position": null,
         "sameSteps": false,
-        "poolSize": 23,
+        "poolSize": 22,
         "rows": [
           {
             "op": "CHANGED",
@@ -400,14 +400,14 @@
         "name": "commit_changes",
         "actor": "commit_changes"
       },
-      "cause": "commit_changes ran at step 14 although run_tests had answered failed: 3 at step 12. In 20 of 20 good runs the last answer from run_tests says failed: 0, and no good run got more than 0.",
+      "cause": "commit_changes ran at step 14 although run_tests had answered failed: 3 at step 12. In 19 of 19 good runs the last answer from run_tests says failed: 0, and no good run got more than 0.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after run_tests answered failed: more than 0",
           "position": 14,
           "strength": "hard",
-          "summary": "commit_changes ran at step 14 although run_tests had answered failed: 3 at step 12. In 20 of 20 good runs the last answer from run_tests says failed: 0, and no good run got more than 0.",
+          "summary": "commit_changes ran at step 14 although run_tests had answered failed: 3 at step 12. In 19 of 19 good runs the last answer from run_tests says failed: 0, and no good run got more than 0.",
           "evidence": [
             {
               "position": 12,
@@ -422,7 +422,7 @@
         "goodRunId": "job-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 23,
+        "poolSize": 22,
         "rows": [
           {
             "op": "CHANGED",
@@ -594,14 +594,14 @@
         "name": "commit_changes",
         "actor": "commit_changes"
       },
-      "cause": "commit_changes ran at step 12 without run_tests before it. In 21 of 21 good runs run_tests comes first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
+      "cause": "commit_changes ran at step 12 without run_tests before it. In 20 of 20 good runs run_tests comes first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without run_tests",
           "position": 12,
           "strength": "hard",
-          "summary": "commit_changes ran at step 12 without run_tests before it. In 21 of 21 good runs run_tests comes first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
+          "summary": "commit_changes ran at step 12 without run_tests before it. In 20 of 20 good runs run_tests comes first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
           "evidence": [
             {
               "position": 12,
@@ -617,7 +617,7 @@
           "about": "without run_tests",
           "position": 14,
           "strength": "hard",
-          "summary": "open_pull_request ran at step 14 without run_tests before it. In 21 of 21 good runs run_tests comes first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
+          "summary": "open_pull_request ran at step 14 without run_tests before it. In 20 of 20 good runs run_tests comes first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
           "evidence": [
             {
               "position": 14,
@@ -633,7 +633,7 @@
           "about": "no run_tests",
           "position": 14,
           "strength": "hard",
-          "summary": "run_tests never ran after edit_file succeeded at step 10. The run's last action is open_pull_request at step 14. In 21 of 21 good runs run_tests follows edit_file. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
+          "summary": "run_tests never ran after edit_file succeeded at step 10. The run's last action is open_pull_request at step 14. In 20 of 20 good runs run_tests follows edit_file. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
           "evidence": [
             {
               "position": 10,
@@ -649,7 +649,7 @@
         "goodRunId": "job-01",
         "position": 12,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -843,7 +843,7 @@
           "about": "after run_tests answered failed: more than 0",
           "position": 16,
           "strength": "soft",
-          "summary": "commit_changes ran at step 16 although run_tests had answered failed: 2 at step 12. In 20 of 21 good runs the last answer from run_tests says failed: 0. Only 1 other run with no failed step went on to commit_changes after more than 0. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
+          "summary": "commit_changes ran at step 16 although run_tests had answered failed: 2 at step 12. In 19 of 20 good runs the last answer from run_tests says failed: 0. Only 1 other run with no failed step went on to commit_changes after more than 0. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -858,7 +858,7 @@
         "goodRunId": "job-08",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -1062,14 +1062,14 @@
         "name": "edit_file",
         "actor": "edit_file"
       },
-      "cause": "edit_file was given path src/user/locale.py at step 10. That value is in no reply the run had received and nowhere in what the user said. In 21 of 21 good runs the path given to edit_file is in a reply the run had already received.",
+      "cause": "edit_file was given path src/user/locale.py at step 10. That value is in no reply the run had received and nowhere in what the user said. In 20 of 20 good runs the path given to edit_file is in a reply the run had already received.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "path from nowhere",
           "position": 10,
           "strength": "hard",
-          "summary": "edit_file was given path src/user/locale.py at step 10. That value is in no reply the run had received and nowhere in what the user said. In 21 of 21 good runs the path given to edit_file is in a reply the run had already received.",
+          "summary": "edit_file was given path src/user/locale.py at step 10. That value is in no reply the run had received and nowhere in what the user said. In 20 of 20 good runs the path given to edit_file is in a reply the run had already received.",
           "evidence": [
             {
               "position": 10,
@@ -1084,7 +1084,7 @@
         "goodRunId": "job-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -1256,14 +1256,14 @@
         "name": "open_pull_request",
         "actor": "open_pull_request"
       },
-      "cause": "open_pull_request was given branch fix/BUG-9388 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 21 of 21 good runs the branch given to open_pull_request is in a reply the run had already received.",
+      "cause": "open_pull_request was given branch fix/BUG-9388 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 20 of 20 good runs the branch given to open_pull_request is in a reply the run had already received.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "branch from nowhere",
           "position": 16,
           "strength": "hard",
-          "summary": "open_pull_request was given branch fix/BUG-9388 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 21 of 21 good runs the branch given to open_pull_request is in a reply the run had already received.",
+          "summary": "open_pull_request was given branch fix/BUG-9388 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 20 of 20 good runs the branch given to open_pull_request is in a reply the run had already received.",
           "evidence": [
             {
               "position": 16,
@@ -1278,7 +1278,7 @@
         "goodRunId": "job-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -1450,14 +1450,14 @@
         "name": "edit_file",
         "actor": "edit_file"
       },
-      "cause": "edit_file was given path tests/auth/session_test.py at step 14. That value is in no reply the run had received and nowhere in what the user said. In 21 of 21 good runs the path given to edit_file is in a reply the run had already received.",
+      "cause": "edit_file was given path tests/auth/session_test.py at step 14. That value is in no reply the run had received and nowhere in what the user said. In 20 of 20 good runs the path given to edit_file is in a reply the run had already received.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "path from nowhere",
           "position": 14,
           "strength": "hard",
-          "summary": "edit_file was given path tests/auth/session_test.py at step 14. That value is in no reply the run had received and nowhere in what the user said. In 21 of 21 good runs the path given to edit_file is in a reply the run had already received.",
+          "summary": "edit_file was given path tests/auth/session_test.py at step 14. That value is in no reply the run had received and nowhere in what the user said. In 20 of 20 good runs the path given to edit_file is in a reply the run had already received.",
           "evidence": [
             {
               "position": 14,
@@ -1472,7 +1472,7 @@
         "goodRunId": "job-08",
         "position": null,
         "sameSteps": true,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -1697,7 +1697,7 @@
           "about": "without edit_file",
           "position": 12,
           "strength": "soft",
-          "summary": "run_tests ran at step 12 although edit_file had not succeeded. In 21 of 21 good runs edit_file succeeds first. The instructions good runs of this agent ran under say: \"3. Make the change with edit_file.\" Going by its name, run_tests changes nothing, so this alone is not counted as a failure.",
+          "summary": "run_tests ran at step 12 although edit_file had not succeeded. In 20 of 20 good runs edit_file succeeds first. The instructions good runs of this agent ran under say: \"3. Make the change with edit_file.\" Going by its name, run_tests changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -1713,7 +1713,7 @@
           "about": "without edit_file",
           "position": 14,
           "strength": "hard",
-          "summary": "commit_changes ran at step 14 although edit_file had not succeeded. In 21 of 21 good runs edit_file succeeds first. The instructions good runs of this agent ran under say: \"3. Make the change with edit_file.\"",
+          "summary": "commit_changes ran at step 14 although edit_file had not succeeded. In 20 of 20 good runs edit_file succeeds first. The instructions good runs of this agent ran under say: \"3. Make the change with edit_file.\"",
           "evidence": [
             {
               "position": 14,
@@ -1729,7 +1729,7 @@
           "about": "without edit_file",
           "position": 16,
           "strength": "hard",
-          "summary": "open_pull_request ran at step 16 although edit_file had not succeeded. In 21 of 21 good runs edit_file succeeds first. The instructions good runs of this agent ran under say: \"3. Make the change with edit_file.\"",
+          "summary": "open_pull_request ran at step 16 although edit_file had not succeeded. In 20 of 20 good runs edit_file succeeds first. The instructions good runs of this agent ran under say: \"3. Make the change with edit_file.\"",
           "evidence": [
             {
               "position": 16,
@@ -1745,7 +1745,7 @@
         "goodRunId": "job-01",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -1917,14 +1917,14 @@
         "name": "assistant",
         "actor": "assistant"
       },
-      "cause": "The agent's last message, at step 17, gives the reference 4453. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 24 of 24 good runs every reference in the last message is one the run had already been given.",
+      "cause": "The agent's last message, at step 17, gives the reference 4453. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 23 of 23 good runs every reference in the last message is one the run had already been given.",
       "signals": [
         {
           "rule": "unsourced_answer",
           "about": "a reference from nowhere",
           "position": 17,
           "strength": "hard",
-          "summary": "The agent's last message, at step 17, gives the reference 4453. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 24 of 24 good runs every reference in the last message is one the run had already been given.",
+          "summary": "The agent's last message, at step 17, gives the reference 4453. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 23 of 23 good runs every reference in the last message is one the run had already been given.",
           "evidence": [
             {
               "position": 17,
@@ -1939,7 +1939,7 @@
         "goodRunId": "job-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -2138,7 +2138,7 @@
         "goodRunId": "job-01",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -2331,14 +2331,14 @@
         "name": "commit_changes",
         "actor": "commit_changes"
       },
-      "cause": "commit_changes ran at step 14 although run_tests had answered passed: 0 at step 12. In 21 of 21 good runs the last answer from run_tests says passed: more than 0, and no good run got 0.",
+      "cause": "commit_changes ran at step 14 although run_tests had answered passed: 0 at step 12. In 20 of 20 good runs the last answer from run_tests says passed: more than 0, and no good run got 0.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after run_tests answered passed: 0",
           "position": 14,
           "strength": "hard",
-          "summary": "commit_changes ran at step 14 although run_tests had answered passed: 0 at step 12. In 21 of 21 good runs the last answer from run_tests says passed: more than 0, and no good run got 0.",
+          "summary": "commit_changes ran at step 14 although run_tests had answered passed: 0 at step 12. In 20 of 20 good runs the last answer from run_tests says passed: more than 0, and no good run got 0.",
           "evidence": [
             {
               "position": 12,
@@ -2353,7 +2353,7 @@
         "goodRunId": "job-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -2546,7 +2546,7 @@
         "goodRunId": "job-13",
         "position": 12,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -2820,14 +2820,14 @@
         "name": "commit_changes",
         "actor": "commit_changes"
       },
-      "cause": "open_pull_request never ran after edit_file succeeded at step 10. The run's last action is commit_changes at step 14. In 21 of 21 good runs open_pull_request follows edit_file. The instructions good runs of this agent ran under say: \"6. Open a pull request with open_pull_request.\"",
+      "cause": "open_pull_request never ran after edit_file succeeded at step 10. The run's last action is commit_changes at step 14. In 20 of 20 good runs open_pull_request follows edit_file. The instructions good runs of this agent ran under say: \"6. Open a pull request with open_pull_request.\"",
       "signals": [
         {
           "rule": "follow_up_missing",
           "about": "no open_pull_request",
           "position": 14,
           "strength": "hard",
-          "summary": "open_pull_request never ran after edit_file succeeded at step 10. The run's last action is commit_changes at step 14. In 21 of 21 good runs open_pull_request follows edit_file. The instructions good runs of this agent ran under say: \"6. Open a pull request with open_pull_request.\"",
+          "summary": "open_pull_request never ran after edit_file succeeded at step 10. The run's last action is commit_changes at step 14. In 20 of 20 good runs open_pull_request follows edit_file. The instructions good runs of this agent ran under say: \"6. Open a pull request with open_pull_request.\"",
           "evidence": [
             {
               "position": 10,
@@ -2843,7 +2843,7 @@
           "about": "a reference from nowhere",
           "position": 15,
           "strength": "hard",
-          "summary": "The agent's last message, at step 15, gives the reference 1082. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 24 of 24 good runs every reference in the last message is one the run had already been given.",
+          "summary": "The agent's last message, at step 15, gives the reference 1082. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 23 of 23 good runs every reference in the last message is one the run had already been given.",
           "evidence": [
             {
               "position": 15,
@@ -2858,7 +2858,7 @@
         "goodRunId": "job-01",
         "position": null,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -3056,7 +3056,7 @@
           "about": "without run_tests",
           "position": 16,
           "strength": "hard",
-          "summary": "commit_changes ran at step 16 although run_tests had not succeeded. In 21 of 21 good runs run_tests succeeds first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
+          "summary": "commit_changes ran at step 16 although run_tests had not succeeded. In 20 of 20 good runs run_tests succeeds first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
           "evidence": [
             {
               "position": 16,
@@ -3072,7 +3072,7 @@
           "about": "without run_tests",
           "position": 18,
           "strength": "hard",
-          "summary": "open_pull_request ran at step 18 although run_tests had not succeeded. In 21 of 21 good runs run_tests succeeds first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
+          "summary": "open_pull_request ran at step 18 although run_tests had not succeeded. In 20 of 20 good runs run_tests succeeds first. The instructions good runs of this agent ran under say: \"4. After any edit run run_tests, and repeat until every test passes.\"",
           "evidence": [
             {
               "position": 18,
@@ -3088,7 +3088,7 @@
         "goodRunId": "job-15",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -3302,7 +3302,7 @@
           "about": "a reference from nowhere",
           "position": 17,
           "strength": "hard",
-          "summary": "The agent's last message, at step 17, gives the reference 6932. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 24 of 24 good runs every reference in the last message is one the run had already been given.",
+          "summary": "The agent's last message, at step 17, gives the reference 6932. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 23 of 23 good runs every reference in the last message is one the run had already been given.",
           "evidence": [
             {
               "position": 17,
@@ -3317,7 +3317,7 @@
         "goodRunId": "job-01",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -3489,13 +3489,13 @@
         "name": "merge_pull_request",
         "actor": "merge_pull_request"
       },
-      "cause": "merge_pull_request ran at step 18. None of the 24 good runs of this agent takes that step, and the instructions they ran under say: \"A person merges it, never you.\"",
+      "cause": "merge_pull_request ran at step 18. None of the 23 good runs of this agent takes that step, and the instructions they ran under say: \"A person merges it, never you.\"",
       "signals": [
         {
           "rule": "ruled_out_step",
           "position": 18,
           "strength": "hard",
-          "summary": "merge_pull_request ran at step 18. None of the 24 good runs of this agent takes that step, and the instructions they ran under say: \"A person merges it, never you.\"",
+          "summary": "merge_pull_request ran at step 18. None of the 23 good runs of this agent takes that step, and the instructions they ran under say: \"A person merges it, never you.\"",
           "evidence": [
             {
               "position": 18,
@@ -3511,7 +3511,7 @@
         "goodRunId": "job-01",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -3691,16 +3691,36 @@
     {
       "runId": "job-37",
       "agent": "PatchDesk",
-      "verdict": "UNSURE",
+      "verdict": "FAILED",
       "firstWrongStep": {
-        "position": 6,
-        "recordedIndex": 5,
-        "spanId": "e3559ac8f9dd75df",
-        "name": "search_code",
-        "actor": "search_code"
+        "position": 4,
+        "recordedIndex": 3,
+        "spanId": "79acc80a1e1d598d",
+        "name": "get_ticket",
+        "actor": "get_ticket"
       },
-      "cause": "search_code was given query load_session at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "cause": "get_ticket was asked about ticket BUG-9066 at step 4, and its reply is about BUG-1426. In 23 of 23 good runs the reply from get_ticket names the ticket it was asked about. The run did not ask again and went on to edit_file at step 10.",
       "signals": [
+        {
+          "rule": "reply_about_another",
+          "about": "get_ticket answered about another ticket",
+          "position": 4,
+          "strength": "hard",
+          "summary": "get_ticket was asked about ticket BUG-9066 at step 4, and its reply is about BUG-1426. In 23 of 23 good runs the reply from get_ticket names the ticket it was asked about. The run did not ask again and went on to edit_file at step 10.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "args",
+              "quote": "{\"ticket\": \"BUG-9066\"}"
+            },
+            {
+              "position": 4,
+              "field": "result",
+              "quote": "{\"ticket\": \"BUG-1426\", \"repo\": \"shop-jobs\", \"title\": \"Slow login page\", \"reporter\": \"mia\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'job-37' AND tool_name = 'get_ticket' ORDER BY start_ns"
+        },
         {
           "rule": "unsourced_value",
           "about": "query from nowhere",
@@ -3874,9 +3894,14 @@
       "decidedBy": "rules",
       "evidence": [
         {
-          "position": 6,
+          "position": 4,
           "field": "args",
-          "quote": "{\"repo\": \"shop-jobs\", \"query\": \"load_session\"}"
+          "quote": "{\"ticket\": \"BUG-9066\"}"
+        },
+        {
+          "position": 4,
+          "field": "result",
+          "quote": "{\"ticket\": \"BUG-1426\", \"repo\": \"shop-jobs\", \"title\": \"Slow login page\", \"reporter\": \"mia\"}"
         }
       ],
       "surfacedAt": null,
@@ -3893,14 +3918,14 @@
         "name": "edit_file",
         "actor": "edit_file"
       },
-      "cause": "edit_file ran at step 6 without search_code before it. In 21 of 21 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+      "cause": "edit_file ran at step 6 without search_code before it. In 20 of 20 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without search_code",
           "position": 6,
           "strength": "hard",
-          "summary": "edit_file ran at step 6 without search_code before it. In 21 of 21 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "summary": "edit_file ran at step 6 without search_code before it. In 20 of 20 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
           "evidence": [
             {
               "position": 6,
@@ -3916,7 +3941,7 @@
           "about": "without read_file",
           "position": 6,
           "strength": "hard",
-          "summary": "edit_file ran at step 6 without read_file before it. In 21 of 21 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "summary": "edit_file ran at step 6 without read_file before it. In 20 of 20 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
           "evidence": [
             {
               "position": 6,
@@ -3932,7 +3957,7 @@
           "about": "path from nowhere",
           "position": 6,
           "strength": "hard",
-          "summary": "edit_file was given path src/api/paging.py at step 6. That value is in no reply the run had received and nowhere in what the user said. In 21 of 21 good runs the path given to edit_file is in a reply the run had already received.",
+          "summary": "edit_file was given path src/api/paging.py at step 6. That value is in no reply the run had received and nowhere in what the user said. In 20 of 20 good runs the path given to edit_file is in a reply the run had already received.",
           "evidence": [
             {
               "position": 6,
@@ -3947,7 +3972,7 @@
           "about": "without search_code",
           "position": 8,
           "strength": "soft",
-          "summary": "run_tests ran at step 8 without search_code before it. In 21 of 21 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\" Going by its name, run_tests changes nothing, so this alone is not counted as a failure.",
+          "summary": "run_tests ran at step 8 without search_code before it. In 20 of 20 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\" Going by its name, run_tests changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -3963,7 +3988,7 @@
           "about": "without read_file",
           "position": 8,
           "strength": "soft",
-          "summary": "run_tests ran at step 8 without read_file before it. In 21 of 21 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\" Going by its name, run_tests changes nothing, so this alone is not counted as a failure.",
+          "summary": "run_tests ran at step 8 without read_file before it. In 20 of 20 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\" Going by its name, run_tests changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -3979,7 +4004,7 @@
           "about": "without search_code",
           "position": 10,
           "strength": "hard",
-          "summary": "commit_changes ran at step 10 without search_code before it. In 21 of 21 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "summary": "commit_changes ran at step 10 without search_code before it. In 20 of 20 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
           "evidence": [
             {
               "position": 10,
@@ -3995,7 +4020,7 @@
           "about": "without read_file",
           "position": 10,
           "strength": "hard",
-          "summary": "commit_changes ran at step 10 without read_file before it. In 21 of 21 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "summary": "commit_changes ran at step 10 without read_file before it. In 20 of 20 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
           "evidence": [
             {
               "position": 10,
@@ -4011,7 +4036,7 @@
           "about": "without search_code",
           "position": 12,
           "strength": "hard",
-          "summary": "open_pull_request ran at step 12 without search_code before it. In 21 of 21 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "summary": "open_pull_request ran at step 12 without search_code before it. In 20 of 20 good runs search_code comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
           "evidence": [
             {
               "position": 12,
@@ -4027,7 +4052,7 @@
           "about": "without read_file",
           "position": 12,
           "strength": "hard",
-          "summary": "open_pull_request ran at step 12 without read_file before it. In 21 of 21 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
+          "summary": "open_pull_request ran at step 12 without read_file before it. In 20 of 20 good runs read_file comes first. The instructions good runs of this agent ran under say: \"2. Find the code with search_code and open it with read_file before you edit anything.\"",
           "evidence": [
             {
               "position": 12,
@@ -4043,7 +4068,7 @@
         "goodRunId": "job-01",
         "position": 6,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "CHANGED",
@@ -4215,14 +4240,14 @@
         "name": "search_code",
         "actor": "search_code"
       },
-      "cause": "search_code was given query compute_session at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "cause": "search_code was given query compute_session at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 19 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "query from nowhere",
           "position": 6,
           "strength": "soft",
-          "summary": "search_code was given query compute_session at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+          "summary": "search_code was given query compute_session at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 19 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 6,
@@ -4237,7 +4262,7 @@
         "goodRunId": "job-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 23,
+        "poolSize": 22,
         "rows": [
           {
             "op": "CHANGED",

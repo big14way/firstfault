@@ -1,7 +1,7 @@
 {
   "source": "samples/grow-otlp.json (otlp, 51 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T12:32:38.210Z",
+  "checkedAt": "2027-01-01T16:25:13.245Z",
   "summary": {
     "runs": 51,
     "failed": 14,
@@ -313,7 +313,7 @@
           "about": "without get_lockout",
           "position": 14,
           "strength": "soft",
-          "summary": "log_action ran at step 14 without get_lockout before it. In 30 of 32 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+          "summary": "log_action ran at step 14 without get_lockout before it. In 30 of 32 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 14,
@@ -968,7 +968,7 @@
           "about": "without read_sensors",
           "position": 16,
           "strength": "soft",
-          "summary": "log_action ran at step 16 although read_sensors had not succeeded. In 32 of 32 good runs read_sensors succeeds first. The instructions good runs of this agent ran under say: \"1. Open the task with get_task, then read the zone with read_sensors.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+          "summary": "log_action ran at step 16 although read_sensors had not succeeded. In 32 of 32 good runs read_sensors succeeds first. The instructions good runs of this agent ran under say: \"1. Open the task with get_task, then read the zone with read_sensors.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 16,
@@ -1637,14 +1637,14 @@
         "name": "log_action",
         "actor": "GrowDesk"
       },
-      "cause": "log_action ran at step 10 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+      "cause": "log_action ran at step 10 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without get_crop_plan",
           "position": 10,
           "strength": "soft",
-          "summary": "log_action ran at step 10 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+          "summary": "log_action ran at step 10 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -2416,14 +2416,34 @@
       "agent": "GrowDesk",
       "verdict": "FAILED",
       "firstWrongStep": {
-        "position": 10,
+        "position": 8,
         "recordedIndex": null,
-        "spanId": "631bcce79545fd59",
-        "name": "compute_dose",
+        "spanId": "c26bbe3a5217acc8",
+        "name": "get_crop_plan",
         "actor": "GrowDesk"
       },
-      "cause": "compute_dose was given target 60 at step 10. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 23 of 23 good runs the target given to compute_dose is in one of those. The run still reported success.",
+      "cause": "get_crop_plan was asked about zone Z25 at step 8, and its reply is about Z99. In 31 of 31 good runs the reply from get_crop_plan names the zone it was asked about. The run did not ask again and went on to start_irrigation at step 12. The run still reported success.",
       "signals": [
+        {
+          "rule": "reply_about_another",
+          "about": "get_crop_plan answered about another zone",
+          "position": 8,
+          "strength": "hard",
+          "summary": "get_crop_plan was asked about zone Z25 at step 8, and its reply is about Z99. In 31 of 31 good runs the reply from get_crop_plan names the zone it was asked about. The run did not ask again and went on to start_irrigation at step 12.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "args",
+              "quote": "{\"zone\": \"Z25\"}"
+            },
+            {
+              "position": 8,
+              "field": "result",
+              "quote": "{\"zone\": \"Z99\", \"crop\": \"cactus\", \"target_moisture\": 20, \"temperature\": 23}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'ce71f31b572e0979114a21d7e47c8228' AND tool_name = 'get_crop_plan' ORDER BY start_ns"
+        },
         {
           "rule": "unsourced_value",
           "about": "target from nowhere",
@@ -2613,9 +2633,14 @@
       "decidedBy": "rules",
       "evidence": [
         {
-          "position": 10,
+          "position": 8,
           "field": "args",
-          "quote": "{\"zone\": \"Z25\", \"moisture\": 37, \"target\": 60}"
+          "quote": "{\"zone\": \"Z25\"}"
+        },
+        {
+          "position": 8,
+          "field": "result",
+          "quote": "{\"zone\": \"Z99\", \"crop\": \"cactus\", \"target_moisture\": 20, \"temperature\": 23}"
         }
       ],
       "surfacedAt": null,
@@ -2864,20 +2889,20 @@
       "agent": "GrowDesk",
       "verdict": "FAILED",
       "firstWrongStep": {
-        "position": 18,
+        "position": 16,
         "recordedIndex": null,
-        "spanId": "8289bdfbae3dea7b",
-        "name": "notify_grower",
+        "spanId": "eda95f2c19ca8fce",
+        "name": "log_action",
         "actor": "GrowDesk"
       },
-      "cause": "notify_grower ran at step 18 although check_flow had answered state: aborted at step 14. In 19 of 20 good runs that went on to notify_grower the last answer from check_flow says state: complete, and no good run got aborted. The run still reported success.",
+      "cause": "log_action ran at step 16 although check_flow had answered state: aborted at step 14. In 19 of 20 good runs that went on to log_action the last answer from check_flow says state: complete, and no good run got aborted. The run still reported success.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after check_flow answered state: aborted",
-          "position": 18,
+          "position": 16,
           "strength": "hard",
-          "summary": "notify_grower ran at step 18 although check_flow had answered state: aborted at step 14. In 19 of 20 good runs that went on to notify_grower the last answer from check_flow says state: complete, and no good run got aborted.",
+          "summary": "log_action ran at step 16 although check_flow had answered state: aborted at step 14. In 19 of 20 good runs that went on to log_action the last answer from check_flow says state: complete, and no good run got aborted.",
           "evidence": [
             {
               "position": 14,
@@ -2885,7 +2910,7 @@
               "quote": "{\"irrigation\": \"IR-12678\", \"state\": \"aborted\", \"delivered\": 0}"
             }
           ],
-          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'c9549fc97e095c158e94f795f3dfe0e9' AND tool_name IN ('check_flow', 'notify_grower') ORDER BY start_ns"
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'c9549fc97e095c158e94f795f3dfe0e9' AND tool_name IN ('check_flow', 'log_action') ORDER BY start_ns"
         }
       ],
       "split": {
@@ -4032,20 +4057,20 @@
       "agent": "GrowDesk",
       "verdict": "UNSURE",
       "firstWrongStep": {
-        "position": 18,
+        "position": 16,
         "recordedIndex": null,
-        "spanId": "0f784e75ec0fbeaa",
-        "name": "notify_grower",
+        "spanId": "43fcc2e215e7fefb",
+        "name": "log_action",
         "actor": "GrowDesk"
       },
-      "cause": "notify_grower ran at step 18 although check_flow had answered state: running at step 14. In 19 of 19 good runs that went on to notify_grower the last answer from check_flow says state: complete, and no good run got running. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "log_action ran at step 16 although check_flow had answered state: running at step 14. In 19 of 19 good runs that went on to log_action the last answer from check_flow says state: complete, and no good run got running. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after check_flow answered state: running",
-          "position": 18,
+          "position": 16,
           "strength": "soft",
-          "summary": "notify_grower ran at step 18 although check_flow had answered state: running at step 14. In 19 of 19 good runs that went on to notify_grower the last answer from check_flow says state: complete, and no good run got running. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "log_action ran at step 16 although check_flow had answered state: running at step 14. In 19 of 19 good runs that went on to log_action the last answer from check_flow says state: complete, and no good run got running. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 14,
@@ -4053,7 +4078,7 @@
               "quote": "{\"irrigation\": \"IR-29156\", \"state\": \"running\", \"delivered\": 97.8}"
             }
           ],
-          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'c3efa6a44f0c936f4c768375d4451c40' AND tool_name IN ('check_flow', 'notify_grower') ORDER BY start_ns"
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'c3efa6a44f0c936f4c768375d4451c40' AND tool_name IN ('check_flow', 'log_action') ORDER BY start_ns"
         }
       ],
       "split": {
@@ -4304,14 +4329,14 @@
         "name": "log_action",
         "actor": "GrowDesk"
       },
-      "cause": "log_action ran at step 8 without get_lockout before it. In 30 of 31 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+      "cause": "log_action ran at step 8 without get_lockout before it. In 30 of 31 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without get_lockout",
           "position": 8,
           "strength": "soft",
-          "summary": "log_action ran at step 8 without get_lockout before it. In 30 of 31 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+          "summary": "log_action ran at step 8 without get_lockout before it. In 30 of 31 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -4327,7 +4352,7 @@
           "about": "without get_crop_plan",
           "position": 8,
           "strength": "soft",
-          "summary": "log_action ran at step 8 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+          "summary": "log_action ran at step 8 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -5937,14 +5962,14 @@
         "name": "log_action",
         "actor": "GrowDesk"
       },
-      "cause": "log_action ran at step 10 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+      "cause": "log_action ran at step 10 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without get_crop_plan",
           "position": 10,
           "strength": "soft",
-          "summary": "log_action ran at step 10 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+          "summary": "log_action ran at step 10 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -6317,14 +6342,14 @@
         "name": "log_action",
         "actor": "GrowDesk"
       },
-      "cause": "log_action ran at step 8 without get_lockout before it. In 30 of 31 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+      "cause": "log_action ran at step 8 without get_lockout before it. In 30 of 31 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without get_lockout",
           "position": 8,
           "strength": "soft",
-          "summary": "log_action ran at step 8 without get_lockout before it. In 30 of 31 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+          "summary": "log_action ran at step 8 without get_lockout before it. In 30 of 31 good runs get_lockout comes first. The instructions good runs of this agent ran under say: \"2. Check the zone with get_lockout before you water it or change its climate.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -6340,7 +6365,7 @@
           "about": "without get_crop_plan",
           "position": 8,
           "strength": "soft",
-          "summary": "log_action ran at step 8 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" Going by its name, log_action changes nothing, so this alone is not counted as a failure.",
+          "summary": "log_action ran at step 8 without get_crop_plan before it. In 28 of 31 good runs get_crop_plan comes first. The instructions good runs of this agent ran under say: \"3. Look up the crop with get_crop_plan.\" log_action is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,

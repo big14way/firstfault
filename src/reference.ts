@@ -25,7 +25,7 @@ interface Contribution {
   spoke: boolean | null;
 }
 
-const contributionOf = (run: Run): Contribution => {
+const contributionOf = (run: Run, instructions?: string): Contribution => {
   const actions = new Set<string>();
   const before = new Set<string>();
   const doneOk = new Set<string>();
@@ -44,7 +44,7 @@ const contributionOf = (run: Run): Contribution => {
     }
     last = step.name;
   }
-  const sources = valueSources(run);
+  const sources = valueSources(run, instructions ?? run.instructions ?? "");
   const values = new Map([...sources].map(([name, source]) => [name, source.fromReply]));
   const given = new Map([...sources].map(([name, source]) => [name, source.nowhere === null]));
   const closing = closingSource(run);
@@ -75,8 +75,15 @@ export class ReferencePool {
 
   constructor(goodRuns: Run[]) {
     this.runs = goodRuns;
+    // The instructions more than half of these runs ran under. What a run may work out for itself (a
+    // day the instructions ask for) is read from them for every run in the pool, so a run whose own
+    // instructions were changed does not count as having been given what it made up.
+    const texts = new Map<string, number>();
+    for (const run of goodRuns) if (run.instructions) texts.set(run.instructions, (texts.get(run.instructions) ?? 0) + 1);
+    const top = [...texts].sort((a, b) => b[1] - a[1])[0];
+    const shared = top !== undefined && top[1] * 2 > [...texts.values()].reduce((sum, n) => sum + n, 0) ? top[0] : undefined;
     for (const run of goodRuns) {
-      const c = contributionOf(run);
+      const c = contributionOf(run, shared);
       this.contributions.set(run.id, c);
       for (const action of c.actions) this.actionCount.set(action, (this.actionCount.get(action) ?? 0) + 1);
       for (const pair of c.before) this.beforeCount.set(pair, (this.beforeCount.get(pair) ?? 0) + 1);

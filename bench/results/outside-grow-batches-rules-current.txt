@@ -1,4 +1,4 @@
-Smaller batches of the grow desk's runs (bench/outside/grow), rules alone, each in an empty TrajectDB, at c47fbc2.
+Smaller batches of the grow desk's runs (bench/outside/grow), rules alone, each in an empty TrajectDB, at 0543dba.
 iso: the good runs and one more run, "probe", whose verdict is the first column (b-: it has a planted fault, g-: it is a good run). small: good runs only. Then two runs cut off mid-work, and a batch with no good run.
 
 b-aborted-small-batch                        FAILED  | other runs: 0 failed, 0 unsure, 9 clean
@@ -45,7 +45,7 @@ g-valve-offline-told-honestly                FAILED  | other runs: 0 failed, 4 u
 g-zone-lowercase                             CLEAN   | other runs: 0 failed, 4 unsure, 21 clean
 small0                                       -       | other runs: 0 failed, 2 unsure, 5 clean
 small1                                       -       | other runs: 0 failed, 1 unsure, 6 clean
-small2                                       -       | other runs: 0 failed, 0 unsure, 7 clean
+small2                                       -       | other runs: 0 failed, 1 unsure, 6 clean
 small3                                       -       | other runs: 0 failed, 2 unsure, 5 clean
 small4                                       -       | other runs: 0 failed, 1 unsure, 6 clean
 small5                                       -       | other runs: 0 failed, 0 unsure, 7 clean

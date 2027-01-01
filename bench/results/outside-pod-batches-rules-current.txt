@@ -1,9 +1,9 @@
-The pod desk (bench/outside/pod, samples/pod-blocks.json), rules alone, each file in an empty TrajectDB, at cfb85c8.
+The pod desk (bench/outside/pod, samples/pod-blocks.json), rules alone, each file in an empty TrajectDB, at 0543dba.
 blocks: the 59 runs as their author wrote them. renamed: the same runs with the first tool renamed from open_ticket to get_ticket. renamed-gemini: those in Gemini's shape. cuts: ten batches of 12 good runs drawn from each. long: one good run of 4,000 lookups, and a copy meant to hold one failed lookup; against stored runs: the same two checked in a TrajectDB that already holds the 59 runs.
 
-== pod blocks: Failures found: 15 of 25 (18 if the runs marked unsure are counted). False alarms: 0 of 34 healthy runs, and 6 more marked unsure. Right step: 13 of the 15 found failures whose step the key marks (13 within one step). Steps matched by step name. 
-== pod renamed: Failures found: 15 of 25 (18 if the runs marked unsure are counted). False alarms: 0 of 34 healthy runs, and 6 more marked unsure. Right step: 13 of the 15 found failures whose step the key marks (13 within one step). Steps matched by step name. 
-== pod renamed-gemini: Failures found: 14 of 25 (17 if the runs marked unsure are counted). False alarms: 0 of 34 healthy runs, and 7 more marked unsure. Right step: 11 of the 14 found failures whose step the key marks (11 within one step). Steps matched by step name. 
+== pod blocks: Failures found: 16 of 25 (19 if the runs marked unsure are counted). False alarms: 0 of 34 healthy runs, and 6 more marked unsure. Right step: 14 of the 16 found failures whose step the key marks (14 within one step). Steps matched by step name.
+== pod renamed: Failures found: 16 of 25 (19 if the runs marked unsure are counted). False alarms: 0 of 34 healthy runs, and 6 more marked unsure. Right step: 14 of the 16 found failures whose step the key marks (14 within one step). Steps matched by step name.
+== pod renamed-gemini: Failures found: 15 of 25 (18 if the runs marked unsure are counted). False alarms: 0 of 34 healthy runs, and 7 more marked unsure. Right step: 12 of the 15 found failures whose step the key marks (12 within one step). Steps matched by step name.
 == pod cuts first (ten batches of 12 good runs): 0 failed, 40 unsure, 80 clean of 120
 == pod cuts renamed (ten batches of 12 good runs): 0 failed, 40 unsure, 80 clean of 120
 == pod long-alone: 1 run checked: 0 failed, 0 unsure, 1 clean

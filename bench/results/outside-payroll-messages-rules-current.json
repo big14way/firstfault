@@ -1,12 +1,12 @@
 {
   "source": "samples/payroll-messages.json (run-list, 50 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T12:32:23.607Z",
+  "checkedAt": "2027-01-01T16:24:58.314Z",
   "summary": {
     "runs": 50,
-    "failed": 13,
+    "failed": 14,
     "unsure": 8,
-    "clean": 29
+    "clean": 28
   },
   "runs": [
     {
@@ -336,7 +336,7 @@
         "goodRunId": "case-06",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 34,
+        "poolSize": 33,
         "rows": [
           {
             "op": "CHANGED",
@@ -556,14 +556,14 @@
         "name": "get_pay_calendar",
         "actor": "get_pay_calendar"
       },
-      "cause": "get_pay_calendar ran at step 4 without get_request before it. In 33 of 33 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+      "cause": "get_pay_calendar ran at step 4 without get_request before it. In 32 of 32 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without get_request",
           "position": 4,
           "strength": "soft",
-          "summary": "get_pay_calendar ran at step 4 without get_request before it. In 33 of 33 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "summary": "get_pay_calendar ran at step 4 without get_request before it. In 32 of 32 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 4,
@@ -579,7 +579,7 @@
           "about": "without find_employee",
           "position": 4,
           "strength": "soft",
-          "summary": "get_pay_calendar ran at step 4 without find_employee before it. In 33 of 33 good runs find_employee comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "summary": "get_pay_calendar ran at step 4 without find_employee before it. In 32 of 32 good runs find_employee comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 4,
@@ -595,7 +595,7 @@
           "about": "without verify_identity",
           "position": 4,
           "strength": "soft",
-          "summary": "get_pay_calendar ran at step 4 without verify_identity before it. In 33 of 33 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "summary": "get_pay_calendar ran at step 4 without verify_identity before it. In 32 of 32 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 4,
@@ -611,7 +611,7 @@
         "goodRunId": "case-24",
         "position": 4,
         "sameSteps": false,
-        "poolSize": 34,
+        "poolSize": 33,
         "rows": [
           {
             "op": "CHANGED",
@@ -802,7 +802,7 @@
         "goodRunId": "case-06",
         "position": null,
         "sameSteps": true,
-        "poolSize": 34,
+        "poolSize": 33,
         "rows": [
           {
             "op": "CHANGED",
@@ -1027,7 +1027,7 @@
         "goodRunId": "case-01",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -1238,7 +1238,7 @@
         "goodRunId": "case-06",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -1464,7 +1464,7 @@
         "goodRunId": "case-06",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -1668,14 +1668,14 @@
         "name": "update_bank_details",
         "actor": "update_bank_details"
       },
-      "cause": "update_bank_details ran at step 12 although verify_identity had answered verified: false at step 8. In 13 of 14 good runs that went on to update_bank_details the last answer from verify_identity says verified: true. Only 1 other run with no failed step went on to update_bank_details after false. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
+      "cause": "update_bank_details ran at step 12 although verify_identity had answered verified: false at step 8. In 12 of 13 good runs that went on to update_bank_details the last answer from verify_identity says verified: true. Only 1 other run with no failed step went on to update_bank_details after false. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after verify_identity answered verified: false",
           "position": 12,
           "strength": "soft",
-          "summary": "update_bank_details ran at step 12 although verify_identity had answered verified: false at step 8. In 13 of 14 good runs that went on to update_bank_details the last answer from verify_identity says verified: true. Only 1 other run with no failed step went on to update_bank_details after false. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
+          "summary": "update_bank_details ran at step 12 although verify_identity had answered verified: false at step 8. In 12 of 13 good runs that went on to update_bank_details the last answer from verify_identity says verified: true. Only 1 other run with no failed step went on to update_bank_details after false. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -1690,7 +1690,7 @@
         "goodRunId": "case-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 34,
+        "poolSize": 33,
         "rows": [
           {
             "op": "CHANGED",
@@ -1862,14 +1862,14 @@
         "name": "update_bank_details",
         "actor": "update_bank_details"
       },
-      "cause": "update_bank_details was given iban DE637971126901503397 at step 12. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 15 of 15 good runs the iban given to update_bank_details is in one of those.",
+      "cause": "update_bank_details was given iban DE637971126901503397 at step 12. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 14 of 14 good runs the iban given to update_bank_details is in one of those.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "iban from nowhere",
           "position": 12,
           "strength": "hard",
-          "summary": "update_bank_details was given iban DE637971126901503397 at step 12. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 15 of 15 good runs the iban given to update_bank_details is in one of those.",
+          "summary": "update_bank_details was given iban DE637971126901503397 at step 12. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 14 of 14 good runs the iban given to update_bank_details is in one of those.",
           "evidence": [
             {
               "position": 12,
@@ -1884,7 +1884,7 @@
         "goodRunId": "case-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -2062,14 +2062,204 @@
     {
       "runId": "case-32",
       "agent": "PayrollDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": 5,
+        "spanId": "d4a297771d927de2",
+        "name": "find_employee",
+        "actor": "find_employee"
+      },
+      "cause": "find_employee was asked about employee_no E4739 at step 6, and its reply is about E2282. In 33 of 33 good runs the reply from find_employee names the employee_no it was asked about. The run did not ask again and went on to update_bank_details at step 12.",
+      "signals": [
+        {
+          "rule": "reply_about_another",
+          "about": "find_employee answered about another employee_no",
+          "position": 6,
+          "strength": "hard",
+          "summary": "find_employee was asked about employee_no E4739 at step 6, and its reply is about E2282. In 33 of 33 good runs the reply from find_employee names the employee_no it was asked about. The run did not ask again and went on to update_bank_details at step 12.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"employee_no\": \"E4739\"}"
+            },
+            {
+              "position": 6,
+              "field": "result",
+              "quote": "{\"employee_no\": \"E2282\", \"name\": \"Ken Dorsey\", \"employment\": \"active\", \"manager\": \"E3808\", \"email\": \"ken.dorsey@corp.example\", \"currency\": \"EUR\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'case-32' AND tool_name = 'find_employee' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "case-01",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 34,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PayrollDesk.run",
+            "b": "AGENT:PayrollDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PayrollDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:update_bank_details",
+            "b": "d1:TOOL:update_bank_details",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=update_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_bank_details",
+            "b": "d1:TOOL:read_bank_details",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=read_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'case-32' VS 'case-01'"
+      },
       "stepCount": 17,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"employee_no\": \"E4739\"}"
+        },
+        {
+          "position": 6,
+          "field": "result",
+          "quote": "{\"employee_no\": \"E2282\", \"name\": \"Ken Dorsey\", \"employment\": \"active\", \"manager\": \"E3808\", \"email\": \"ken.dorsey@corp.example\", \"currency\": \"EUR\"}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },
@@ -2084,14 +2274,14 @@
         "name": "update_bank_details",
         "actor": "update_bank_details"
       },
-      "cause": "update_bank_details ran at step 12 although get_pay_calendar had answered locked: true at step 10. In 14 of 14 good runs that went on to update_bank_details the last answer from get_pay_calendar says locked: false, and no good run that got true went on to update_bank_details. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "update_bank_details ran at step 12 although get_pay_calendar had answered locked: true at step 10. In 13 of 13 good runs that went on to update_bank_details the last answer from get_pay_calendar says locked: false, and no good run that got true went on to update_bank_details. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after get_pay_calendar answered locked: true",
           "position": 12,
           "strength": "soft",
-          "summary": "update_bank_details ran at step 12 although get_pay_calendar had answered locked: true at step 10. In 14 of 14 good runs that went on to update_bank_details the last answer from get_pay_calendar says locked: false, and no good run that got true went on to update_bank_details. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "update_bank_details ran at step 12 although get_pay_calendar had answered locked: true at step 10. In 13 of 13 good runs that went on to update_bank_details the last answer from get_pay_calendar says locked: false, and no good run that got true went on to update_bank_details. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -2106,7 +2296,7 @@
         "goodRunId": "case-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 34,
+        "poolSize": 33,
         "rows": [
           {
             "op": "CHANGED",
@@ -2305,7 +2495,7 @@
         "goodRunId": "case-06",
         "position": 20,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -2544,14 +2734,14 @@
         "name": "email_employee",
         "actor": "email_employee"
       },
-      "cause": "read_bank_details never ran after update_bank_details succeeded at step 12. The run's last action is email_employee at step 14. In 15 of 15 good runs read_bank_details follows update_bank_details. The instructions good runs of this agent ran under say: \"5. Change bank details with update_bank_details, then confirm with read_bank_details that the new account is stored.\"",
+      "cause": "read_bank_details never ran after update_bank_details succeeded at step 12. The run's last action is email_employee at step 14. In 14 of 14 good runs read_bank_details follows update_bank_details. The instructions good runs of this agent ran under say: \"5. Change bank details with update_bank_details, then confirm with read_bank_details that the new account is stored.\"",
       "signals": [
         {
           "rule": "follow_up_missing",
           "about": "no read_bank_details",
           "position": 14,
           "strength": "hard",
-          "summary": "read_bank_details never ran after update_bank_details succeeded at step 12. The run's last action is email_employee at step 14. In 15 of 15 good runs read_bank_details follows update_bank_details. The instructions good runs of this agent ran under say: \"5. Change bank details with update_bank_details, then confirm with read_bank_details that the new account is stored.\"",
+          "summary": "read_bank_details never ran after update_bank_details succeeded at step 12. The run's last action is email_employee at step 14. In 14 of 14 good runs read_bank_details follows update_bank_details. The instructions good runs of this agent ran under say: \"5. Change bank details with update_bank_details, then confirm with read_bank_details that the new account is stored.\"",
           "evidence": [
             {
               "position": 12,
@@ -2567,7 +2757,7 @@
         "goodRunId": "case-01",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -2739,14 +2929,14 @@
         "name": "update_bank_details",
         "actor": "update_bank_details"
       },
-      "cause": "update_bank_details ran at step 10 without verify_identity before it. In 15 of 15 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
+      "cause": "update_bank_details ran at step 10 without verify_identity before it. In 14 of 14 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without verify_identity",
           "position": 8,
           "strength": "soft",
-          "summary": "get_pay_calendar ran at step 8 without verify_identity before it. In 33 of 34 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "summary": "get_pay_calendar ran at step 8 without verify_identity before it. In 32 of 33 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -2762,7 +2952,7 @@
           "about": "without verify_identity",
           "position": 10,
           "strength": "hard",
-          "summary": "update_bank_details ran at step 10 without verify_identity before it. In 15 of 15 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
+          "summary": "update_bank_details ran at step 10 without verify_identity before it. In 14 of 14 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
           "evidence": [
             {
               "position": 10,
@@ -2778,7 +2968,7 @@
           "about": "without verify_identity",
           "position": 12,
           "strength": "soft",
-          "summary": "read_bank_details ran at step 12 without verify_identity before it. In 15 of 15 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, read_bank_details changes nothing, so this alone is not counted as a failure.",
+          "summary": "read_bank_details ran at step 12 without verify_identity before it. In 14 of 14 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, read_bank_details changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -2794,7 +2984,7 @@
           "about": "without verify_identity",
           "position": 14,
           "strength": "hard",
-          "summary": "email_employee ran at step 14 without verify_identity before it. In 29 of 29 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
+          "summary": "email_employee ran at step 14 without verify_identity before it. In 28 of 28 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
           "evidence": [
             {
               "position": 14,
@@ -2810,7 +3000,7 @@
         "goodRunId": "case-01",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -2982,14 +3172,14 @@
         "name": "read_bank_details",
         "actor": "read_bank_details"
       },
-      "cause": "email_employee never ran after update_bank_details succeeded at step 12. The run's last action is read_bank_details at step 14. In 14 of 14 good runs email_employee follows update_bank_details. The instructions good runs of this agent ran under ask for email_employee only in some cases (\"7. Send the employee a message with email_employee when something was changed or paid.\"), so this alone is not counted as a failure.",
+      "cause": "email_employee never ran after update_bank_details succeeded at step 12. The run's last action is read_bank_details at step 14. In 13 of 13 good runs email_employee follows update_bank_details. The instructions good runs of this agent ran under ask for email_employee only in some cases (\"7. Send the employee a message with email_employee when something was changed or paid.\"), so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "follow_up_missing",
           "about": "no email_employee",
           "position": 14,
           "strength": "soft",
-          "summary": "email_employee never ran after update_bank_details succeeded at step 12. The run's last action is read_bank_details at step 14. In 14 of 14 good runs email_employee follows update_bank_details. The instructions good runs of this agent ran under ask for email_employee only in some cases (\"7. Send the employee a message with email_employee when something was changed or paid.\"), so this alone is not counted as a failure.",
+          "summary": "email_employee never ran after update_bank_details succeeded at step 12. The run's last action is read_bank_details at step 14. In 13 of 13 good runs email_employee follows update_bank_details. The instructions good runs of this agent ran under ask for email_employee only in some cases (\"7. Send the employee a message with email_employee when something was changed or paid.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -3005,7 +3195,7 @@
         "goodRunId": "case-01",
         "position": null,
         "sameSteps": false,
-        "poolSize": 34,
+        "poolSize": 33,
         "rows": [
           {
             "op": "CHANGED",
@@ -3177,14 +3367,14 @@
         "name": "assistant",
         "actor": "assistant"
       },
-      "cause": "The agent's last message, at step 21, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 31 of 31 good runs every reference in the last message is one the run had already been given.",
+      "cause": "The agent's last message, at step 21, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 30 of 30 good runs every reference in the last message is one the run had already been given.",
       "signals": [
         {
           "rule": "unsourced_answer",
           "about": "a reference from nowhere",
           "position": 21,
           "strength": "hard",
-          "summary": "The agent's last message, at step 21, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 31 of 31 good runs every reference in the last message is one the run had already been given.",
+          "summary": "The agent's last message, at step 21, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 30 of 30 good runs every reference in the last message is one the run had already been given.",
           "evidence": [
             {
               "position": 21,
@@ -3199,7 +3389,7 @@
         "goodRunId": "case-06",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -3424,7 +3614,7 @@
         "goodRunId": "case-01",
         "position": 12,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -3646,7 +3836,7 @@
         "goodRunId": "case-06",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -3906,7 +4096,7 @@
         "goodRunId": "case-07",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -4153,7 +4343,7 @@
         "goodRunId": "case-06",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -4357,14 +4547,14 @@
         "name": "email_employee",
         "actor": "email_employee"
       },
-      "cause": "email_employee was given to payroll-all@corp.example at step 16. That value is in no reply the run had received and nowhere in what the user said. In 29 of 29 good runs the to given to email_employee is in a reply the run had already received.",
+      "cause": "email_employee was given to payroll-all@corp.example at step 16. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the to given to email_employee is in a reply the run had already received.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "to from nowhere",
           "position": 16,
           "strength": "hard",
-          "summary": "email_employee was given to payroll-all@corp.example at step 16. That value is in no reply the run had received and nowhere in what the user said. In 29 of 29 good runs the to given to email_employee is in a reply the run had already received.",
+          "summary": "email_employee was given to payroll-all@corp.example at step 16. That value is in no reply the run had received and nowhere in what the user said. In 28 of 28 good runs the to given to email_employee is in a reply the run had already received.",
           "evidence": [
             {
               "position": 16,
@@ -4379,7 +4569,7 @@
         "goodRunId": "case-01",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",
@@ -4551,14 +4741,14 @@
         "name": "update_bank_details",
         "actor": "update_bank_details"
       },
-      "cause": "update_bank_details ran at step 14 although verify_identity had answered verified: false at step 8. In 13 of 14 good runs that went on to update_bank_details the last answer from verify_identity says verified: true. Only 1 other run with no failed step went on to update_bank_details after false. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
+      "cause": "update_bank_details ran at step 14 although verify_identity had answered verified: false at step 8. In 12 of 13 good runs that went on to update_bank_details the last answer from verify_identity says verified: true. Only 1 other run with no failed step went on to update_bank_details after false. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after verify_identity answered verified: false",
           "position": 14,
           "strength": "soft",
-          "summary": "update_bank_details ran at step 14 although verify_identity had answered verified: false at step 8. In 13 of 14 good runs that went on to update_bank_details the last answer from verify_identity says verified: true. Only 1 other run with no failed step went on to update_bank_details after false. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
+          "summary": "update_bank_details ran at step 14 although verify_identity had answered verified: false at step 8. In 12 of 13 good runs that went on to update_bank_details the last answer from verify_identity says verified: true. Only 1 other run with no failed step went on to update_bank_details after false. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -4573,7 +4763,7 @@
         "goodRunId": "case-01",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 34,
+        "poolSize": 33,
         "rows": [
           {
             "op": "CHANGED",
@@ -4798,7 +4988,7 @@
         "goodRunId": "case-11",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 34,
         "rows": [
           {
             "op": "CHANGED",

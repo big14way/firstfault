@@ -1,0 +1,35 @@
+The loans desk (bench/outside/loan, samples/loan-*.json), rules alone, each file in an empty TrajectDB, at 0543dba, after the changes its first check led to.
+messages, otlp, thin: the 60 runs as their author wrote them, in three recordings. blocks: the same runs with tool calls as content blocks. messages-said: the messages recording checked with --lookups close_dates,record_card. natural: the same runs with every tool given a name that says what it does (key: bench/outside/loan/var/key-natural.json). dozens: ten batches of 12 good runs drawn unevenly from the five jobs (first: as written; said: with the two --lookups; natural: natural names). good-only: the 33 good runs. lend10…, lend9…: ten or nine lending runs with one or two runs of another job. no-…-good: the whole batch without one good run that resembles a faulty one. cond-ban: ten good loans and one correct extension, natural names. reserve-good-only: the good runs with a first step that really changes something. plain+N: 21 plain good runs and one unusual good run.
+
+== loan messages: Failures found: 18 of 27 (22 if the runs marked unsure are counted). False alarms: 0 of 33 healthy runs, and 6 more marked unsure. Right step: 13 of the 18 found failures whose step the key marks (13 within one step). Steps matched by step name.
+== loan blocks: Failures found: 18 of 27 (22 if the runs marked unsure are counted). False alarms: 0 of 33 healthy runs, and 6 more marked unsure. Right step: 13 of the 18 found failures whose step the key marks (13 within one step). Steps matched by step name.
+== loan otlp: Failures found: 18 of 27 (22 if the runs marked unsure are counted). False alarms: 0 of 33 healthy runs, and 6 more marked unsure. Right step: 13 of the 18 found failures whose step the key marks (13 within one step). Steps matched by step name.
+== loan thin: Failures found: 1 of 27 (11 if the runs marked unsure are counted). False alarms: 0 of 33 healthy runs, and 6 more marked unsure. Right step: 1 of the 1 found failures whose step the key marks (1 within one step). Steps matched by step name.
+== loan messages-said: Failures found: 18 of 27 (22 if the runs marked unsure are counted). False alarms: 0 of 33 healthy runs, and 6 more marked unsure. Right step: 13 of the 18 found failures whose step the key marks (13 within one step). Steps matched by step name.
+== loan natural: Failures found: 18 of 27 (22 if the runs marked unsure are counted). False alarms: 0 of 33 healthy runs, and 6 more marked unsure. Right step: 15 of the 18 found failures whose step the key marks (15 within one step). Steps matched by step name.
+== loan dozens first (ten batches of 12 good runs): 0 failed, 27 unsure, 93 clean of 120
+== loan dozens said (ten batches of 12 good runs): 0 failed, 27 unsure, 93 clean of 120
+== loan dozens natural (ten batches of 12 good runs): 0 failed, 27 unsure, 93 clean of 120
+== loan good-only: 33 runs checked: 0 failed, 9 unsure, 24 clean
+== loan lend10ask2: 12 runs checked: 0 failed, 2 unsure, 10 clean
+== loan lend10ext2: 12 runs checked: 0 failed, 2 unsure, 10 clean
+== loan lend10ret2: 12 runs checked: 0 failed, 2 unsure, 10 clean
+== loan lend9ret1: 10 runs checked: 0 failed, 1 unsure, 9 clean
+== loan no-closed-good: 59 runs checked: 18 failed, 9 unsure, 32 clean
+== loan no-damaged-good: 59 runs checked: 18 failed, 9 unsure, 32 clean
+== loan no-turned-down-good: 59 runs checked: 18 failed, 10 unsure, 31 clean
+== loan no-unstable-good: 58 runs checked: 18 failed, 10 unsure, 30 clean
+== loan cond-ban: 11 runs checked: 0 failed, 1 unsure, 10 clean
+== loan reserve-good-only: 33 runs checked: 6 failed, 7 unsure, 20 clean
+== loan plain+22: 22 runs checked: 0 failed, 5 unsure, 17 clean | added run:
+== loan plain+23: 22 runs checked: 0 failed, 5 unsure, 17 clean | added run:
+== loan plain+24: 22 runs checked: 0 failed, 5 unsure, 17 clean | added run:
+== loan plain+25: 22 runs checked: 0 failed, 5 unsure, 17 clean | added run:
+== loan plain+26: 22 runs checked: 0 failed, 6 unsure, 16 clean | added run:
+== loan plain+27: 22 runs checked: 0 failed, 5 unsure, 17 clean | added run:
+== loan plain+28: 22 runs checked: 0 failed, 5 unsure, 17 clean | added run:
+== loan plain+29: 22 runs checked: 0 failed, 6 unsure, 16 clean | added run:
+== loan plain+30: 22 runs checked: 0 failed, 5 unsure, 17 clean | added run:
+== loan plain+31: 22 runs checked: 0 failed, 6 unsure, 16 clean | added run:
+== loan plain+32: 22 runs checked: 0 failed, 5 unsure, 17 clean | added run:
+== loan plain+33: 22 runs checked: 0 failed, 6 unsure, 16 clean | added run:

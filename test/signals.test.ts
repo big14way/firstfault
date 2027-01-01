@@ -1662,6 +1662,10 @@ test("a day next to one the run was given may have been worked out", () => {
   const plain = "Cover starts on the start day.";
   const strict = new ReferencePool(Array.from({ length: 10 }, (_, i) => cover(`g${i}`, "2027-03-03", plain)));
   assert.deepEqual(structuralSignals(cover("z", "2027-03-04", plain), strict.statsWithout("z")).filter((signal) => signal.rule === "unsourced_value").map((signal) => signal.strength), ["hard"]);
+  // A run in the pool whose own instructions were changed is counted by the instructions the others share: its day was not given to it.
+  const mixed = new ReferencePool([...Array.from({ length: 9 }, (_, i) => cover(`g${i}`, "2027-03-03", plain)), changed]);
+  const nowhere = structuralSignals(cover("v", "2027-05-20", plain), mixed.statsWithout("v")).filter((signal) => signal.rule === "unsourced_value");
+  assert.match(nowhere[0]!.summary, /In 9 of 10 good runs the from given to buy_cover is in a reply the run had already received\./);
 });
 
 test("a call answered 'waiting' and asked again was not done twice", () => {
