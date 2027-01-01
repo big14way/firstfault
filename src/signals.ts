@@ -439,13 +439,42 @@ const holds = (text: string, leaf: Leaf): boolean => {
   return new RegExp(`(?<![A-Za-z0-9])${escaped(leaf.value.toLowerCase())}(?![A-Za-z0-9])`).test(text.toLowerCase());
 };
 
+/** Plain numbers in a text: none that is part of an id (AB-12678, Z13), a date or a time. */
+const numbersIn = (text: string): number[] =>
+  [...new Set((text.replace(/\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?)?|\b\d{1,2}:\d{2}(?::\d{2})?\b/g, " ").match(/(?<![A-Za-z0-9_.#-])\d+(?:\.\d+)?(?![A-Za-z0-9_-]|\.\d)/g) ?? []).map(Number))].filter((n) => Number.isFinite(n)).slice(-300);
+
+const plain = (n: number): string => String(Number(n.toFixed(2)));
+
+/**
+ * How a figure that is in no reply could have been worked out from the figures that are: one of
+ * them rounded, two of them added, or one taken from another. Only for a figure of three or more
+ * digits that is not a round number, from figures of two or more digits: small and round numbers
+ * match by chance.
+ */
+export const workedOutFrom = (value: string, text: string): string | null => {
+  const n = Number(value);
+  const digits = (figure: number): number => plain(Math.abs(figure)).replace(".", "").replace(/^0+/, "").replace(/0+$/, "").length;
+  if (!Number.isFinite(n) || n <= 0 || digits(n) < 3) return null;
+  const known = numbersIn(text).filter((x) => x !== n);
+  const rounded = known.find((x) => !Number.isInteger(x) && (Math.round(x) === n || Number(x.toFixed(1)) === n || Number(x.toFixed(2)) === n));
+  if (rounded !== undefined) return `${plain(rounded)} rounded`;
+  const parts = known.filter((x) => x >= 10 || (x > 0 && !Number.isInteger(x)));
+  for (const a of parts) {
+    for (const b of parts) {
+      if (a <= b && Math.abs(a + b - n) < 0.005) return `the sum of ${plain(a)} and ${plain(b)}`;
+      if (a > b && Math.abs(a - b - n) < 0.005) return `${plain(a)} less ${plain(b)}`;
+    }
+  }
+  return null;
+};
+
 export interface ValueSource {
   /** Every value the run gave under this name was in a reply the run had already received. */
   fromReply: boolean;
   /** The first value that was not: where it was given, and whether the user's own words contain it. */
-  stray: { value: string; position: number; step: string; inUserWords: boolean } | null;
+  stray: { value: string; position: number; step: string; inUserWords: boolean; workedOut?: string } | null;
   /** The first value that was in no reply, nowhere in the user's words and not in the agent's instructions either. */
-  nowhere: { value: string; position: number; step: string } | null;
+  nowhere: { value: string; position: number; step: string; workedOut?: string } | null;
 }
 
 /**
@@ -471,8 +500,11 @@ export const valueSources = (run: Run): Map<string, ValueSource> => {
           const inUserWords = holds(said, leaf);
           seen.fromReply = false;
           // A figure the instructions give ("if the ticket gives no duration, use 90 days") has a source too.
-          seen.stray ??= { value: leaf.value, position: step.position, step: step.name, inUserWords };
-          if (!inUserWords && !holds(run.instructions ?? "", leaf)) seen.nowhere ??= { value: leaf.value, position: step.position, step: step.name };
+          // A figure that is the sum or difference of two the run had been given, or one of them
+          // rounded, may be one the agent worked out: what was left to deliver, two months in one payment.
+          const worked = !inUserWords && leaf.numeric ? workedOutFrom(leaf.value, `${replies}\n${said}`) : null;
+          seen.stray ??= { value: leaf.value, position: step.position, step: step.name, inUserWords, ...(worked !== null ? { workedOut: worked } : {}) };
+          if (!inUserWords && !holds(run.instructions ?? "", leaf)) seen.nowhere ??= { value: leaf.value, position: step.position, step: step.name, ...(worked !== null ? { workedOut: worked } : {}) };
         }
         out.set(key, seen);
       }
@@ -1079,13 +1111,15 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       const habit = `In ${usual.support} of ${usual.total} good runs the ${field} given to ${stray.step} is in a reply the run had already received.`;
       signals.push({
         rule: "unsourced_value",
-        about: stray.inUserWords ? `${field} from the user's words` : `${field} from nowhere`,
+        about: stray.inUserWords ? `${field} from the user's words` : stray.workedOut !== undefined ? `${field} worked out` : `${field} from nowhere`,
         position: stray.position,
         // The user's own figure can be the right one to use: a new address, a date. A value that is
         // nowhere before the call was worked out or made up, and good runs of this agent do neither.
-        strength: !stray.inUserWords && usual.total >= MIN_POOL_VALUES ? "hard" : "soft",
+        strength: !stray.inUserWords && stray.workedOut === undefined && usual.total >= MIN_POOL_VALUES ? "hard" : "soft",
         summary: stray.inUserWords
           ? `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. The user's words contain that value; no reply the run had received does. ${habit} Taking it from the user can be right, so this alone is not counted as a failure.`
+          : stray.workedOut !== undefined
+          ? `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. That value is in no reply the run had received, but it is ${stray.workedOut}, and the run had been given ${/ and | less /.test(stray.workedOut) ? "both figures" : "that figure"}. ${habit} A value worked out from what the run was given can be right, so this alone is not counted as a failure.`
           : `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. That value is in no reply the run had received and nowhere in what the user said. ${habit}` +
             (usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
         evidence: [{ position: stray.position, field: "args", quote: clip(run.steps.find((step) => step.position === stray.position)?.args ?? "") }],
@@ -1106,12 +1140,13 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       const field = name.slice(lost.step.length + 1);
       signals.push({
         rule: "unsourced_value",
-        about: `${field} from nowhere`,
+        about: lost.workedOut !== undefined ? `${field} worked out` : `${field} from nowhere`,
         position: lost.position,
-        strength: usual.total >= MIN_POOL_VALUES ? "hard" : "soft",
+        strength: lost.workedOut === undefined && usual.total >= MIN_POOL_VALUES ? "hard" : "soft",
         summary: `${lost.step} was given ${field} ${lost.value} at step ${lost.position}. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. ` +
           `In ${usual.support} of ${usual.total} good runs the ${field} given to ${lost.step} is in one of those.` +
-          (usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
+          (lost.workedOut !== undefined ? ` It is ${lost.workedOut}, and the run had been given ${/ and | less /.test(lost.workedOut) ? "both figures" : "that figure"}, so it may have been worked out; this alone is not counted as a failure.` :
+          usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
         evidence: [{ position: lost.position, field: "args", quote: clip(run.steps.find((step) => step.position === lost.position)?.args ?? "") }],
         query: `SELECT ${columns(run, "tool_name", "tool_args", "tool_result")} FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_name = ${lit(lost.step)} OR tool_result LIKE ${lit(`%${lost.value}%`)}) ORDER BY start_ns`
       });

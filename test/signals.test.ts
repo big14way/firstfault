@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { copiesAmong, decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, closingSource, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
+import { bareName, changesSomething, closingSource, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -1259,4 +1259,37 @@ test("a step the run had already taken is not asked for again by a sentence that
   assert.equal(toldBefore("Pay with take_payment before place_order, unless the fee is waived.", "take_payment", "place_order"), "Pay with take_payment before place_order, unless the fee is waived.");
   assert.equal(toldBefore("Never use take_payment before place_order.", "take_payment", "place_order"), null);
   assert.equal(toldBefore("Use place_order before take_payment.", "take_payment", "place_order"), null);
+});
+
+test("a figure that is two given figures added, one taken from another, or one rounded may have been worked out", () => {
+  const given = '{"litres": 219.1}\n{"irrigation": "IR-12678", "delivered": 109.5, "zone": "Z13"}\n{"net": 91.8}\n{"net": 137.7}\n{"dose": 412.8, "on": "2027-01-14T09:30:00Z"}';
+  assert.equal(workedOutFrom("109.6", given), "219.1 less 109.5");
+  assert.equal(workedOutFrom("229.5", given), "the sum of 91.8 and 137.7");
+  assert.equal(workedOutFrom("413", given), "412.8 rounded");
+  // Ten times a given figure, and a figure with no such origin, were not worked out this way.
+  assert.equal(workedOutFrom("2191", given), null);
+  assert.equal(workedOutFrom("480.25", given), null);
+  // Small and round figures match by chance, and the digits of an id, a date or a time are no figures.
+  assert.equal(workedOutFrom("46", '{"a": 91.8, "b": 137.7, "c": 45.9, "d": 0.1}'), null);
+  assert.equal(workedOutFrom("300", '{"a": 180, "b": 120}'), null);
+  assert.equal(workedOutFrom("12691", '{"irrigation": "IR-12678", "zone": "Z13"}'), null);
+  assert.equal(workedOutFrom("2041", '{"on": "2027-01-14", "n": 14}'), null);
+  assert.equal(workedOutFrom("945", '{"at":"09:30","n":15}'), null);
+  // Written without spaces, as most recorders write it.
+  assert.equal(workedOutFrom("229.5", '{"net":91.8}\n{"net":137.7}'), "the sum of 91.8 and 137.7");
+
+  // In a run: the amount paid is the sum of two replies, where every good run pays a figure a reply gave.
+  const paid = (id: string, amount: number, replies: number[]) => {
+    const r = run(id, [...replies.map(() => "read_gauge"), "charge_card"]);
+    replies.forEach((net, i) => { r.steps[i]!.args = `{"month":${i + 1}}`; r.steps[i]!.result = `{"net":${net}}`; });
+    r.steps.at(-1)!.args = `{"amount":${amount}}`;
+    r.steps.at(-1)!.result = '{"ok":true}';
+    return r;
+  };
+  const pool = new ReferencePool(Array.from({ length: 9 }, (_, i) => paid(`g${i + 1}`, 101.5 + i, [101.5 + i])));
+  const summed = structuralSignals(paid("x", 229.5, [91.8, 137.7]), pool.statsWithout("x")).filter((signal) => signal.rule === "unsourced_value");
+  assert.deepEqual(summed.map((signal) => [signal.about, signal.strength]), [["amount worked out", "soft"]]);
+  assert.match(summed[0]!.summary, /it is the sum of 91\.8 and 137\.7, and the run had been given both figures\./);
+  const invented = structuralSignals(paid("y", 318.4, [91.8, 137.7]), pool.statsWithout("y")).filter((signal) => signal.rule === "unsourced_value");
+  assert.deepEqual(invented.map((signal) => [signal.about, signal.strength]), [["amount from nowhere", "hard"]]);
 });
