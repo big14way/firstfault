@@ -355,3 +355,49 @@ test("a list with a tool's reply before its call is counted as out of order", ()
   assert.equal(replyBeforeCall(numbered), true);
   assert.equal(convert([{ id: "n", messages: numbered }]).outOfOrder, undefined);
 });
+
+test("tool calls and replies written as blocks inside a message's content are each read as a step", () => {
+  const blocks = {
+    id: "b1",
+    system: "Always call read_policy before issue_refund.",
+    messages: [
+      { role: "user", content: "Refund order 7" },
+      { role: "assistant", content: [{ type: "text", text: "Looking it up." }, { type: "tool_use", id: "t1", name: "read_policy", input: { kind: "refund" } }] },
+      { role: "user", content: [{ type: "tool_result", tool_use_id: "t1", content: '{"window_days":30}' }] },
+      { role: "assistant", content: [{ type: "tool_use", id: "t2", name: "issue_refund", input: { id: "7" } }] },
+      { role: "user", content: [{ type: "tool_result", tool_use_id: "t2", is_error: true, content: [{ type: "text", text: "card declined" }] }] },
+      { role: "assistant", content: [{ type: "text", text: "The refund did not go through." }] }
+    ]
+  };
+  const out = convert([blocks]);
+  const rows = out.spans.map((span) => ({ ...span, parent_span_id: span.parent_span_id ?? "" })) as unknown as Record<string, unknown>[];
+  const read = buildRun("b1", rows, []);
+  const tools = read.steps.filter((step) => step.kind === "TOOL");
+  assert.deepEqual(tools.map((step) => [step.name, step.status, step.args, step.result || step.error]), [
+    ["read_policy", "OK", '{"kind":"refund"}', '{"window_days":30}'],
+    ["issue_refund", "ERROR", '{"id":"7"}', "card declined"]
+  ]);
+  // The instructions kept beside the messages are the run's instructions, and the words of a text block are the message.
+  assert.equal(read.instructions, "Always call read_policy before issue_refund.");
+  assert.equal(read.task, "Refund order 7");
+  assert.equal(read.steps.at(-1)!.text, "The refund did not go through.");
+  // Each step keeps the number of the message it was in.
+  assert.deepEqual(tools.map((step) => step.recordedIndex), [2, 4]);
+
+  // The same calls written as parts that hold a functionCall and a functionResponse.
+  const parts = convert([{
+    id: "p1",
+    messages: [
+      { role: "user", parts: [{ text: "Refund order 7" }] },
+      { role: "model", parts: [{ functionCall: { name: "issue_refund", args: { id: "7" } } }] },
+      { role: "user", parts: [{ functionResponse: { name: "issue_refund", response: { refunded: true } } }] },
+      { role: "model", parts: [{ text: "Done." }] }
+    ]
+  }]);
+  const partRows = parts.spans.map((span) => ({ ...span, parent_span_id: span.parent_span_id ?? "" })) as unknown as Record<string, unknown>[];
+  assert.deepEqual(buildRun("p1", partRows, []).steps.filter((step) => step.kind === "TOOL").map((step) => [step.name, step.args, step.result]), [["issue_refund", '{"id":"7"}', '{"refunded":true}']]);
+
+  // A list with no such content is stored exactly as before: same ids, same steps.
+  const plain = [{ id: "r1", messages: [{ role: "user", content: "Hello" }, { role: "assistant", content: "Hi." }] }];
+  assert.deepEqual(convert(plain).spans.map((span) => span.step_index), [undefined, 0, 1]);
+});

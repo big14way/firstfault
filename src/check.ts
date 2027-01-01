@@ -19,6 +19,8 @@ export interface CheckOptions {
   onPool?: (agent: string, from: { batch: number; stored: number }) => void;
   /** Told once per agent which of its steps are read as changing something, by name. */
   onChanges?: (agent: string, names: string[]) => void;
+  /** Told for an agent with several runs in which no tool call was read at all, with the number of its runs. */
+  onNoCalls?: (agent: string, runs: number) => void;
   /** Use the faults confirmed earlier with promote. Default true. */
   useMemory?: boolean;
   /** A vendor:model string. When set, runs that recorded content are also read by the investigator. */
@@ -138,6 +140,8 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     const keptFromBatch = kept.filter((run) => inBatch.has(run.id)).length;
     options.onPool?.(agent, { batch: keptFromBatch, stored: kept.length - keptFromBatch });
     options.onChanges?.(agent, [...new Set(runs.filter((run) => run.agent === agent).flatMap((run) => run.steps.filter(isAction).map((step) => step.name)))].filter(changesSomething).sort());
+    const own = runs.filter((run) => run.agent === agent);
+    if (own.length > 1 && own.every((run) => run.steps.length > 0 && !run.steps.some(isAction))) options.onNoCalls?.(agent, own.length);
     pools.set(agent, pool);
   }
 

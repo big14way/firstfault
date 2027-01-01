@@ -432,6 +432,65 @@ const inOrder = (items: unknown[]): unknown[] => {
   return items;
 };
 
+/** The words in a message whose content is a list of blocks: its text blocks, one per line. */
+const blockText = (blocks: unknown[]): string =>
+  blocks.map((block) => (typeof block === "string" ? block : isObject(block) && typeof block["text"] === "string" && /^(text|input_text|output_text)?$/.test(text(block["type"])) ? block["text"] : ""))
+    .filter((words) => words !== "").join("\n");
+
+const isBlock = (block: unknown, type: string): block is Json => isObject(block) && block["type"] === type;
+
+/**
+ * Messages whose content is a list of blocks, with a tool call as a "tool_use" block in the
+ * assistant's message and its reply as a "tool_result" block in the user message after it, are
+ * rewritten as the same messages with tool_calls and one tool message for each reply, so that every
+ * call and every reply is a step. The same is done for messages made of "parts" that hold a
+ * functionCall or a functionResponse. Each item keeps the number of the message it came from. A
+ * list with no such content comes back as it is.
+ */
+export const withBlocks = (items: unknown[]): { item: unknown; from: number }[] => {
+  const out: { item: unknown; from: number }[] = [];
+  items.forEach((raw, from) => {
+    const content = isObject(raw) ? raw["content"] : undefined;
+    const parts = isObject(raw) && content === undefined && Array.isArray(raw["parts"]) ? (raw["parts"] as unknown[]).filter(isObject) : [];
+    if (isObject(raw) && parts.some((part) => isObject(part["functionCall"]) || isObject(part["functionResponse"]))) {
+      const words = parts.map((part) => (typeof part["text"] === "string" ? part["text"] : "")).filter((one) => one !== "").join("\n");
+      for (const part of parts) {
+        const reply = part["functionResponse"];
+        if (isObject(reply)) out.push({ item: { role: "tool", name: text(reply["name"]), content: text(reply["response"]) }, from });
+      }
+      const asked = parts.map((part) => part["functionCall"]).filter(isObject);
+      if (asked.length > 0) out.push({ item: { ...raw, content: words, tool_calls: asked.map((call) => ({ function: { name: text(call["name"]), arguments: text(call["args"]) } })) }, from });
+      else if (words !== "") out.push({ item: { ...raw, content: words }, from });
+      return;
+    }
+    if (!isObject(raw) || !Array.isArray(content) || !content.some((block) => isObject(block) && typeof block["type"] === "string")) {
+      out.push({ item: raw, from });
+      return;
+    }
+    const said = blockText(content);
+    const replies = content.filter((block) => isBlock(block, "tool_result")) as Json[];
+    const calls = content.filter((block) => isBlock(block, "tool_use") || isBlock(block, "server_tool_use")) as Json[];
+    for (const reply of replies) {
+      const inner = reply["content"];
+      out.push({
+        item: {
+          role: "tool",
+          tool_call_id: text(reply["tool_use_id"]),
+          content: Array.isArray(inner) ? blockText(inner) || JSON.stringify(inner) : text(inner),
+          ...(reply["is_error"] === true ? { status: "error" } : {})
+        },
+        from
+      });
+    }
+    if (calls.length > 0) {
+      out.push({ item: { ...raw, content: said, tool_calls: calls.map((call) => ({ id: text(call["id"]), function: { name: text(call["name"]), arguments: text(call["input"]) } })) }, from });
+    } else if (said !== "" || replies.length === 0) {
+      out.push({ item: { ...raw, content: said }, from });
+    }
+  });
+  return out;
+};
+
 /** Turn one run written as a list of messages or steps into spans: one list item, one step. */
 /** True when a list of messages holds a tool's reply before the call it answers, going by the call ids. */
 export const replyBeforeCall = (items: unknown[]): boolean => {
@@ -454,10 +513,17 @@ export const replyBeforeCall = (items: unknown[]): boolean => {
 
 const runToSpans = (run: Json, used: Map<string, string>, projectId: string): RunSpans | null => {
   const listKey = LIST_KEYS.find((key) => Array.isArray(run[key])) as string;
-  const items = inOrder(run[listKey] as unknown[]);
+  const listed = inOrder(run[listKey] as unknown[]);
+  // The agent's instructions, when the run keeps them beside its messages and not among them.
+  const beside = run["system"];
+  const lead = typeof beside === "string" ? beside : Array.isArray(beside) ? blockText(beside) : "";
+  const hasSystem = listed.some((item) => isObject(item) && firstText(item, ["role", "type", "kind"]).toLowerCase() === "system");
+  const expanded = withBlocks(listed);
+  const entries = lead.trim() !== "" && !hasSystem ? [{ item: { role: "system", content: lead }, from: -1 }, ...expanded] : expanded;
+  const items = entries.map((entry) => entry.item);
   const agent = firstText(run, AGENT_KEYS) || "agent";
   // What the run is, whatever it is called: who ran, and every step word for word.
-  const print = shortHash(JSON.stringify([agent, items]), 12);
+  const print = shortHash(JSON.stringify([agent, entries.length === listed.length ? listed : items]), 12);
 
   // A list gives its runs whatever ids it likes ("1", "run-3"), and the next file can give the same
   // id to another run. Span ids and times are therefore made from the id and the content together:
@@ -500,7 +566,7 @@ const runToSpans = (run: Json, used: Map<string, string>, projectId: string): Ru
       name: speaker,
       kind: "LLM",
       status: "OK",
-      step_index: i,
+      step_index: Math.max(0, entries[i]!.from),
       start_ns: start + (i + 1) * STEP_NS,
       end_ns: start + (i + 1) * STEP_NS + STEP_NS / 2
     };
@@ -647,7 +713,7 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
     }
     const listed = isObject(run) ? LIST_KEYS.map((key) => run[key]).find(Array.isArray) : undefined;
     // Counted on the list as it is read: one with step numbers or times has been put in their order by now.
-    if (Array.isArray(listed) && replyBeforeCall(inOrder(listed))) outOfOrder++;
+    if (Array.isArray(listed) && replyBeforeCall(withBlocks(inOrder(listed)).map((entry) => entry.item))) outOfOrder++;
     spans.push(...converted.spans);
     runIds.push(converted.runId);
     roots.set(converted.runId, converted.rootId);
