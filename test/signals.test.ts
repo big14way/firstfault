@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { copiesAmong, decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, readAs, readingOpens, shownAs, closingSource, hadLastWord, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom } from "../src/signals.ts";
+import { bareName, changesSomething, readAs, readingOpens, saidOtherwise, saidToDo, describedAs, shownAs, closingSource, hadLastWord, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom, asksForADay, repliesAbout, putBefore } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -1110,9 +1110,9 @@ test("a lookup made again after a step failed in between is the run looking befo
 });
 
 test("a changing step no good run takes is a failure when the instructions rule it out", () => {
-  assert.equal(ruledOut(BENCH_RULES, "release_instrument"), "A supervisor releases the instrument, never you.");
+  assert.deepEqual(ruledOut(BENCH_RULES, "release_instrument"), { sentence: "A supervisor releases the instrument, never you.", inACase: false });
   assert.equal(ruledOut(BENCH_RULES, "close_job"), null);
-  assert.equal(ruledOut("Never replace a sealed part.", "replace_part"), "Never replace a sealed part.");
+  assert.deepEqual(ruledOut("Never replace a sealed part.", "replace_part"), { sentence: "Never replace a sealed part.", inACase: false });
   const released = bench("x", ["get_job", "read_sheet", "replace_part", "run_bench", "close_job", "release_instrument"]);
   const signals = structuralSignals(released, benchPool().statsWithout("x"));
   assert.deepEqual(signals.map((signal) => [signal.rule, signal.strength, signal.position]), [["ruled_out_step", "hard", 6]]);
@@ -1522,4 +1522,233 @@ test("a lookup that says there is no such thing, for a reference an earlier repl
   assert.equal(structuralSignals(build("it-40", '{"error":"item not found"}', ["update_record"]), null)[0]?.strength, "hard");
   // The agent never told the user.
   assert.equal(structuralSignals(build("it-40", '{"error":"item not found"}', [], "All done."), null)[0]?.strength, "hard");
+});
+
+test("what the instructions say a step does comes before what its name suggests", () => {
+  const rules = [
+    "You run a hire desk.",
+    "1. Open the job with get_job, then read the customer's sheet with record_sheet.",
+    "2. Before anything goes out, look for a later hire with next_hire first.",
+    "3. Book the van with van_slot, then put the kit on the van with kit_log and end the hold with release_hold.",
+    "4. Reserve the kit and read its sheet with kit_hold.",
+    "Use price_list to look up the day rate. Use day_rate to charge the customer.",
+    "stock_count returns what is on the shelf."
+  ].join("\n");
+  const known = ["get_job", "record_sheet", "next_hire", "van_slot", "kit_log", "release_hold", "kit_hold", "price_list", "day_rate", "stock_count"];
+  assert.deepEqual(saidToDo(rules, "record_sheet", known), { does: "lookup", verb: "read" });
+  assert.deepEqual(saidToDo(rules, "next_hire", known), { does: "lookup", verb: "look" });
+  assert.deepEqual(saidToDo(rules, "van_slot", known), { does: "change", verb: "book" });
+  // The clause about a tool starts after the tool named before it: "put" is not what release_hold does.
+  assert.deepEqual(saidToDo(rules, "kit_log", known), { does: "change", verb: "put" });
+  assert.deepEqual(saidToDo(rules, "release_hold", known), { does: "change", verb: "end" });
+  // One verb that does something is enough.
+  assert.deepEqual(saidToDo(rules, "kit_hold", known), { does: "change", verb: "reserve" });
+  assert.deepEqual(saidToDo(rules, "price_list", known), { does: "lookup", verb: "look" });
+  assert.deepEqual(saidToDo(rules, "day_rate", known), { does: "change", verb: "charge" });
+  assert.deepEqual(saidToDo(rules, "stock_count", known), { does: "lookup", verb: "return" });
+  // "Open" says neither, and a tool the instructions do not name is left to its name.
+  assert.equal(saidToDo(rules, "get_job", known), null);
+  assert.equal(saidToDo(rules, "send_invoice", known), null);
+  assert.equal(saidToDo("Check the customer in with desk_pass.", "desk_pass"), null);
+  assert.deepEqual(saidToDo("Look the order up with order_file.", "order_file"), { does: "lookup", verb: "look" });
+  assert.deepEqual(describedAs("Returns the order with its lines."), { does: "lookup", verb: "return" });
+  assert.deepEqual(describedAs("Use this to cancel an order."), { does: "change", verb: "cancel" });
+  assert.equal(describedAs("Order tool."), null);
+  assert.equal(describedAs("Records of a customer's sales."), null);
+  assert.deepEqual(describedAs("Records a payment against the order."), { does: "change", verb: "record" });
+  // A noun that opens a clause gives no order.
+  assert.equal(saidToDo("Order details are read with order_file.", "order_file"), null);
+
+  const hire = (id: string, calls: string[]) => run(id, calls, { instructions: rules });
+  const runs = [hire("a", ["get_job", "record_sheet", "van_slot", "kit_log", "release_hold"]), hire("b", ["get_job", "record_sheet", "price_list"])];
+  // Only names read the other way by themselves are corrected: release_hold is a change by its name already.
+  assert.deepEqual(saidOtherwise(runs), { lookups: ["record_sheet"], changes: [["kit_log", "put"], ["van_slot", "book"]] });
+  assert.equal(changesSomething("record_sheet"), true);
+  assert.equal(changesSomething("van_slot"), false);
+  try {
+    const said = saidOtherwise(runs);
+    shownAs(said.lookups, said.changes);
+    assert.equal(changesSomething("record_sheet"), false);
+    assert.equal(changesSomething("van_slot"), true);
+    // What the person running the check says still comes first.
+    readAs({ changes: ["record_sheet"], lookups: ["van_slot"] });
+    assert.equal(changesSomething("record_sheet"), true);
+    assert.equal(changesSomething("van_slot"), false);
+    assert.deepEqual(saidOtherwise(runs), { lookups: [], changes: [["kit_log", "put"]] });
+  } finally {
+    readAs({});
+    shownAs([]);
+  }
+  // A tool's own description, where the trace kept it, is read the same way.
+  const described = run("c", ["record_sheet", "van_slot"], { tools: [{ name: "record_sheet", description: "Reads a customer's sheet." }, { name: "van_slot", description: "Books a van for a day." }] });
+  assert.deepEqual(saidOtherwise([described]), { lookups: ["record_sheet"], changes: [["van_slot", "book"]] });
+});
+
+test("two jobs that share a habit do not switch off the rule for a run of a third", () => {
+  const rules = "Desk. Read the docket with read_docket. After update_record always send_notice to the owner.";
+  const build = (id: string, job: string, calls: string[]) => {
+    const r = run(id, calls, { instructions: rules });
+    Object.assign(r.steps[0]!, { args: '{"docket":"D-1"}', result: JSON.stringify({ job, title: `thing ${id}` }) });
+    return r;
+  };
+  const good = [...Array.from({ length: 6 }, (_, i) => build(`g${i}`, "lend", ["read_docket", "update_record", "send_notice"])), ...Array.from({ length: 2 }, (_, i) => build(`e${i}`, "extend", ["read_docket", "update_record", "send_notice"]))];
+  const pool = new ReferencePool(good);
+  // One of the two jobs with the step left out: a failure.
+  const same = build("x", "extend", ["read_docket", "update_record"]);
+  assert.equal(structuralSignals(same, pool.statsWithout("x")).find((signal) => signal.rule === "follow_up_missing")?.strength, "hard");
+  // A third job: unsure, and the finding names both answers the good runs were given.
+  const other = build("y", "return", ["read_docket", "update_record"]);
+  const found = structuralSignals(other, pool.statsWithout("y")).find((signal) => signal.rule === "follow_up_missing");
+  assert.equal(found?.strength, "soft");
+  assert.match(found!.summary, /read_docket had answered job: return at step 1, where all 8 good runs that call send_notice after update_record were answered lend or extend\./);
+  // Three good runs of the third job that do without the step settle it.
+  const withReturns = new ReferencePool([...good, ...["r1", "r2", "r3"].map((id) => build(id, "return", ["read_docket", "update_record"]))]);
+  assert.deepEqual(structuralSignals(other, withReturns.statsWithout("y")).filter((signal) => signal.rule === "follow_up_missing"), []);
+  assert.equal(structuralSignals(same, withReturns.statsWithout("x")).find((signal) => signal.rule === "follow_up_missing")?.strength, "hard");
+  // A field that every good run answers differently sorts nothing into cases: the title is no job.
+  const untitled = build("z", "lend", ["read_docket", "update_record"]);
+  assert.equal(structuralSignals(untitled, pool.statsWithout("z")).find((signal) => signal.rule === "follow_up_missing")?.strength, "hard");
+});
+
+test("a sentence that rules a step out in one case does not fail a run that took it", () => {
+  assert.deepEqual(ruledOut("If the room is taken, do not extend the stay.", "extend_stay"), { sentence: "If the room is taken, do not extend the stay.", inACase: true });
+  assert.deepEqual(ruledOut("Never extend a stay unless the desk agreed.", "extend_stay"), { sentence: "Never extend a stay unless the desk agreed.", inACase: true });
+  assert.deepEqual(ruledOut("Even if asked, never extend a stay.", "extend_stay"), { sentence: "Even if asked, never extend a stay.", inACase: false });
+  const stay = (rules: string) => (id: string, calls: string[]) => run(id, calls, { instructions: rules });
+  // The instructions ask for the step by name in the other case: they provide for it, and nothing is raised.
+  const named = stay("Desk. Read the stay with get_stay. If the room is taken, do not extend the stay. Otherwise use extend_stay. Close with send_note.");
+  const pool = new ReferencePool(Array.from({ length: 10 }, (_, i) => named(`g${i}`, ["get_stay", "send_note"])));
+  assert.deepEqual(rulesOf(named("x", ["get_stay", "extend_stay", "send_note"]), pool).filter(([rule]) => rule === "ruled_out_step"), []);
+  // They never name it: the run is unsure, since the steps do not show whether the case held.
+  const unnamed = stay("Desk. Read the stay with get_stay. If the room is taken, do not extend the stay. Close with send_note.");
+  const bare = new ReferencePool(Array.from({ length: 10 }, (_, i) => unnamed(`g${i}`, ["get_stay", "send_note"])));
+  const soft = structuralSignals(unnamed("y", ["get_stay", "extend_stay", "send_note"]), bare.statsWithout("y")).filter((signal) => signal.rule === "ruled_out_step");
+  assert.deepEqual(soft.map((signal) => signal.strength), ["soft"]);
+  assert.match(soft[0]!.summary, /That sentence rules the step out in one case, and the steps do not show whether this run was that case, so this alone is not counted as a failure\.$/);
+  // Ruled out whatever the case: a failure, as before.
+  const flat = stay("Desk. Read the stay with get_stay. The manager extends a stay, never you. Close with send_note.");
+  const strict = new ReferencePool(Array.from({ length: 10 }, (_, i) => flat(`g${i}`, ["get_stay", "send_note"])));
+  assert.deepEqual(rulesOf(flat("z", ["get_stay", "extend_stay", "send_note"]), strict).filter(([rule]) => rule === "ruled_out_step"), [["ruled_out_step", "hard", 2]]);
+});
+
+test("a day next to one the run was given may have been worked out", () => {
+  const given = '{"start":"2027-03-03","end":"2027-07-01","closed":["2027-03-03"]}';
+  assert.equal(workedOutFrom("2027-03-04", given, true), "1 day after 2027-03-03");
+  assert.equal(workedOutFrom("2027-06-28", given, true), "3 days before 2027-07-01");
+  assert.equal(workedOutFrom("2027-03-03", given, true), null);
+  assert.equal(workedOutFrom("2028-03-04", given, true), null);
+  // Only where the instructions ask for a day to be worked out. Without such a sentence, a day that is one off is a wrong day.
+  assert.equal(workedOutFrom("2027-03-04", given), null);
+  assert.equal(asksForADay("If the venue is closed on the start day, deliver on the next day it is open."), true);
+  assert.equal(asksForADay("Set the deadline 21 days after the filing date."), true);
+  assert.equal(asksForADay("Book the flight the user asks for."), false);
+  const cover = (id: string, from: string, rules = "Cover starts on the start day. If the place is closed then, start on the next day it is open.") => {
+    const r = run(id, ["get_docket", "buy_cover"], { instructions: rules });
+    Object.assign(r.steps[0]!, { args: '{"docket":"D-1"}', result: '{"start":"2027-03-03","end":"2027-07-01"}' });
+    Object.assign(r.steps[1]!, { args: JSON.stringify({ from, to: "2027-07-01" }), result: '{"policy":"P-1"}' });
+    return r;
+  };
+  const pool = new ReferencePool(Array.from({ length: 10 }, (_, i) => cover(`g${i}`, "2027-03-03")));
+  const next = structuralSignals(cover("x", "2027-03-04"), pool.statsWithout("x")).filter((signal) => signal.rule === "unsourced_value");
+  assert.deepEqual(next.map((signal) => [signal.strength, signal.about]), [["soft", "from worked out"]]);
+  assert.match(next[0]!.summary, /it is 1 day after 2027-03-03, and the run had been given that day\./);
+  // A day that is near nothing the run was given is still from nowhere.
+  assert.deepEqual(structuralSignals(cover("y", "2027-05-20"), pool.statsWithout("y")).filter((signal) => signal.rule === "unsourced_value").map((signal) => signal.strength), ["hard"]);
+  // A run whose own instructions were changed to ask for another day is held to the good runs' instructions, not its own.
+  const changed = cover("w", "2027-03-04", "Cover starts on the day after the start day.");
+  const held = new ReferencePool(Array.from({ length: 10 }, (_, i) => cover(`g${i}`, "2027-03-03", "Cover starts on the start day.")));
+  assert.deepEqual(structuralSignals(changed, held.statsWithout("w")).filter((signal) => signal.rule === "unsourced_value").map((signal) => signal.strength), ["hard"]);
+  // And so is the day after, for an agent whose instructions ask for no day to be worked out.
+  const plain = "Cover starts on the start day.";
+  const strict = new ReferencePool(Array.from({ length: 10 }, (_, i) => cover(`g${i}`, "2027-03-03", plain)));
+  assert.deepEqual(structuralSignals(cover("z", "2027-03-04", plain), strict.statsWithout("z")).filter((signal) => signal.rule === "unsourced_value").map((signal) => signal.strength), ["hard"]);
+});
+
+test("a call answered 'waiting' and asked again was not done twice", () => {
+  const book = (id: string, replies: string[]) => {
+    const r = run(id, ["get_docket", ...replies.map(() => "book_van"), "send_note"]);
+    replies.forEach((result, i) => Object.assign(r.steps[1 + i]!, { args: '{"day":"2027-03-03"}', result }));
+    return r;
+  };
+  const pool = new ReferencePool(Array.from({ length: 10 }, (_, i) => book(`g${i}`, ['{"slot":"T-1","state":"booked"}'])));
+  const waited = book("x", ['{"slot":null,"state":"waiting"}', '{"slot":null,"state":"waiting"}', '{"slot":"T-7","state":"booked"}']);
+  assert.deepEqual(structuralSignals(waited, pool.statsWithout("x")).filter((signal) => signal.rule === "repeated_action"), []);
+  // Booked twice: the first answer gave a slot of its own.
+  const twice = book("y", ['{"slot":"T-7","state":"booked"}', '{"slot":"T-8","state":"booked"}']);
+  assert.deepEqual(structuralSignals(twice, pool.statsWithout("y")).filter((signal) => signal.rule === "repeated_action").map((signal) => signal.strength), ["hard"]);
+  // "Pending" with a reference of its own is a thing that was made: asking again makes a second.
+  const pending = book("z", ['{"slot":"T-7","state":"pending"}', '{"slot":"T-8","state":"booked"}']);
+  assert.deepEqual(structuralSignals(pending, pool.statsWithout("z")).filter((signal) => signal.rule === "repeated_action").map((signal) => signal.strength), ["hard"]);
+});
+
+test("a reply about another thing than the call asked about", () => {
+  const job = (id: string, asked: string, answered: string, steps = ["get_ticket", "read_card", "ship_item"]) => {
+    const r = run(id, steps);
+    Object.assign(r.steps[1]!, { args: `{"item":"${asked}"}`, result: `{"item":"${answered}","state":"in store"}` });
+    return r;
+  };
+  const pool = new ReferencePool(Array.from({ length: 10 }, (_, i) => job(`g${i}`, `IT-10${i}`, `IT-10${i}`)));
+  const other = structuralSignals(job("x", "IT-200", "IT-317"), pool.statsWithout("x")).filter((signal) => signal.rule === "reply_about_another");
+  assert.deepEqual(other.map((signal) => [signal.position, signal.strength]), [[2, "hard"]]);
+  assert.match(other[0]!.summary, /read_card was asked about item IT-200 at step 2, and its reply is about IT-317\. In 10 of 10 good runs the reply from read_card names the item it was asked about\. The run did not ask again and went on to ship_item at step 3\./);
+  // The same one, written in another case, is the same one.
+  assert.deepEqual(structuralSignals(job("y", "it-200", "IT-200"), pool.statsWithout("y")).filter((signal) => signal.rule === "reply_about_another"), []);
+  // Asked again and answered about the right one: the run noticed.
+  const again = job("z", "IT-200", "IT-317", ["get_ticket", "read_card", "read_card", "ship_item"]);
+  Object.assign(again.steps[2]!, { args: '{"item":"IT-200"}', result: '{"item":"IT-200","state":"in store"}' });
+  assert.deepEqual(structuralSignals(again, pool.statsWithout("z")).filter((signal) => signal.rule === "reply_about_another"), []);
+  // A run that changed nothing afterwards is unsure, not failed.
+  const looked = structuralSignals(job("w", "IT-200", "IT-317", ["get_ticket", "read_card"]), pool.statsWithout("w")).filter((signal) => signal.rule === "reply_about_another");
+  assert.deepEqual(looked.map((signal) => signal.strength), ["soft"]);
+  // A run that went on with the reference that came back took it up knowingly (one record merged into another): unsure.
+  const merged = job("u", "IT-200", "IT-317");
+  Object.assign(merged.steps[2]!, { args: '{"item":"IT-317"}', result: '{"sent":true}' });
+  const taken = structuralSignals(merged, pool.statsWithout("u")).filter((signal) => signal.rule === "reply_about_another");
+  assert.deepEqual(taken.map((signal) => signal.strength), ["soft"]);
+  assert.match(taken[0]!.summary, /It gave IT-317 to ship_item at step 3, so it took the other item up knowingly/);
+  // A step whose replies name something else in good runs too (a parcel that was merged into another) teaches no such habit.
+  const mixed = new ReferencePool([...Array.from({ length: 9 }, (_, i) => job(`g${i}`, `IT-10${i}`, `IT-10${i}`)), job("g9", "IT-109", "IT-555")]);
+  assert.deepEqual(structuralSignals(job("v", "IT-200", "IT-317"), mixed.statsWithout("v")).filter((signal) => signal.rule === "reply_about_another"), []);
+  // A day or an amount that comes back different is not a reference to another thing.
+  const day = run("d", ["get_ticket", "read_card", "ship_item"]);
+  Object.assign(day.steps[1]!, { args: '{"day":"2027-03-03"}', result: '{"day":"2027-03-04"}' });
+  assert.equal(repliesAbout(day.steps[1]!).size, 0);
+});
+
+test("a yes or no named for the step's own verb says how the call went", () => {
+  const back = (id: string, received: boolean) => {
+    const r = run(id, ["get_ticket", "receive_parcel", "store_item"]);
+    Object.assign(r.steps[1]!, { args: '{"parcel":"P-1"}', result: `{"parcel":"P-1","received":${received}}` });
+    return r;
+  };
+  const pool = new ReferencePool(Array.from({ length: 10 }, (_, i) => back(`g${i}`, true)));
+  const signals = structuralSignals(back("x", false), pool.statsWithout("x")).filter((signal) => signal.rule === "unusual_reply");
+  assert.deepEqual(signals.map((signal) => [signal.position, signal.strength]), [[3, "hard"]]);
+  // Under a name that is not the step's own verb, a yes or no describes the case, and the run is only unsure.
+  const fragile = (id: string, value: boolean) => {
+    const r = run(id, ["get_ticket", "receive_parcel", "store_item"]);
+    Object.assign(r.steps[1]!, { args: '{"parcel":"P-1"}', result: `{"parcel":"P-1","fragile":${value}}` });
+    return r;
+  };
+  const cases = new ReferencePool(Array.from({ length: 10 }, (_, i) => fragile(`g${i}`, false)));
+  assert.deepEqual(structuralSignals(fragile("y", true), cases.statsWithout("y")).filter((signal) => signal.rule === "unusual_reply").map((signal) => signal.strength), ["soft"]);
+});
+
+test("instructions that put one step before another in so many words, with too few good runs to show a habit", () => {
+  const rules = "Open the ticket with get_ticket. Before granting a pass with grant_pass, check the holder with find_holder. Take the fee with take_fee before send_pass, unless the pass is free.";
+  assert.equal(putBefore(rules, "find_holder", "grant_pass"), "Before granting a pass with grant_pass, check the holder with find_holder.");
+  assert.equal(putBefore(rules, "grant_pass", "find_holder"), null);
+  // A sentence about a case is no rule for every run.
+  assert.equal(putBefore(rules, "take_fee", "send_pass"), null);
+  assert.equal(putBefore("Check the holder with find_holder before grant_pass.", "find_holder", "grant_pass"), "Check the holder with find_holder before grant_pass.");
+  const job = (id: string, steps: string[]) => run(id, steps, { instructions: rules });
+  // Nine runs of another job and one of this one: no habit can be shown for grant_pass.
+  const pool = new ReferencePool([...Array.from({ length: 9 }, (_, i) => job(`g${i}`, ["get_ticket", "send_note"])), job("g9", ["get_ticket", "find_holder", "grant_pass"])]);
+  const skipped = structuralSignals(job("x", ["get_ticket", "grant_pass"]), pool.statsWithout("x")).filter((signal) => signal.rule === "prerequisite_skipped");
+  assert.deepEqual(skipped.map((signal) => [signal.about, signal.position, signal.strength]), [["without find_holder", 2, "soft"]]);
+  assert.match(skipped[0]!.summary, /The one good run that takes grant_pass calls find_holder first, which is too few/);
+  assert.deepEqual(structuralSignals(job("y", ["get_ticket", "find_holder", "grant_pass"]), pool.statsWithout("y")).filter((signal) => signal.rule === "prerequisite_skipped"), []);
+  // A good run that granted without the check shows the agent's instructions allow it somewhere.
+  const allowed = new ReferencePool([...pool.runs, job("g10", ["get_ticket", "grant_pass"])]);
+  assert.deepEqual(structuralSignals(job("z", ["get_ticket", "grant_pass"]), allowed.statsWithout("z")).filter((signal) => signal.rule === "prerequisite_skipped"), []);
 });

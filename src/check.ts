@@ -4,7 +4,7 @@ import { pacedFromEnv } from "./pace.ts";
 import { applyMemory, loadConfirmed } from "./memory.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
-import { saysNotDone, changesSomething, failedOnItsOwn, isAction, MIN_POOL_HARD, readingOpens, sameArgs, shownAs, structuralSignals } from "./signals.ts";
+import { saysNotDone, changesSomething, failedOnItsOwn, isAction, MIN_POOL_HARD, readingOpens, saidOtherwise, sameArgs, shownAs, structuralSignals } from "./signals.ts";
 import type { TrajectDb } from "./trajectdb.ts";
 import type { Finding, Run, Signal, Step, Verdict } from "./types.ts";
 
@@ -21,6 +21,8 @@ export interface CheckOptions {
   onChanges?: (agent: string, names: string[]) => void;
   /** Told once, with the steps whose names suggest a change and which the runs showed to be lookups. */
   onShownLookups?: (names: string[]) => void;
+  /** Steps read against their names because the runs' instructions, or the tools' own descriptions, say what they do. */
+  onSaidOtherwise?: (lookups: string[], changes: string[]) => void;
   /** Told for an agent with several runs in which no tool call was read at all, with the number of its runs. */
   onNoCalls?: (agent: string, runs: number) => void;
   /** Told once, with how many runs are a copy of another run that was checked or compared with. */
@@ -43,7 +45,7 @@ export interface CheckOptions {
   onProgress?: (note: string) => void;
 }
 
-const RULE_ORDER = ["retry_loop", "unrecovered_error", "step_error", "prerequisite_skipped", "ruled_out_step", "unsourced_value", "unsourced_answer", "unusual_reply", "repeated_action", "no_progress_loop", "declared_failed", "follow_up_missing", "ended_early", "no_last_word"];
+const RULE_ORDER = ["retry_loop", "unrecovered_error", "step_error", "prerequisite_skipped", "ruled_out_step", "reply_about_another", "unsourced_value", "unsourced_answer", "unusual_reply", "repeated_action", "no_progress_loop", "declared_failed", "follow_up_missing", "ended_early", "no_last_word"];
 
 const stepRef = (step: Step): NonNullable<Finding["firstWrongStep"]> => ({
   position: step.position,
@@ -148,10 +150,13 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
   // A step named for opening a ticket that is given a ticket the run already had reads it. Whether
   // a reply says its step failed depends on what the step does, so the runs are read again.
   const shown = readingOpens(runs);
-  if (shown.length > 0) {
-    shownAs(shown);
+  // What the runs' own instructions, or the tools' descriptions, say a step does comes before its name.
+  const said = saidOtherwise(runs);
+  if (shown.length > 0 || said.lookups.length > 0 || said.changes.length > 0) {
+    shownAs([...shown, ...said.lookups], said.changes);
     runs = await loadRuns(db, runIds);
-    options.onShownLookups?.(shown);
+    if (shown.length > 0) options.onShownLookups?.(shown);
+    if (said.lookups.length > 0 || said.changes.length > 0) options.onSaidOtherwise?.(said.lookups, said.changes.map(([name]) => name));
   }
   const inBatch = new Set(runs.map((run) => run.id));
 

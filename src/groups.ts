@@ -36,6 +36,7 @@ const KIND_WORDS: Record<string, string> = {
   ruled_out_step: "is a step the instructions rule out",
   unsourced_value: "was given a value found nowhere earlier in the run",
   unsourced_answer: "told the user a reference found nowhere earlier in the run",
+  reply_about_another: "answered about another thing than it was asked about",
   unusual_reply: "went on after an answer no good run got",
   no_progress_loop: "was repeated without getting anywhere",
   follow_up_missing: "is where the run stopped short",

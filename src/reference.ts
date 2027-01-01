@@ -1,5 +1,5 @@
 import { lit, type TrajectDb } from "./trajectdb.ts";
-import { changesSomething, CLOSING, closingSource, hadLastWord, isAction, lastReplies, MIN_POOL_HARD, MIN_POOL_SOFT, replyField, USUAL_SHARE, valueSources, type ReferenceStats } from "./signals.ts";
+import { changesSomething, CLOSING, closingSource, hadLastWord, isAction, lastReplies, MIN_POOL_HARD, MIN_POOL_SOFT, repliesAbout, replyField, USUAL_SHARE, valueSources, type ReferenceStats } from "./signals.ts";
 import type { Run, Split, Step } from "./types.ts";
 
 /** What one good run contributes to the pool's figures. */
@@ -19,6 +19,8 @@ interface Contribution {
   given: Map<string, boolean>;
   /** For each field of a tool's last reply that says something in a word: the word. */
   replies: Map<string, string>;
+  /** For each reference a step was asked about that its reply names under the same name: was it the one asked, every time? */
+  about: Map<string, boolean>;
   /** Whether a message of the agent's comes after its last step; null when that cannot be told. */
   spoke: boolean | null;
 }
@@ -49,7 +51,11 @@ const contributionOf = (run: Run): Contribution => {
   if (closing) values.set(CLOSING, closing.stray.length === 0);
   const replies = new Map<string, string>();
   for (const [tool, reply] of lastReplies(run)) for (const [field, value] of reply.words) replies.set(replyField(tool, field), value);
-  return { actions, before, okCalls, after, last, values, given, replies, spoke: hadLastWord(run) };
+  const about = new Map<string, boolean>();
+  for (const step of run.steps.filter(isAction)) {
+    for (const [name, told] of repliesAbout(step)) about.set(replyField(step.name, name), (about.get(replyField(step.name, name)) ?? true) && told.same);
+  }
+  return { actions, before, okCalls, after, last, values, given, replies, about, spoke: hadLastWord(run) };
 };
 
 /**
@@ -230,15 +236,16 @@ export class ReferencePool {
       }
       return count;
     };
-    const caseOf = (lookup: string, field: string, habit: "before" | "after", action: string, tool: string): { value: string; support: number; total: number } | null => {
+    const caseOf = (lookup: string, field: string, habit: "before" | "after", action: string, tool: string): { value: string; support: number; total: number; answers: string[] } | null => {
       const counts = new Map<string, number>();
       for (const [id, c] of this.contributions) {
         const value = c.replies.get(replyField(lookup, field));
         if (id === runId || value === undefined || !(habit === "before" ? c.before.has(`${action}<${tool}`) : c.after.has(`${action}>${tool}`))) continue;
         counts.set(value, (counts.get(value) ?? 0) + 1);
       }
-      const top = [...counts].sort((a, b) => b[1] - a[1])[0];
-      return top ? { value: top[0], support: top[1], total: [...counts.values()].reduce((sum, n) => sum + n, 0) } : null;
+      const sorted = [...counts].sort((a, b) => b[1] - a[1]);
+      const top = sorted[0];
+      return top ? { value: top[0], support: top[1], total: [...counts.values()].reduce((sum, n) => sum + n, 0), answers: sorted.map(([value]) => value) } : null;
     };
     const sameCaseWithout = (lookup: string, field: string, value: string, habit: "before" | "after", action: string, tool: string): number => {
       let count = 0;
@@ -248,7 +255,15 @@ export class ReferencePool {
       }
       return count;
     };
-    return { poolSize, prerequisites, followUps, usualLast, lastWord, callsOnce, standIns, valueFromReply, valueGiven, replyHabit, beforeGiven, reachedAnotherWay, onwardHabit, wentOnWith, caseOf, sameCaseWithout, ...(instructions !== undefined ? { instructions } : {}) };
+    const namesWhatWasAsked: ReferenceStats["namesWhatWasAsked"] = new Map();
+    for (const [id, c] of this.contributions) {
+      if (id === runId) continue;
+      for (const [name, same] of c.about) {
+        const seen = namesWhatWasAsked.get(name) ?? { support: 0, total: 0 };
+        namesWhatWasAsked.set(name, { support: seen.support + (same ? 1 : 0), total: seen.total + 1 });
+      }
+    }
+    return { poolSize, prerequisites, followUps, usualLast, lastWord, callsOnce, standIns, valueFromReply, valueGiven, replyHabit, namesWhatWasAsked, beforeGiven, reachedAnotherWay, onwardHabit, wentOnWith, caseOf, sameCaseWithout, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

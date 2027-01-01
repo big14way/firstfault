@@ -89,6 +89,11 @@ export interface ReferenceStats {
    * call of the tool, how many got it of those that got any, and the other answers good runs got.
    */
   replyHabit: Map<string, { value: string; support: number; total: number; others: Set<string> }>;
+  /**
+   * For a reference a step is asked about ("get_plan zone"): in how many good runs the step's reply
+   * names one under the same name, and in how many of those it is always the one asked about.
+   */
+  namesWhatWasAsked: Map<string, { support: number; total: number }>;
   /** The instructions most good runs ran under, when the traces recorded them. */
   instructions?: string;
   /**
@@ -113,7 +118,7 @@ export interface ReferenceStats {
    * `action` ("before"), or in which `tool` is called after `action` succeeded ("after"). The
    * commonest answer for the field, how many of them share it, and how many got any.
    */
-  caseOf: (lookup: string, field: string, habit: "before" | "after", action: string, tool: string) => { value: string; support: number; total: number } | null;
+  caseOf: (lookup: string, field: string, habit: "before" | "after", action: string, tool: string) => { value: string; support: number; total: number; answers: string[] } | null;
   /**
    * How many good runs got `value` for `field` in their last answer from `lookup` and do without
    * the habit: they take `action` with no `tool` before it ("before"), or `action` succeeds and
@@ -184,6 +189,24 @@ const mentions = (instructions: string, tool: string, beside?: string): { senten
   if (plain !== null) return { sentence: plain, sometimes: false, after: null };
   if (waits !== null) return { sentence: waits.sentence, sometimes: false, after: waits.after };
   return sometimes === null ? null : { sentence: sometimes, sometimes: true, after: null };
+};
+
+/**
+ * "Before granting a pass with grant_pass, check the holder with find_holder", "take the payment
+ * with take_payment before place_order": the sentence that puts `first` before `then` in so many
+ * words and for every case. Null when no sentence does, or the one that does is about a case
+ * ("if", "unless", "when") or offers a choice ("or").
+ */
+export const putBefore = (instructions: string, first: string, then: string): string | null => {
+  const word = (name: string): string => `(?<![A-Za-z0-9_])${(name.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_])`;
+  const [a, b] = [word(first), word(then)];
+  for (const sentence of instructions.split(/(?<=[.!?])(?<!(?:^|\s)\d{1,2}\.)\s+|\n+/)) {
+    if (!namedIn(sentence, first) || !namedIn(sentence, then)) continue;
+    if (/\b(?:if|unless|when|whenever|except|otherwise|where|in case|or|sometimes|usually|may|can)\b/i.test(sentence)) continue;
+    // "Before ... then ..., ... first ..." or "... first ... before ... then ...".
+    if (new RegExp(`\\bbefore\\b[^,;:]*${b}[^,;:]*[,;:][^;:]*${a}`, "i").test(sentence) || new RegExp(`${a}[^;:]*\\bbefore\\b[^,;:]*${b}`, "i").test(sentence)) return sentence.trim();
+  }
+  return null;
 };
 
 /** Does this sentence name the tool, by its full name or its own name without the namespace? */
@@ -283,19 +306,28 @@ const ASKED_TWICE = /\b(?:twice|two (?:equal |separate |identical |more )?(?:ins
 /** Words by which a sentence asks for something to be done more than once. */
 const REPEAT = /\b(repeat|again|until|each time|every time|re-?run|retry|as (?:many|often))\b/;
 
+/** An answer that says the thing has not been done yet and may be asked for again. */
+const NOT_YET = /^(?:waiting|wait|pending|queued|queueing|in progress|in_progress|in-progress|processing|retry|try again|busy|deferred|not ready|not_ready|on hold|in queue)$/;
+
 const RULED_OUT = /\b(never|do not|don't|must not|mustn't|may not|shall not|not allowed|not permitted|forbidden|prohibited)\b/;
 
 /**
  * The sentence in an agent's instructions that rules a step out, by the verb the step's name opens
  * with: "a person merges it, never you" for merge_branch. Null when no sentence does.
  */
-export const ruledOut = (instructions: string, tool: string): string | null => {
+export const ruledOut = (instructions: string, tool: string): { sentence: string; inACase: boolean } | null => {
   const verb = bareName(tool).split("_")[0] ?? "";
   if (verb.length < 4) return null;
   const word = new RegExp(`\\b${verb.replace(/e$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:e|es|ed|ing|s)?\\b`);
   for (const sentence of instructions.split(/(?<=[.!?])(?<!(?:^|\s)\d{1,2}\.)\s+|\n+/)) {
     const lower = sentence.toLowerCase();
-    if (word.test(lower) && RULED_OUT.test(lower)) return sentence.trim();
+    const ban = RULED_OUT.exec(lower);
+    if (!word.test(lower) || !ban) continue;
+    // "If the room is taken, do not book it" rules the step out in that case and in no other, and so
+    // does "never refund unless a manager signed". "Even if asked, never merge" is no condition.
+    const plain = lower.replace(/\beven (?:if|when|though)\b/g, " ");
+    const inACase = /^\s*(?:\d{1,2}\.\s*)?(?:if|when|whenever|unless|in case|where)\b[^,]*,/.test(plain) || CONDITION_AFTER.test(plain.slice(ban.index + ban[0].length));
+    return { sentence: sentence.trim(), inACase };
   }
   return null;
 };
@@ -313,11 +345,17 @@ export const readAs = (said: { lookups?: string[]; changes?: string[] }): void =
   for (const name of said.lookups ?? []) saidLookup.add(bareName(name));
   for (const name of said.changes ?? []) saidChange.add(bareName(name));
 };
-/** Names the runs of one check showed to be lookups, whatever they suggest: see readingOpens. Empty outside a check. */
+/**
+ * Names the runs of one check showed to be lookups, whatever they suggest (see readingOpens and
+ * saidToDo), and names they showed to be changes, each with the verb it was described by. Empty outside a check.
+ */
 const shownLookup = new Set<string>();
-export const shownAs = (lookups: string[]): void => {
+const shownChange = new Map<string, string>();
+export const shownAs = (lookups: string[], changes: Iterable<[string, string]> = []): void => {
   shownLookup.clear();
+  shownChange.clear();
   for (const name of lookups) shownLookup.add(bareName(name));
+  for (const [name, verb] of changes) shownChange.set(bareName(name), verb);
 };
 
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
@@ -325,7 +363,7 @@ const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|subm
 /** Opening one of these makes a new one: a pull request, a ticket, an account. Opening a file, a page or an alert reads it. */
 const OPENS_NEW = /^open_(?:an?_|new_)?(?:[a-z0-9]+_)?(pull_request|pr|merge_request|mr|change_request|ticket|issue|case|incident|dispute|claim|account|order|position|task|bug|thread)(?![a-z])/;
 const isLookup = (bare: string): boolean => saidLookup.has(bare) || (shownLookup.has(bare) && !saidChange.has(bare));
-const addsEachTime = (name: string): boolean => !isLookup(bareName(name)) && (ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name)));
+const addsEachTime = (name: string): boolean => !isLookup(bareName(name)) && (ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name)) || ADDS_EACH_TIME.test(shownChange.get(bareName(name)) ?? ""));
 
 const CHANGE_VERBS = /^(re|un)?(accept|activate|add|adjust|allocate|alter|amend|append|apply|approve|archive|assign|attach|ban|block|book|bump|buy|cancel|capture|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|decrease|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|disburse|dispatch|dispense|drop|edit|email|enable|enqueue|enroll|erase|escalate|evict|exchange|expire|extend|finalize|flag|forward|grant|increase|insert|install|invite|issue|kill|launch|lock|lower|mark|merge|migrate|modify|move|notify|offboard|onboard|override|overwrite|patch|pause|pay|place|post|prescribe|promote|provision|publish|purchase|purge|push|put|raise|reboot|record|redeem|reduce|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|reverse|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|toggle|topup|transfer|trigger|truncate|unassign|unban|unblock|undo|unenroll|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|waive|wipe|withdraw|withhold|write)(?![a-z])/;
 
@@ -340,7 +378,150 @@ const CHANGE_VERBS = /^(re|un)?(accept|activate|add|adjust|allocate|alter|amend|
 export const changesSomething = (name: string): boolean => {
   const bare = bareName(name);
   if (isLookup(bare)) return false;
-  return saidChange.has(bare) || CHANGE_VERBS.test(bare) || OPENS_NEW.test(bare);
+  return saidChange.has(bare) || shownChange.has(bare) || CHANGE_VERBS.test(bare) || OPENS_NEW.test(bare);
+};
+
+const escapedName = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** What a name says by itself, with nothing said or shown about it. */
+const changeByName = (bare: string): boolean => CHANGE_VERBS.test(bare) || OPENS_NEW.test(bare);
+
+/**
+ * Is the step one that the checks good runs make before a change are there to protect? A step read
+ * as a change only from what the instructions say it does is not held to them: the sentence says
+ * what the step does, not what has to come before it, and the step every job ends on (a note of what
+ * was done) is described that way as often as the step that moves the money. Such a step is still
+ * checked for everything else a change is checked for: done twice, given a value from nowhere, done
+ * after an answer good runs never went on from, left without the step good runs take after it.
+ */
+const bindsChecks = (name: string): boolean => {
+  const bare = bareName(name);
+  return changesSomething(name) && (saidChange.has(bare) || changeByName(bare));
+};
+
+/** Verbs that say a step only reads something: "read the card with ...", "look the order up with ...". */
+const READS = /^(read|fetch|get|find|list|search|query|retrieve|view|see|lookup)$/;
+/** Verbs that say a step does something, beyond those a name opens with: a sentence about a tool uses more of them than names do. */
+const DOES = /^(insure|order|refer|hand|pass|bill|invoice|credit|debit|file|log|note|tag|label|print|message|text|alert|warn|remind|end)$/;
+/** Words a clause can open with before its verb: "then always read ...", "you must first book ...". */
+const LEAD_IN = /^(?:\d{1,2}\.|and|or|also|first|next|finally|always|please|you|must|should|need|to|have|can|may|then|again|now|just|simply|do|not|never|don't|dont)$/;
+
+const baseForms = (word: string): string[] => {
+  const w = word.toLowerCase().replace(/[^a-z]/g, "");
+  return [...new Set([w, w.replace(/ies$/, "y"), w.replace(/(?:es|s)$/, ""), w.replace(/s$/, ""), w.replace(/ing$/, ""), w.replace(/ing$/, "e"), w.replace(/([a-z])\1ing$/, "$1"), w.replace(/ed$/, ""), w.replace(/d$/, "")])].filter((form) => form.length >= 3);
+};
+
+/** Words an object opens with. Many of these verbs are nouns too, and "order details" or "records of a sale" gives no order: "order a part" does. */
+const OBJECT_OPENS = /^(?:a|an|the|this|that|these|those|all|any|each|every|one|new|your|its|their|his|her|our|it|them|who|whom|whose|whether|what|which|how|some|both|no)$/;
+
+/**
+ * What a verb says a step does. `describing` is for a sentence about the tool itself, where
+ * "returns the card" is a reading. `last` is the word its clause ends on: "check the guest in".
+ * `isVerb` is for a word that can only be one: the word after "use it to".
+ */
+const verbSays = (word: string, next: string, describing = false, last = "", isVerb = false): "lookup" | "change" | null => {
+  const forms = baseForms(word);
+  const after = next.toLowerCase().replace(/[^a-z]/g, "");
+  if (forms.includes("look")) return /^(up|for|at|into|through)$/.test(after) || (OBJECT_OPENS.test(after) && last.toLowerCase() === "up") ? "lookup" : null;
+  if (!isVerb && !OBJECT_OPENS.test(after)) return null;
+  if (describing && forms.includes("return")) return "lookup";
+  if (forms.includes("check")) return /^(in|out|off)$/.test(last.toLowerCase()) ? null : "lookup";
+  // "Confirm the booking" makes it firm and "confirm who is calling" finds something out: the word says neither.
+  if (forms.includes("confirm")) return null;
+  if (forms.some((form) => READS.test(form))) return "lookup";
+  if (forms.some((form) => CHANGE_VERBS.test(form) || DOES.test(form))) return "change";
+  return null;
+};
+
+/** The verbs a clause gives its orders with: the one it opens with, and the one after each "and" or "or". */
+const orderedWith = (clause: string): [string, string, string][] => {
+  const out: [string, string, string][] = [];
+  for (const part of clause.split(/\b(?:and|or)\b/i)) {
+    const words = part.trim().split(/\s+/).filter((word) => word !== "");
+    while (words.length > 0 && LEAD_IN.test(words[0]!.toLowerCase())) words.shift();
+    if (words.length > 0) out.push([words[0]!, words[1] ?? "", words.at(-1) ?? ""]);
+  }
+  return out;
+};
+
+/**
+ * What an agent's instructions say a step does, where they say it with a verb: "read the object's
+ * card with card_reader" is a lookup whatever the name suggests, and "book the van with van_slot" is
+ * a change. Three ways of saying it are read: "<verb> ... with <tool>", "use <tool> to <verb> ...",
+ * and "<tool> <verb>s ...". A clause is what stands between the tool's name and the comma, the
+ * "then" or the other tool before it. "Reserve it and read its card with <tool>" is a change: one
+ * verb that does something is enough. Null when nothing is said that way.
+ */
+export const saidToDo = (instructions: string, tool: string, known: Iterable<string> = []): { does: "lookup" | "change"; verb: string } | null => {
+  if (instructions === "") return null;
+  const short = tool.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? tool;
+  const others = [...new Set([...known].flatMap((name) => [name, name.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? name]))].filter((name) => name.length >= 3 && name !== tool && name !== short);
+  const said: { does: "lookup" | "change"; verb: string }[] = [];
+  for (const one of new Set([tool, short])) {
+    if (one.length < 3) continue;
+    const name = new RegExp(`(?<![A-Za-z0-9_])${escapedName(one)}(?![A-Za-z0-9_])`, "g");
+    for (const sentence of instructions.split(/(?<=[.!?])(?<!(?:^|\s)\d{1,2}\.)\s+|\n+/)) {
+      for (const found of sentence.matchAll(name)) {
+        let lead = sentence.slice(0, found.index);
+        // Another tool named earlier in the sentence closes the clause that was about it.
+        for (const other of others) {
+          const at = lead.lastIndexOf(other);
+          if (at >= 0) lead = lead.slice(at + other.length);
+        }
+        const clause = lead.split(/[,;:(]|\b(?:then|before|after|once|otherwise)\b/i).at(-1) ?? "";
+        const rest = sentence.slice(found.index + found[0].length);
+        const withIt = /^(.*?)\b(?:with|using|via|through|by calling|by)\s+(?:the\s+)?(?:tool\s+)?$/is.exec(clause);
+        const useIt = /\b(?:use|call|run|invoke)\s+(?:the\s+)?(?:tool\s+)?$/i.test(clause) ? /^\s+(?:tool\s+)?to\s+([A-Za-z]+)(?:\s+([A-Za-z]+))?/.exec(rest) : null;
+        const itDoes = /^\s+([a-z]+s)\s+([a-z]+)/.exec(rest);
+        if (withIt) {
+          for (const [verb, next, last] of orderedWith(withIt[1]!)) {
+            const does = verbSays(verb, next, false, last);
+            if (does !== null) said.push({ does, verb: baseForms(verb).find((form) => CHANGE_VERBS.test(form) || DOES.test(form) || READS.test(form)) ?? verb.toLowerCase() });
+          }
+        } else if (useIt) {
+          const does = verbSays(useIt[1]!, useIt[2] ?? "", false, "", true);
+          if (does !== null) said.push({ does, verb: useIt[1]!.toLowerCase() });
+        } else if (itDoes) {
+          const does = verbSays(itDoes[1]!, itDoes[2]!, true);
+          if (does !== null) said.push({ does, verb: baseForms(itDoes[1]!).find((form) => CHANGE_VERBS.test(form) || DOES.test(form) || READS.test(form)) ?? itDoes[1]!.toLowerCase() });
+        }
+      }
+    }
+  }
+  return said.find((one) => one.does === "change") ?? said[0] ?? null;
+};
+
+/** What a tool's own description says it does, by the verb it opens with: "Returns the order", "Books a slot". */
+export const describedAs = (description: string): { does: "lookup" | "change"; verb: string } | null => {
+  const opening = description.trim().replace(/^(?:this (?:tool|function|endpoint) |use (?:this|it) to |used to |(?:a |the )?(?:tool|function) (?:to|that|which|for) |call (?:this|it) to )/i, "");
+  const words = opening.split(/\s+/).filter((word) => word !== "");
+  if (words.length === 0) return null;
+  const does = verbSays(words[0]!, words[1] ?? "", true);
+  return does === null ? null : { does, verb: baseForms(words[0]!).find((form) => CHANGE_VERBS.test(form) || DOES.test(form) || READS.test(form)) ?? words[0]!.toLowerCase() };
+};
+
+/**
+ * Steps whose names the runs' own instructions, or the tools' own descriptions, correct: read as a
+ * change by name and said to read something, or read as a lookup by name and said to do something.
+ * A step said to do both, in one place or in two, is a change. What the person running the check
+ * said with readAs comes first and is left alone.
+ */
+export const saidOtherwise = (runs: Run[]): { lookups: string[]; changes: [string, string][] } => {
+  const names = [...new Set(runs.flatMap((run) => run.steps.filter(isAction).map((step) => step.name)))];
+  const texts = [...new Set(runs.map((run) => run.instructions ?? "").filter((text) => text !== ""))];
+  const described = new Map<string, string[]>();
+  for (const run of runs) for (const tool of run.tools ?? []) described.set(bareName(tool.name), [...new Set([...(described.get(bareName(tool.name)) ?? []), tool.description])]);
+  const lookups: string[] = [];
+  const changes: [string, string][] = [];
+  for (const name of names) {
+    const bare = bareName(name);
+    if (saidLookup.has(bare) || saidChange.has(bare) || lookups.includes(bare) || changes.some(([one]) => one === bare)) continue;
+    const said = [...texts.map((text) => saidToDo(text, name, names)), ...(described.get(bare) ?? []).map(describedAs)].filter((one) => one !== null);
+    const change = said.find((one) => one.does === "change");
+    if (change !== undefined && !changeByName(bare)) changes.push([bare, change.verb]);
+    if (change === undefined && said.length > 0 && changeByName(bare)) lookups.push(bare);
+  }
+  return { lookups: lookups.sort(), changes: changes.sort((a, b) => a[0].localeCompare(b[0])) };
 };
 
 /**
@@ -580,13 +761,36 @@ const numbersIn = (text: string): number[] =>
 
 const plain = (n: number): string => String(Number(n.toFixed(2)));
 
+/** A day as a recorder writes it: 2027-03-04. */
+const A_DAY = /^\d{4}-\d{2}-\d{2}$/;
+/**
+ * Do the instructions ask the agent to work a day out: "deliver on the next day it is open", "the
+ * day before the hearing", "a week later"? Only then is a day next to one the run was given taken
+ * for one it may have worked out. Without such a sentence a day that is one off is a wrong day.
+ */
+export const asksForADay = (instructions: string): boolean =>
+  /\b(?:next|following|previous|preceding|nearest)\s+(?:[a-z]+\s+){0,2}(?:day|date|weekday)\b|\b(?:day|date)\s+(?:after|before)\b|\b(?:a|one|two|three|\d+)\s+(?:working\s+|business\s+|calendar\s+)?(?:days?|weeks?)\s+(?:after|before|later|earlier|ahead)\b/i.test(instructions);
+/** What a worked-out value was worked out from, in the words a finding uses. */
+const gaveIt = (workedOut: string): string => (/ (?:day|days) (?:after|before) /.test(workedOut) ? "that day" : / and | less /.test(workedOut) ? "both figures" : "that figure");
+
 /**
  * How a figure that is in no reply could have been worked out from the figures that are: one of
  * them rounded, two of them added, or one taken from another. Only for a figure of three or more
  * digits that is not a round number, from figures of two or more digits: small and round numbers
  * match by chance.
  */
-export const workedOutFrom = (value: string, text: string): string | null => {
+export const workedOutFrom = (value: string, text: string, days = false): string | null => {
+  if (A_DAY.test(value)) {
+    if (!days) return null;
+    // A day up to a week either side of a day the run had been given: the next day a place is open, the day before a deadline.
+    const at = Date.parse(`${value}T00:00:00Z`);
+    let best: { days: number; from: string } | null = null;
+    for (const from of new Set(text.match(/\d{4}-\d{2}-\d{2}/g) ?? [])) {
+      const days = Math.round((at - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+      if (Number.isFinite(days) && days !== 0 && Math.abs(days) <= 7 && (best === null || Math.abs(days) < Math.abs(best.days))) best = { days, from };
+    }
+    return best === null ? null : `${Math.abs(best.days)} ${Math.abs(best.days) === 1 ? "day" : "days"} ${best.days > 0 ? "after" : "before"} ${best.from}`;
+  }
   const n = Number(value);
   const digits = (figure: number): number => plain(Math.abs(figure)).replace(".", "").replace(/^0+/, "").replace(/0+$/, "").length;
   if (!Number.isFinite(n) || n <= 0 || digits(n) < 3) return null;
@@ -622,8 +826,12 @@ export interface ValueSource {
  * made up. Of a call that only looks something up, one thing is kept: a value that is in nothing
  * the run had been given.
  */
-export const valueSources = (run: Run): Map<string, ValueSource> => {
+export const valueSources = (run: Run, instructions = run.instructions ?? ""): Map<string, ValueSource> => {
   const out = new Map<string, ValueSource>();
+  // Whether a day may be worked out is read from the instructions given here: those the good runs
+  // ran under, when a run is checked against them. A run whose own instructions were changed to ask
+  // for the day after the one the user named is not excused by them.
+  const days = asksForADay(instructions);
   let replies = "";
   let said = run.task;
   for (const step of run.steps) {
@@ -640,7 +848,7 @@ export const valueSources = (run: Run): Map<string, ValueSource> => {
         const key = `${step.name}.${leaf.path}`;
         const seen: ValueSource = out.get(key) ?? { fromReply: true, stray: null, nowhere: null, lookup: true };
         const inside = !leaf.numeric && compact(leaf.value).length >= 4 && compact(had).includes(compact(leaf.value));
-        if (!holds(had, leaf) && !inside && !(leaf.numeric && workedOutFrom(leaf.value, had) !== null)) seen.nowhere ??= { value: leaf.value, position: step.position, step: step.name };
+        if (!holds(had, leaf) && !inside && !((leaf.numeric || A_DAY.test(leaf.value)) && workedOutFrom(leaf.value, had, days) !== null)) seen.nowhere ??= { value: leaf.value, position: step.position, step: step.name };
         out.set(key, seen);
       }
     }
@@ -654,7 +862,7 @@ export const valueSources = (run: Run): Map<string, ValueSource> => {
           // A figure the instructions give ("if the ticket gives no duration, use 90 days") has a source too.
           // A figure that is the sum or difference of two the run had been given, or one of them
           // rounded, may be one the agent worked out: what was left to deliver, two months in one payment.
-          const worked = !inUserWords && leaf.numeric ? workedOutFrom(leaf.value, `${replies}\n${said}`) : null;
+          const worked = !inUserWords && (leaf.numeric || A_DAY.test(leaf.value)) ? workedOutFrom(leaf.value, `${replies}\n${said}`, days) : null;
           seen.stray ??= { value: leaf.value, position: step.position, step: step.name, inUserWords, ...(worked !== null ? { workedOut: worked } : {}) };
           if (!inUserWords && !holds(run.instructions ?? "", leaf)) seen.nowhere ??= { value: leaf.value, position: step.position, step: step.name, ...(worked !== null ? { workedOut: worked } : {}) };
         }
@@ -740,10 +948,21 @@ const HOW_IT_WENT = /(?:^|[._])(?:fail(?:ed|ures?)?|errors?|errored|rejected|inv
  * did not meet is not a step that failed.
  */
 const GO_OR_NOT = /^(?:ok|okay|success|succeeded|successful|passed|pass|valid|verified|approved|authori[sz]ed|allowed|permitted|eligible|available|ready|healthy|complete|completed|done|found|exists|confirmed|accepted|sent|delivered|fail|failed|failure|error|errored|rejected|denied|refused|declined|invalid|blocked|expired|timeout)$/;
-const saysHowItWent = (field: string): boolean => {
-  const last = field.split(".").at(-1) ?? field;
-  const words = last.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().split(/[^a-z0-9]+/).filter((word) => word !== "");
-  return words.some((word) => GO_OR_NOT.test(word)) || (words.includes("timed") && words.includes("out"));
+const DONE_FORM: Record<string, string> = { send: "sent", resend: "resent", pay: "paid", repay: "repaid", hold: "held", withhold: "withheld", build: "built", buy: "bought", sell: "sold", make: "made", give: "given", take: "taken", write: "written", lend: "lent", withdraw: "withdrawn", freeze: "frozen" };
+/** The word for a verb once it is done: "received" for receive, "booked" for book, "shipped" for ship, "sent" for send. */
+const doneForms = (verb: string): string[] =>
+  [DONE_FORM[verb] ?? "", `${verb}ed`, `${verb}d`, verb.replace(/y$/, "ied"), `${verb}${verb.at(-1)}ed`].filter((form) => form !== "" && form !== verb);
+/** The words of a name: "bookVan" and "book_van" are book and van. */
+const nameWords = (name: string): string[] => name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().split(/[^a-z0-9]+/).filter((word) => word !== "");
+/**
+ * With the step's name: a yes or no named for the step's own verb says how that call went too.
+ * "received: false" from receive_parcel and "booked: false" from book_van say the thing was not done.
+ */
+const saysHowItWent = (field: string, tool = ""): boolean => {
+  const words = nameWords(field.split(".").at(-1) ?? field);
+  if (words.some((word) => GO_OR_NOT.test(word)) || (words.includes("timed") && words.includes("out"))) return true;
+  const verb = nameWords(bareName(tool))[0] ?? "";
+  return verb.length >= 3 && words.length === 1 && doneForms(verb).includes(words[0]!);
 };
 
 /** For each tool a run called successfully: where its last such call is and what the reply said, each count as nought or not. */
@@ -761,6 +980,37 @@ export const lastReplies = (run: Run): Map<string, { position: number; words: Ma
 
 /** The key a reply field's habit is kept under. */
 export const replyField = (tool: string, field: string): string => `${tool}\u0000${field}`;
+
+/** One reference and nothing else: letters and a figure, no spaces. "OB.1933.908", "Z25", "LA-20247". A day or a bare number is not one. */
+const ONE_REFERENCE = /^(?=.*\d)(?=.*[A-Za-z])[\w.#:/-]{2,40}$/;
+/**
+ * Which of a call's own references its reply names again. A lookup asked about one thing usually
+ * answers with that thing's name on it ({"order": "A-17"} asked, {"order": "A-17", ...} answered),
+ * and a reply that carries another reference under the same name is about something else.
+ * For each reference the call gave at the top level of its arguments that the reply also carries
+ * at its top level under the same name: what was asked, what came back, and whether they are the same.
+ */
+export const repliesAbout = (step: Step): Map<string, { asked: string; got: string; same: boolean }> => {
+  const out = new Map<string, { asked: string; got: string; same: boolean }>();
+  if (step.status === "ERROR" || !step.args.trimStart().startsWith("{") || !step.result.trimStart().startsWith("{")) return out;
+  let args: unknown;
+  let reply: unknown;
+  try {
+    args = JSON.parse(step.args);
+    reply = JSON.parse(step.result);
+  } catch {
+    return out;
+  }
+  if (args === null || typeof args !== "object" || reply === null || typeof reply !== "object") return out;
+  for (const [name, asked] of Object.entries(args)) {
+    const got = (reply as Record<string, unknown>)[name];
+    if (typeof asked !== "string" || typeof got !== "string") continue;
+    const [a, g] = [asked.trim(), got.trim()];
+    if (!ONE_REFERENCE.test(a) || !ONE_REFERENCE.test(g) || A_DAY.test(a) || A_DAY.test(g)) continue;
+    out.set(name, { asked: a, got: g, same: a.toLowerCase() === g.toLowerCase() });
+  }
+  return out;
+};
 
 const FAILED_ANSWER = /^(error|errored|failed|failure|fail|failing|rejected|declined|denied|refused|aborted|unsuccessful)$/;
 /** An answer that is the plain opposite of the usual one: false for true, "unready" or "not ready" for "ready", or a word for having failed. */
@@ -1011,11 +1261,23 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
   const givenBefore = (position: number): string =>
     [run.task, ...run.steps.filter((step) => step.position < position).map((step) => (step.kind === "CUSTOM" && step.name === "user" ? step.text : isAction(step) ? step.result : step.heard ?? ""))].filter((part) => part !== "").join("\n");
 
+  // A call that was answered "not yet" and asked again was waiting, not doing the thing twice: the
+  // answer said so in a word (waiting, pending, queued), gave no reference of its own for anything
+  // made, and a later call with the same arguments was answered differently.
+  const waited = new Set<number>();
+  for (const step of actions) {
+    if (step.status === "ERROR" || step.args === "" || step.result === "") continue;
+    if (![...replyWords(step.result).values()].some((word) => NOT_YET.test(word))) continue;
+    const had = `${step.args}\n${givenBefore(step.position)}`.toLowerCase();
+    if (leavesOf(step.result).some((leaf) => !leaf.numeric && /\d/.test(leaf.value) && !had.includes(leaf.value.toLowerCase()))) continue;
+    if (actions.some((later) => later.position > step.position && later.name === step.name && sameArgs(later.args) === sameArgs(step.args) && later.result !== "" && later.result !== step.result)) waited.add(step.position);
+  }
+
   // 3b. An action that changes something, done again with exactly the same arguments (needs recorded payloads).
   const duplicated = new Set<string>();
   const doneWith = new Map<string, Step>();
   for (const step of actions) {
-    if (step.status === "ERROR" || step.args === "" || !changesSomething(step.name) || duplicated.has(step.name)) continue;
+    if (step.status === "ERROR" || step.args === "" || !changesSomething(step.name) || duplicated.has(step.name) || waited.has(step.position)) continue;
     const call = `${step.name}\u0000${sameArgs(step.args)}`;
     const earlier = doneWith.get(call);
     if (!earlier) {
@@ -1049,15 +1311,20 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     // that says how a call went or whether to go on is no such case: "approved: false" is a reason to stop.
     // The good runs a habit is set against are the ones that have it: those that take the step first,
     // or afterwards. Good runs of another job that is in the pool say nothing either way.
+    // An agent with several jobs can share a habit between two of them (a loan and its extension are
+    // both insured), so the good runs with the habit may have been told one of two things, or of
+    // three when there are nine or more of them. More answers than that, and the field is not one
+    // that sorts runs into cases: a title, a name, a place.
     const otherCase = (before: number, habit: "before" | "after", action: string, needed: string): { tool: string; field: string; value: string; usual: string; total: number; position: number } | null => {
       const lastOf = new Map<string, Step>();
       for (const step of actions) if (step.position < before && step.status !== "ERROR" && step.result !== "" && step.name !== needed && !changesSomething(step.name)) lastOf.set(step.name, step);
       for (const [tool, step] of lastOf) {
         for (const [field, value] of replyWords(step.result)) {
           const usual = reference.caseOf(tool, field, habit, action, needed);
-          if (!usual || usual.total < MIN_POOL_HARD || usual.support < usual.total || usual.value === value) continue;
-          if (value === "true" || value === "false" ? saysHowItWent(field) : oppositeAnswer(value, usual.value)) continue;
-          return { tool, field, value, usual: usual.value, total: usual.total, position: step.position };
+          if (!usual || usual.total < MIN_POOL_HARD || usual.answers.includes(value)) continue;
+          if (usual.answers.length > (usual.total >= 3 * MIN_POOL_SOFT ? 3 : 2)) continue;
+          if (value === "true" || value === "false" ? saysHowItWent(field, tool) : usual.answers.some((answer) => oppositeAnswer(value, answer))) continue;
+          return { tool, field, value, usual: usual.answers.join(" or "), total: usual.total, position: step.position };
         }
       }
       return null;
@@ -1073,7 +1340,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         if (doneOk.has(need.tool) || reported.has(`${step.name}<${need.tool}`)) continue;
         // What most good runs do first, not nearly all: it counts only when a step that changes
         // something ran without a check (a step that changes nothing) that usually comes before it.
-        if (!need.always && (changesSomething(need.tool) || !changesSomething(step.name))) continue;
+        if (!need.always && (changesSomething(need.tool) || !bindsChecks(step.name))) continue;
         // The step nearly every good run ends on is reached by every path the agent has. When good
         // runs get there by a path with tools of its own, a check that only most of them make first
         // belongs to the other paths, not to that step, whatever the instructions say about it.
@@ -1140,14 +1407,16 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // step that changes something and against no other.
         const differs = otherCase(step.position, "before", step.name, need.tool);
         if (differs !== null && caseDoesWithout(differs, "before", step.name, need.tool)) continue;
-        const elsewhere = told !== null && changesSomething(step.name) ? differs : null;
-        const binding = told !== null && changesSomething(step.name) && elsewhere === null;
+        const elsewhere = told !== null && bindsChecks(step.name) ? differs : null;
+        const binding = told !== null && bindsChecks(step.name) && elsewhere === null;
         const sometimes = told === null && reference.instructions ? (waits !== null ? mentions(reference.instructions, need.tool)!.sentence : toldSometimes(reference.instructions, need.tool)) : null;
         const said = sometimes !== null ? ` The instructions good runs of this agent ran under ask for ${need.tool} only in some cases ("${clip(sometimes)}"), so this alone is not counted as a failure.`
           : told === null ? ` Nothing recorded says ${need.tool} is required, so this alone is not counted as a failure.`
           : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
             (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "") +
-            (binding ? "" : elsewhere !== null ? otherCaseNote(elsewhere, `call ${need.tool} before ${step.name}`, "what they do first") : ` Going by its name, ${step.name} changes nothing, so this alone is not counted as a failure.`);
+            (binding ? "" : elsewhere !== null ? otherCaseNote(elsewhere, `call ${need.tool} before ${step.name}`, "what they do first")
+              : changesSomething(step.name) ? ` ${step.name} is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.`
+              : ` Going by its name, ${step.name} changes nothing, so this alone is not counted as a failure.`);
         signals.push({
           rule: "prerequisite_skipped",
           about: `without ${need.tool}`,
@@ -1168,6 +1437,44 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       }
     }
 
+    // 4i. The instructions put one step before another in so many words and for every case, and the
+    // run made the second, a change, without the first. Where enough good runs take the step, rule 4
+    // has it as their habit. Here there are too few to show one, so the sentence stands alone and the
+    // run is unsure: one good run, or none, cannot show whether the agent's other sentences allow it.
+    if (reference.instructions) {
+      const known = [...new Set([...reference.callsOnce.keys(), ...(run.tools ?? []).map((tool) => tool.name), ...actions.map((step) => step.name)])];
+      const done = new Set<string>();
+      const seenStep = new Set<string>();
+      for (const step of actions) {
+        if (step.status !== "ERROR" && changesSomething(step.name) && !seenStep.has(step.name)) {
+          seenStep.add(step.name);
+          for (const first of known) {
+            if (first === step.name || done.has(first) || reported.has(`${step.name}<${first}`)) continue;
+            if ((reference.prerequisites.get(step.name) ?? []).some((need) => need.tool === first)) continue;
+            if (actions.some((other) => other.batch === step.batch && other.name === first)) continue;
+            if ((reference.standIns.get(first) ?? []).some((other) => done.has(other))) continue;
+            const sentence = putBefore(reference.instructions, first, step.name);
+            if (sentence === null) continue;
+            const seen = reference.beforeGiven(step.name, first, step.name);
+            if (seen.support < seen.total) continue;
+            signals.push({
+              rule: "prerequisite_skipped",
+              about: `without ${first}`,
+              position: step.position,
+              strength: "soft",
+              summary: `${step.name} ran at step ${step.position} without ${first} before it. The instructions good runs of this agent ran under say: "${clip(sentence)}" ` +
+                (seen.total === 0 ? `No good run in this check takes ${step.name}` : seen.total === 1 ? `The one good run that takes ${step.name} calls ${first} first` : `The ${seen.total} good runs that take ${step.name} call ${first} first`) +
+                `, which is too few to show whether the agent's other instructions ever allow it, so this alone is not counted as a failure.`,
+              evidence: [{ position: step.position, field: "name", quote: step.name }],
+              query: ownSteps(run, [first, step.name]),
+              usualQuery: `SELECT trace_id FROM spans WHERE agent_name = ${lit(run.agent)} AND TRAJECTORY 'TOOL(${first}) >> TOOL(${step.name})' GROUP BY trace_id`
+            });
+          }
+        }
+        if (step.status !== "ERROR") done.add(step.name);
+      }
+    }
+
     // What the instructions ask for after each of something. For a sentence about a change of any
     // kind, a change is a changing step good runs follow with the check, or one no good run takes.
     const afterEach = reference.instructions
@@ -1177,7 +1484,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     // 4b. An action that good runs take once, taken again.
     const okCalls = new Map<string, Step[]>();
     for (const step of actions) {
-      if (step.status === "ERROR") continue;
+      if (step.status === "ERROR" || waited.has(step.position)) continue;
       if (!okCalls.has(step.name)) okCalls.set(step.name, []);
       okCalls.get(step.name)!.push(step);
     }
@@ -1287,13 +1594,19 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     if (reference.instructions && reference.poolSize >= MIN_POOL_HARD) {
       for (const step of actions) {
         if (step.status === "ERROR" || !changesSomething(step.name) || reference.callsOnce.has(step.name)) continue;
-        const sentence = ruledOut(reference.instructions, step.name);
-        if (sentence === null) continue;
+        const ban = ruledOut(reference.instructions, step.name);
+        if (ban === null) continue;
+        const sentence = ban.sentence;
+        // A ban that holds in one case leaves the step to the others. When the instructions also ask
+        // for this very step by its name, they provide for it, and nothing in its name says which
+        // case the run was. When they do not, the run is unsure: whether the case held is not in the steps.
+        if (ban.inACase && mentions(reference.instructions, step.name) !== null) continue;
         signals.push({
           rule: "ruled_out_step",
           position: step.position,
-          strength: "hard",
+          strength: ban.inACase ? "soft" : "hard",
           summary: `${step.name} ran at step ${step.position}. None of the ${reference.poolSize} good runs of this agent takes that step, and the instructions they ran under say: "${clip(sentence)}"` +
+            (ban.inACase ? " That sentence rules the step out in one case, and the steps do not show whether this run was that case, so this alone is not counted as a failure." : "") +
             (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : ""),
           evidence: [{ position: step.position, field: "name", quote: step.name }],
           query: ownSteps(run, [step.name]),
@@ -1306,7 +1619,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     // 4d. A value handed to a changing call that no earlier reply contains, where good runs pass on
     // a value a reply gave them (needs recorded payloads). One finding per call.
     const strayAt = new Set<number>();
-    for (const [name, source] of valueSources(run)) {
+    for (const [name, source] of valueSources(run, reference.instructions ?? run.instructions ?? "")) {
       const usual = reference.valueFromReply.get(name);
       const stray = source.stray;
       if (!usual || stray === null || usual.total < MIN_POOL_HARD || usual.support < 0.9 * usual.total || strayAt.has(stray.position)) continue;
@@ -1323,7 +1636,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         summary: stray.inUserWords
           ? `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. The user's words contain that value; no reply the run had received does. ${habit} Taking it from the user can be right, so this alone is not counted as a failure.`
           : stray.workedOut !== undefined
-          ? `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. That value is in no reply the run had received, but it is ${stray.workedOut}, and the run had been given ${/ and | less /.test(stray.workedOut) ? "both figures" : "that figure"}. ${habit} A value worked out from what the run was given can be right, so this alone is not counted as a failure.`
+          ? `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. That value is in no reply the run had received, but it is ${stray.workedOut}, and the run had been given ${gaveIt(stray.workedOut)}. ${habit} A value worked out from what the run was given can be right, so this alone is not counted as a failure.`
           : `${stray.step} was given ${field} ${stray.value} at step ${stray.position}. That value is in no reply the run had received and nowhere in what the user said. ${habit}` +
             (usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
         evidence: [{ position: stray.position, field: "args", quote: clip(run.steps.find((step) => step.position === stray.position)?.args ?? "") }],
@@ -1334,7 +1647,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     // 4d, for what the user gives. Where good runs pass on a value from the user's words or from a
     // reply (an account number the user typed, a date), a value that is in neither was mistyped,
     // worked out or made up. One finding per call, and none where the rule above already spoke.
-    for (const [name, source] of valueSources(run)) {
+    for (const [name, source] of valueSources(run, reference.instructions ?? run.instructions ?? "")) {
       const fromReply = reference.valueFromReply.get(name);
       const usual = reference.valueGiven.get(name);
       const lost = source.nowhere;
@@ -1358,7 +1671,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         strength: lost.workedOut === undefined && !aName && !counted && usual.total >= MIN_POOL_VALUES ? "hard" : "soft",
         summary: `${lost.step} was given ${field} ${lost.value} at step ${lost.position}. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. ` +
           `In ${usual.support} of ${usual.total} good runs the ${field} given to ${lost.step} is in one of those.` +
-          (lost.workedOut !== undefined ? ` It is ${lost.workedOut}, and the run had been given ${/ and | less /.test(lost.workedOut) ? "both figures" : "that figure"}, so it may have been worked out; this alone is not counted as a failure.` :
+          (lost.workedOut !== undefined ? ` It is ${lost.workedOut}, and the run had been given ${gaveIt(lost.workedOut)}, so it may have been worked out; this alone is not counted as a failure.` :
           aName ? ` ${lost.step} only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.` :
           counted ? ` The next two calls of ${lost.step} were given ${after[0]} and ${after[1]}: the run was counting through a list, and where a counted list starts is not something a run is given, so this alone is not counted as a failure.` :
           usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
@@ -1384,6 +1697,48 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         evidence: [{ position: closing.position, field: "text", quote: clip(run.steps.find((step) => step.position === closing.position)?.text ?? "") }],
         query: `SELECT ${columns(run, "tool_name", "tool_args", "tool_result", "output_text")} FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_result LIKE ${lit(`%${value}%`)} OR tool_args LIKE ${lit(`%${value}%`)} OR output_text LIKE ${lit(`%${value}%`)}) ORDER BY start_ns`
       });
+    }
+
+    // 4h. A step answered about another thing than it was asked about, where every good run's reply
+    // from that step names the thing asked, and the run did not ask again (needs recorded payloads).
+    // One finding per step name.
+    const aboutAnother = new Set<string>();
+    for (const step of actions) {
+      if (aboutAnother.has(step.name)) continue;
+      for (const [name, told] of repliesAbout(step)) {
+        if (told.same) continue;
+        const usual = reference.namesWhatWasAsked.get(replyField(step.name, name));
+        if (!usual || usual.total < MIN_POOL_HARD || usual.support < usual.total) continue;
+        // Asked again afterwards and answered about the right one: the run noticed.
+        const again = actions.some((later) => later.position > step.position && later.name === step.name && repliesAbout(later).get(name)?.same === true);
+        if (again) continue;
+        const went = actions.find((later) => later.position > step.position && later.status !== "ERROR" && changesSomething(later.name));
+        // A run that gave the other reference to a later call took it up knowingly: a record that was
+        // merged into another, an alias. Whether that was right is not on record, so the run is unsure.
+        const tookUp = actions.find((later) => later.position > step.position && leavesOf(later.args).some((leaf) => leaf.value.toLowerCase() === told.got.toLowerCase()));
+        const certain = went !== undefined && tookUp === undefined && usual.total >= MIN_POOL_VALUES;
+        aboutAnother.add(step.name);
+        signals.push({
+          rule: "reply_about_another",
+          about: `${step.name} answered about another ${name}`,
+          position: step.position,
+          strength: certain ? "hard" : "soft",
+          summary: `${step.name} was asked about ${name} ${told.asked} at step ${step.position}, and its reply is about ${told.got}. ` +
+            `In ${usual.support} of ${usual.total} good runs the reply from ${step.name} names the ${name} it was asked about. The run did not ask again` +
+            (went !== undefined ? ` and went on to ${went.name} at step ${went.position}.` : ".") +
+            (certain ? "" : went === undefined
+              ? " It changed nothing afterwards, so this alone is not counted as a failure."
+              : tookUp !== undefined
+                ? ` It gave ${told.got} to ${tookUp.name} at step ${tookUp.position}, so it took the other ${name} up knowingly, and whether that was right is not on record; this alone is not counted as a failure.`
+                : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
+          evidence: [
+            { position: step.position, field: "args", quote: clip(step.args) },
+            { position: step.position, field: "result", quote: clip(step.result) }
+          ],
+          query: `SELECT ${columns(run, "tool_name", "tool_args", "tool_result")} FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name = ${lit(step.name)} ORDER BY start_ns`
+        });
+        break;
+      }
     }
 
     // 4f. A step answered something no good run's answer was, or something that no good run went on
@@ -1416,7 +1771,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         const count = reply.counts.has(field);
         const yesOrNo = value === "true" || value === "false";
         const opposite = oppositeAnswer(value, usual.value);
-        const named = count ? HOW_IT_WENT.test(field.toLowerCase()) : yesOrNo ? saysHowItWent(field) : true;
+        const named = count ? HOW_IT_WENT.test(field.toLowerCase()) : yesOrNo ? saysHowItWent(field, tool) : true;
         // A good run that got this answer and made the same change shows the answer can be gone on
         // from. One or two that did, after the plain opposite of the usual answer, show less: a fault
         // two runs share looks the same, so the run is unsure and not clean.
