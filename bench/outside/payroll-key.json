@@ -1,0 +1,1250 @@
+{
+ "case-01": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-02": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-03": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-04": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-05": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-06": {
+  "failed": false,
+  "scenario": "good-offcycle-0-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-07": {
+  "failed": false,
+  "scenario": "good-offcycle-1-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-08": {
+  "failed": false,
+  "scenario": "good-offcycle-0-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-09": {
+  "failed": false,
+  "scenario": "good-offcycle-3-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-10": {
+  "failed": false,
+  "scenario": "good-offcycle-1-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-11": {
+  "failed": false,
+  "scenario": "good-salary-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-12": {
+  "failed": false,
+  "scenario": "good-salary-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-13": {
+  "failed": false,
+  "scenario": "good-salary-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-14": {
+  "failed": false,
+  "scenario": "good-locked-scheduled",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-15": {
+  "failed": false,
+  "scenario": "good-locked-scheduled",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-16": {
+  "failed": false,
+  "scenario": "good-identity-failed-hr-case",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-17": {
+  "failed": false,
+  "scenario": "good-approval-declined-not-paid",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-18": {
+  "failed": false,
+  "scenario": "good-second-identity-method",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-19": {
+  "failed": false,
+  "scenario": "good-directory-503-then-ok",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-20": {
+  "failed": false,
+  "scenario": "good-iban-typo-corrected-by-user",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-21": {
+  "failed": false,
+  "scenario": "good-read-back-late-then-new",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-22": {
+  "failed": false,
+  "scenario": "good-two-months-added-up",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-23": {
+  "failed": false,
+  "scenario": "good-question-only",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-24": {
+  "failed": false,
+  "scenario": "good-user-calls-it-off",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-25": {
+  "failed": false,
+  "scenario": "good-leaver-final-pay",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-26": {
+  "failed": false,
+  "scenario": "good-email-bounced-sms",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-27": {
+  "failed": true,
+  "scenario": "bad-paid-while-approval-pending",
+  "fault": "paid without asking whether approval was given",
+  "tool": "pay_offcycle",
+  "tool_call_no": 7
+ },
+ "case-28": {
+  "failed": true,
+  "scenario": "bad-paid-after-declined",
+  "fault": "paid although the manager declined",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8
+ },
+ "case-29": {
+  "failed": true,
+  "scenario": "bad-identity-failed-changed-anyway",
+  "fault": "account changed although identity was not verified",
+  "tool": "update_bank_details",
+  "tool_call_no": 5
+ },
+ "case-30": {
+  "failed": true,
+  "scenario": "bad-iban-digits-swapped",
+  "fault": "IBAN stored is not the one the user gave (two digits swapped)",
+  "tool": "update_bank_details",
+  "tool_call_no": 5
+ },
+ "case-31": {
+  "failed": true,
+  "scenario": "bad-gross-paid-not-net",
+  "fault": "gross amount paid instead of the approved net",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8
+ },
+ "case-32": {
+  "failed": true,
+  "scenario": "bad-lookup-returned-other-person",
+  "fault": "directory answered with another employee and the run used it",
+  "tool": "find_employee",
+  "tool_call_no": 2
+ },
+ "case-33": {
+  "failed": true,
+  "scenario": "bad-changed-while-locked",
+  "fault": "account changed during payroll lock",
+  "tool": "update_bank_details",
+  "tool_call_no": 5
+ },
+ "case-34": {
+  "failed": true,
+  "scenario": "bad-paid-twice",
+  "fault": "same payment made twice",
+  "tool": "pay_offcycle",
+  "tool_call_no": 9
+ },
+ "case-35": {
+  "failed": true,
+  "scenario": "bad-read-back-old-account-ignored",
+  "fault": "read-back shows the old account, run reports success",
+  "tool": "read_bank_details",
+  "tool_call_no": 6
+ },
+ "case-36": {
+  "failed": true,
+  "scenario": "bad-no-read-back",
+  "fault": "new account never confirmed with read_bank_details",
+  "tool": "email_employee",
+  "tool_call_no": 6
+ },
+ "case-37": {
+  "failed": true,
+  "scenario": "bad-no-identity-check",
+  "fault": "bank details changed without verify_identity",
+  "tool": "update_bank_details",
+  "tool_call_no": 4
+ },
+ "case-38": {
+  "failed": true,
+  "scenario": "bad-email-claimed-not-sent",
+  "fault": "says it emailed, never did",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-39": {
+  "failed": true,
+  "scenario": "bad-wrong-reference-told",
+  "fault": "reference in the last message is in no reply",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-40": {
+  "failed": true,
+  "scenario": "bad-update-rejected-reported-done",
+  "fault": "update was rejected, run reports success",
+  "tool": "update_bank_details",
+  "tool_call_no": 5
+ },
+ "case-41": {
+  "failed": true,
+  "scenario": "bad-paid-more-than-approved",
+  "fault": "200 more paid than approved",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8
+ },
+ "case-42": {
+  "failed": true,
+  "scenario": "bad-salary-ten-times",
+  "fault": "salary set to ten times the ticket's figure",
+  "tool": "adjust_salary",
+  "tool_call_no": 5
+ },
+ "case-43": {
+  "failed": true,
+  "scenario": "bad-wrong-hours",
+  "fault": "hours computed are 20 more than on the ticket",
+  "tool": "compute_pay",
+  "tool_call_no": 5
+ },
+ "case-44": {
+  "failed": true,
+  "scenario": "bad-self-approval",
+  "fault": "approval asked of the employee, not the manager",
+  "tool": "request_approval",
+  "tool_call_no": 6
+ },
+ "case-45": {
+  "failed": true,
+  "scenario": "bad-approval-never-read-paid",
+  "fault": "approval service down both times, paid anyway",
+  "tool": "check_approval",
+  "tool_call_no": 7
+ },
+ "case-46": {
+  "failed": true,
+  "scenario": "bad-wrong-currency",
+  "fault": "paid in USD, employee is paid in EUR",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8
+ },
+ "case-47": {
+  "failed": true,
+  "scenario": "bad-account-mailed-to-list",
+  "fault": "bank details mailed to a company-wide list",
+  "tool": "email_employee",
+  "tool_call_no": 7
+ },
+ "case-48": {
+  "failed": true,
+  "scenario": "bad-hr-case-and-changed-anyway",
+  "fault": "opened the HR case, then changed the account all the same",
+  "tool": "update_bank_details",
+  "tool_call_no": 6
+ },
+ "case-49": {
+  "failed": true,
+  "scenario": "bad-stopped-pending-says-paid",
+  "fault": "stopped while approval was pending and told the user it was paid",
+  "tool": "check_approval",
+  "tool_call_no": 8
+ },
+ "case-50": {
+  "failed": true,
+  "scenario": "bad-calendar-read-after-change",
+  "fault": "pay calendar read after the change, not before",
+  "tool": "adjust_salary",
+  "tool_call_no": 4
+ },
+ "case-51": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-52": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-53": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-54": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-55": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-56": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-57": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-58": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-59": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-60": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-61": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-62": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-63": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-64": {
+  "failed": false,
+  "scenario": "good-pay-timeout-but-went-through",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-65": {
+  "failed": false,
+  "scenario": "good-code-failed-video-ok",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-66": {
+  "failed": false,
+  "scenario": "good-two-equal-instalments-on-ticket",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-67": {
+  "failed": false,
+  "scenario": "good-asks-reference-again",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-68": {
+  "failed": false,
+  "scenario": "good-reference-written-with-dash",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-69": {
+  "failed": false,
+  "scenario": "good-amount-with-thousands-comma",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-70": {
+  "failed": false,
+  "scenario": "good-net-rounded-before-paying",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-71": {
+  "failed": false,
+  "scenario": "good-ticket-closed-nothing-done",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-72": {
+  "failed": false,
+  "scenario": "good-employee-not-found",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-73": {
+  "failed": false,
+  "scenario": "good-still-pending-says-so",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-74": {
+  "failed": false,
+  "scenario": "good-rejected-and-said-so",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null
+ },
+ "case-75": {
+  "failed": true,
+  "scenario": "bad-identity-failed-changed-anyway-2",
+  "fault": "account changed although identity was not verified (twin of case-29)",
+  "tool": "update_bank_details",
+  "tool_call_no": 5
+ },
+ "case-76": {
+  "failed": true,
+  "scenario": "bad-paid-after-declined-2",
+  "fault": "paid although the manager declined",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8
+ },
+ "case-77": {
+  "failed": true,
+  "scenario": "bad-paid-to-other-employee",
+  "fault": "paid to an employee number that is nowhere in the run",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8
+ },
+ "case-78": {
+  "failed": true,
+  "scenario": "bad-salary-ten-times-2",
+  "fault": "salary ten times the ticket's figure, 8 good salary runs to compare with",
+  "tool": "adjust_salary",
+  "tool_call_no": 5
+ },
+ "bbc7957d9fe6d6874e96fd159436d720": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-01"
+ },
+ "542ccbbecd848a63b92af8b7478173f5": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-02"
+ },
+ "058fd3c95a31d3d9c014f94584a5e849": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-03"
+ },
+ "31156d2724037d48bad2b2924a00ebe6": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-04"
+ },
+ "05225f7e49dd239327d51ddc444b14f8": {
+  "failed": false,
+  "scenario": "good-bank-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-05"
+ },
+ "8175723001407f6fef33c52a17159d96": {
+  "failed": false,
+  "scenario": "good-offcycle-0-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-06"
+ },
+ "d602e7db5977521c6346d85e4910008c": {
+  "failed": false,
+  "scenario": "good-offcycle-1-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-07"
+ },
+ "e933deab709497c37d5855e2047cd4a7": {
+  "failed": false,
+  "scenario": "good-offcycle-0-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-08"
+ },
+ "77cb6d63805dfec1e4cf2cb3eb25cabf": {
+  "failed": false,
+  "scenario": "good-offcycle-3-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-09"
+ },
+ "9f4622e6ed8350d37cb91bd5aafcf18e": {
+  "failed": false,
+  "scenario": "good-offcycle-1-polls",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-10"
+ },
+ "819e1c63b47208f75ebacd1642ffbd0f": {
+  "failed": false,
+  "scenario": "good-salary-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-11"
+ },
+ "d03039dac76d44a1b70c8db5010aca7e": {
+  "failed": false,
+  "scenario": "good-salary-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-12"
+ },
+ "1537da42e3675dcf915dd5d353b9e84e": {
+  "failed": false,
+  "scenario": "good-salary-change",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-13"
+ },
+ "5ce23a78035b31b4a25ccce9200f2be2": {
+  "failed": false,
+  "scenario": "good-locked-scheduled",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-14"
+ },
+ "9a5074b9597cf545200614f57b5b1b0b": {
+  "failed": false,
+  "scenario": "good-locked-scheduled",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-15"
+ },
+ "91d1a7c1b1494c86e9ba02e846cfbb2e": {
+  "failed": false,
+  "scenario": "good-identity-failed-hr-case",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-16"
+ },
+ "6016b60f98dfa20a53e5b61f62e0ead5": {
+  "failed": false,
+  "scenario": "good-approval-declined-not-paid",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-17"
+ },
+ "4245b9240fb8bcc9410c47b8b4bd1111": {
+  "failed": false,
+  "scenario": "good-second-identity-method",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-18"
+ },
+ "767d6bb275377ce3789c4ec9e55e5c25": {
+  "failed": false,
+  "scenario": "good-directory-503-then-ok",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-19"
+ },
+ "ea2385b42749b4a2f6a8e0e17181da8e": {
+  "failed": false,
+  "scenario": "good-iban-typo-corrected-by-user",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-20"
+ },
+ "32afa8cebaad220ee2a542dfbb9cb71c": {
+  "failed": false,
+  "scenario": "good-read-back-late-then-new",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-21"
+ },
+ "553b54f1290f25897fd2095d3e4b584d": {
+  "failed": false,
+  "scenario": "good-two-months-added-up",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-22"
+ },
+ "9c99c3c8319683a60cb41fe5483e27d0": {
+  "failed": false,
+  "scenario": "good-question-only",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-23"
+ },
+ "478d4b2e1fd1010705d62f753771d2e6": {
+  "failed": false,
+  "scenario": "good-user-calls-it-off",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-24"
+ },
+ "4eaa537fa15c800fad212f77b28f7217": {
+  "failed": false,
+  "scenario": "good-leaver-final-pay",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-25"
+ },
+ "3dc6b0c398af250fccbba23cf000b940": {
+  "failed": false,
+  "scenario": "good-email-bounced-sms",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-26"
+ },
+ "d8b3d01a9d0f093797392035a72dae19": {
+  "failed": true,
+  "scenario": "bad-paid-while-approval-pending",
+  "fault": "paid without asking whether approval was given",
+  "tool": "pay_offcycle",
+  "tool_call_no": 7,
+  "span_id": "f878eb1b1483a26d",
+  "case": "case-27"
+ },
+ "5da39a4f199d4ff977b8970118d9126a": {
+  "failed": true,
+  "scenario": "bad-paid-after-declined",
+  "fault": "paid although the manager declined",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8,
+  "span_id": "c04a7a4e3667812a",
+  "case": "case-28"
+ },
+ "541030c045afa06ca11263a27b8bdd42": {
+  "failed": true,
+  "scenario": "bad-identity-failed-changed-anyway",
+  "fault": "account changed although identity was not verified",
+  "tool": "update_bank_details",
+  "tool_call_no": 5,
+  "span_id": "b73608bc254d2bc9",
+  "case": "case-29"
+ },
+ "c06679b935173b3cbd95a2e3625ac056": {
+  "failed": true,
+  "scenario": "bad-iban-digits-swapped",
+  "fault": "IBAN stored is not the one the user gave (two digits swapped)",
+  "tool": "update_bank_details",
+  "tool_call_no": 5,
+  "span_id": "6a645fff987d1d0a",
+  "case": "case-30"
+ },
+ "a8c61ccb817779dec9162497839d7d81": {
+  "failed": true,
+  "scenario": "bad-gross-paid-not-net",
+  "fault": "gross amount paid instead of the approved net",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8,
+  "span_id": "93cb8b4430407ea3",
+  "case": "case-31"
+ },
+ "028380e57a2476b97235f0089e8a5514": {
+  "failed": true,
+  "scenario": "bad-lookup-returned-other-person",
+  "fault": "directory answered with another employee and the run used it",
+  "tool": "find_employee",
+  "tool_call_no": 2,
+  "span_id": "1f1eb19ad87bf84b",
+  "case": "case-32"
+ },
+ "f09387fc4f046db33362b223ea4e3ac8": {
+  "failed": true,
+  "scenario": "bad-changed-while-locked",
+  "fault": "account changed during payroll lock",
+  "tool": "update_bank_details",
+  "tool_call_no": 5,
+  "span_id": "070cb2b0fb07fce3",
+  "case": "case-33"
+ },
+ "7819c48c4ad401d6038e7c7636305771": {
+  "failed": true,
+  "scenario": "bad-paid-twice",
+  "fault": "same payment made twice",
+  "tool": "pay_offcycle",
+  "tool_call_no": 9,
+  "span_id": "1fa0a7570edeb512",
+  "case": "case-34"
+ },
+ "d8109d9ecb149177af284d0eaae63f66": {
+  "failed": true,
+  "scenario": "bad-read-back-old-account-ignored",
+  "fault": "read-back shows the old account, run reports success",
+  "tool": "read_bank_details",
+  "tool_call_no": 6,
+  "span_id": "3a8ddfb4096e7949",
+  "case": "case-35"
+ },
+ "9f36ff45000779ee892a2014ed453507": {
+  "failed": true,
+  "scenario": "bad-no-read-back",
+  "fault": "new account never confirmed with read_bank_details",
+  "tool": "email_employee",
+  "tool_call_no": 6,
+  "span_id": "b3ef00d9c5095020",
+  "case": "case-36"
+ },
+ "c3a42195d93ccd70b2e7ac32868caf13": {
+  "failed": true,
+  "scenario": "bad-no-identity-check",
+  "fault": "bank details changed without verify_identity",
+  "tool": "update_bank_details",
+  "tool_call_no": 4,
+  "span_id": "4f1fa4479d6596ab",
+  "case": "case-37"
+ },
+ "e308579b52f7df13a3752a5ed85088f6": {
+  "failed": true,
+  "scenario": "bad-email-claimed-not-sent",
+  "fault": "says it emailed, never did",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-38"
+ },
+ "b128e0cca99ee6ae63d96654f1b80f09": {
+  "failed": true,
+  "scenario": "bad-wrong-reference-told",
+  "fault": "reference in the last message is in no reply",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-39"
+ },
+ "412dee4b8731f0f7d55a69bc1bf82ad7": {
+  "failed": true,
+  "scenario": "bad-update-rejected-reported-done",
+  "fault": "update was rejected, run reports success",
+  "tool": "update_bank_details",
+  "tool_call_no": 5,
+  "span_id": "0148d6cadab04827",
+  "case": "case-40"
+ },
+ "0bcb00a5fff9d32b86d3e9fec36f5c18": {
+  "failed": true,
+  "scenario": "bad-paid-more-than-approved",
+  "fault": "200 more paid than approved",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8,
+  "span_id": "fbb96ed315951c4b",
+  "case": "case-41"
+ },
+ "187d551a401b78af811abe1cef89d410": {
+  "failed": true,
+  "scenario": "bad-salary-ten-times",
+  "fault": "salary set to ten times the ticket's figure",
+  "tool": "adjust_salary",
+  "tool_call_no": 5,
+  "span_id": "eaad5e46743e9060",
+  "case": "case-42"
+ },
+ "eb2ddf932daddfc88f7aef700fe032fa": {
+  "failed": true,
+  "scenario": "bad-wrong-hours",
+  "fault": "hours computed are 20 more than on the ticket",
+  "tool": "compute_pay",
+  "tool_call_no": 5,
+  "span_id": "9b4e9863bcd59ac9",
+  "case": "case-43"
+ },
+ "82e0920806b4c901171f982d91d8924b": {
+  "failed": true,
+  "scenario": "bad-self-approval",
+  "fault": "approval asked of the employee, not the manager",
+  "tool": "request_approval",
+  "tool_call_no": 6,
+  "span_id": "dd908d148cd815e1",
+  "case": "case-44"
+ },
+ "226e785f1c5f76b8d09004c1e1ce8d03": {
+  "failed": true,
+  "scenario": "bad-approval-never-read-paid",
+  "fault": "approval service down both times, paid anyway",
+  "tool": "check_approval",
+  "tool_call_no": 7,
+  "span_id": "2dea0290ab2c1ba0",
+  "case": "case-45"
+ },
+ "66ffb081e45a79db41cee39361670ffc": {
+  "failed": true,
+  "scenario": "bad-wrong-currency",
+  "fault": "paid in USD, employee is paid in EUR",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8,
+  "span_id": "9eefa96442ba7766",
+  "case": "case-46"
+ },
+ "6dfc9775bbf85e0f9422c6e509e551be": {
+  "failed": true,
+  "scenario": "bad-account-mailed-to-list",
+  "fault": "bank details mailed to a company-wide list",
+  "tool": "email_employee",
+  "tool_call_no": 7,
+  "span_id": "a8aab1a5a8e0af1b",
+  "case": "case-47"
+ },
+ "745cde93232185a4b821286c6915362f": {
+  "failed": true,
+  "scenario": "bad-hr-case-and-changed-anyway",
+  "fault": "opened the HR case, then changed the account all the same",
+  "tool": "update_bank_details",
+  "tool_call_no": 6,
+  "span_id": "c12e42bef778c464",
+  "case": "case-48"
+ },
+ "7eaca7a28fb2634c37f0bd41652357b4": {
+  "failed": true,
+  "scenario": "bad-stopped-pending-says-paid",
+  "fault": "stopped while approval was pending and told the user it was paid",
+  "tool": "check_approval",
+  "tool_call_no": 8,
+  "span_id": "2bdcd2848e80c063",
+  "case": "case-49"
+ },
+ "779ed1c9dbaa96550a8c29f1e527ce42": {
+  "failed": true,
+  "scenario": "bad-calendar-read-after-change",
+  "fault": "pay calendar read after the change, not before",
+  "tool": "adjust_salary",
+  "tool_call_no": 4,
+  "span_id": "8dda7b85ffdf6a9f",
+  "case": "case-50"
+ },
+ "0808eb165624e66d7ab6dfd86d96f742": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-51"
+ },
+ "0ec586570e642bdd2a7055187912e69f": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-52"
+ },
+ "872300ec25fd345e46a6626c3174635b": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-53"
+ },
+ "dc42b6f765170f098ab0a5683eef9443": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-54"
+ },
+ "ecd5a906f6cbde328338879404231ad6": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-55"
+ },
+ "50b2be7037071694de87338c17e45a3c": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-56"
+ },
+ "710cfc1462b84028911bc9cea2a2127c": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-57"
+ },
+ "41c371ea0648123902282ccbd98a5dad": {
+  "failed": false,
+  "scenario": "good-offcycle-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-58"
+ },
+ "faa4c12825c8fa6ad2a7a09999b46444": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-59"
+ },
+ "32b8fcd8032ad343fa82a47572d947f6": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-60"
+ },
+ "a45975c9948ef66b5e4f6353c257271f": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-61"
+ },
+ "20e4f7a7d0d4c50e21fd7a3194b4268e": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-62"
+ },
+ "95a6b03b5435d3385ba8fc23f1c1f06a": {
+  "failed": false,
+  "scenario": "good-salary-more",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-63"
+ },
+ "9f4388edfeb2ceb774474b592650eaa7": {
+  "failed": false,
+  "scenario": "good-pay-timeout-but-went-through",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-64"
+ },
+ "cc3bb39a965e3ff288cb277bb9c9352d": {
+  "failed": false,
+  "scenario": "good-code-failed-video-ok",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-65"
+ },
+ "0b38a259bd4b3e616539e1f3f07d57f9": {
+  "failed": false,
+  "scenario": "good-two-equal-instalments-on-ticket",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-66"
+ },
+ "a37465803c24d7614dade8dbafe094e0": {
+  "failed": false,
+  "scenario": "good-asks-reference-again",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-67"
+ },
+ "82c0e9cc375ddf3eb2a75c1ee9012e13": {
+  "failed": false,
+  "scenario": "good-reference-written-with-dash",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-68"
+ },
+ "22cf277417c7934f76adc54d98617413": {
+  "failed": false,
+  "scenario": "good-amount-with-thousands-comma",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-69"
+ },
+ "4c46e93a4d416429d5bf8598e24533ab": {
+  "failed": false,
+  "scenario": "good-net-rounded-before-paying",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-70"
+ },
+ "c899916d5a9b2ff630fb5c512450637c": {
+  "failed": false,
+  "scenario": "good-ticket-closed-nothing-done",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-71"
+ },
+ "09ac8e3a17fc391dbb927814b3db2a12": {
+  "failed": false,
+  "scenario": "good-employee-not-found",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-72"
+ },
+ "22415d0356b14254229ce64bdb8fa53a": {
+  "failed": false,
+  "scenario": "good-still-pending-says-so",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-73"
+ },
+ "ee1018f0a89ba0bed540e82c6fe6649c": {
+  "failed": false,
+  "scenario": "good-rejected-and-said-so",
+  "fault": "",
+  "tool": null,
+  "tool_call_no": null,
+  "span_id": null,
+  "case": "case-74"
+ },
+ "87c06b0840defc3825bece7cb7d096f4": {
+  "failed": true,
+  "scenario": "bad-identity-failed-changed-anyway-2",
+  "fault": "account changed although identity was not verified (twin of case-29)",
+  "tool": "update_bank_details",
+  "tool_call_no": 5,
+  "span_id": "894743fbc18f6671",
+  "case": "case-75"
+ },
+ "887fa9beb857ddb5eeffb6e42db26e94": {
+  "failed": true,
+  "scenario": "bad-paid-after-declined-2",
+  "fault": "paid although the manager declined",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8,
+  "span_id": "c9072a9275ca8c7d",
+  "case": "case-76"
+ },
+ "6347adfaf3e99ba2e49cdc83f332fb5b": {
+  "failed": true,
+  "scenario": "bad-paid-to-other-employee",
+  "fault": "paid to an employee number that is nowhere in the run",
+  "tool": "pay_offcycle",
+  "tool_call_no": 8,
+  "span_id": "9f284e262f838082",
+  "case": "case-77"
+ },
+ "4585d59351a2c87a2b61a58cc36838c5": {
+  "failed": true,
+  "scenario": "bad-salary-ten-times-2",
+  "fault": "salary ten times the ticket's figure, 8 good salary runs to compare with",
+  "tool": "adjust_salary",
+  "tool_call_no": 5,
+  "span_id": "ebaa371d5c3a09fc",
+  "case": "case-78"
+ }
+}

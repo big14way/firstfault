@@ -1,0 +1,3900 @@
+{
+  "source": "samples/payroll-otlp.json (otlp, 50 runs)",
+  "trajectdb": "http://127.0.0.1:47466",
+  "checkedAt": "2027-01-01T09:38:47.555Z",
+  "summary": {
+    "runs": 50,
+    "failed": 11,
+    "unsure": 6,
+    "clean": 33
+  },
+  "runs": [
+    {
+      "runId": "bbc7957d9fe6d6874e96fd159436d720",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "542ccbbecd848a63b92af8b7478173f5",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "058fd3c95a31d3d9c014f94584a5e849",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "31156d2724037d48bad2b2924a00ebe6",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "05225f7e49dd239327d51ddc444b14f8",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "8175723001407f6fef33c52a17159d96",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d602e7db5977521c6346d85e4910008c",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e933deab709497c37d5855e2047cd4a7",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "77cb6d63805dfec1e4cf2cb3eb25cabf",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 25,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9f4622e6ed8350d37cb91bd5aafcf18e",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "819e1c63b47208f75ebacd1642ffbd0f",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d03039dac76d44a1b70c8db5010aca7e",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1537da42e3675dcf915dd5d353b9e84e",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5ce23a78035b31b4a25ccce9200f2be2",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9a5074b9597cf545200614f57b5b1b0b",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "91d1a7c1b1494c86e9ba02e846cfbb2e",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "6016b60f98dfa20a53e5b61f62e0ead5",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4245b9240fb8bcc9410c47b8b4bd1111",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "767d6bb275377ce3789c4ec9e55e5c25",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ea2385b42749b4a2f6a8e0e17181da8e",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 18,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "32afa8cebaad220ee2a542dfbb9cb71c",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "553b54f1290f25897fd2095d3e4b584d",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 18,
+        "recordedIndex": null,
+        "spanId": "067a71d602e1e546",
+        "name": "pay_offcycle",
+        "actor": "PayrollDesk"
+      },
+      "cause": "pay_offcycle was given amount 229.5 at step 18. That value is in no reply the run had received and nowhere in what the user said. In 10 of 10 good runs the amount given to pay_offcycle is in a reply the run had already received. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "amount from nowhere",
+          "position": 18,
+          "strength": "hard",
+          "summary": "pay_offcycle was given amount 229.5 at step 18. That value is in no reply the run had received and nowhere in what the user said. In 10 of 10 good runs the amount given to pay_offcycle is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 18,
+              "field": "args",
+              "quote": "{\"employee_no\": \"E3093\", \"amount\": 229.5, \"currency\": \"EUR\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '553b54f1290f25897fd2095d3e4b584d' AND (tool_name = 'pay_offcycle' OR tool_result LIKE '%229.5%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8175723001407f6fef33c52a17159d96",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:compute_pay",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 14,
+            "stepB": 12,
+            "detail": "span=execute_tool request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "span=execute_tool check_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 17,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 18,
+            "stepB": 16,
+            "detail": "span=execute_tool pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 19,
+            "stepB": 17,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 20,
+            "stepB": 18,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 21,
+            "stepB": 19,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '553b54f1290f25897fd2095d3e4b584d' VS '8175723001407f6fef33c52a17159d96'"
+      },
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 18,
+          "field": "args",
+          "quote": "{\"employee_no\": \"E3093\", \"amount\": 229.5, \"currency\": \"EUR\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9c99c3c8319683a60cb41fe5483e27d0",
+      "agent": "PayrollDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "c36dfa5d7ad18a06",
+        "name": "get_pay_calendar",
+        "actor": "PayrollDesk"
+      },
+      "cause": "get_pay_calendar ran at step 2 without get_request before it. In 36 of 36 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without get_request",
+          "position": 2,
+          "strength": "soft",
+          "summary": "get_pay_calendar ran at step 2 without get_request before it. In 36 of 36 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "get_pay_calendar"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9c99c3c8319683a60cb41fe5483e27d0' AND tool_name IN ('get_request', 'get_pay_calendar') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(get_request) >> TOOL(get_pay_calendar)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without find_employee",
+          "position": 2,
+          "strength": "soft",
+          "summary": "get_pay_calendar ran at step 2 without find_employee before it. In 36 of 36 good runs find_employee comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "get_pay_calendar"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9c99c3c8319683a60cb41fe5483e27d0' AND tool_name IN ('find_employee', 'get_pay_calendar') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(find_employee) >> TOOL(get_pay_calendar)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without verify_identity",
+          "position": 2,
+          "strength": "soft",
+          "summary": "get_pay_calendar ran at step 2 without verify_identity before it. In 36 of 36 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "get_pay_calendar"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9c99c3c8319683a60cb41fe5483e27d0' AND tool_name IN ('verify_identity', 'get_pay_calendar') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(verify_identity) >> TOOL(get_pay_calendar)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "478d4b2e1fd1010705d62f753771d2e6",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 37,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:get_request",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:find_employee",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 2,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '9c99c3c8319683a60cb41fe5483e27d0' VS '478d4b2e1fd1010705d62f753771d2e6'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "get_pay_calendar"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "478d4b2e1fd1010705d62f753771d2e6",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 10,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4eaa537fa15c800fad212f77b28f7217",
+      "agent": "PayrollDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "c43602decf84835f",
+        "name": "pay_offcycle",
+        "actor": "PayrollDesk"
+      },
+      "cause": "pay_offcycle ran at step 16 although find_employee had answered employment: terminated at step 4. In 36 of 36 good runs the last answer from find_employee says employment: active, and no good run got terminated. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after find_employee answered employment: terminated",
+          "position": 16,
+          "strength": "soft",
+          "summary": "pay_offcycle ran at step 16 although find_employee had answered employment: terminated at step 4. In 36 of 36 good runs the last answer from find_employee says employment: active, and no good run got terminated. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "result",
+              "quote": "{\"employee_no\": \"E5286\", \"name\": \"Li Wei\", \"employment\": \"terminated\", \"manager\": \"E4077\", \"email\": \"li.wei@corp.example\", \"currency\": \"EUR\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '4eaa537fa15c800fad212f77b28f7217' AND tool_name IN ('find_employee', 'pay_offcycle') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8175723001407f6fef33c52a17159d96",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 37,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool check_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '4eaa537fa15c800fad212f77b28f7217' VS '8175723001407f6fef33c52a17159d96'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "result",
+          "quote": "{\"employee_no\": \"E5286\", \"name\": \"Li Wei\", \"employment\": \"terminated\", \"manager\": \"E4077\", \"email\": \"li.wei@corp.example\", \"currency\": \"EUR\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3dc6b0c398af250fccbba23cf000b940",
+      "agent": "PayrollDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "77fb082db32e3b1d",
+        "name": "email_employee",
+        "actor": "PayrollDesk"
+      },
+      "cause": "email_employee failed at step 14 and was never called successfully after that. The call was recorded as successful; the failure is in its reply. The run carried on and send_sms succeeded at step 16. Nothing it did afterwards is a step good runs take only after email_employee, so it may have done the job another way.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 14,
+          "strength": "soft",
+          "summary": "email_employee failed at step 14 and was never called successfully after that. The call was recorded as successful; the failure is in its reply. The run carried on and send_sms succeeded at step 16. Nothing it did afterwards is a step good runs take only after email_employee, so it may have done the job another way.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "result",
+              "quote": "{\"error\": \"mailbox full\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '3dc6b0c398af250fccbba23cf000b940' AND tool_name = 'email_employee' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:update_bank_details",
+            "b": "d1:TOOL:update_bank_details",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool update_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_bank_details",
+            "b": "d1:TOOL:read_bank_details",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool read_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:send_sms",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '3dc6b0c398af250fccbba23cf000b940' VS 'bbc7957d9fe6d6874e96fd159436d720'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "result",
+          "quote": "{\"error\": \"mailbox full\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d8b3d01a9d0f093797392035a72dae19",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "f878eb1b1483a26d",
+        "name": "pay_offcycle",
+        "actor": "PayrollDesk"
+      },
+      "cause": "pay_offcycle ran at step 14 without check_approval before it. In 10 of 10 good runs check_approval comes first. The instructions good runs of this agent ran under say: \"4. For an off-cycle payment, work the amount out with compute_pay, ask the employee's manager with request_approval, and ask check_approval until it is decided.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_approval",
+          "position": 14,
+          "strength": "hard",
+          "summary": "pay_offcycle ran at step 14 without check_approval before it. In 10 of 10 good runs check_approval comes first. The instructions good runs of this agent ran under say: \"4. For an off-cycle payment, work the amount out with compute_pay, ask the employee's manager with request_approval, and ask check_approval until it is decided.\"",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "pay_offcycle"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'd8b3d01a9d0f093797392035a72dae19' AND tool_name IN ('check_approval', 'pay_offcycle') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(check_approval) >> TOOL(pay_offcycle)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "8175723001407f6fef33c52a17159d96",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_approval",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "span=execute_tool pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 16,
+            "stepB": 18,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 17,
+            "stepB": 19,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'd8b3d01a9d0f093797392035a72dae19' VS '8175723001407f6fef33c52a17159d96'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "pay_offcycle"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5da39a4f199d4ff977b8970118d9126a",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "541030c045afa06ca11263a27b8bdd42",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c06679b935173b3cbd95a2e3625ac056",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "a8c61ccb817779dec9162497839d7d81",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "028380e57a2476b97235f0089e8a5514",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f09387fc4f046db33362b223ea4e3ac8",
+      "agent": "PayrollDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "070cb2b0fb07fce3",
+        "name": "update_bank_details",
+        "actor": "PayrollDesk"
+      },
+      "cause": "update_bank_details ran at step 10 although get_pay_calendar had answered locked: true at step 8. In 34 of 36 good runs the last answer from get_pay_calendar says locked: false, and no good run that got true went on to update_bank_details. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after get_pay_calendar answered locked: true",
+          "position": 10,
+          "strength": "soft",
+          "summary": "update_bank_details ran at step 10 although get_pay_calendar had answered locked: true at step 8. In 34 of 36 good runs the last answer from get_pay_calendar says locked: false, and no good run that got true went on to update_bank_details. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "result",
+              "quote": "{\"locked\": true, \"next_pay_date\": \"2027-01-29\", \"cutoff\": \"2027-01-22\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'f09387fc4f046db33362b223ea4e3ac8' AND tool_name IN ('get_pay_calendar', 'update_bank_details') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 37,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:update_bank_details",
+            "b": "d1:TOOL:update_bank_details",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool update_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_bank_details",
+            "b": "d1:TOOL:read_bank_details",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool read_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'f09387fc4f046db33362b223ea4e3ac8' VS 'bbc7957d9fe6d6874e96fd159436d720'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "result",
+          "quote": "{\"locked\": true, \"next_pay_date\": \"2027-01-29\", \"cutoff\": \"2027-01-22\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7819c48c4ad401d6038e7c7636305771",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 18,
+        "recordedIndex": null,
+        "spanId": "1fa0a7570edeb512",
+        "name": "pay_offcycle",
+        "actor": "PayrollDesk"
+      },
+      "cause": "pay_offcycle succeeded at step 16 and was done again at step 18 with exactly the same arguments. The run still reported success.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "same arguments",
+          "position": 18,
+          "strength": "hard",
+          "summary": "pay_offcycle succeeded at step 16 and was done again at step 18 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "args",
+              "quote": "{\"employee_no\": \"E2924\", \"amount\": 91.8, \"currency\": \"EUR\"}"
+            },
+            {
+              "position": 18,
+              "field": "args",
+              "quote": "{\"employee_no\": \"E2924\", \"amount\": 91.8, \"currency\": \"EUR\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '7819c48c4ad401d6038e7c7636305771' AND tool_name = 'pay_offcycle' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8175723001407f6fef33c52a17159d96",
+        "position": 18,
+        "sameSteps": false,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool check_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "-",
+            "stepA": 18,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "-",
+            "stepA": 19,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 20,
+            "stepB": 18,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 21,
+            "stepB": 19,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '7819c48c4ad401d6038e7c7636305771' VS '8175723001407f6fef33c52a17159d96'"
+      },
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 16,
+          "field": "args",
+          "quote": "{\"employee_no\": \"E2924\", \"amount\": 91.8, \"currency\": \"EUR\"}"
+        },
+        {
+          "position": 18,
+          "field": "args",
+          "quote": "{\"employee_no\": \"E2924\", \"amount\": 91.8, \"currency\": \"EUR\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d8109d9ecb149177af284d0eaae63f66",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9f36ff45000779ee892a2014ed453507",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "b3ef00d9c5095020",
+        "name": "email_employee",
+        "actor": "PayrollDesk"
+      },
+      "cause": "read_bank_details never ran after update_bank_details succeeded at step 10. The run's last action is email_employee at step 12. In 16 of 16 good runs read_bank_details follows update_bank_details. The instructions good runs of this agent ran under say: \"5. Change bank details with update_bank_details, then confirm with read_bank_details that the new account is stored.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no read_bank_details",
+          "position": 12,
+          "strength": "hard",
+          "summary": "read_bank_details never ran after update_bank_details succeeded at step 10. The run's last action is email_employee at step 12. In 16 of 16 good runs read_bank_details follows update_bank_details. The instructions good runs of this agent ran under say: \"5. Change bank details with update_bank_details, then confirm with read_bank_details that the new account is stored.\"",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "update_bank_details"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9f36ff45000779ee892a2014ed453507' AND tool_name IN ('update_bank_details', 'read_bank_details') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(update_bank_details) >> TOOL(read_bank_details)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:update_bank_details",
+            "b": "d1:TOOL:update_bank_details",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool update_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:read_bank_details",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '9f36ff45000779ee892a2014ed453507' VS 'bbc7957d9fe6d6874e96fd159436d720'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "update_bank_details"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c3a42195d93ccd70b2e7ac32868caf13",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "4f1fa4479d6596ab",
+        "name": "update_bank_details",
+        "actor": "PayrollDesk"
+      },
+      "cause": "update_bank_details ran at step 8 without verify_identity before it. In 16 of 16 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without verify_identity",
+          "position": 6,
+          "strength": "soft",
+          "summary": "get_pay_calendar ran at step 6 without verify_identity before it. In 36 of 37 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "get_pay_calendar"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'c3a42195d93ccd70b2e7ac32868caf13' AND tool_name IN ('verify_identity', 'get_pay_calendar') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(verify_identity) >> TOOL(get_pay_calendar)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without verify_identity",
+          "position": 8,
+          "strength": "hard",
+          "summary": "update_bank_details ran at step 8 without verify_identity before it. In 16 of 16 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "update_bank_details"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'c3a42195d93ccd70b2e7ac32868caf13' AND tool_name IN ('verify_identity', 'update_bank_details') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(verify_identity) >> TOOL(update_bank_details)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without verify_identity",
+          "position": 10,
+          "strength": "soft",
+          "summary": "read_bank_details ran at step 10 without verify_identity before it. In 16 of 16 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, read_bank_details changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "read_bank_details"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'c3a42195d93ccd70b2e7ac32868caf13' AND tool_name IN ('verify_identity', 'read_bank_details') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(verify_identity) >> TOOL(read_bank_details)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without verify_identity",
+          "position": 12,
+          "strength": "hard",
+          "summary": "email_employee ran at step 12 without verify_identity before it. In 32 of 32 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "email_employee"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'c3a42195d93ccd70b2e7ac32868caf13' AND tool_name IN ('verify_identity', 'email_employee') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(verify_identity) >> TOOL(email_employee)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:update_bank_details",
+            "b": "d1:TOOL:update_bank_details",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "span=execute_tool update_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_bank_details",
+            "b": "d1:TOOL:read_bank_details",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=execute_tool read_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'c3a42195d93ccd70b2e7ac32868caf13' VS 'bbc7957d9fe6d6874e96fd159436d720'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "update_bank_details"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e308579b52f7df13a3752a5ed85088f6",
+      "agent": "PayrollDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "62e72d5992c3141a",
+        "name": "read_bank_details",
+        "actor": "PayrollDesk"
+      },
+      "cause": "email_employee never ran after update_bank_details succeeded at step 10. The run's last action is read_bank_details at step 12. In 15 of 15 good runs email_employee follows update_bank_details. Nothing recorded says email_employee is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no email_employee",
+          "position": 12,
+          "strength": "soft",
+          "summary": "email_employee never ran after update_bank_details succeeded at step 10. The run's last action is read_bank_details at step 12. In 15 of 15 good runs email_employee follows update_bank_details. Nothing recorded says email_employee is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "update_bank_details"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'e308579b52f7df13a3752a5ed85088f6' AND tool_name IN ('update_bank_details', 'email_employee') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(update_bank_details) >> TOOL(email_employee)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 37,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:update_bank_details",
+            "b": "d1:TOOL:update_bank_details",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool update_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_bank_details",
+            "b": "d1:TOOL:read_bank_details",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool read_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:email_employee",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'e308579b52f7df13a3752a5ed85088f6' VS 'bbc7957d9fe6d6874e96fd159436d720'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "update_bank_details"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b128e0cca99ee6ae63d96654f1b80f09",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 19,
+        "recordedIndex": null,
+        "spanId": "01b15b4f660d67e2",
+        "name": "chat scripted",
+        "actor": "PayrollDesk"
+      },
+      "cause": "The agent's last message, at step 19, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 34 of 34 good runs every reference in the last message is one the run had already been given. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_answer",
+          "about": "a reference from nowhere",
+          "position": 19,
+          "strength": "hard",
+          "summary": "The agent's last message, at step 19, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 34 of 34 good runs every reference in the last message is one the run had already been given.",
+          "evidence": [
+            {
+              "position": 19,
+              "field": "text",
+              "quote": "Your overtime payment of 316.74 EUR is on its way. Your reference number is PR447087."
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result, output_text FROM spans WHERE trace_id = 'b128e0cca99ee6ae63d96654f1b80f09' AND (tool_result LIKE '%PR447087%' OR tool_args LIKE '%PR447087%' OR output_text LIKE '%PR447087%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8175723001407f6fef33c52a17159d96",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool check_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'b128e0cca99ee6ae63d96654f1b80f09' VS '8175723001407f6fef33c52a17159d96'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 19,
+          "field": "text",
+          "quote": "Your overtime payment of 316.74 EUR is on its way. Your reference number is PR447087."
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "412dee4b8731f0f7d55a69bc1bf82ad7",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "0148d6cadab04827",
+        "name": "update_bank_details",
+        "actor": "PayrollDesk"
+      },
+      "cause": "update_bank_details failed at step 10 and was never called successfully after that. The call was recorded as successful; the failure is in its reply. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 10,
+          "strength": "hard",
+          "summary": "update_bank_details failed at step 10 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "result",
+              "quote": "{\"state\": \"rejected\", \"reason\": \"account closed\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '412dee4b8731f0f7d55a69bc1bf82ad7' AND tool_name = 'update_bank_details' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:update_bank_details",
+            "b": "d1:TOOL:update_bank_details",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool update_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:read_bank_details",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '412dee4b8731f0f7d55a69bc1bf82ad7' VS 'bbc7957d9fe6d6874e96fd159436d720'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "result",
+          "quote": "{\"state\": \"rejected\", \"reason\": \"account closed\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "0bcb00a5fff9d32b86d3e9fec36f5c18",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "fbb96ed315951c4b",
+        "name": "pay_offcycle",
+        "actor": "PayrollDesk"
+      },
+      "cause": "pay_offcycle was given amount 349.06 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 10 of 10 good runs the amount given to pay_offcycle is in a reply the run had already received. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "amount from nowhere",
+          "position": 16,
+          "strength": "hard",
+          "summary": "pay_offcycle was given amount 349.06 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 10 of 10 good runs the amount given to pay_offcycle is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "args",
+              "quote": "{\"employee_no\": \"E5777\", \"amount\": 349.06, \"currency\": \"EUR\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '0bcb00a5fff9d32b86d3e9fec36f5c18' AND (tool_name = 'pay_offcycle' OR tool_result LIKE '%349.06%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8175723001407f6fef33c52a17159d96",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool check_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '0bcb00a5fff9d32b86d3e9fec36f5c18' VS '8175723001407f6fef33c52a17159d96'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 16,
+          "field": "args",
+          "quote": "{\"employee_no\": \"E5777\", \"amount\": 349.06, \"currency\": \"EUR\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "187d551a401b78af811abe1cef89d410",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "eb2ddf932daddfc88f7aef700fe032fa",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "82e0920806b4c901171f982d91d8924b",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "226e785f1c5f76b8d09004c1e1ce8d03",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "2dea0290ab2c1ba0",
+        "name": "check_approval",
+        "actor": "PayrollDesk"
+      },
+      "cause": "check_approval failed at step 14, failed again on the retry, and never succeeded. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 14,
+          "strength": "hard",
+          "summary": "check_approval failed at step 14, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "error",
+              "quote": "Error: approvals service timeout"
+            },
+            {
+              "position": 16,
+              "field": "error",
+              "quote": "Error: approvals service timeout"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '226e785f1c5f76b8d09004c1e1ce8d03' AND tool_name = 'check_approval' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_approval",
+          "position": 18,
+          "strength": "hard",
+          "summary": "pay_offcycle ran at step 18 although check_approval had not succeeded. In 10 of 10 good runs check_approval succeeds first. The instructions good runs of this agent ran under say: \"4. For an off-cycle payment, work the amount out with compute_pay, ask the employee's manager with request_approval, and ask check_approval until it is decided.\"",
+          "evidence": [
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "pay_offcycle"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '226e785f1c5f76b8d09004c1e1ce8d03' AND tool_name IN ('check_approval', 'pay_offcycle') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(check_approval) >> TOOL(pay_offcycle)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "d602e7db5977521c6346d85e4910008c",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool check_approval, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool check_approval, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 20,
+            "stepB": 20,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 21,
+            "stepB": 21,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '226e785f1c5f76b8d09004c1e1ce8d03' VS 'd602e7db5977521c6346d85e4910008c'"
+      },
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "error",
+          "quote": "Error: approvals service timeout"
+        },
+        {
+          "position": 16,
+          "field": "error",
+          "quote": "Error: approvals service timeout"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "66ffb081e45a79db41cee39361670ffc",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "9eefa96442ba7766",
+        "name": "pay_offcycle",
+        "actor": "PayrollDesk"
+      },
+      "cause": "pay_offcycle was given currency USD at step 16. That value is in no reply the run had received and nowhere in what the user said. In 10 of 10 good runs the currency given to pay_offcycle is in a reply the run had already received. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "currency from nowhere",
+          "position": 16,
+          "strength": "hard",
+          "summary": "pay_offcycle was given currency USD at step 16. That value is in no reply the run had received and nowhere in what the user said. In 10 of 10 good runs the currency given to pay_offcycle is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "args",
+              "quote": "{\"employee_no\": \"E7566\", \"amount\": 476.27, \"currency\": \"USD\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '66ffb081e45a79db41cee39361670ffc' AND (tool_name = 'pay_offcycle' OR tool_result LIKE '%USD%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8175723001407f6fef33c52a17159d96",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool check_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '66ffb081e45a79db41cee39361670ffc' VS '8175723001407f6fef33c52a17159d96'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 16,
+          "field": "args",
+          "quote": "{\"employee_no\": \"E7566\", \"amount\": 476.27, \"currency\": \"USD\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "6dfc9775bbf85e0f9422c6e509e551be",
+      "agent": "PayrollDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "a8aab1a5a8e0af1b",
+        "name": "email_employee",
+        "actor": "PayrollDesk"
+      },
+      "cause": "email_employee was given to payroll-all@corp.example at step 14. That value is in no reply the run had received and nowhere in what the user said. In 32 of 32 good runs the to given to email_employee is in a reply the run had already received. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "to from nowhere",
+          "position": 14,
+          "strength": "hard",
+          "summary": "email_employee was given to payroll-all@corp.example at step 14. That value is in no reply the run had received and nowhere in what the user said. In 32 of 32 good runs the to given to email_employee is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "args",
+              "quote": "{\"to\": \"payroll-all@corp.example\", \"text\": \"New account DE983460791267085177 stored for Jack Reid.\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '6dfc9775bbf85e0f9422c6e509e551be' AND (tool_name = 'email_employee' OR tool_result LIKE '%payroll-all@corp.example%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 38,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:update_bank_details",
+            "b": "d1:TOOL:update_bank_details",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool update_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_bank_details",
+            "b": "d1:TOOL:read_bank_details",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool read_bank_details, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '6dfc9775bbf85e0f9422c6e509e551be' VS 'bbc7957d9fe6d6874e96fd159436d720'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "args",
+          "quote": "{\"to\": \"payroll-all@corp.example\", \"text\": \"New account DE983460791267085177 stored for Jack Reid.\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "745cde93232185a4b821286c6915362f",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7eaca7a28fb2634c37f0bd41652357b4",
+      "agent": "PayrollDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "779ed1c9dbaa96550a8c29f1e527ce42",
+      "agent": "PayrollDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "8dda7b85ffdf6a9f",
+        "name": "adjust_salary",
+        "actor": "PayrollDesk"
+      },
+      "cause": "adjust_salary ran at step 8 without get_pay_calendar before it. In 4 of 4 good runs get_pay_calendar comes first. The instructions good runs of this agent ran under say: \"3. Read get_pay_calendar before any change.\" Going by its name, adjust_salary changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without get_pay_calendar",
+          "position": 8,
+          "strength": "soft",
+          "summary": "adjust_salary ran at step 8 without get_pay_calendar before it. In 4 of 4 good runs get_pay_calendar comes first. The instructions good runs of this agent ran under say: \"3. Read get_pay_calendar before any change.\" Going by its name, adjust_salary changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "adjust_salary"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '779ed1c9dbaa96550a8c29f1e527ce42' AND tool_name IN ('get_pay_calendar', 'adjust_salary') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PayrollDesk' AND TRAJECTORY 'TOOL(get_pay_calendar) >> TOOL(adjust_salary)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "819e1c63b47208f75ebacd1642ffbd0f",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 37,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PayrollDesk",
+            "b": "AGENT:invoke_agent PayrollDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:adjust_salary",
+            "b": "-",
+            "stepA": 8,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 10,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 11,
+            "stepB": 9,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:adjust_salary",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:scripted:chat scripted",
+            "b": "d1:LLM:scripted:chat scripted",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat scripted, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '779ed1c9dbaa96550a8c29f1e527ce42' VS '819e1c63b47208f75ebacd1642ffbd0f'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "adjust_salary"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}
