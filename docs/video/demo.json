@@ -1,0 +1,180 @@
+{
+ "clips_dir": "clips",
+ "work_dir": "build/cut",
+ "output": "out/firstfault-demo.mp4",
+ "captions": true,
+ "crossfade": 0.5,
+ "voice": "en-US-AndrewNeural",
+ "voice_rate": "+6%",
+ "brand": {
+  "name": "Firstfault",
+  "domain": "github.com/big14way/firstfault",
+  "paper": "#13191b",
+  "paper_deep": "#1b2427",
+  "ink": "#eaede4",
+  "ink_soft": "#b7c0b8",
+  "ink_faint": "#6c7977",
+  "accent": "#ffbe62",
+  "accent_soft": "#ffd9a0",
+  "card": "#172022"
+ },
+ "scenes": [
+  {
+   "id": "s0",
+   "kind": "title",
+   "tagline": "The first step where\nan agent run went wrong",
+   "image": "shots/track.jpg",
+   "vo": "When an AI agent fails in production, the engineer on call has a long trace and one question: where did it first go wrong? Firstfault reads the runs in TrajectDB and names that step."
+  },
+  {
+   "id": "s1",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "t-demo.webm",
+   "cut": [
+    0.3,
+    16.8
+   ],
+   "crop": [
+    1760,
+    960,
+    80,
+    60
+   ],
+   "max_speed": 1.5,
+   "head": "One command",
+   "sub": "npm run demo: its real output, lines selected. Rules alone, with no model and no key.",
+   "vo": "One command. A batch of recorded runs of a refund agent goes into TrajectDB, and Firstfault reads them with rules alone: no model, no key. For each failed run it prints the first wrong step, the reason, the words from the record that show it, and a TrajectDB statement you can run yourself."
+  },
+  {
+   "id": "s2",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "c-report.webm",
+   "cut": [
+    0.8,
+    30.0
+   ],
+   "crop": [
+    1920,
+    1080,
+    0,
+    0
+   ],
+   "max_speed": 1.6,
+   "head": "The first wrong step, and the good run it split from",
+   "sub": "The report page the same command writes, opened on the refund agent's first failed run.",
+   "vo": "The same findings, as a page. This run reported success. But the order lookup timed out at step two, timed out again on the retry, and the agent sent a confirmation anyway. Firstfault then picks the nearest good run of the same agent and shows where the two part ways. That comparison is TrajectDB's own trajectory diff."
+  },
+  {
+   "id": "s3",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "t-query.webm",
+   "cut": [
+    0.3,
+    15.2
+   ],
+   "crop": [
+    1760,
+    960,
+    80,
+    60
+   ],
+   "max_speed": 1.5,
+   "head": "Check it yourself",
+   "sub": "Two statements printed under findings, run again against the same TrajectDB.",
+   "vo": "You do not have to take its word. Every finding carries the statement behind it. Run it, and TrajectDB returns the rows: the same tool failing twice, with the error text. Retry loops are found with TrajectDB's trajectory patterns."
+  },
+  {
+   "id": "s4",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "t-model.webm",
+   "cut": [
+    0.3,
+    20.2
+   ],
+   "crop": [
+    1760,
+    960,
+    80,
+    60
+   ],
+   "max_speed": 1.5,
+   "head": "Two Omega agents, one checking the other",
+   "sub": "One check of a travel agent's runs with a free Gemini model as the reader: its real output, lines selected.",
+   "vo": "Some faults leave no error: a wrong amount, a skipped question. For those, two Omega agents run. A reader names a step and must quote the record word for word; a quote that is not there is thrown out. A second agent then tries to knock the finding down. Here it did, so the run is listed as unsure, not failed."
+  },
+  {
+   "id": "s5",
+   "kind": "laptop",
+   "layout": "wide",
+   "src": "c-platform.webm",
+   "cut": [
+    0.6,
+    18.0
+   ],
+   "crop": [
+    1920,
+    1080,
+    0,
+    0
+   ],
+   "max_speed": 1.5,
+   "head": "Traced and scored on Future AGI",
+   "sub": "One reader run on Future AGI's platform, then the platform's evaluation of 31 reader answers: 30 passed, 1 failed.",
+   "vo": "While it was built, both agents were traced on Future AGI's platform. A trace like this one showed a reply being dropped over a missing quotation mark, and that is fixed. The reader's answers on a small test set were then scored with the platform's evaluations. Thirty of thirty-one passed, and the one that failed is a real mistake by the reader."
+  },
+  {
+   "id": "s6",
+   "kind": "slide",
+   "label": "Measured",
+   "head": "Tested on agents it had not seen",
+   "bullets": [
+    {
+     "k": "6 agents",
+     "v": "written in separate sessions, each checked once before any fix"
+    },
+    {
+     "k": "First check of the four written to break it",
+     "v": "32 of 70 faults found, 9 of 75 good runs wrongly failed"
+    },
+    {
+     "k": "Now",
+     "v": "50 of 70 found, no good run wrongly failed"
+    },
+    {
+     "k": "Kept",
+     "v": "every first check is in the history, before its fix"
+    }
+   ],
+   "vo": "Track four judges this on runs the tool has never seen, so I tested it that way. Six agents were written in separate sessions, four of them by reviewers trying to break it. On first sight the rules found just under half of those planted faults and wrongly failed nine good runs. The first results are in the history as they were. After fixing what they showed, it finds seven in ten and wrongly fails none. It still misses faults that leave no mark in the record."
+  },
+  {
+   "id": "s7",
+   "kind": "end",
+   "lines": [
+    "The first wrong step,",
+    "and the good run it split from."
+   ],
+   "links": [
+    [
+     "Sample report",
+     "firstfaulthq.vercel.app"
+    ],
+    [
+     "Repository",
+     "github.com/big14way/firstfault"
+    ],
+    [
+     "Author",
+     "Godswill Idolor"
+    ]
+   ],
+   "footer": "Future AGI Hacks · Track 4, Best use of TrajectDB · MIT licence",
+   "image": "shots/desk.jpg",
+   "vo": "I'm Godswill Idolor, and I built Firstfault alone during this hackathon. It is open source, for teams that already record their agents in TrajectDB: one command, on data they already have. A hosted version that watches those runs and flags the first wrong step as it happens is the paid product I want to build next. Clone it, run the demo, then give it runs you know the answer to."
+  }
+ ]
+}

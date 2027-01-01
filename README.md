@@ -4,6 +4,8 @@ Firstfault tells an engineer the first step where a failed agent run went wrong 
 
 A sample report, nothing to install: [firstfaulthq.vercel.app](https://firstfaulthq.vercel.app).
 
+A demo video, 2 minutes 25 seconds: [youtu.be/lcy_8PljfNs](https://youtu.be/lcy_8PljfNs).
+
 Built for Future AGI Hacks: Track 4 (Best use of TrajectDB), Problem 02 (Engineering at enterprise scale). All code was written from 30 December 2026 on.
 
 ```
@@ -34,7 +36,7 @@ An engineer whose agent failed overnight has a recording of every step and still
 | What is judged, in the organisers' words | Where to look |
 |---|---|
 | Track 4 test: "We give your tool new runs. We know what broke in each one, and you don't." | `npm run check -- <a file or folder of runs>` takes Omega's TrajectDB and OpenTelemetry exports and the other shapes under [What it reads](#what-it-reads). With an answer key, `node bench/answers.ts` counts failures found, false alarms and right steps. |
-| "It finds the most real failures with the fewest false alarms." | Five agents written by someone else, each checked once before anything was changed for it, and benchmark runs held out the same way: [Measured so far](#measured-so-far). |
+| "It finds the most real failures with the fewest false alarms." | Six agents written by someone else, each checked once before anything was changed for it, and benchmark runs held out the same way: [Measured so far](#measured-so-far). |
 | "Load our recorded runs and find the step that failed." | Every finding names the first wrong step and prints the TrajectDB query behind it, as in the example above. `npm run query -- "<statement>"` runs any of them. |
 | "Explain the cause, and show where good and bad runs split." | Every finding gives the cause with quotes from the record, the nearest good run and the step where the two split. The report page puts the two runs side by side (third picture under [Try it](#try-it)). |
 | Real problem, real value | [The problem](#the-problem). |
@@ -248,7 +250,7 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 | "Your project must actually use the technologies listed for that prize." (Track 4: TrajectDB) | Every finding is a TrajectDB query: [How it uses TrajectDB and Omega](#how-it-uses-trajectdb-and-omega). Without TrajectDB there is no pattern match across runs, no diff of two runs and no stored scores. |
 | "One paragraph: how your agent avoids hallucinating" | [How it avoids hallucinating](#how-it-avoids-hallucinating). |
 | "Screenshots of your Future AGI traces and evals" | [Tracing and evals during the build](#tracing-and-evals-during-the-build): one traced run, the eval scores and the platform's evaluator task. |
-| "A demo video, up to 3 minutes" | Not made yet. |
+| "A demo video, up to 3 minutes" | [youtu.be/lcy_8PljfNs](https://youtu.be/lcy_8PljfNs), 2 minutes 25 seconds. The narration is an AI voice; the script and the scene list are in [docs/video](docs/video/NARRATION.md). |
 | "Commit often" and "Keep your keys in .env" | The history runs from the first commit on 30 December. `.env` is not in the repo; `.env.example` lists the names. |
 
 ## Limits and what is not done

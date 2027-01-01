@@ -1,0 +1,200 @@
+{
+ "base": "file:///path/to/this/folder",
+ "viewport": [
+  1440,
+  810
+ ],
+ "window": [
+  1440,
+  900
+ ],
+ "video": [
+  1920,
+  1080
+ ],
+ "out": "clips",
+ "accent": "#ffbe62",
+ "scenes": [
+  {
+   "name": "t-demo",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "terminal": {
+    "title": "firstfault · npm run demo · its real output, lines selected",
+    "schedule": "schedules/t-demo.json",
+    "end": 16.5
+   }
+  },
+  {
+   "name": "c-report",
+   "steps": [
+    [
+     "goto",
+     "file:///path/to/this/folder/report-refund.html",
+     "h1"
+    ],
+    [
+     "wait",
+     2800
+    ],
+    [
+     "moveTo",
+     "a.primary[data-first]",
+     900
+    ],
+    [
+     "wait",
+     350
+    ],
+    [
+     "click"
+    ],
+    [
+     "wait",
+     1500
+    ],
+    [
+     "eval",
+     "window.__scroll(827, 900)"
+    ],
+    [
+     "wait",
+     2600
+    ],
+    [
+     "eval",
+     "window.__scroll(1249, 1400)"
+    ],
+    [
+     "wait",
+     1100
+    ],
+    [
+     "zoomPoint",
+     1300,
+     470,
+     1.45,
+     900,
+     5600
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "eval",
+     "window.__scroll(1672, 1400)"
+    ],
+    [
+     "wait",
+     1100
+    ],
+    [
+     "zoomPoint",
+     1300,
+     480,
+     1.45,
+     900,
+     5600
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "wait",
+     700
+    ]
+   ]
+  },
+  {
+   "name": "t-query",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "terminal": {
+    "title": "firstfault · npm run query · two statements printed under findings, run again",
+    "schedule": "schedules/t-query.json",
+    "end": 15
+   }
+  },
+  {
+   "name": "t-model",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "terminal": {
+    "title": "firstfault · one check with a reader and a second check · its real output, lines selected",
+    "schedule": "schedules/t-model.json",
+    "end": 20
+   }
+  },
+  {
+   "name": "c-platform",
+   "steps": [
+    [
+     "goto",
+     "file:///path/to/this/folder/viewer.html?img=platform-trace.jpg&y=0",
+     "body[data-ready]"
+    ],
+    [
+     "eval",
+     "(() => { const c = document.getElementById('__cur'); if (c) c.style.display = 'none'; })()"
+    ],
+    [
+     "wait",
+     1500
+    ],
+    [
+     "zoomPoint",
+     1440,
+     560,
+     1.5,
+     900,
+     5200
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "wait",
+     300
+    ],
+    [
+     "goto",
+     "file:///path/to/this/folder/viewer.html?img=platform-eval.jpg&y=0",
+     "body[data-ready]"
+    ],
+    [
+     "eval",
+     "(() => { const c = document.getElementById('__cur'); if (c) c.style.display = 'none'; })()"
+    ],
+    [
+     "wait",
+     1300
+    ],
+    [
+     "zoomPoint",
+     1440,
+     660,
+     1.5,
+     900,
+     5600
+    ],
+    [
+     "unzoom",
+     700
+    ],
+    [
+     "wait",
+     600
+    ]
+   ]
+  }
+ ]
+}
