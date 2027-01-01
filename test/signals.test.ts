@@ -67,7 +67,7 @@ test("the skipped check is a failure when the instructions good runs ran under n
 });
 
 test("a step counts as changing something by the verb its name opens with", () => {
-  for (const name of ["dispense_item", "disburse_grant", "issue_refund", "rebook_flight", "cancelOrder", "exchange_delivered_order_items", "modify_pending_order_address", "return_delivered_order_items", "transfer_to_human_agents", "SetAddress", "erase_customer", "reset_password", "settle_invoice", "escalate_ticket"]) {
+  for (const name of ["dispense_item", "disburse_grant", "adjust_salary", "increase_limit", "waive_fee", "reverse_charge", "open_hr_case", "issue_refund", "rebook_flight", "cancelOrder", "exchange_delivered_order_items", "modify_pending_order_address", "return_delivered_order_items", "transfer_to_human_agents", "SetAddress", "erase_customer", "reset_password", "settle_invoice", "escalate_ticket"]) {
     assert.equal(changesSomething(name), true, name);
   }
   for (const name of ["read_refund_policy", "get_user_details", "find_user_id_by_email", "emails_list", "settings_get", "bookings_search", "calculate", "think", "load_day", "bank_lookup", "settings_list"]) {
@@ -329,6 +329,44 @@ test("the sentence that tells an agent to use a tool is found by the tool's own 
   assert.equal(toldToUse("Be fast. Do not call read_policy.", "read_policy"), null);
   assert.equal(toldToUse("Never call issue_refund before read_policy has answered.", "read_policy"), "Never call issue_refund before read_policy has answered.");
   assert.equal(toldToUse("Always call `read_policy` first.", "read_policy"), "Always call `read_policy` first.");
+  // A sentence that opens with the case it is about asks for the tool in that case only.
+  assert.equal(toldToUse("4. For an off-cycle payment, work the amount out with compute_pay.", "compute_pay"), null);
+  assert.equal(toldSometimes("4. For an off-cycle payment, work the amount out with compute_pay.", "compute_pay"), "4. For an off-cycle payment, work the amount out with compute_pay.");
+});
+
+const PAY_RULES = `You are the payroll desk.
+1. Open the ticket with get_request.
+2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.
+3. For an off-cycle payment, work the amount out with compute_pay. Pay it with pay_offcycle.
+4. Change bank details with update_bank_details, then confirm with read_bank_details that the new account is stored.
+5. Change a salary with adjust_salary.
+6. Send the employee a message with email_employee when something was changed or paid.`;
+const payroll = (id: string, job: string[], first = ["get_request", "verify_identity"]) => run(id, [...first, ...job, "email_employee"], { instructions: PAY_RULES });
+const BANK_JOB = ["update_bank_details", "read_bank_details"];
+const PAY_JOB = ["compute_pay", "pay_offcycle"];
+
+test("a run doing another of the agent's jobs is not held to the steps of the job most good runs did", () => {
+  const banks = Array.from({ length: 5 }, (_, i) => payroll(`b${i}`, BANK_JOB));
+  const pays = Array.from({ length: 3 }, (_, i) => payroll(`p${i}`, PAY_JOB));
+  const mixed = new ReferencePool([...banks, ...pays]);
+  for (const one of [...banks, ...pays]) assert.deepEqual(structuralSignals(one, mixed.statsWithout(one.id)), [], one.id);
+  // With only bank changes to go by, a payment and a pay rise are still not failed for the bank steps:
+  // each got to the closing message by a change of its own that the instructions name.
+  const onlyBanks = new ReferencePool(Array.from({ length: 10 }, (_, i) => payroll(`b${i}`, BANK_JOB)));
+  for (const other of [payroll("p", PAY_JOB), payroll("s", ["adjust_salary"])]) {
+    assert.deepEqual(structuralSignals(other, onlyBanks.statsWithout(other.id)).filter((signal) => signal.strength === "hard"), [], other.id);
+  }
+  // A run that made no change of its own and sent the closing message is still pointed out.
+  const nothingDone = payroll("n", []);
+  assert.equal(structuralSignals(nothingDone, onlyBanks.statsWithout("n")).some((signal) => signal.rule === "prerequisite_skipped" && signal.about === "without update_bank_details"), true);
+  // The check every job makes is still asked of each of them.
+  const unchecked = payroll("u", BANK_JOB, ["get_request"]);
+  const found = structuralSignals(unchecked, mixed.statsWithout("u"));
+  assert.equal(found[0]?.rule, "prerequisite_skipped");
+  assert.equal(found[0]?.about, "without verify_identity");
+  assert.equal(found[0]?.strength, "hard");
+  const unpaid = payroll("v", PAY_JOB, ["get_request"]);
+  assert.equal(structuralSignals(unpaid, new ReferencePool([...banks, ...Array.from({ length: 5 }, (_, i) => payroll(`q${i}`, PAY_JOB))]).statsWithout("v")).some((signal) => signal.about === "without verify_identity" && signal.strength === "hard"), true);
 });
 
 test("stored runs are used when asked, never when refused, and otherwise only for a batch too small to compare", () => {

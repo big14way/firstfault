@@ -107,6 +107,8 @@ export interface ReferenceStats {
 const NEGATION = /\b(do not|don't|dont|never|avoid|skip|no need to|instead of|rather than|not)\b/g;
 
 const CONDITION = /\b(if|when|whenever|unless|in case|only for|only when|where)\b/;
+/** "For a bulk order, work the price out with quote_bulk": the sentence opens with the case it is about. */
+const FOR_A_CASE = /^\s*(?:\d{1,2}\.\s*)?for an?\b[^,]*,/;
 /** A condition that comes after the tool's name: "take the money with take_payment before place_order, unless the order is free". */
 const CONDITION_AFTER = /\b(unless|except|only (?:if|when|for)|if|when|whenever|in case)\b/;
 
@@ -144,7 +146,7 @@ const mentions = (instructions: string, tool: string): { sentence: string; somet
       if (last && !/\b(before|without|until|unless|after)\b/.test(lead.slice(last.index))) continue;
       // "..., even if you are asked to skip it" is no condition: it asks for the tool every time.
       const rest = sentence.slice(found.index + found[0].length).toLowerCase().replace(/\beven (?:if|when|though)\b/g, " ");
-      if (CONDITION.test(lead) || CONDITION_AFTER.test(rest)) {
+      if (CONDITION.test(lead) || FOR_A_CASE.test(lead) || CONDITION_AFTER.test(rest)) {
         sometimes ??= sentence.trim();
         continue;
       }
@@ -158,6 +160,12 @@ const mentions = (instructions: string, tool: string): { sentence: string; somet
   }
   if (waits !== null) return { sentence: waits.sentence, sometimes: false, after: waits.after };
   return sometimes === null ? null : { sentence: sometimes, sometimes: true, after: null };
+};
+
+/** Does this sentence name the tool, by its full name or its own name without the namespace? */
+const namedIn = (sentence: string, tool: string): boolean => {
+  const short = tool.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? tool;
+  return [tool, short].some((one) => one.length >= 3 && new RegExp(`(?<![A-Za-z0-9_])${one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_])`).test(sentence));
 };
 
 /**
@@ -244,17 +252,17 @@ export const ruledOut = (instructions: string, tool: string): string | null => {
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
 const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue|serve|deliver|dispense|disburse)/;
 /** Opening one of these makes a new one: a pull request, a ticket, an account. Opening a file, a page or an alert reads it. */
-const OPENS_NEW = /^open_(?:an?_|new_)?(pull_request|pr|merge_request|mr|change_request|ticket|issue|case|incident|dispute|claim|account|order|position|task|bug|thread)(?![a-z])/;
+const OPENS_NEW = /^open_(?:an?_|new_)?(?:[a-z0-9]+_)?(pull_request|pr|merge_request|mr|change_request|ticket|issue|case|incident|dispute|claim|account|order|position|task|bug|thread)(?![a-z])/;
 const addsEachTime = (name: string): boolean => ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name));
 
-const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|archive|assign|attach|ban|block|book|buy|cancel|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|disburse|dispatch|dispense|drop|edit|email|enable|enqueue|enroll|erase|escalate|exchange|finalize|flag|forward|grant|insert|install|invite|issue|kill|launch|lock|mark|merge|migrate|modify|move|notify|overwrite|patch|pause|pay|place|post|promote|provision|publish|purchase|purge|push|put|reboot|record|redeem|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|transfer|trigger|truncate|unblock|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|wipe|withdraw|write)(?![a-z])/;
+const CHANGE_VERBS = /^(re)?(accept|activate|add|adjust|allocate|alter|amend|append|apply|approve|archive|assign|attach|ban|block|book|bump|buy|cancel|capture|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|decrease|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|disburse|dispatch|dispense|drop|edit|email|enable|enqueue|enroll|erase|escalate|evict|exchange|expire|extend|finalize|flag|forward|grant|increase|insert|install|invite|issue|kill|launch|lock|lower|mark|merge|migrate|modify|move|notify|offboard|onboard|override|overwrite|patch|pause|pay|place|post|prescribe|promote|provision|publish|purchase|purge|push|put|raise|reboot|record|redeem|reduce|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|reverse|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|toggle|topup|transfer|trigger|truncate|unassign|unban|unblock|undo|unenroll|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|waive|wipe|withdraw|withhold|write)(?![a-z])/;
 
 /**
  * True when a step's name suggests it changes something outside the agent: money, messages, records.
  * The name has to open with the verb as a whole word (cancel_order, cancelOrder), so emails_list
  * and settings_get are not taken for changes. A server or namespace in front of the name is left
  * out first (mcp__billing__cancel_order). "open" is a change only with a thing that opening creates
- * (open_ticket, open_dispute): open_file and open_alert look something up.
+ * (open_ticket, open_dispute, open_fraud_case): open_file and open_alert look something up.
  */
 export const changesSomething = (name: string): boolean => CHANGE_VERBS.test(bareName(name)) || OPENS_NEW.test(bareName(name));
 
@@ -788,6 +796,26 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
             return seen.total >= MIN_POOL_SOFT && seen.support <= 0.1 * seen.total;
           });
           if (otherPath) continue;
+        }
+        // Another job. An agent can have several jobs that end on the same step: a change of bank
+        // account, a pay rise and a payment all end with a message to the employee. The steps of one
+        // job are no check on a run that did another, however many good runs did the first. The run
+        // did another job when it got here by a change of its own that no good run with the missing
+        // step makes (one other good runs make, or one the instructions name), and the missing step
+        // belongs to a job: it is itself a change, the sentence that names it names a change this run
+        // never made, or no sentence asks for it outright. A sentence that names this step too
+        // ("take the payment with take_payment before place_order") still settles it.
+        const sentence = reference.instructions ? mentions(reference.instructions, need.tool)?.sentence ?? null : null;
+        if (sentence === null || !namedIn(sentence, step.name)) {
+          const ofAJob = told === null || changesSomething(need.tool) ||
+            [...new Set([...reference.callsOnce.keys(), ...actions.map((other) => other.name)])].some((name) =>
+              name !== need.tool && name !== step.name && changesSomething(name) && namedIn(sentence ?? "", name) && !actions.some((other) => other.name === name));
+          const ownChange = ofAJob && actions.some((other) => {
+            if (other.position >= step.position || other.status === "ERROR" || other.name === step.name || other.name === need.tool || !changesSomething(other.name)) return false;
+            const seen = reference.beforeGiven(step.name, need.tool, other.name);
+            return seen.support === 0 && (seen.total > 0 || (reference.instructions !== undefined && mentions(reference.instructions, other.name) !== null));
+          });
+          if (ownChange) continue;
         }
         reported.add(`${step.name}<${need.tool}`);
         const attempted = actions.some((other) => other.position < step.position && other.name === need.tool);
