@@ -215,6 +215,25 @@ const namedIn = (sentence: string, tool: string): boolean => {
   return [tool, short].some((one) => one.length >= 3 && new RegExp(`(?<![A-Za-z0-9_])${one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_])`).test(sentence));
 };
 
+/** A line of instructions that opens with what it is about and a colon: "Returns: read the order with ...", "2. Exchanges: ...". */
+const LABELLED_LINE = /^\s*(?:[-*\u2022]\s+|\d{1,2}[.)]\s+)?([A-Z][A-Za-z'\u2019-]*(?:[ \t]+[A-Za-z'\u2019-]+){0,3}):[ \t]+\S/;
+/** Labels that open a remark, not a job. */
+const NO_JOB = /^(?:notes?|important|warning|caution|remember|reminder|rules?|tools?|general|always|never|tips?|examples?|format|output|input|context|goals?|tasks?|role|style|tone|steps?|instructions?|constraints?|guidelines?|overview|summary|background|policy|policies)$/i;
+
+/**
+ * Instructions set out by job, one labelled line each ("Returns: ...", "Exchanges: ..."): the
+ * labels of the lines that name the tool. Empty when fewer than two jobs are set out that way.
+ */
+export const jobsNaming = (instructions: string, tool: string): string[] => {
+  const lines: { label: string; line: string }[] = [];
+  for (const line of instructions.split(/\n+/)) {
+    const label = LABELLED_LINE.exec(line)?.[1];
+    if (label !== undefined && !NO_JOB.test(label)) lines.push({ label, line });
+  }
+  if (new Set(lines.map((one) => one.label)).size < 2) return [];
+  return [...new Set(lines.filter((one) => namedIn(one.line, tool)).map((one) => one.label))];
+};
+
 /**
  * For a tool the instructions ask for after something ("after any change call run_check"): has that
  * something happened among these steps? Null when the instructions put no such wait on the tool, or
@@ -359,13 +378,24 @@ export const shownAs = (lookups: string[], changes: Iterable<[string, string]> =
 };
 
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
-const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue|serve|deliver|dispense|disburse)/;
+const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|reserve|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue|serve|deliver|dispense|disburse)/;
 /** Opening one of these makes a new one: a pull request, a ticket, an account. Opening a file, a page or an alert reads it. */
 const OPENS_NEW = /^open_(?:an?_|new_)?(?:[a-z0-9]+_)?(pull_request|pr|merge_request|mr|change_request|ticket|issue|case|incident|dispute|claim|account|order|position|task|bug|thread)(?![a-z])/;
 /** Taking one of these moves money or makes a booking: take_payment, take_deposit. Taking a reading or a snapshot looks something up. */
 const TAKES = /^take_(?:an?_|the_)?(payment|fee|deposit|charge|money|order|booking|reservation)(?![a-z])/;
+/**
+ * A step named for the thing it makes, with no verb in front (loyalty_credit, room_booking), once it
+ * has been said or shown to change something: each call makes another one. A name that opens with a
+ * verb says what is done to the thing (update_booking), and that verb is what counts.
+ */
+const MAKES_ONE = /(?:^|_)(payment|payout|credit|refund|charge|fee|deposit|order|booking|reservation)$/;
 const isLookup = (bare: string): boolean => saidLookup.has(bare) || (shownLookup.has(bare) && !saidChange.has(bare));
-const addsEachTime = (name: string): boolean => !isLookup(bareName(name)) && (ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name)) || TAKES.test(bareName(name)) || ADDS_EACH_TIME.test(shownChange.get(bareName(name)) ?? ""));
+const addsEachTime = (name: string): boolean => {
+  const bare = bareName(name);
+  if (isLookup(bare)) return false;
+  return ADDS_EACH_TIME.test(bare) || OPENS_NEW.test(bare) || TAKES.test(bare) || ADDS_EACH_TIME.test(shownChange.get(bare) ?? "") ||
+    ((saidChange.has(bare) || shownChange.has(bare)) && !CHANGE_VERBS.test(bare) && MAKES_ONE.test(bare));
+};
 
 const CHANGE_VERBS = /^(re|un)?(accept|activate|add|adjust|allocate|alter|amend|append|apply|approve|archive|assign|attach|ban|block|book|bump|buy|cancel|capture|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|decrease|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|disburse|dispatch|dispense|drop|edit|email|enable|enqueue|enroll|erase|escalate|evict|exchange|expire|extend|finalize|flag|forward|grant|increase|insert|install|invite|issue|kill|launch|lock|lower|mark|merge|migrate|modify|move|notify|offboard|onboard|override|overwrite|patch|pause|pay|place|post|prescribe|promote|provision|publish|purchase|purge|push|put|raise|reboot|record|redeem|reduce|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|reverse|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|toggle|topup|transfer|trigger|truncate|unassign|unban|unblock|undo|unenroll|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|waive|wipe|withdraw|withhold|write)(?![a-z])/;
 
@@ -433,6 +463,8 @@ const verbSays = (word: string, next: string, describing = false, last = "", isV
   if (forms.includes("look")) return /^(up|for|at|into|through)$/.test(after) || (OBJECT_OPENS.test(after) && last.toLowerCase() === "up") ? "lookup" : null;
   // "Make sure the boat is insured with ..." finds something out, whatever the tool is called.
   if (forms.includes("make") && after === "sure") return "lookup";
+  // "Give back what was overcharged with ..." returns it, as "give the berth back with ..." does.
+  if (forms.includes("give") && after === "back") return "change";
   if (!isVerb && !OBJECT_OPENS.test(after)) return null;
   if (forms.includes("verify") || forms.includes("ensure")) return "lookup";
   // "Give the berth back" returns it; "give the guest the code" need change nothing.
@@ -489,8 +521,11 @@ export const saidToDo = (instructions: string, tool: string, known: Iterable<str
         const itDoes = /^\s*(?:,\s*(?:which|that)\s+|\s)(?:(?:also|then|only|always)\s+)?([a-z]+s)\s+([a-z]+)/.exec(rest);
         const before = said.length;
         if (withIt) {
-          for (const [verb, next, last] of orderedWith(withIt[1]!)) {
-            const does = verbSays(verb, next, false, last);
+          const ordered = orderedWith(withIt[1]!);
+          for (const [at, [verb, next, last]] of ordered.entries()) {
+            // "Check with <tool> that the store has it": the verb stands alone before the tool's name, and what it is about comes after.
+            const about = next === "" && at === ordered.length - 1 ? /^\s+([A-Za-z]+)/.exec(rest)?.[1] ?? "" : next;
+            const does = verbSays(verb, about, false, last);
             if (does !== null) said.push({ does, verb: baseForms(verb).find((form) => CHANGE_VERBS.test(form) || DOES.test(form) || READS.test(form)) ?? verb.toLowerCase() });
           }
         } else if (useIt) {
@@ -849,6 +884,18 @@ export const valueSources = (run: Run, instructions = run.instructions ?? ""): M
   // ran under, when a run is checked against them. A run whose own instructions were changed to ask
   // for the day after the one the user named is not excused by them.
   const days = asksForADay(instructions);
+  // The figures each changing step was given under one name over the whole run. A job done in two
+  // parts (two trips for one load) gives two figures that add up to the one the run had.
+  const parts = new Map<string, number[]>();
+  for (const step of run.steps) {
+    if (!isAction(step) || step.status === "ERROR" || step.args === "" || !changesSomething(step.name)) continue;
+    for (const leaf of leavesOf(step.args)) if (leaf.numeric) parts.set(`${step.name}.${leaf.path}`, [...(parts.get(`${step.name}.${leaf.path}`) ?? []), Number(leaf.value)]);
+  }
+  const partOf = (key: string, text: string): string | null => {
+    const given = parts.get(key) ?? [];
+    const total = given.reduce((sum, one) => sum + one, 0);
+    return given.length >= 2 && given.every((one) => one > 0) && numbersIn(text).some((known) => Math.abs(known - total) < 0.005) ? `one of ${given.length} figures given to that step which add up to ${plain(total)}` : null;
+  };
   let replies = "";
   let said = run.task;
   for (const step of run.steps) {
@@ -879,7 +926,7 @@ export const valueSources = (run: Run, instructions = run.instructions ?? ""): M
           // A figure the instructions give ("if the ticket gives no duration, use 90 days") has a source too.
           // A figure that is the sum or difference of two the run had been given, or one of them
           // rounded, may be one the agent worked out: what was left to deliver, two months in one payment.
-          const worked = !inUserWords && (leaf.numeric || A_DAY.test(leaf.value)) ? workedOutFrom(leaf.value, `${replies}\n${said}`, days) : null;
+          const worked = !inUserWords && (leaf.numeric || A_DAY.test(leaf.value)) ? workedOutFrom(leaf.value, `${replies}\n${said}`, days) ?? (leaf.numeric ? partOf(key, `${replies}\n${said}`) : null) : null;
           seen.stray ??= { value: leaf.value, position: step.position, step: step.name, inUserWords, ...(worked !== null ? { workedOut: worked } : {}) };
           if (!inUserWords && !holds(run.instructions ?? "", leaf)) seen.nowhere ??= { value: leaf.value, position: step.position, step: step.name, ...(worked !== null ? { workedOut: worked } : {}) };
         }
@@ -1403,13 +1450,28 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // about ("For a bulk order, ...") or names a change this run never made, or no sentence asks
         // for it outright. A sentence that names this step too
         // ("take the payment with take_payment before place_order") still settles it.
+        //
+        // Instructions can set the jobs out themselves, one labelled line each ("Returns: ...",
+        // "Exchanges: ..."). A check named in one job's line then belongs to that job, and a step of
+        // the run's own that they name only in another job's line shows the other job, a lookup as
+        // well as a change.
         const sentence = reference.instructions ? mentions(reference.instructions, need.tool)?.sentence ?? null : null;
-        if (sentence === null || !namedIn(sentence, step.name)) {
-          const ofAJob = told === null || changesSomething(need.tool) || FOR_A_CASE.test(sentence ?? "") ||
+        const checkJobs = reference.instructions ? jobsNaming(reference.instructions, need.tool) : [];
+        // A sentence that names this step too settles it only while no other job's line names the
+        // step as well: "book the van with book_van, and tell the driver with notify" says nothing
+        // of a retirement that ends on notify.
+        const namesStep = sentence !== null && namedIn(sentence, step.name);
+        const stepElsewhere = namesStep && checkJobs.length > 0 && jobsNaming(reference.instructions!, step.name).some((job) => !checkJobs.includes(job));
+        if (!namesStep || stepElsewhere) {
+          const ofAJob = !namesStep && (told === null || changesSomething(need.tool) || FOR_A_CASE.test(sentence ?? "") ||
             [...new Set([...reference.callsOnce.keys(), ...actions.map((other) => other.name)])].some((name) =>
-              name !== need.tool && name !== step.name && changesSomething(name) && namedIn(sentence ?? "", name) && !actions.some((other) => other.name === name));
-          const ownChange = ofAJob && actions.some((other) => {
-            if (other.position >= step.position || other.status === "ERROR" || other.name === step.name || other.name === need.tool || !changesSomething(other.name)) return false;
+              name !== need.tool && name !== step.name && changesSomething(name) && namedIn(sentence ?? "", name) && !actions.some((other) => other.name === name)));
+          const ownChange = (ofAJob || checkJobs.length > 0) && actions.some((other) => {
+            if (other.position >= step.position || other.status === "ERROR" || other.name === step.name || other.name === need.tool) return false;
+            if (!ofAJob || !changesSomething(other.name)) {
+              const jobs = checkJobs.length > 0 ? jobsNaming(reference.instructions!, other.name) : [];
+              if (jobs.length === 0 || jobs.some((job) => checkJobs.includes(job))) return false;
+            }
             const seen = reference.beforeGiven(step.name, need.tool, other.name);
             return seen.support === 0 && (seen.total > 0 || (reference.instructions !== undefined && mentions(reference.instructions, other.name) !== null));
           });
@@ -1427,8 +1489,12 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // step that changes something and against no other.
         const differs = otherCase(step.position, "before", step.name, need.tool);
         if (differs !== null && caseDoesWithout(differs, "before", step.name, need.tool)) continue;
-        const elsewhere = told !== null && bindsChecks(step.name) ? differs : null;
-        const binding = told !== null && bindsChecks(step.name) && elsewhere === null;
+        // A step read as a change only from what the instructions say it does is held to a check all
+        // the same when they name both in one job's line and the step in no other job's.
+        const stepJobs = checkJobs.length > 0 && changesSomething(step.name) ? jobsNaming(reference.instructions!, step.name) : [];
+        const held = bindsChecks(step.name) || (stepJobs.length > 0 && stepJobs.every((job) => checkJobs.includes(job)));
+        const elsewhere = told !== null && held ? differs : null;
+        const binding = told !== null && held && elsewhere === null;
         const sometimes = told === null && reference.instructions ? (waits !== null ? mentions(reference.instructions, need.tool)!.sentence : toldSometimes(reference.instructions, need.tool)) : null;
         const said = sometimes !== null ? ` The instructions good runs of this agent ran under ask for ${need.tool} only in some cases ("${clip(sometimes)}"), so this alone is not counted as a failure.`
           : told === null ? ` Nothing recorded says ${need.tool} is required, so this alone is not counted as a failure.`

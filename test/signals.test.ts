@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { copiesAmong, decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, readAs, readingOpens, saidOtherwise, saidToDo, describedAs, shownAs, closingSource, hadLastWord, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom, asksForADay, repliesAbout, putBefore } from "../src/signals.ts";
+import { bareName, changesSomething, readAs, readingOpens, saidOtherwise, saidToDo, describedAs, shownAs, closingSource, hadLastWord, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom, asksForADay, repliesAbout, putBefore, jobsNaming } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -1813,4 +1813,126 @@ test("instructions that put one step before another in so many words, with too f
   // A good run that granted without the check shows the agent's instructions allow it somewhere.
   const allowed = new ReferencePool([...pool.runs, job("g10", ["get_ticket", "grant_pass"])]);
   assert.deepEqual(structuralSignals(job("z", ["get_ticket", "grant_pass"]), allowed.statsWithout("z")).filter((signal) => signal.rule === "prerequisite_skipped"), []);
+});
+
+test("\"give back ... with\" says a change, and \"check with ... that\" says a lookup", () => {
+  assert.deepEqual(saidToDo("Give back exactly what was overpaid with guest_credit, and tell the guest.", "guest_credit"), { does: "change", verb: "give" });
+  const rules = "If a cot is wanted, check with issue_board that one is free and put it in the room with cot_move.";
+  // The verb stands alone before the tool's name, and what it is about comes after.
+  assert.deepEqual(saidToDo(rules, "issue_board", ["issue_board", "cot_move"]), { does: "lookup", verb: "check" });
+  assert.deepEqual(saidToDo(rules, "cot_move", ["issue_board", "cot_move"]), { does: "change", verb: "put" });
+  assert.equal(saidToDo("Check with issue_board.", "issue_board"), null);
+  // The name opens with a verb that usually marks a change, and the sentence corrects it.
+  assert.deepEqual(saidOtherwise([run("a", ["issue_board", "cot_move"], { instructions: rules })]).lookups, ["issue_board"]);
+});
+
+test("a reservation or a credit made twice with the same arguments is a failure, however the step is named", () => {
+  const twice = (id: string, name: string) => {
+    const r = run(id, ["find_guest", name, name, "send_note"]);
+    r.steps[1]!.args = r.steps[2]!.args = '{"guest":"G-1","amount":40}';
+    return r;
+  };
+  const strength = (name: string) => structuralSignals(twice("x", name), null).find((signal) => signal.rule === "repeated_action")?.strength;
+  assert.equal(strength("reserve_table"), "hard");
+  // By its name alone guest_credit is no change at all.
+  assert.equal(strength("guest_credit"), undefined);
+  try {
+    // Shown to change something by the instructions, and named for the thing it makes: each call makes another.
+    shownAs([], [["guest_credit", "give"], ["table_slot", "reserve"], ["room_state", "set"]]);
+    assert.equal(strength("guest_credit"), "hard");
+    assert.equal(strength("table_slot"), "hard");
+    // Setting the same state twice changes nothing more.
+    assert.equal(strength("room_state"), "soft");
+    shownAs([]);
+    readAs({ changes: ["guest_credit", "room_state"] });
+    assert.equal(strength("guest_credit"), "hard");
+    assert.equal(strength("room_state"), "soft");
+  } finally {
+    readAs({});
+    shownAs([]);
+  }
+  // A name that opens with a verb is read by the verb: updating a booking twice changes nothing more.
+  assert.equal(strength("update_booking"), "soft");
+});
+
+const HOTEL_RULES = [
+  "You are the front desk of a small hotel.",
+  "Every request has a number. Look it up with get_request before anything else.",
+  "Arrivals: read the booking with get_booking. Take the deposit with take_deposit before you give a room. room_plan assigns the room, and send_guest_message tells the guest.",
+  "Refunds: read the stay with get_stay. Pay back what was overpaid with pay_back, and tell the guest with send_guest_message.",
+  "Late check-outs: read the stay with get_stay and the room's next booking with next_booking. room_hold reserves the room, and notify_staff tells housekeeping.",
+  "Room moves: read both rooms with get_room. move_guest moves the guest, and notify_staff tells housekeeping.",
+  "Questions: look the answer up and change nothing."
+].join("\n");
+const HOTEL_ARRIVAL = ["get_request", "get_booking", "take_deposit", "room_plan", "send_guest_message"];
+const HOTEL_REFUND = ["get_request", "get_stay", "pay_back", "send_guest_message"];
+const HOTEL_LATE = ["get_request", "get_stay", "next_booking", "room_hold", "notify_staff"];
+const hotel = (id: string, calls: string[]) => run(id, calls, { instructions: HOTEL_RULES });
+
+test("instructions set out by job, one labelled line each, say which job a step belongs to", () => {
+  assert.deepEqual(jobsNaming(HOTEL_RULES, "get_booking"), ["Arrivals"]);
+  assert.deepEqual(jobsNaming(HOTEL_RULES, "send_guest_message"), ["Arrivals", "Refunds"]);
+  assert.deepEqual(jobsNaming(HOTEL_RULES, "notify_staff"), ["Late check-outs", "Room moves"]);
+  // Named in no job's line, or in none at all.
+  assert.deepEqual(jobsNaming(HOTEL_RULES, "get_request"), []);
+  assert.deepEqual(jobsNaming(HOTEL_RULES, "close_till"), []);
+  // One labelled line sets out no jobs, and a remark is not a job.
+  assert.deepEqual(jobsNaming("Arrivals: read the booking with get_booking.\nAlways be polite.", "get_booking"), []);
+  assert.deepEqual(jobsNaming("Arrivals: read the booking with get_booking.\nNote: get_booking can be slow.", "get_booking"), []);
+});
+
+test("a run doing one labelled job is not held to the checks of another, and is still held to its own", () => {
+  // Only arrivals to go by. A refund, and a refund that rightly paid nothing back, end on the same
+  // message and are not failed for the arrival's steps.
+  const arrivals = new ReferencePool(Array.from({ length: 6 }, (_, i) => hotel(`a${i}`, HOTEL_ARRIVAL)));
+  for (const other of [hotel("r", HOTEL_REFUND), hotel("n", ["get_request", "get_stay", "send_guest_message"])]) {
+    assert.deepEqual(structuralSignals(other, arrivals.statsWithout(other.id)).filter((signal) => signal.strength === "hard"), [], other.id);
+  }
+  // An arrival that skipped the booking is still a failure, at the deposit.
+  const skipped = structuralSignals(hotel("x", ["get_request", "take_deposit", "room_plan", "send_guest_message"]), arrivals.statsWithout("x"));
+  assert.deepEqual(skipped.filter((signal) => signal.strength === "hard").map((signal) => [signal.rule, signal.about, signal.position])[0], ["prerequisite_skipped", "without get_booking", 2]);
+  // A sentence that names the closing step beside its own job's change says nothing of another job that ends on that step.
+  const moves = new ReferencePool(Array.from({ length: 6 }, (_, i) => hotel(`m${i}`, ["get_request", "get_room", "get_room", "move_guest", "notify_staff"])));
+  assert.deepEqual(structuralSignals(hotel("l", HOTEL_LATE), moves.statsWithout("l")).filter((signal) => signal.strength === "hard"), []);
+  // With good refunds in the batch, a refund that never read the stay is still found.
+  const mixed = new ReferencePool([...arrivals.runs, ...Array.from({ length: 6 }, (_, i) => hotel(`r${i}`, HOTEL_REFUND))]);
+  const unread = structuralSignals(hotel("u", ["get_request", "pay_back", "send_guest_message"]), mixed.statsWithout("u"));
+  assert.equal(unread.some((signal) => signal.rule === "prerequisite_skipped" && signal.about === "without get_stay" && signal.strength === "hard"), true);
+});
+
+test("a check is held against a step the instructions name in the same job's line, though only they say it changes something", () => {
+  const runs = [...Array.from({ length: 6 }, (_, i) => hotel(`a${i}`, HOTEL_ARRIVAL)), ...Array.from({ length: 6 }, (_, i) => hotel(`l${i}`, HOTEL_LATE))];
+  const said = saidOtherwise(runs);
+  assert.deepEqual(said.changes.map(([name]) => name), ["room_hold", "room_plan"]);
+  try {
+    shownAs(said.lookups, said.changes);
+    const pool = new ReferencePool(runs);
+    // room_hold is named only under late check-outs, with the check it skipped.
+    const kept = structuralSignals(hotel("x", ["get_request", "get_stay", "room_hold", "notify_staff"]), pool.statsWithout("x"));
+    assert.deepEqual(kept.filter((signal) => signal.rule === "prerequisite_skipped").map((signal) => [signal.about, signal.position, signal.strength])[0], ["without next_booking", 3, "hard"]);
+    // Read as a lookup, as its name alone would have it, the same step is not held to the check.
+    shownAs([]);
+    assert.equal(structuralSignals(hotel("x", ["get_request", "get_stay", "room_hold", "notify_staff"]), pool.statsWithout("x")).some((signal) => signal.position === 3 && signal.strength === "hard"), false);
+    shownAs(said.lookups, said.changes);
+    for (const one of runs) assert.deepEqual(structuralSignals(one, pool.statsWithout(one.id)), [], one.id);
+  } finally {
+    shownAs([]);
+  }
+});
+
+test("a figure that is one of two which add up to a figure the run had may have been worked out", () => {
+  const trip = (id: string, loads: number[]) => {
+    const r = run(id, ["get_order", ...loads.map(() => "send_van"), "tell_driver"]);
+    Object.assign(r.steps[0]!, { args: '{"order":"O-1"}', result: '{"order":"O-1","crates":7}' });
+    loads.forEach((crates, i) => Object.assign(r.steps[1 + i]!, { args: JSON.stringify({ order: "O-1", crates }), result: '{"trip":"T-' + (i + 1) + '"}' }));
+    return r;
+  };
+  const crates = (r: Run) => valueSources(r).get("send_van.crates")?.stray;
+  assert.equal(crates(trip("one", [7])), null);
+  assert.equal(crates(trip("two", [4, 3]))?.workedOut, "one of 2 figures given to that step which add up to 7");
+  // Two loads that add up to nothing the run was given are from nowhere.
+  assert.equal(crates(trip("off", [4, 5]))?.workedOut, undefined);
+  const pool = new ReferencePool(Array.from({ length: 10 }, (_, i) => trip(`g${i}`, [7])));
+  assert.deepEqual(structuralSignals(trip("two", [4, 3]), pool.statsWithout("two")).filter((signal) => signal.rule === "unsourced_value").map((signal) => signal.strength), ["soft"]);
+  assert.deepEqual(structuralSignals(trip("off", [4, 5]), pool.statsWithout("off")).filter((signal) => signal.rule === "unsourced_value").map((signal) => signal.strength), ["hard"]);
 });
