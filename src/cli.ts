@@ -10,7 +10,7 @@ import { pageData } from "./page.ts";
 import { applyPromotion, askYes, describePlan, planPromotion, SCORE_NAME } from "./promote.ts";
 import { jsonReport, modelUseLine, table, terminalReport } from "./report.ts";
 import { listRunIds } from "./runs.ts";
-import { MIN_POOL_SOFT } from "./signals.ts";
+import { MIN_POOL_SOFT, readAs } from "./signals.ts";
 import { store } from "./store.ts";
 import { isReadOnly, lit, TrajectDb } from "./trajectdb.ts";
 import type { Finding } from "./types.ts";
@@ -41,6 +41,8 @@ Options
   --model <name>       also read step content with this model, e.g. google:gemini-3.5-flash
                        (default: $FIRSTFAULT_MODEL; without one, only the rules run)
   --all-failed         every run in the batch is known to have failed; find where
+  --lookups <names>    steps that only look something up, whatever their names suggest (a,b,c)
+  --changes <names>    steps that change something, whatever their names suggest (a,b,c)
   --run <id>           check: the run to check; promote: only this run of the file
   --dataset <name>     promote: dataset to add the runs to (default: firstfault_regressions)
   --yes                promote: do not ask, write straight away
@@ -55,7 +57,7 @@ interface Args {
   flags: Map<string, string | true>;
 }
 
-const VALUE_FLAGS = new Set(["--db", "--json", "--html", "--project", "--model", "--run", "--dataset"]);
+const VALUE_FLAGS = new Set(["--db", "--json", "--html", "--project", "--model", "--run", "--dataset", "--lookups", "--changes"]);
 const SWITCHES = new Set(["--help", "--all", "--all-failed", "--with-stored", "--no-stored", "--no-memory", "--show-uncertain", "--yes"]);
 
 const parseArgs = (argv: string[]): Args => {
@@ -91,6 +93,12 @@ const main = async (): Promise<void> => {
     console.log(USAGE);
     process.exit(args.command === "" || args.flags.has("--help") ? 0 : 2);
   }
+
+  // Said before anything is loaded: whether a reply reads as a failure depends on what its step does.
+  const named = (flag: string): string[] => ((args.flags.get(flag) as string | undefined) ?? "").split(",").map((name) => name.trim()).filter((name) => name !== "");
+  const both = named("--lookups").filter((name) => named("--changes").includes(name));
+  if (both.length > 0) fail(`${both.join(", ")} cannot be both a lookup and a change. Name it under --lookups or under --changes.`);
+  readAs({ lookups: named("--lookups"), changes: named("--changes") });
 
   const url = (args.flags.get("--db") as string | undefined) ?? process.env["TRAJECTDB_URL"] ?? "http://127.0.0.1:4318";
   const db = new TrajectDb(url, process.env["TRAJECTDB_API_KEY"]);
@@ -294,7 +302,7 @@ const main = async (): Promise<void> => {
   if (groups.length > 0) console.log(`\n${groupLines(groups, await errorClusters(db, findings)).join("\n")}`);
 
   // Which steps count as a change is read from their names, and a name the rules do not know is a lookup to them.
-  if (changeNotes.length > 0) console.log(`\nSteps read as changing something, by their names. ${changeNotes.join("; ")}. Every other step is read as a lookup, and the checks on a change (made twice, given a value from nowhere, made after an answer good runs never went on from) are not made on a lookup.`);
+  if (changeNotes.length > 0) console.log(`\nSteps read as changing something, by their names. ${changeNotes.join("; ")}. Every other step is read as a lookup, and the checks on a change (made twice, given a value from nowhere, made after an answer good runs never went on from) are not made on a lookup. If a name was read wrongly, check again with --lookups <name> or --changes <name>.`);
 
   const jsonPath = args.flags.get("--json");
   if (typeof jsonPath === "string") {

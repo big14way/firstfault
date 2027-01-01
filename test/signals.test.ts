@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { copiesAmong, decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, closingSource, hadLastWord, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom } from "../src/signals.ts";
+import { bareName, changesSomething, readAs, closingSource, hadLastWord, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -1351,4 +1351,22 @@ test("a record that ends on a step, where good runs end on the agent's own messa
   const bare = new ReferencePool(Array.from({ length: 8 }, (_, i) => run(`b${i + 1}`, ["read_gauge", "reset_unit", "send_note"])));
   assert.equal(hadLastWord(bare.runs[0]!), null);
   assert.deepEqual(structuralSignals(run("w", ["read_gauge", "reset_unit"]), bare.statsWithout("w")).filter((signal) => signal.rule === "no_last_word"), []);
+});
+
+test("a step's name can be overruled: said to be a lookup or said to be a change", () => {
+  assert.equal(changesSomething("open_case"), true);
+  assert.equal(changesSomething("stamp_form"), false);
+  try {
+    readAs({ lookups: ["open_case"], changes: ["desk.stampForm"] });
+    assert.equal(changesSomething("open_case"), false);
+    assert.equal(changesSomething("mcp__desk__open_case"), false);
+    assert.equal(changesSomething("stamp_form"), true);
+    // Every other name is read as before.
+    assert.equal(changesSomething("open_dispute"), true);
+    assert.equal(changesSomething("read_form"), false);
+  } finally {
+    readAs({});
+  }
+  assert.equal(changesSomething("open_case"), true);
+  assert.equal(changesSomething("stamp_form"), false);
 });

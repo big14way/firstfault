@@ -18,6 +18,10 @@ const namesIn = (value: unknown, tools: Set<string>, agents: Set<string>): void 
     if (key === "function" && typeof inner === "object" && inner !== null && typeof (inner as Record<string, unknown>)["name"] === "string") tools.add((inner as Record<string, unknown>)["name"] as string);
     namesIn(inner, tools, agents);
   }
+  // A call written as a block in a message's content, or as a part.
+  if (row["type"] === "tool_use" && typeof row["name"] === "string") tools.add(row["name"]);
+  const asked = row["functionCall"];
+  if (typeof asked === "object" && asked !== null && typeof (asked as Record<string, unknown>)["name"] === "string") tools.add((asked as Record<string, unknown>)["name"] as string);
   // OpenTelemetry attributes: {"key": "gen_ai.tool.name", "value": {"stringValue": "..."}}.
   const attribute = typeof row["key"] === "string" ? row["key"] : "";
   const held = (row["value"] as Record<string, unknown> | undefined)?.["stringValue"];

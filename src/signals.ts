@@ -288,11 +288,25 @@ export const ruledOut = (instructions: string, tool: string): string | null => {
   return null;
 };
 
+/**
+ * What the person running the check has said about a step's name: that it only looks something up,
+ * or that it changes something. A name is a guess, and each check lists the steps it read as
+ * changes so that a wrong guess can be seen and said. Nothing is in either set unless it was said.
+ */
+const saidLookup = new Set<string>();
+const saidChange = new Set<string>();
+export const readAs = (said: { lookups?: string[]; changes?: string[] }): void => {
+  saidLookup.clear();
+  saidChange.clear();
+  for (const name of said.lookups ?? []) saidLookup.add(bareName(name));
+  for (const name of said.changes ?? []) saidChange.add(bareName(name));
+};
+
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
 const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue|serve|deliver|dispense|disburse)/;
 /** Opening one of these makes a new one: a pull request, a ticket, an account. Opening a file, a page or an alert reads it. */
 const OPENS_NEW = /^open_(?:an?_|new_)?(?:[a-z0-9]+_)?(pull_request|pr|merge_request|mr|change_request|ticket|issue|case|incident|dispute|claim|account|order|position|task|bug|thread)(?![a-z])/;
-const addsEachTime = (name: string): boolean => ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name));
+const addsEachTime = (name: string): boolean => !saidLookup.has(bareName(name)) && (ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name)));
 
 const CHANGE_VERBS = /^(re)?(accept|activate|add|adjust|allocate|alter|amend|append|apply|approve|archive|assign|attach|ban|block|book|bump|buy|cancel|capture|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|decrease|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|disburse|dispatch|dispense|drop|edit|email|enable|enqueue|enroll|erase|escalate|evict|exchange|expire|extend|finalize|flag|forward|grant|increase|insert|install|invite|issue|kill|launch|lock|lower|mark|merge|migrate|modify|move|notify|offboard|onboard|override|overwrite|patch|pause|pay|place|post|prescribe|promote|provision|publish|purchase|purge|push|put|raise|reboot|record|redeem|reduce|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|reverse|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|toggle|topup|transfer|trigger|truncate|unassign|unban|unblock|undo|unenroll|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|waive|wipe|withdraw|withhold|write)(?![a-z])/;
 
@@ -301,9 +315,14 @@ const CHANGE_VERBS = /^(re)?(accept|activate|add|adjust|allocate|alter|amend|app
  * The name has to open with the verb as a whole word (cancel_order, cancelOrder), so emails_list
  * and settings_get are not taken for changes. A server or namespace in front of the name is left
  * out first (mcp__billing__cancel_order). "open" is a change only with a thing that opening creates
- * (open_ticket, open_dispute, open_fraud_case): open_file and open_alert look something up.
+ * (open_dispute, open_fraud_case): open_file and open_alert look something up. What was said with
+ * readAs comes before the name.
  */
-export const changesSomething = (name: string): boolean => CHANGE_VERBS.test(bareName(name)) || OPENS_NEW.test(bareName(name));
+export const changesSomething = (name: string): boolean => {
+  const bare = bareName(name);
+  if (saidLookup.has(bare)) return false;
+  return saidChange.has(bare) || CHANGE_VERBS.test(bare) || OPENS_NEW.test(bare);
+};
 
 export const MIN_POOL_HARD = 5;
 export const MIN_POOL_SOFT = 3;
