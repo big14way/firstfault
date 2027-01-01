@@ -1,7 +1,7 @@
 {
   "source": "samples/lab-otlp.json (otlp, 29 runs)",
-  "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T11:47:55.936Z",
+  "trajectdb": "http://127.0.0.1:47461",
+  "checkedAt": "2027-01-01T12:30:40.946Z",
   "summary": {
     "runs": 29,
     "failed": 11,
@@ -2641,20 +2641,6 @@
           ],
           "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7431c6599d1a6619498e9c1e82ea2179' AND tool_name IN ('start_assay', 'notify_clinician') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LabDesk' AND TRAJECTORY 'TOOL(start_assay) >> TOOL(notify_clinician)' GROUP BY trace_id"
-        },
-        {
-          "rule": "no_last_word",
-          "position": 6,
-          "strength": "soft",
-          "summary": "The record of the run ends after start_assay at step 6, with no message from the agent after it. 18 of 18 good runs end with a message from the agent. The run was cut off or its recording was, and which is not on record, so this alone is not counted as a failure.",
-          "evidence": [
-            {
-              "position": 6,
-              "field": "name",
-              "quote": "start_assay"
-            }
-          ],
-          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7431c6599d1a6619498e9c1e82ea2179' AND tool_name IN ('start_assay') ORDER BY start_ns"
         }
       ],
       "split": {

@@ -1,4 +1,4 @@
-Cut-down batches of the payroll desk's runs (bench/outside/payroll/cuts), rules alone, each in an empty TrajectDB, at 3c89cb7.
+Cut-down batches of the payroll desk's runs (bench/outside/payroll/cuts), rules alone, each in an empty TrajectDB, at c47fbc2.
 Every run in the first twelve is a good run.
 
 bank3sal1      4 runs checked: 0 failed, 0 unsure, 4 clean | Failures found: 0 of 0. False alarms: 0 of 4 healthy runs. 

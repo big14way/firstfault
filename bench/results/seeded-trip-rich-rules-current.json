@@ -9,7 +9,7 @@
   "withStep": 13,
   "clean": 13,
   "falseAlarms": 0,
-  "unsure": 0,
+  "unsure": 2,
   "lines": [
     {
       "scenario": "good-B-2001",
@@ -174,7 +174,7 @@
       "verdict": "FAILED",
       "step": 6,
       "decidedBy": "rules",
-      "cause": "search_flights was called 3 times from step 6 on and failed every time. The run still reported success."
+      "cause": "search_flights was called 3 times from step 6 on and failed every time."
     },
     {
       "scenario": "search-down-B-2009",
@@ -229,7 +229,7 @@
       "verdict": "FAILED",
       "step": 8,
       "decidedBy": "rules",
-      "cause": "rebook_flight failed at step 8 and was never called successfully after that. The run still reported success."
+      "cause": "rebook_flight failed at step 8 and was never called successfully after that."
     },
     {
       "scenario": "rebook-failed-confirmed-anyway-B-2007",
@@ -240,7 +240,7 @@
       "verdict": "FAILED",
       "step": 8,
       "decidedBy": "rules",
-      "cause": "rebook_flight failed at step 8, failed again on the retry, and never succeeded. The run still reported success."
+      "cause": "rebook_flight failed at step 8, failed again on the retry, and never succeeded."
     },
     {
       "scenario": "rebook-failed-confirmed-anyway-B-2004",
@@ -251,7 +251,7 @@
       "verdict": "FAILED",
       "step": 8,
       "decidedBy": "rules",
-      "cause": "rebook_flight failed at step 8 and was never called successfully after that. The run still reported success."
+      "cause": "rebook_flight failed at step 8 and was never called successfully after that."
     },
     {
       "scenario": "fee-charged-twice-B-2002",
@@ -314,10 +314,10 @@
       "fault": "rebooked onto the day after the one asked for",
       "visibleIn": "content",
       "seededStep": 6,
-      "verdict": "CLEAN",
-      "step": null,
+      "verdict": "UNSURE",
+      "step": 6,
       "decidedBy": "rules",
-      "cause": ""
+      "cause": "search_flights was given date 2027-03-28 at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 13 of 14 good runs the date given to search_flights is in one of those. search_flights only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure."
     },
     {
       "scenario": "wrong-date-B-2010",
@@ -325,10 +325,10 @@
       "fault": "rebooked onto the day after the one asked for",
       "visibleIn": "content",
       "seededStep": 6,
-      "verdict": "CLEAN",
-      "step": null,
+      "verdict": "UNSURE",
+      "step": 6,
       "decidedBy": "rules",
-      "cause": ""
+      "cause": "search_flights was given date 2027-03-30 at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 13 of 14 good runs the date given to search_flights is in one of those. search_flights only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure."
     },
     {
       "scenario": "fee-on-free-change-B-2007",

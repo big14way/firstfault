@@ -1,12 +1,12 @@
 {
   "source": "samples/patch-messages.json (run-list, 39 runs)",
-  "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T11:48:23.572Z",
+  "trajectdb": "http://127.0.0.1:47461",
+  "checkedAt": "2027-01-01T12:31:15.558Z",
   "summary": {
     "runs": 39,
     "failed": 16,
-    "unsure": 1,
-    "clean": 22
+    "unsure": 3,
+    "clean": 20
   },
   "runs": [
     {
@@ -3691,14 +3691,194 @@
     {
       "runId": "job-37",
       "agent": "PatchDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": 5,
+        "spanId": "e3559ac8f9dd75df",
+        "name": "search_code",
+        "actor": "search_code"
+      },
+      "cause": "search_code was given query load_session at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "query from nowhere",
+          "position": 6,
+          "strength": "soft",
+          "summary": "search_code was given query load_session at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"repo\": \"shop-jobs\", \"query\": \"load_session\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'job-37' AND (tool_name = 'search_code' OR tool_result LIKE '%load_session%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "job-01",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PatchDesk.run",
+            "b": "AGENT:PatchDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PatchDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'job-37' VS 'job-01'"
+      },
       "stepCount": 17,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"repo\": \"shop-jobs\", \"query\": \"load_session\"}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },
@@ -4027,14 +4207,194 @@
     {
       "runId": "job-39",
       "agent": "PatchDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": 5,
+        "spanId": "6dfdee43b668f192",
+        "name": "search_code",
+        "actor": "search_code"
+      },
+      "cause": "search_code was given query compute_session at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "query from nowhere",
+          "position": 6,
+          "strength": "soft",
+          "summary": "search_code was given query compute_session at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"repo\": \"shop-core\", \"query\": \"compute_session\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'job-39' AND (tool_name = 'search_code' OR tool_result LIKE '%compute_session%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "job-01",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PatchDesk.run",
+            "b": "AGENT:PatchDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PatchDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'job-39' VS 'job-01'"
+      },
       "stepCount": 17,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"repo\": \"shop-core\", \"query\": \"compute_session\"}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     }

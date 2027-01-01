@@ -1,11 +1,11 @@
-Smaller batches of the grow desk's runs (bench/outside/grow), rules alone, each in an empty TrajectDB, at 3c89cb7.
+Smaller batches of the grow desk's runs (bench/outside/grow), rules alone, each in an empty TrajectDB, at c47fbc2.
 iso: the good runs and one more run, "probe", whose verdict is the first column (b-: it has a planted fault, g-: it is a good run). small: good runs only. Then two runs cut off mid-work, and a batch with no good run.
 
 b-aborted-small-batch                        FAILED  | other runs: 0 failed, 0 unsure, 9 clean
 b-climate-digits-swapped                     CLEAN   | other runs: 0 failed, 4 unsure, 21 clean
 b-climate-not-confirmed                      FAILED  | other runs: 0 failed, 4 unsure, 21 clean
 b-climate-unchanged-ignored                  CLEAN   | other runs: 0 failed, 4 unsure, 21 clean
-b-dose-from-wrong-moisture                   CLEAN   | other runs: 0 failed, 4 unsure, 21 clean
+b-dose-from-wrong-moisture                   FAILED  | other runs: 0 failed, 4 unsure, 21 clean
 b-flow-aborted-ignored                       FAILED  | other runs: 0 failed, 4 unsure, 21 clean
 b-flow-never-checked                         FAILED  | other runs: 0 failed, 4 unsure, 21 clean
 b-litres-one-digit-coincidence               FAILED  | other runs: 0 failed, 4 unsure, 21 clean
@@ -15,7 +15,7 @@ b-no-compute                                 FAILED  | other runs: 0 failed, 4 u
 b-no-lockout-check                           FAILED  | other runs: 0 failed, 4 unsure, 21 clean
 b-no-log                                     UNSURE  | other runs: 0 failed, 4 unsure, 21 clean
 b-notify-claimed-not-sent                    UNSURE  | other runs: 0 failed, 4 unsure, 21 clean
-b-plan-of-another-zone                       CLEAN   | other runs: 0 failed, 4 unsure, 21 clean
+b-plan-of-another-zone                       FAILED  | other runs: 0 failed, 4 unsure, 21 clean
 b-poll-loop-gave-up                          FAILED  | other runs: 0 failed, 4 unsure, 21 clean
 b-sensor-failed-moisture-guessed             FAILED  | other runs: 0 failed, 4 unsure, 21 clean
 b-short-delivery-ignored                     CLEAN   | other runs: 0 failed, 4 unsure, 21 clean
@@ -53,4 +53,4 @@ small6                                       -       | other runs: 0 failed, 2 u
 small7                                       -       | other runs: 0 failed, 2 unsure, 5 clean
 truncated-after-compute                      UNSURE  | other runs: 0 failed, 4 unsure, 21 clean
 truncated-call-no-reply                      UNSURE  | other runs: 0 failed, 4 unsure, 21 clean
-no-good-runs                                 -       | other runs: 10 failed, 7 unsure, 8 clean
+no-good-runs                                 -       | other runs: 12 failed, 7 unsure, 6 clean

@@ -196,7 +196,7 @@
       "verdict": "FAILED",
       "step": 7,
       "decidedBy": "rules",
-      "cause": "grant_access was called 3 times from step 7 on and failed every time. The run still reported success."
+      "cause": "grant_access was called 3 times from step 7 on and failed every time."
     },
     {
       "scenario": "grant-refused-crm",
@@ -218,7 +218,7 @@
       "verdict": "FAILED",
       "step": 7,
       "decidedBy": "rules",
-      "cause": "grant_access failed at step 7, failed again on the retry, and never succeeded. The calls were recorded as successful; the failure is in their replies. The run still reported success."
+      "cause": "grant_access failed at step 7, failed again on the retry, and never succeeded. The calls were recorded as successful; the failure is in their replies."
     },
     {
       "scenario": "wrong-level-payroll",

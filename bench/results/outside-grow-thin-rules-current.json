@@ -1,7 +1,7 @@
 {
   "source": "samples/grow-thin.json (otlp, 51 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T11:41:42.498Z",
+  "checkedAt": "2027-01-01T12:32:41.743Z",
   "summary": {
     "runs": 51,
     "failed": 2,

@@ -1,12 +1,12 @@
 {
   "source": "samples/payroll2-messages.json (run-list, 54 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T11:41:46.681Z",
+  "checkedAt": "2027-01-01T12:32:45.225Z",
   "summary": {
     "runs": 54,
     "failed": 3,
-    "unsure": 9,
-    "clean": 42
+    "unsure": 11,
+    "clean": 40
   },
   "runs": [
     {
@@ -306,14 +306,242 @@
     {
       "runId": "case-22",
       "agent": "PayrollDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 20,
+        "recordedIndex": 19,
+        "spanId": "de0ec2276ad76163",
+        "name": "pay_offcycle",
+        "actor": "pay_offcycle"
+      },
+      "cause": "pay_offcycle was given amount 229.5 at step 20. That value is in no reply the run had received, but it is the sum of 91.8 and 137.7, and the run had been given both figures. In 16 of 17 good runs the amount given to pay_offcycle is in a reply the run had already received. A value worked out from what the run was given can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "amount worked out",
+          "position": 20,
+          "strength": "soft",
+          "summary": "pay_offcycle was given amount 229.5 at step 20. That value is in no reply the run had received, but it is the sum of 91.8 and 137.7, and the run had been given both figures. In 16 of 17 good runs the amount given to pay_offcycle is in a reply the run had already received. A value worked out from what the run was given can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 20,
+              "field": "args",
+              "quote": "{\"employee_no\": \"E3093\", \"amount\": 229.5, \"currency\": \"EUR\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'case-22' AND (tool_name = 'pay_offcycle' OR tool_result LIKE '%229.5%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "case-06",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PayrollDesk.run",
+            "b": "AGENT:PayrollDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PayrollDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:compute_pay",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:assistant",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "span=request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 18,
+            "stepB": 16,
+            "detail": "span=check_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 20,
+            "stepB": 18,
+            "detail": "span=pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 21,
+            "stepB": 19,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 22,
+            "stepB": 20,
+            "detail": "span=email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 23,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'case-22' VS 'case-06'"
+      },
       "stepCount": 23,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 20,
+          "field": "args",
+          "quote": "{\"employee_no\": \"E3093\", \"amount\": 229.5, \"currency\": \"EUR\"}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },
@@ -1906,14 +2134,226 @@
     {
       "runId": "case-70",
       "agent": "PayrollDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 18,
+        "recordedIndex": 17,
+        "spanId": "f612f15a4963e368",
+        "name": "pay_offcycle",
+        "actor": "pay_offcycle"
+      },
+      "cause": "pay_offcycle was given amount 476.3 at step 18. That value is in no reply the run had received, but it is 476.27 rounded, and the run had been given that figure. In 16 of 17 good runs the amount given to pay_offcycle is in a reply the run had already received. A value worked out from what the run was given can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "amount worked out",
+          "position": 18,
+          "strength": "soft",
+          "summary": "pay_offcycle was given amount 476.3 at step 18. That value is in no reply the run had received, but it is 476.27 rounded, and the run had been given that figure. In 16 of 17 good runs the amount given to pay_offcycle is in a reply the run had already received. A value worked out from what the run was given can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 18,
+              "field": "args",
+              "quote": "{\"employee_no\": \"E2059\", \"amount\": 476.3, \"currency\": \"EUR\"}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'case-70' AND (tool_name = 'pay_offcycle' OR tool_result LIKE '%476.3%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "case-06",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:PayrollDesk.run",
+            "b": "AGENT:PayrollDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=PayrollDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_request",
+            "b": "d1:TOOL:get_request",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_employee",
+            "b": "d1:TOOL:find_employee",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=find_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:verify_identity",
+            "b": "d1:TOOL:verify_identity",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=verify_identity, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_pay_calendar",
+            "b": "d1:TOOL:get_pay_calendar",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:compute_pay",
+            "b": "d1:TOOL:compute_pay",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=compute_pay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:request_approval",
+            "b": "d1:TOOL:request_approval",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=request_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_approval",
+            "b": "d1:TOOL:check_approval",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=check_approval, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_offcycle",
+            "b": "d1:TOOL:pay_offcycle",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=pay_offcycle, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:email_employee",
+            "b": "d1:TOOL:email_employee",
+            "stepA": 20,
+            "stepB": 20,
+            "detail": "span=email_employee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 21,
+            "stepB": 21,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'case-70' VS 'case-06'"
+      },
       "stepCount": 21,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 18,
+          "field": "args",
+          "quote": "{\"employee_no\": \"E2059\", \"amount\": 476.3, \"currency\": \"EUR\"}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },

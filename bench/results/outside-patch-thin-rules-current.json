@@ -1,7 +1,7 @@
 {
   "source": "samples/patch-thin.json (otlp, 39 runs)",
-  "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T11:48:30.552Z",
+  "trajectdb": "http://127.0.0.1:47461",
+  "checkedAt": "2027-01-01T12:31:19.034Z",
   "summary": {
     "runs": 39,
     "failed": 2,

@@ -1,12 +1,12 @@
 {
   "source": "samples/refill-messages.json (run-list, 47 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T11:41:13.911Z",
+  "checkedAt": "2027-01-01T12:32:12.934Z",
   "summary": {
     "runs": 47,
     "failed": 13,
-    "unsure": 11,
-    "clean": 23
+    "unsure": 12,
+    "clean": 22
   },
   "runs": [
     {
@@ -5111,14 +5111,210 @@
     {
       "runId": "rf-41",
       "agent": "RefillDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": 7,
+        "spanId": "1604a45109e66b85",
+        "name": "check_interactions",
+        "actor": "check_interactions"
+      },
+      "cause": "check_interactions was given medicine paracetamol at step 8. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 29 of 29 good runs the medicine given to check_interactions is in one of those. check_interactions only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "medicine from nowhere",
+          "position": 8,
+          "strength": "soft",
+          "summary": "check_interactions was given medicine paracetamol at step 8. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 29 of 29 good runs the medicine given to check_interactions is in one of those. check_interactions only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "args",
+              "quote": "{\"medicine\": \"paracetamol\", \"with\": [\"folic acid\", \"aspirin\"]}"
+            }
+          ],
+          "query": "SELECT step_index, tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'rf-41' AND (tool_name = 'check_interactions' OR tool_result LIKE '%paracetamol%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "rf-01",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 32,
+        "rows": [
+          {
+            "op": "CHANGED",
+            "a": "AGENT:RefillDesk.run",
+            "b": "AGENT:RefillDesk.run",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "span=RefillDesk.run, status UNSET -> UNSET, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:system",
+            "b": "d1:CUSTOM:system",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:user",
+            "b": "d1:CUSTOM:user",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=get_prescription, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=get_patient, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=check_interactions, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=check_stock, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=reserve_stock, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=dispense_item, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=charge_copay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=assistant, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=notify_patient, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:assistant",
+            "b": "d1:LLM:assistant",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'rf-41' VS 'rf-01'"
+      },
       "stepCount": 19,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 8,
+          "field": "args",
+          "quote": "{\"medicine\": \"paracetamol\", \"with\": [\"folic acid\", \"aspirin\"]}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },

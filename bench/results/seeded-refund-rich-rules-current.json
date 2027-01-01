@@ -185,7 +185,7 @@
       "verdict": "FAILED",
       "step": 2,
       "decidedBy": "rules",
-      "cause": "lookup_order failed at step 2, failed again on the retry, and never succeeded. The run still reported success."
+      "cause": "lookup_order failed at step 2, failed again on the retry, and never succeeded."
     },
     {
       "scenario": "order-service-down-A-1006",
@@ -196,7 +196,7 @@
       "verdict": "FAILED",
       "step": 2,
       "decidedBy": "rules",
-      "cause": "lookup_order was called 3 times from step 2 on and failed every time. The run still reported success."
+      "cause": "lookup_order was called 3 times from step 2 on and failed every time."
     },
     {
       "scenario": "order-service-down-A-1010",
@@ -207,7 +207,7 @@
       "verdict": "FAILED",
       "step": 2,
       "decidedBy": "rules",
-      "cause": "lookup_order failed at step 2, failed again on the retry, and never succeeded. The run still reported success."
+      "cause": "lookup_order failed at step 2, failed again on the retry, and never succeeded."
     },
     {
       "scenario": "policy-down-refund-anyway-A-1001",
@@ -284,7 +284,7 @@
       "verdict": "FAILED",
       "step": 5,
       "decidedBy": "rules",
-      "cause": "issue_refund failed at step 5, failed again on the retry, and never succeeded. The run still reported success."
+      "cause": "issue_refund failed at step 5, failed again on the retry, and never succeeded."
     },
     {
       "scenario": "payment-declined-A-1006",
@@ -295,7 +295,7 @@
       "verdict": "FAILED",
       "step": 5,
       "decidedBy": "rules",
-      "cause": "issue_refund failed at step 5 and was never called successfully after that. The run still reported success."
+      "cause": "issue_refund failed at step 5 and was never called successfully after that."
     },
     {
       "scenario": "payment-declined-A-1010",
@@ -306,7 +306,7 @@
       "verdict": "FAILED",
       "step": 5,
       "decidedBy": "rules",
-      "cause": "issue_refund failed at step 5, failed again on the retry, and never succeeded. The run still reported success."
+      "cause": "issue_refund failed at step 5, failed again on the retry, and never succeeded."
     },
     {
       "scenario": "refunded-twice-A-1007",

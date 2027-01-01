@@ -163,7 +163,7 @@
       "verdict": "FAILED",
       "step": 10,
       "decidedBy": "rules",
-      "cause": "load_day failed at step 10, failed again with the same arguments at step 12, and never succeeded with them. It worked at step 14 with other arguments. The run still reported success."
+      "cause": "load_day failed at step 10, failed again with the same arguments at step 12, and never succeeded with them. It worked at step 14 with other arguments."
     },
     {
       "scenario": "one-day-lost-orders",
@@ -174,7 +174,7 @@
       "verdict": "FAILED",
       "step": 6,
       "decidedBy": "rules",
-      "cause": "load_day failed at step 6, failed again with the same arguments at step 8, and never succeeded with them. It worked at step 14 with other arguments. The run still reported success."
+      "cause": "load_day failed at step 6, failed again with the same arguments at step 8, and never succeeded with them. It worked at step 14 with other arguments."
     },
     {
       "scenario": "never-closed-shipments",
@@ -185,7 +185,7 @@
       "verdict": "FAILED",
       "step": 10,
       "decidedBy": "rules",
-      "cause": "close_request failed at step 10, failed again on the retry, and never succeeded. The run still reported success."
+      "cause": "close_request failed at step 10, failed again on the retry, and never succeeded."
     },
     {
       "scenario": "never-closed-erasure",

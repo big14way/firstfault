@@ -1,12 +1,12 @@
 {
   "source": "samples/patch-otlp.json (otlp, 39 runs)",
-  "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T11:48:27.097Z",
+  "trajectdb": "http://127.0.0.1:47461",
+  "checkedAt": "2027-01-01T12:31:11.939Z",
   "summary": {
     "runs": 39,
     "failed": 16,
-    "unsure": 1,
-    "clean": 22
+    "unsure": 3,
+    "clean": 20
   },
   "runs": [
     {
@@ -3435,14 +3435,178 @@
     {
       "runId": "3293fe51894a0dacfd60d70154180ded",
       "agent": "PatchDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "ec9d697e67d98941",
+        "name": "search_code",
+        "actor": "PatchDesk"
+      },
+      "cause": "search_code was given query load_session at step 4. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "query from nowhere",
+          "position": 4,
+          "strength": "soft",
+          "summary": "search_code was given query load_session at step 4. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "args",
+              "quote": "{\"repo\": \"shop-jobs\", \"query\": \"load_session\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '3293fe51894a0dacfd60d70154180ded' AND (tool_name = 'search_code' OR tool_result LIKE '%load_session%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4b3a3270cece053505e0b608bf94c0fc",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '3293fe51894a0dacfd60d70154180ded' VS '4b3a3270cece053505e0b608bf94c0fc'"
+      },
       "stepCount": 15,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 4,
+          "field": "args",
+          "quote": "{\"repo\": \"shop-jobs\", \"query\": \"load_session\"}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },
@@ -3755,14 +3919,178 @@
     {
       "runId": "f98018f19840724d4c25f255fe178e9e",
       "agent": "PatchDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "46492d9b90799411",
+        "name": "search_code",
+        "actor": "PatchDesk"
+      },
+      "cause": "search_code was given query compute_session at step 4. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "query from nowhere",
+          "position": 4,
+          "strength": "soft",
+          "summary": "search_code was given query compute_session at step 4. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 19 of 20 good runs the query given to search_code is in one of those. search_code only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "args",
+              "quote": "{\"repo\": \"shop-core\", \"query\": \"compute_session\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'f98018f19840724d4c25f255fe178e9e' AND (tool_name = 'search_code' OR tool_result LIKE '%compute_session%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4b3a3270cece053505e0b608bf94c0fc",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent PatchDesk",
+            "b": "AGENT:invoke_agent PatchDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_ticket",
+            "b": "d1:TOOL:get_ticket",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_ticket, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:search_code",
+            "b": "d1:TOOL:search_code",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool search_code, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:read_file",
+            "b": "d1:TOOL:read_file",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool read_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:edit_file",
+            "b": "d1:TOOL:edit_file",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool edit_file, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:run_tests",
+            "b": "d1:TOOL:run_tests",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool run_tests, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:commit_changes",
+            "b": "d1:TOOL:commit_changes",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool commit_changes, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:open_pull_request",
+            "b": "d1:TOOL:open_pull_request",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool open_pull_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'f98018f19840724d4c25f255fe178e9e' VS '4b3a3270cece053505e0b608bf94c0fc'"
+      },
       "stepCount": 15,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 4,
+          "field": "args",
+          "quote": "{\"repo\": \"shop-core\", \"query\": \"compute_session\"}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     }

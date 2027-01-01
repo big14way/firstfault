@@ -25,9 +25,10 @@ For scale, the best figures in the dataset's own paper for methods that are not 
 |---|---|---|---|
 | Airline, rules as they were | 9 of 40 | 1 of 40 | 2 |
 | Retail first sample, held out, rules as they were | 24 of 40 | 23 of 40 | 5 |
-| Airline, rules as they are now | 4 of 40 | 1 of 40 | 24 |
+| Airline, rules as they are now | 4 of 40 | 1 of 40 | 25 |
 | Retail first sample, rules as they are now (no longer held out) | 9 of 40 | 0 of 40 | 28 |
-| Retail second sample, held out, rules as they are now | 7 of 40 | 1 of 40 | 25 |
+| Retail second sample, held out, run once at `ae4cc5c` | 7 of 40 | 1 of 40 | 25 |
+| Retail second sample, rules as they are now (no longer held out) | 7 of 40 | 1 of 40 | 26 |
 
 The rows for the rules as they are now can be printed again from the result files, with no database and no model: `node bench/taubench.ts score --domain airline --tag current`, `--domain retail --tag current` and `--domain retail --tag second-sample-current`.
 
@@ -74,10 +75,10 @@ The other two are judgement calls in which the agent did what the benchmark expe
 |---|---|---|---|---|
 | Refund desk, with messages | 14 of 16 | 14 of 14 | 0 of 15 | 2 |
 | Refund desk, names and status only | 9 of 16 | 9 of 9 | 0 of 15 | 5 |
-| Trip desk, with messages | 16 of 18 | 13 of the 13 that have a step to match | 0 of 13 | 0 |
+| Trip desk, with messages | 16 of 18 | 13 of the 13 that have a step to match | 0 of 13 | 2 |
 | Trip desk, names and status only | 6 of 18 | 6 of 6 | 0 of 13 | 8 |
 
-The result files are `bench/results/seeded-*-rules-current.json`. With messages, the faults missed are ones that are only in content: a refund of the amount the customer claimed, which is now listed as unsure because the amount is in the customer's words and in no reply, and a booking moved to the wrong day. The fee charged on a fare that allows free changes was a miss until commit `8ed3747`: the 60 it charges is in no reply the run received. With names and status only, the faults listed as unsure are a check left out, a step that never came and an action done twice. Without the instructions or the arguments on record, those are habits a run did not keep.
+The result files are `bench/results/seeded-*-rules-current.json`. With messages, the faults missed are ones that are only in content: a refund of the amount the customer claimed, which is now listed as unsure because the amount is in the customer's words and in no reply, and a booking moved to the wrong day, which is listed as unsure since `5fe3242` because the date given to the flight search is in nothing the run had been given. The fee charged on a fare that allows free changes was a miss until commit `8ed3747`: the 60 it charges is in no reply the run received. With names and status only, the faults listed as unsure are a check left out, a step that never came and an action done twice. Without the instructions or the arguments on record, those are habits a run did not keep.
 
 None of these is a blind score now. The refund desk is the agent the rules were first worked out on. The trip desk began as a blind check:
 
@@ -272,7 +273,7 @@ The first check is the blind number: half the faults, and 3 of 20 good runs call
 
 With three good runs no longer called failed, the other runs are compared with them too. Fewer than 9 in 10 good runs now end on closing the incident, so the two change-freeze runs are clean where they were unsure, and so is the faulty run whose page was never delivered: it had been unsure for the same unrelated reason.
 
-Still missed, with messages: 7 of 20, all with the step order of a good run. A rollback to the version that was broken, a rollback of a deploy six days old, a rollback that answered 0 of 6 pods updated, a service scaled to twenty times its replicas, metrics read for another service, a status post that says the opposite of what happened, and a page that answered `"delivered": false`. Two more are unsure: a service restarted twice, and, since the payroll desk's fixes, a change made although the alert said the service was in a change freeze. Two good runs are unsure: the refused rollback, and the lookups made in the other order. With names and status only, 1 of 20 is found, 6 more are unsure, and the refused rollback is still called failed, since nothing in that recording says the tool refused and did not break.
+Still missed, with messages: 6 of 20, all with the step order of a good run. A rollback to the version that was broken, a rollback of a deploy six days old, a rollback that answered 0 of 6 pods updated, a service scaled to twenty times its replicas, a status post that says the opposite of what happened, and a page that answered `"delivered": false`. Three more are unsure: a service restarted twice, since the payroll desk's fixes a change made although the alert said the service was in a change freeze, and since the grow desk's fixes the metrics read for a service that no alert or reply had named. Two good runs are unsure: the refused rollback, and the lookups made in the other order. With names and status only, 1 of 20 is found, 6 more are unsure, and the refused rollback is still called failed, since nothing in that recording says the tool refused and did not break.
 
 The same review found wrong words in the output, fixed without changing any verdict:
 
@@ -313,7 +314,7 @@ The first check is the blind number: fewer than half the faults, no good run cal
 
 The same review found that `promote` was not in the README's command list, had no `npm run` script and wrote nothing without saying why when it was not run in a terminal, and that a list of steps given out of order was checked without a word. All four are fixed: a list in which a tool's reply stands before its call is now named as out of order.
 
-Still missed, with messages: 3 of 19. A ticket that does not say what is wrong, fixed by guess where the instructions say to ask; a ticket lookup that answered with another ticket; a pull request whose title names another ticket. One good run is unsure: the ticket that was already fixed, where the agent stopped after reading it. Of the 14 found faults whose step the key marks, 11 are placed on that step. The other three are placed on the step that acted on a bad result, and quote the result: the commit after tests that failed or collected nothing, where the key marks the test run, and the pull request opened for a branch that was never committed to, where the key marks the commit. (On the pager desk the same count is 5 of 9, the rest on a neighbouring step.) With names and status only, 2 of 19 are found and 7 more are unsure, and 8 good runs are unsure: with no instructions on record, a second edit is only unusual.
+Still missed, with messages: 1 of 19, a pull request whose title names another ticket. Two more were missed until the grow desk's fixes and are unsure since: a ticket that does not say what is wrong, fixed by guess where the instructions say to ask, and a ticket lookup that answered with another ticket. In both the agent searched the code for a function that no ticket and no reply had named. One good run is unsure: the ticket that was already fixed, where the agent stopped after reading it. Of the 14 found faults whose step the key marks, 11 are placed on that step. The other three are placed on the step that acted on a bad result, and quote the result: the commit after tests that failed or collected nothing, where the key marks the test run, and the pull request opened for a branch that was never committed to, where the key marks the commit. (On the pager desk the same count is 5 of 9, the rest on a neighbouring step.) With names and status only, 2 of 19 are found and 7 more are unsure, and 8 good runs are unsure: with no instructions on record, a second edit is only unusual.
 
 Every one of these changes was measured on all the runs above before it was kept. Outside the patch desk no count in this file moved. The 16 of 19 is not a blind number: the patch desk is a tuning set from here on.
 
@@ -341,7 +342,7 @@ The first check is the blind number: fewer than half the faults, and no good run
 - **`dispense` was not a verb the rules knew**, so the step that hands out the medicine was read as a lookup, and a triple quantity and a wrong strength given to it were not looked at. It and `disburse` are changes now, which finds both. Nothing said which steps had been read as changes: each check now ends with that list.
 - An empty file was reported as not valid JSON. It is reported as empty.
 
-Still missed, with messages: 7 of 23, each with the step order of a good run. Another patient's record used, an exempt patient charged, an allergy on the record ignored, the interaction check made on another medicine, an expired prescription, a delivery address that is in no reply, and a courier promised but never booked. Three more are unsure: the two above, and a courier booking that was refused and reported as made. Eight good runs are unsure: the two exempt patients, the two requests for two medicines (a second hold and a second dispense), the stock at another branch, the prescription not found, the moderate interaction and the dispensing job asked about until it was done. Of the 11 found faults whose step the key names, 9 are placed on that step. With names and status only, 2 of 23 are found and 5 more are unsure.
+Still missed, with messages: 6 of 23, each with the step order of a good run. Another patient's record used, an exempt patient charged, an allergy on the record ignored, an expired prescription, a delivery address that is in no reply, and a courier promised but never booked. Four more are unsure: the two above, a courier booking that was refused and reported as made, and since the grow desk's fixes the interaction check made on a medicine that is not on the prescription. Eight good runs are unsure: the two exempt patients, the two requests for two medicines (a second hold and a second dispense), the stock at another branch, the prescription not found, the moderate interaction and the dispensing job asked about until it was done. Of the 11 found faults whose step the key names, 9 are placed on that step. With names and status only, 2 of 23 are found and 5 more are unsure.
 
 Every one of these changes was measured on all the runs above before it was kept. Apart from the filing desk's extra catch and the lab desk's extra unsure run, no count in this file moved, and the three tau-bench samples gave what they gave before. The 13 of 23 is not a blind number: the refill desk is a tuning set from here on.
 
@@ -359,7 +360,7 @@ The main batch has 50 runs, 26 good and 24 with a planted fault, recorded the sa
 | Now, OpenTelemetry with messages | 13 of 24 | 0 of 26 | 4 |
 | Now, list of messages | 13 of 24 | 0 of 26 | 4 |
 | Now, names and status only | 1 of 24 | 0 of 26 | 5 |
-| Now, second batch | 3 of 4 | 0 of 50 | 8 |
+| Now, second batch | 3 of 4 | 0 of 50 | 10 |
 | Now, twelve small batches of good runs | none planted | 0 of 115 | 1 |
 
 The result files are `bench/results/outside-payroll-*-rules-first.json`, `outside-payroll2-*-rules-first.json` and `outside-payroll-cuts-rules-first.txt`, with `-current` for the code as it is now. No model has read these runs.
@@ -377,7 +378,7 @@ The first check is the blind number: fewer than half the faults, one good run ca
 
 One good run stayed failed after these changes: it added two months of overtime and paid the sum in one payment, a figure that is in no reply. It is unsure since the grow desk's fixes below: a figure that is the sum of two the run had been given is named as that.
 
-Still missed, with messages: 7 of 24, each with the step order of a good run. Gross pay sent where the net amount was approved, another employee's record returned by the lookup and used, a salary ten times the ticket's, wrong hours, an employee asked to approve their own payment, a read-back that showed the old account, and "paid" said while the approval was still pending. Four more are unsure: the two bank changes after a failed identity check, a change made while payroll was locked, and an email claimed but not sent. Only four good runs change a salary in the main batch; in the second batch, with nine, the salary ten times the ticket's is found. Four good runs are unsure in the main batch and eight in the second. Of the 12 found faults whose step the key marks, all 12 are on the key's step.
+Still missed, with messages: 7 of 24, each with the step order of a good run. Gross pay sent where the net amount was approved, another employee's record returned by the lookup and used, a salary ten times the ticket's, wrong hours, an employee asked to approve their own payment, a read-back that showed the old account, and "paid" said while the approval was still pending. Four more are unsure: the two bank changes after a failed identity check, a change made while payroll was locked, and an email claimed but not sent. Only four good runs change a salary in the main batch; in the second batch, with nine, the salary ten times the ticket's is found. Four good runs are unsure in the main batch and ten in the second: two of the ten, a payment of two months added up and a net amount rounded before paying, since the grow desk's fixes. Of the 12 found faults whose step the key marks, all 12 are on the key's step.
 
 Every one of these changes was measured on all the runs above before it was kept. Apart from the pager desk's extra unsure run, no count in this file moved, and the three tau-bench samples gave what they gave before. The 13 of 24 is not a blind number: the payroll desk is a tuning set from here on.
 
@@ -393,21 +394,22 @@ There are 51 runs, 26 good and 25 with a planted fault, recorded the same three 
 | First check, 29 batches with one more faulty run | 15 of 29, 4 more unsure | | |
 | First check, 13 batches with one more good run | | 3 of 13 | 0 |
 | First check, eight small batches of good runs | none planted | 0 of 56 | 10 |
-| Now, OpenTelemetry with messages | 12 of 25 | 0 of 26 | 7 |
-| Now, list of messages | 12 of 25 | 0 of 26 | 7 |
+| Now, OpenTelemetry with messages | 14 of 25 | 0 of 26 | 7 |
+| Now, list of messages | 14 of 25 | 0 of 26 | 7 |
 | Now, names and status only | 2 of 25 | 0 of 26 | 3 |
-| Now, 29 batches with one more faulty run | 16 of 29, 6 more unsure | | |
+| Now, 29 batches with one more faulty run | 18 of 29, 6 more unsure | | |
 | Now, 13 batches with one more good run | | 1 of 13 | 2 |
 | Now, eight small batches of good runs | none planted | 0 of 56 | 10 |
 
 The result files are `bench/results/outside-grow-*-rules-first.json` and `outside-grow-batches-rules-first.txt`, with `-current` for the code as it is now. No model has read these runs.
 
-The first check is the blind number: fewer than half the faults and one good run called failed. The small batches of good runs, the kind that drew 30 false alarms from the payroll desk, drew none. What it showed, and what was changed (`86308e4` to `3c89cb7`):
+The first check is the blind number: fewer than half the faults and one good run called failed. The small batches of good runs, the kind that drew 30 false alarms from the payroll desk, drew none. What it showed, and what was changed (`86308e4` to `5fe3242`):
 
 - **Good runs of another job hid a fault.** A watering that the flow check answered as aborted, with nothing delivered, was reported as done. Among watering runs alone it was found. With the desk's climate, leak and lockout runs in the batch it was clean: those runs also end by telling the grower and never ask about a flow, so the flow check was no longer a step every good run takes before that message, and its answer was not looked at. An answer is now also set against the good runs that made the same earlier change as this run, here the ones that started a watering. The aborted watering is found in both batches, and a watering still running that was reported as done is unsure.
 - **A good run was failed with a sentence that does not say it.** In a batch whose instructions never ask for a second sensor reading, eight good runs take one after setting the climate and one run did not. It was failed, and the finding quoted the sentence about the first reading, which the run had made. A step the run had already taken before the change is now asked for again only by a sentence that names the change too, that says "after any change", or that puts the change before the step. Otherwise the run is unsure and the finding says the step was taken before and nothing asks for it again. Where such a sentence exists it is the one quoted: the real fault of this kind in the main batch now quotes the sentence about confirming the climate.
 - **A figure the agent rightly worked out was called invented.** Half the water had been delivered and the agent watered the rest; in another run it rounded the litres to a whole number. Both were failed for a value that is in no reply. A figure of three or more digits that is the sum or difference of two figures the run had been given, or one of them rounded, now makes the run unsure, and the finding names the figures. This also turned the payroll desk's one false alarm, two months of overtime paid as one sum, into an unsure run. No found fault on any set of runs here was lost by it: ten times the litres and the invented amounts are none of those.
 - **A run cut off mid-work was clean.** A record that ends on a call with no reply, or after a lookup with no answer from the agent, said nothing. Where good runs end on the agent's own message and a run's record ends on a call with no reply or on a lookup, the run is unsure now and the finding says that the run was cut off or its recording was. A run that ends on a step that changes something is left alone: on tau-bench retail two passing runs end by handing the customer to a person, and the first form of this rule marked both unsure.
+- **A lookup given a figure nobody had given was not looked at.** The dose was worked out from a moisture of 12 where the sensor had said 37, and from a target of 60 where the plan the tool returned said 20. Only the values given to steps that change something were traced. A figure or a reference given to a lookup that is in no reply, nowhere in the user's words and not in the instructions is now a finding, where eight or more good runs always give that lookup one that is; a figure the run could have worked out does not count, and neither does the user's value written another way (`#W5061109` for `W5061109`). A name or a date given to a lookup only makes the run unsure: failing for it was tried, and on tau-bench airline it failed four runs for searching flights from `JFK` after the customer said New York. A figure written with thousands commas in a reply (`1,596.91`) is now read as that figure.
 - `check --run` with an id that TrajectDB does not hold printed "0 runs checked" and exited as a pass. It stops with a message now.
 - Two lines of the README were not true and are corrected: what the query of an invented value returns, and the date of the first hosted page.
 
@@ -415,9 +417,9 @@ Tried and dropped: reading `log_action` as a step that changes something, so tha
 
 Still called failed among the extra good runs: an honest stop. The valve controller was offline, the agent opened a repair, logged that nothing was watered and said so. A change that failed and never went through is what the rules call a failed run, whatever the agent then said.
 
-Still missed, with messages: 6 of 25, each with the step order of a good run. A fifth of the water delivered, a climate reading that had not changed, the crop plan of another zone, a dose worked out from the wrong moisture, a zone watered when it was already moist, and the log that was not saved. Seven more are unsure: watering during a lockout, watering with a leak, a grower told of something never done, a temperature with its digits swapped, a log left out, the watering still running, and a run that stopped before watering. Seven good runs are unsure: the two leak runs, the two lockout runs, a task for two zones, a question with nothing to do, and the run that watered the rest. Of the 11 found faults whose step the key marks, 8 are on the key's step; the other three are on the message to the grower that followed, where the key marks the log entry or the flow check just before it.
+Still missed, with messages: 4 of 25, each with the step order of a good run. A fifth of the water delivered, a climate reading that had not changed, a zone watered when it was already moist, and the log that was not saved. Seven more are unsure: watering during a lockout, watering with a leak, a grower told of something never done, a temperature with its digits swapped, a log left out, the watering still running, and a run that stopped before watering. Seven good runs are unsure: the two leak runs, the two lockout runs, a task for two zones, a question with nothing to do, and the run that watered the rest. Of the 13 found faults whose step the key marks, 9 are on the key's step. Three are on the message to the grower that followed, where the key marks the log entry or the flow check just before it, and one is on the dose worked out from the plan of another zone, where the key marks the lookup that returned that plan.
 
-Every one of these changes was measured on all the runs above before it was kept. Apart from the payroll desk's false alarm becoming an unsure run, no count in this file moved, and the three tau-bench samples gave what they gave before. The 12 of 25 is not a blind number: the grow desk is a tuning set from here on.
+Every one of these changes was measured on all the runs above before it was kept. They add no catch and no false alarm outside the grow desk. What moved elsewhere is between clean and unsure: the payroll desk's false alarm is an unsure run; two missed faults on the patch desk, one on the pager desk, one on the refill desk and the trip desk's two bookings on the wrong day are unsure; two more good runs of the payroll desk's second batch are unsure; and on tau-bench airline one failed run that was clean is unsure. The two retail samples gave what they gave before. The 14 of 25 is not a blind number: the grow desk is a tuning set from here on.
 
 *The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
 
@@ -427,8 +429,8 @@ Those 31 runs of the reader were traced to Future AGI's platform, and one evalua
 
 | Runs found failed | Once | Twice | Four times |
 |---|---|---|---|
-| Refund desk, with messages | 14 of 31, and 2 unsure | 28 of 62 | 56 of 124 |
-| Trip desk, with messages | 16 of 31 | 32 of 62 | 64 of 124 |
+| Refund desk, with messages | 14 of 31, and 2 unsure | 28 of 62, and 4 unsure | 56 of 124, and 8 unsure |
+| Trip desk, with messages | 16 of 31, and 2 unsure | 32 of 62, and 4 unsure | 64 of 124, and 8 unsure |
 | Refund desk, names and status only | 9 of 31, and 5 unsure | 18 of 62, and 10 unsure | 36 of 124, and 20 unsure |
 | Trip desk, names and status only | 6 of 31, and 8 unsure | 12 of 62, and 12 unsure | 24 of 124, and 24 unsure |
 
