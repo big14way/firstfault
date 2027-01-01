@@ -1,0 +1,24 @@
+The pod desk (bench/outside/pod, samples/pod-blocks.json), rules alone, each file in an empty TrajectDB, at 0ad8ebf.
+blocks: the 59 runs as their author wrote them. renamed: the same runs with the first tool renamed from open_ticket to get_ticket. renamed-gemini: those in Gemini's shape. cuts: ten batches of 12 good runs drawn from each.
+
+== pod blocks: Failures found: 17 of 25 (20 if the runs marked unsure are counted). False alarms: 9 of 34 healthy runs, and 5 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name. False alarms: pod-016, pod-017, pod-018, pod-019, pod-020, pod-021, pod-022, pod-029, pod-030 
+== pod renamed: Failures found: 15 of 25 (18 if the runs marked unsure are counted). False alarms: 1 of 34 healthy runs, and 5 more marked unsure. Right step: 13 of the 15 found failures whose step the key marks (13 within one step). Steps matched by step name. False alarms: pod-030 
+== pod renamed-gemini: Failures found: 14 of 25 (17 if the runs marked unsure are counted). False alarms: 1 of 34 healthy runs, and 6 more marked unsure. Right step: 11 of the 14 found failures whose step the key marks (11 within one step). Steps matched by step name. False alarms: pod-030 
+== pod cuts first (ten batches of 12 good runs): 32 failed, 16 unsure, 72 clean of 120
+== pod cuts renamed (ten batches of 12 good runs): 24 failed, 16 unsure, 80 clean of 120
+
+With --lookups open_ticket:
+== pod blocks: Failures found: 15 of 25 (18 if the runs marked unsure are counted). False alarms: 1 of 34 healthy runs, and 5 more marked unsure. Right step: 13 of the 15 found failures whose step the key marks (13 within one step). Steps matched by step name. False alarms: pod-030 
+== pod cuts first (ten batches of 12 good runs): 24 failed, 16 unsure, 80 clean of 120
+
+The run of 4,000 lookups, under another agent name so that it is checked alone:
+== long-alone.json.gz (a good run): 1 run checked: 0 failed, 0 unsure, 1 clean
+== long-bad-alone.json.gz (the reviewer's copy with an error text on one call; its reply is a success): 1 run checked: 0 failed, 0 unsure, 1 clean
+== long-reply-error.json.gz (the same run with the error in that call's reply and flagged, written afterwards): 1 run checked: 0 failed, 0 unsure, 1 clean
+
+The good run of 4,000 lookups under the desk's own agent name (long.json.gz), checked in a database that already holds samples/pod-blocks.json:
+Compared with PodDesk: 0 good runs in this batch and 31 stored earlier.
+1 run checked: 1 failed, 0 unsure, 0 clean
+FAILED  long-1  (PodDesk, 8002 steps)
+  First wrong step: step 3 of 8002, get_episode (recorded as step 2)
+  Why: get_episode was given episode ep_000000 at step 3. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 31 of 31 good runs the episode given to get_episode is in one of those.
