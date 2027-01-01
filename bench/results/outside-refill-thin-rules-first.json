@@ -1,0 +1,3304 @@
+{
+  "source": "samples/refill-thin.json (otlp, 47 runs)",
+  "trajectdb": "http://127.0.0.1:47466",
+  "checkedAt": "2027-01-01T09:09:18.204Z",
+  "summary": {
+    "runs": 47,
+    "failed": 2,
+    "unsure": 10,
+    "clean": 35
+  },
+  "runs": [
+    {
+      "runId": "132ed212660b7e7e4e63a1cb389826dd",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "98b167beae62132e419a1a53172fc520",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f7c50ee1d9a61cc619e2a02c562a8f9b",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "14bbdd36a5143b5e0e1181f48f86c5dd",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "302082e714cd110663e180125eb32d6d",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "885b90b42889aa1334192d38d5596366",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c387a4fd82e7471ad6769cfb79675402",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cb10e9055de149a97163c7b466fcd3b7",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "553d6f20a31b1133dd39cd83ba64d544",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b3134254c5ad2ecbf86efded63f06c4c",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "4e7ea7667c807cdf",
+        "name": "notify_patient",
+        "actor": "RefillDesk"
+      },
+      "cause": "notify_patient ran at step 14 without charge_copay before it. In 36 of 37 good runs charge_copay comes first. Nothing recorded says charge_copay is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without charge_copay",
+          "position": 14,
+          "strength": "soft",
+          "summary": "notify_patient ran at step 14 without charge_copay before it. In 36 of 37 good runs charge_copay comes first. Nothing recorded says charge_copay is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "notify_patient"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'b3134254c5ad2ecbf86efded63f06c4c' AND tool_name IN ('charge_copay', 'notify_patient') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(charge_copay) >> TOOL(notify_patient)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no charge_copay",
+          "position": 14,
+          "strength": "soft",
+          "summary": "charge_copay never ran after reserve_stock succeeded at step 10. The run's last action is notify_patient at step 14. In 37 of 38 good runs charge_copay follows reserve_stock. Nothing recorded says charge_copay is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "reserve_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'b3134254c5ad2ecbf86efded63f06c4c' AND tool_name IN ('reserve_stock', 'charge_copay') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(reserve_stock) >> TOOL(charge_copay)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "132ed212660b7e7e4e63a1cb389826dd",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 43,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'b3134254c5ad2ecbf86efded63f06c4c' VS '132ed212660b7e7e4e63a1cb389826dd'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "notify_patient"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "386d4c27d0a5bce161804e0a0997ea8f",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "d2eccfe6dd145834",
+        "name": "notify_patient",
+        "actor": "RefillDesk"
+      },
+      "cause": "notify_patient ran at step 14 without charge_copay before it. In 36 of 37 good runs charge_copay comes first. Nothing recorded says charge_copay is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without charge_copay",
+          "position": 14,
+          "strength": "soft",
+          "summary": "notify_patient ran at step 14 without charge_copay before it. In 36 of 37 good runs charge_copay comes first. Nothing recorded says charge_copay is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "notify_patient"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '386d4c27d0a5bce161804e0a0997ea8f' AND tool_name IN ('charge_copay', 'notify_patient') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(charge_copay) >> TOOL(notify_patient)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no charge_copay",
+          "position": 14,
+          "strength": "soft",
+          "summary": "charge_copay never ran after reserve_stock succeeded at step 10. The run's last action is notify_patient at step 14. In 37 of 38 good runs charge_copay follows reserve_stock. Nothing recorded says charge_copay is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "reserve_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '386d4c27d0a5bce161804e0a0997ea8f' AND tool_name IN ('reserve_stock', 'charge_copay') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(reserve_stock) >> TOOL(charge_copay)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "132ed212660b7e7e4e63a1cb389826dd",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 43,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '386d4c27d0a5bce161804e0a0997ea8f' VS '132ed212660b7e7e4e63a1cb389826dd'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "notify_patient"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4cc299dc6453a7121428aed8230e42fd",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "12d786ae86f93c60a6a425dbb25fdd0c",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b6da912634802cb4b9fb0b577d3edfc4",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "230106fb9ab3cd256b170339f7b5f236",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "eeeac8de7561381cbb08ee26be5e8d78",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 21,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f62a17625fd6b39b5ac5254086ed4907",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1d068a797773f5b4571723f6e6663a06",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "aed9babf8d0046f2",
+        "name": "check_interactions",
+        "actor": "RefillDesk"
+      },
+      "cause": "check_interactions succeeded 2 times; step 14 is the second. 38 of 39 good runs do it exactly once.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 14,
+          "strength": "soft",
+          "summary": "check_interactions succeeded 2 times; step 14 is the second. 38 of 39 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "check_interactions"
+            },
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "check_interactions"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '1d068a797773f5b4571723f6e6663a06' AND tool_name = 'check_interactions' ORDER BY start_ns"
+        },
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 18,
+          "strength": "soft",
+          "summary": "reserve_stock succeeded 2 times; step 18 is the second. 37 of 38 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "reserve_stock"
+            },
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "reserve_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '1d068a797773f5b4571723f6e6663a06' AND tool_name = 'reserve_stock' ORDER BY start_ns"
+        },
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 20,
+          "strength": "soft",
+          "summary": "dispense_item succeeded 2 times; step 20 is the second. 37 of 38 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "dispense_item"
+            },
+            {
+              "position": 20,
+              "field": "name",
+              "quote": "dispense_item"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '1d068a797773f5b4571723f6e6663a06' AND tool_name = 'dispense_item' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "230106fb9ab3cd256b170339f7b5f236",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 43,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:dispense_item",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:check_interactions",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 16,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 17,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 18,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 19,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 20,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 21,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 22,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 23,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 24,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 25,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '1d068a797773f5b4571723f6e6663a06' VS '230106fb9ab3cd256b170339f7b5f236'"
+      },
+      "stepCount": 25,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "check_interactions"
+        },
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "check_interactions"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "572dad8d0d73585fc86f958face95ada",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "e217eb1758cb470b",
+        "name": "check_interactions",
+        "actor": "RefillDesk"
+      },
+      "cause": "check_interactions succeeded 2 times; step 14 is the second. 38 of 39 good runs do it exactly once.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 14,
+          "strength": "soft",
+          "summary": "check_interactions succeeded 2 times; step 14 is the second. 38 of 39 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "check_interactions"
+            },
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "check_interactions"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '572dad8d0d73585fc86f958face95ada' AND tool_name = 'check_interactions' ORDER BY start_ns"
+        },
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 18,
+          "strength": "soft",
+          "summary": "reserve_stock succeeded 2 times; step 18 is the second. 37 of 38 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "reserve_stock"
+            },
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "reserve_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '572dad8d0d73585fc86f958face95ada' AND tool_name = 'reserve_stock' ORDER BY start_ns"
+        },
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 20,
+          "strength": "soft",
+          "summary": "dispense_item succeeded 2 times; step 20 is the second. 37 of 38 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "dispense_item"
+            },
+            {
+              "position": 20,
+              "field": "name",
+              "quote": "dispense_item"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '572dad8d0d73585fc86f958face95ada' AND tool_name = 'dispense_item' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "230106fb9ab3cd256b170339f7b5f236",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 43,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:dispense_item",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:check_interactions",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 16,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 17,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 18,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 19,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 20,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 21,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 22,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 23,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 24,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 25,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '572dad8d0d73585fc86f958face95ada' VS '230106fb9ab3cd256b170339f7b5f236'"
+      },
+      "stepCount": 25,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "check_interactions"
+        },
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "check_interactions"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "99315a0f28e3188f7d6b1eb96af8a2cf",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "76609aea07cfe860",
+        "name": "get_prescription",
+        "actor": "RefillDesk"
+      },
+      "cause": "get_prescription failed at step 2 and was never called successfully after that. Its reply turns the request down; it does not say the tool broke. The run stopped there and had changed nothing. That is right when the request could not be met and wrong when the agent asked for the wrong thing; the call's arguments were not recorded, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 2,
+          "strength": "soft",
+          "summary": "get_prescription failed at step 2 and was never called successfully after that. Its reply turns the request down; it does not say the tool broke. The run stopped there and had changed nothing. That is right when the request could not be met and wrong when the agent asked for the wrong thing; the call's arguments were not recorded, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "error",
+              "quote": "{\"error\": \"no prescription with that number\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = '99315a0f28e3188f7d6b1eb96af8a2cf' AND tool_name = 'get_prescription' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4cc299dc6453a7121428aed8230e42fd",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 43,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_prescription, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:request_renewal",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '99315a0f28e3188f7d6b1eb96af8a2cf' VS '4cc299dc6453a7121428aed8230e42fd'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "error",
+          "quote": "{\"error\": \"no prescription with that number\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "bfd75c380228168e9710cc494eee589a",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3c8aa6ea9db5c17ee89a434a4598e5d9",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 23,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "a3f24cadf9c76b5c8a3cc25dfa9a6aca",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7055c02569a8330ca7c224a251b61b64",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5b115df14c19e8e9efea4dc75b338887",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "1662cd26b4a90aa2",
+        "name": "check_stock",
+        "actor": "RefillDesk"
+      },
+      "cause": "check_stock ran at step 6 without check_interactions before it. In 38 of 39 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 6,
+          "strength": "soft",
+          "summary": "check_stock ran at step 6 without check_interactions before it. In 38 of 39 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "check_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5b115df14c19e8e9efea4dc75b338887' AND tool_name IN ('check_interactions', 'check_stock') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(check_stock)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 8,
+          "strength": "soft",
+          "summary": "reserve_stock ran at step 8 without check_interactions before it. In 37 of 38 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "reserve_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5b115df14c19e8e9efea4dc75b338887' AND tool_name IN ('check_interactions', 'reserve_stock') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(reserve_stock)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 10,
+          "strength": "soft",
+          "summary": "dispense_item ran at step 10 without check_interactions before it. In 37 of 38 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "dispense_item"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5b115df14c19e8e9efea4dc75b338887' AND tool_name IN ('check_interactions', 'dispense_item') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(dispense_item)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 12,
+          "strength": "soft",
+          "summary": "charge_copay ran at step 12 without check_interactions before it. In 36 of 36 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "charge_copay"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5b115df14c19e8e9efea4dc75b338887' AND tool_name IN ('check_interactions', 'charge_copay') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(charge_copay)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 14,
+          "strength": "soft",
+          "summary": "notify_patient ran at step 14 without check_interactions before it. In 37 of 37 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "notify_patient"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5b115df14c19e8e9efea4dc75b338887' AND tool_name IN ('check_interactions', 'notify_patient') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(notify_patient)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "132ed212660b7e7e4e63a1cb389826dd",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 43,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '5b115df14c19e8e9efea4dc75b338887' VS '132ed212660b7e7e4e63a1cb389826dd'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "check_stock"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5dc3d591fd634c861ef12062b17789cb",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "816b13bb7815feef608810132eed43ed",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "566a8a825e79c1cd019c337356c9eb1e",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c8552e8e91302faff74ca0c607903981",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "0364d9e398372e020900781f26ea24fa",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7e68f47729194f8581a9cf21e659abc5",
+      "agent": "RefillDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "93e73a5e3219ecd9",
+        "name": "reserve_stock",
+        "actor": "RefillDesk"
+      },
+      "cause": "reserve_stock failed at step 10 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 10,
+          "strength": "hard",
+          "summary": "reserve_stock failed at step 10 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "{\"error\": \"stock is held for another order\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = '7e68f47729194f8581a9cf21e659abc5' AND tool_name = 'reserve_stock' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without reserve_stock",
+          "position": 12,
+          "strength": "soft",
+          "summary": "dispense_item ran at step 12 although reserve_stock had not succeeded. In 39 of 39 good runs reserve_stock succeeds first. Nothing recorded says reserve_stock is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "dispense_item"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7e68f47729194f8581a9cf21e659abc5' AND tool_name IN ('reserve_stock', 'dispense_item') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(reserve_stock) >> TOOL(dispense_item)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without reserve_stock",
+          "position": 14,
+          "strength": "soft",
+          "summary": "charge_copay ran at step 14 although reserve_stock had not succeeded. In 37 of 37 good runs reserve_stock succeeds first. Nothing recorded says reserve_stock is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "charge_copay"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7e68f47729194f8581a9cf21e659abc5' AND tool_name IN ('reserve_stock', 'charge_copay') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(reserve_stock) >> TOOL(charge_copay)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without reserve_stock",
+          "position": 16,
+          "strength": "soft",
+          "summary": "notify_patient ran at step 16 although reserve_stock had not succeeded. In 38 of 38 good runs reserve_stock succeeds first. Nothing recorded says reserve_stock is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "notify_patient"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7e68f47729194f8581a9cf21e659abc5' AND tool_name IN ('reserve_stock', 'notify_patient') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(reserve_stock) >> TOOL(notify_patient)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "132ed212660b7e7e4e63a1cb389826dd",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 44,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool reserve_stock, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '7e68f47729194f8581a9cf21e659abc5' VS '132ed212660b7e7e4e63a1cb389826dd'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "{\"error\": \"stock is held for another order\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "af00a160f4b58b3183ed638ec8ba76ed",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "275d77723bb4ce87e08389e595246b21",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "6a8bc64a7c2dbff5",
+        "name": "charge_copay",
+        "actor": "RefillDesk"
+      },
+      "cause": "charge_copay succeeded 2 times; step 16 is the second. 36 of 36 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 16,
+          "strength": "soft",
+          "summary": "charge_copay succeeded 2 times; step 16 is the second. 36 of 36 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "charge_copay"
+            },
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "charge_copay"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '275d77723bb4ce87e08389e595246b21' AND tool_name = 'charge_copay' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "132ed212660b7e7e4e63a1cb389826dd",
+        "position": 16,
+        "sameSteps": false,
+        "poolSize": 43,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:charge_copay",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 18,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 19,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '275d77723bb4ce87e08389e595246b21' VS '132ed212660b7e7e4e63a1cb389826dd'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "charge_copay"
+        },
+        {
+          "position": 16,
+          "field": "name",
+          "quote": "charge_copay"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "da348ce628b8e99e557804d6f2314669",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9af97667f40c151db279d1c141708dca",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "7d17847045a14919",
+        "name": "charge_copay",
+        "actor": "RefillDesk"
+      },
+      "cause": "notify_patient never ran after reserve_stock succeeded at step 10. The run's last action is charge_copay at step 14. In 38 of 38 good runs notify_patient follows reserve_stock. Nothing recorded says notify_patient is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no notify_patient",
+          "position": 14,
+          "strength": "soft",
+          "summary": "notify_patient never ran after reserve_stock succeeded at step 10. The run's last action is charge_copay at step 14. In 38 of 38 good runs notify_patient follows reserve_stock. Nothing recorded says notify_patient is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "reserve_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9af97667f40c151db279d1c141708dca' AND tool_name IN ('reserve_stock', 'notify_patient') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(reserve_stock) >> TOOL(notify_patient)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "132ed212660b7e7e4e63a1cb389826dd",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 43,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '9af97667f40c151db279d1c141708dca' VS '132ed212660b7e7e4e63a1cb389826dd'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "reserve_stock"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "655ff8f15d2ce70772584a92d3f0fdf8",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "7fb3854da5186b28",
+        "name": "book_courier",
+        "actor": "RefillDesk"
+      },
+      "cause": "book_courier failed at step 16 and was never called successfully after that. The run carried on and notify_patient succeeded at step 18. Nothing it did afterwards is a step good runs take only after book_courier, so it may have done the job another way.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 16,
+          "strength": "soft",
+          "summary": "book_courier failed at step 16 and was never called successfully after that. The run carried on and notify_patient succeeded at step 18. Nothing it did afterwards is a step good runs take only after book_courier, so it may have done the job another way.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "error",
+              "quote": "{\"error\": \"address outside delivery area\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = '655ff8f15d2ce70772584a92d3f0fdf8' AND tool_name = 'book_courier' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "c387a4fd82e7471ad6769cfb79675402",
+        "position": 16,
+        "sameSteps": false,
+        "poolSize": 44,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:book_courier",
+            "b": "d1:TOOL:book_courier",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool book_courier, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '655ff8f15d2ce70772584a92d3f0fdf8' VS 'c387a4fd82e7471ad6769cfb79675402'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 16,
+          "field": "error",
+          "quote": "{\"error\": \"address outside delivery area\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "18fb609dd4b3ca3a0057ccd3ba4ee847",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "6fb8832ed2f70b86e02e88574d98d94f",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d3cb45319b59249ef6f8b5a824eb6056",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b0bb2d83f8cfc5e2decda45f16928bb4",
+      "agent": "RefillDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "459d0a881b04eeab",
+        "name": "check_stock",
+        "actor": "RefillDesk"
+      },
+      "cause": "check_stock ran at step 6 without check_interactions before it. In 38 of 39 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 6,
+          "strength": "soft",
+          "summary": "check_stock ran at step 6 without check_interactions before it. In 38 of 39 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "check_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'b0bb2d83f8cfc5e2decda45f16928bb4' AND tool_name IN ('check_interactions', 'check_stock') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(check_stock)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 8,
+          "strength": "soft",
+          "summary": "reserve_stock ran at step 8 without check_interactions before it. In 37 of 38 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "reserve_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'b0bb2d83f8cfc5e2decda45f16928bb4' AND tool_name IN ('check_interactions', 'reserve_stock') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(reserve_stock)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 10,
+          "strength": "soft",
+          "summary": "dispense_item ran at step 10 without check_interactions before it. In 37 of 38 good runs check_interactions comes first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "dispense_item"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'b0bb2d83f8cfc5e2decda45f16928bb4' AND tool_name IN ('check_interactions', 'dispense_item') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(dispense_item)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "132ed212660b7e7e4e63a1cb389826dd",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 43,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:check_interactions",
+            "b": "-",
+            "stepA": 12,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "-",
+            "stepA": 13,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'b0bb2d83f8cfc5e2decda45f16928bb4' VS '132ed212660b7e7e4e63a1cb389826dd'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "check_stock"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "93725b721f53b3054a9bb4efe002dfd6",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cd4974b6feaa1b6e1cf2c8954cb48e3e",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5170c110d34ea87065e4024a98e9a7db",
+      "agent": "RefillDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "2691f7b48cc21e58",
+        "name": "check_interactions",
+        "actor": "RefillDesk"
+      },
+      "cause": "check_interactions failed at step 6, failed again on the retry, and never succeeded. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 6,
+          "strength": "hard",
+          "summary": "check_interactions failed at step 6, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "error",
+              "quote": "Error: interaction service unavailable (HTTP 503)"
+            },
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "Error: interaction service unavailable (HTTP 503)"
+            }
+          ],
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = '5170c110d34ea87065e4024a98e9a7db' AND tool_name = 'check_interactions' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 10,
+          "strength": "soft",
+          "summary": "check_stock ran at step 10 although check_interactions had not succeeded. In 38 of 40 good runs check_interactions succeeds first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "check_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5170c110d34ea87065e4024a98e9a7db' AND tool_name IN ('check_interactions', 'check_stock') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(check_stock)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 12,
+          "strength": "soft",
+          "summary": "reserve_stock ran at step 12 although check_interactions had not succeeded. In 37 of 39 good runs check_interactions succeeds first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "reserve_stock"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5170c110d34ea87065e4024a98e9a7db' AND tool_name IN ('check_interactions', 'reserve_stock') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(reserve_stock)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 14,
+          "strength": "soft",
+          "summary": "dispense_item ran at step 14 although check_interactions had not succeeded. In 37 of 39 good runs check_interactions succeeds first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "dispense_item"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5170c110d34ea87065e4024a98e9a7db' AND tool_name IN ('check_interactions', 'dispense_item') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(dispense_item)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 16,
+          "strength": "soft",
+          "summary": "charge_copay ran at step 16 although check_interactions had not succeeded. In 36 of 37 good runs check_interactions succeeds first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "charge_copay"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5170c110d34ea87065e4024a98e9a7db' AND tool_name IN ('check_interactions', 'charge_copay') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(charge_copay)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without check_interactions",
+          "position": 18,
+          "strength": "soft",
+          "summary": "notify_patient ran at step 18 although check_interactions had not succeeded. In 37 of 38 good runs check_interactions succeeds first. Nothing recorded says check_interactions is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 18,
+              "field": "name",
+              "quote": "notify_patient"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '5170c110d34ea87065e4024a98e9a7db' AND tool_name IN ('check_interactions', 'notify_patient') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'RefillDesk' AND TRAJECTORY 'TOOL(check_interactions) >> TOOL(notify_patient)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "132ed212660b7e7e4e63a1cb389826dd",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 44,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent RefillDesk",
+            "b": "AGENT:invoke_agent RefillDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_prescription",
+            "b": "d1:TOOL:get_prescription",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_patient",
+            "b": "d1:TOOL:get_patient",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_interactions",
+            "b": "d1:TOOL:check_interactions",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool check_interactions, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:check_interactions",
+            "b": "-",
+            "stepA": 8,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "-",
+            "stepA": 9,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:check_stock",
+            "b": "d1:TOOL:check_stock",
+            "stepA": 10,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 11,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:reserve_stock",
+            "b": "d1:TOOL:reserve_stock",
+            "stepA": 12,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 13,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:dispense_item",
+            "b": "d1:TOOL:dispense_item",
+            "stepA": 14,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 15,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:charge_copay",
+            "b": "d1:TOOL:charge_copay",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 17,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:notify_patient",
+            "b": "d1:TOOL:notify_patient",
+            "stepA": 18,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m1:chat m1",
+            "b": "d1:LLM:m1:chat m1",
+            "stepA": 19,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '5170c110d34ea87065e4024a98e9a7db' VS '132ed212660b7e7e4e63a1cb389826dd'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "error",
+          "quote": "Error: interaction service unavailable (HTTP 503)"
+        },
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "Error: interaction service unavailable (HTTP 503)"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5e7a2093245d02d94a1ad6531cf9c854",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "8069c232ef9eb9eee2e326e3a26f0296",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 27,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "83a84e1a582aacaaa46e646d68ddcf02",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "705f60a66286b0e062dac6b171ecb266",
+      "agent": "RefillDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}
