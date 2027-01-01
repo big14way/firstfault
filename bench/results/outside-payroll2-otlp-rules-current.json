@@ -1,7 +1,7 @@
 {
   "source": "samples/payroll2-otlp.json (otlp, 54 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T10:32:52.337Z",
+  "checkedAt": "2027-01-01T11:41:51.100Z",
   "summary": {
     "runs": 54,
     "failed": 3,

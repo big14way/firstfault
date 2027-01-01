@@ -1,7 +1,7 @@
 {
   "source": "samples/refill-otlp.json (otlp, 47 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T10:32:31.378Z",
+  "checkedAt": "2027-01-01T11:41:17.535Z",
   "summary": {
     "runs": 47,
     "failed": 13,

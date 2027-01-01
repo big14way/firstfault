@@ -1,7 +1,7 @@
 {
   "source": "samples/patch-otlp.json (otlp, 39 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T10:32:20.835Z",
+  "checkedAt": "2027-01-01T11:48:27.097Z",
   "summary": {
     "runs": 39,
     "failed": 16,

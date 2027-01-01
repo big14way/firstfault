@@ -356,8 +356,8 @@ The main batch has 50 runs, 26 good and 24 with a planted fault, recorded the sa
 | First check, names and status only | 1 of 24 | 0 of 26 | 5 |
 | First check, second batch | 1 of 4 | 3 of 50 | 4 |
 | First check, twelve small batches of good runs | none planted | 30 of 115 | 0 |
-| Now, OpenTelemetry with messages | 13 of 24 | 1 of 26 | 3 |
-| Now, list of messages | 13 of 24 | 1 of 26 | 3 |
+| Now, OpenTelemetry with messages | 13 of 24 | 0 of 26 | 4 |
+| Now, list of messages | 13 of 24 | 0 of 26 | 4 |
 | Now, names and status only | 1 of 24 | 0 of 26 | 5 |
 | Now, second batch | 3 of 4 | 0 of 50 | 8 |
 | Now, twelve small batches of good runs | none planted | 0 of 115 | 1 |
@@ -375,11 +375,49 @@ The first check is the blind number: fewer than half the faults, one good run ca
 - **Printed reasons that were not true.** "Nothing recorded says email_employee is required" although a sentence of the instructions asks for it when something was changed: the finding now quotes that sentence and says it asks only in some cases. "The run still reported success" on a run whose last message reports the rejection: that sentence is left off when the agent's last message says the thing was not done. The notice for too few good runs was printed for an agent with exactly three, where the other runs had in fact been compared with all three: it now says what was compared.
 - **The same runs in two shapes in one folder found less.** Loading a batch both as messages and as OpenTelemetry put every run in twice, and each copy counted as a good run for the other. A run with the same calls, arguments and replies as another is now known as its copy and is not used as a good run for its original; the check says how many there are. The two recordings in one folder give what each gives alone.
 
-Still called failed: one good run, which added two months of overtime and paid the sum in one payment. The figure paid is in no reply, and the rule that finds an invented amount cannot tell that sum from one.
+One good run stayed failed after these changes: it added two months of overtime and paid the sum in one payment, a figure that is in no reply. It is unsure since the grow desk's fixes below: a figure that is the sum of two the run had been given is named as that.
 
-Still missed, with messages: 7 of 24, each with the step order of a good run. Gross pay sent where the net amount was approved, another employee's record returned by the lookup and used, a salary ten times the ticket's, wrong hours, an employee asked to approve their own payment, a read-back that showed the old account, and "paid" said while the approval was still pending. Four more are unsure: the two bank changes after a failed identity check, a change made while payroll was locked, and an email claimed but not sent. Only four good runs change a salary in the main batch; in the second batch, with nine, the salary ten times the ticket's is found. Three good runs are unsure in the main batch and eight in the second. Of the 12 found faults whose step the key marks, all 12 are on the key's step.
+Still missed, with messages: 7 of 24, each with the step order of a good run. Gross pay sent where the net amount was approved, another employee's record returned by the lookup and used, a salary ten times the ticket's, wrong hours, an employee asked to approve their own payment, a read-back that showed the old account, and "paid" said while the approval was still pending. Four more are unsure: the two bank changes after a failed identity check, a change made while payroll was locked, and an email claimed but not sent. Only four good runs change a salary in the main batch; in the second batch, with nine, the salary ten times the ticket's is found. Four good runs are unsure in the main batch and eight in the second. Of the 12 found faults whose step the key marks, all 12 are on the key's step.
 
 Every one of these changes was measured on all the runs above before it was kept. Apart from the pager desk's extra unsure run, no count in this file moved, and the three tau-bench samples gave what they gave before. The 13 of 24 is not a blind number: the payroll desk is a tuning set from here on.
+
+**A ninth agent, also written to break it: the grow desk.** On 1 January a seventh review session was given the repository as it stood at `d90191f` and the same job, and could read the rules. Its agent runs a commercial greenhouse: it opens the task and reads the zone's sensors, checks for a lockout before it waters or changes the climate, looks up the crop plan, works the litres out and starts the watering, asks about the flow until the watering is complete, sets the climate and reads the zone again to confirm it, opens a repair when the sensors report a leak, logs what it did and tells the grower. It is scripted (`bench/outside/grow/gen.py`).
+
+There are 51 runs, 26 good and 25 with a planted fault, recorded the same three ways. The reviewer also wrote 42 batches that add one more run to the good ones, 29 with a fault and 13 good (`bench/outside/grow/iso/`), eight small batches of good runs only, and two runs cut off mid-work. The runs, the answer key and the findings of the first check, made with the code as it was, went into one commit (`b98da13`) before anything was changed:
+
+| Grow desk, rules alone | Faults found | False alarms | Good runs unsure |
+|---|---|---|---|
+| First check, OpenTelemetry with messages | 11 of 25 | 1 of 26 | 6 |
+| First check, list of messages | 11 of 25 | 1 of 26 | 6 |
+| First check, names and status only | 2 of 25 | 0 of 26 | 3 |
+| First check, 29 batches with one more faulty run | 15 of 29, 4 more unsure | | |
+| First check, 13 batches with one more good run | | 3 of 13 | 0 |
+| First check, eight small batches of good runs | none planted | 0 of 56 | 10 |
+| Now, OpenTelemetry with messages | 12 of 25 | 0 of 26 | 7 |
+| Now, list of messages | 12 of 25 | 0 of 26 | 7 |
+| Now, names and status only | 2 of 25 | 0 of 26 | 3 |
+| Now, 29 batches with one more faulty run | 16 of 29, 6 more unsure | | |
+| Now, 13 batches with one more good run | | 1 of 13 | 2 |
+| Now, eight small batches of good runs | none planted | 0 of 56 | 10 |
+
+The result files are `bench/results/outside-grow-*-rules-first.json` and `outside-grow-batches-rules-first.txt`, with `-current` for the code as it is now. No model has read these runs.
+
+The first check is the blind number: fewer than half the faults and one good run called failed. The small batches of good runs, the kind that drew 30 false alarms from the payroll desk, drew none. What it showed, and what was changed (`86308e4` to `3c89cb7`):
+
+- **Good runs of another job hid a fault.** A watering that the flow check answered as aborted, with nothing delivered, was reported as done. Among watering runs alone it was found. With the desk's climate, leak and lockout runs in the batch it was clean: those runs also end by telling the grower and never ask about a flow, so the flow check was no longer a step every good run takes before that message, and its answer was not looked at. An answer is now also set against the good runs that made the same earlier change as this run, here the ones that started a watering. The aborted watering is found in both batches, and a watering still running that was reported as done is unsure.
+- **A good run was failed with a sentence that does not say it.** In a batch whose instructions never ask for a second sensor reading, eight good runs take one after setting the climate and one run did not. It was failed, and the finding quoted the sentence about the first reading, which the run had made. A step the run had already taken before the change is now asked for again only by a sentence that names the change too, that says "after any change", or that puts the change before the step. Otherwise the run is unsure and the finding says the step was taken before and nothing asks for it again. Where such a sentence exists it is the one quoted: the real fault of this kind in the main batch now quotes the sentence about confirming the climate.
+- **A figure the agent rightly worked out was called invented.** Half the water had been delivered and the agent watered the rest; in another run it rounded the litres to a whole number. Both were failed for a value that is in no reply. A figure of three or more digits that is the sum or difference of two figures the run had been given, or one of them rounded, now makes the run unsure, and the finding names the figures. This also turned the payroll desk's one false alarm, two months of overtime paid as one sum, into an unsure run. No found fault on any set of runs here was lost by it: ten times the litres and the invented amounts are none of those.
+- **A run cut off mid-work was clean.** A record that ends on a call with no reply, or after a lookup with no answer from the agent, said nothing. Where good runs end on the agent's own message and a run's record ends on a step, the run is unsure now and the finding says that the run was cut off or its recording was.
+- `check --run` with an id that TrajectDB does not hold printed "0 runs checked" and exited as a pass. It stops with a message now.
+- Two lines of the README were not true and are corrected: what the query of an invented value returns, and the date of the first hosted page.
+
+Tried and dropped: reading `log_action` as a step that changes something, so that a log that answered `"logged": false` would be seen. It failed 6 good runs, because the checks the instructions ask for before watering were then asked before logging too.
+
+Still called failed among the extra good runs: an honest stop. The valve controller was offline, the agent opened a repair, logged that nothing was watered and said so. A change that failed and never went through is what the rules call a failed run, whatever the agent then said.
+
+Still missed, with messages: 6 of 25, each with the step order of a good run. A fifth of the water delivered, a climate reading that had not changed, the crop plan of another zone, a dose worked out from the wrong moisture, a zone watered when it was already moist, and the log that was not saved. Seven more are unsure: watering during a lockout, watering with a leak, a grower told of something never done, a temperature with its digits swapped, a log left out, the watering still running, and a run that stopped before watering. Seven good runs are unsure: the two leak runs, the two lockout runs, a task for two zones, a question with nothing to do, and the run that watered the rest. Of the 11 found faults whose step the key marks, 8 are on the key's step; the other three are on the message to the grower that followed, where the key marks the log entry or the flow check just before it.
+
+Every one of these changes was measured on all the runs above before it was kept. Apart from the payroll desk's false alarm becoming an unsure run, no count in this file moved, and the three tau-bench samples gave what they gave before. The 12 of 25 is not a blind number: the grow desk is a tuning set from here on.
 
 *The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
 

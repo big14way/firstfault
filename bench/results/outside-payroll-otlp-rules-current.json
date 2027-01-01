@@ -1,11 +1,11 @@
 {
   "source": "samples/payroll-otlp.json (otlp, 50 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T10:32:41.985Z",
+  "checkedAt": "2027-01-01T11:41:28.241Z",
   "summary": {
     "runs": 50,
-    "failed": 14,
-    "unsure": 7,
+    "failed": 13,
+    "unsure": 8,
     "clean": 29
   },
   "runs": [
@@ -306,7 +306,7 @@
     {
       "runId": "553b54f1290f25897fd2095d3e4b584d",
       "agent": "PayrollDesk",
-      "verdict": "FAILED",
+      "verdict": "UNSURE",
       "firstWrongStep": {
         "position": 18,
         "recordedIndex": null,
@@ -314,14 +314,14 @@
         "name": "pay_offcycle",
         "actor": "PayrollDesk"
       },
-      "cause": "pay_offcycle was given amount 229.5 at step 18. That value is in no reply the run had received and nowhere in what the user said. In 9 of 9 good runs the amount given to pay_offcycle is in a reply the run had already received. The run still reported success.",
+      "cause": "pay_offcycle was given amount 229.5 at step 18. That value is in no reply the run had received, but it is the sum of 91.8 and 137.7, and the run had been given both figures. In 9 of 9 good runs the amount given to pay_offcycle is in a reply the run had already received. A value worked out from what the run was given can be right, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unsourced_value",
-          "about": "amount from nowhere",
+          "about": "amount worked out",
           "position": 18,
-          "strength": "hard",
-          "summary": "pay_offcycle was given amount 229.5 at step 18. That value is in no reply the run had received and nowhere in what the user said. In 9 of 9 good runs the amount given to pay_offcycle is in a reply the run had already received.",
+          "strength": "soft",
+          "summary": "pay_offcycle was given amount 229.5 at step 18. That value is in no reply the run had received, but it is the sum of 91.8 and 137.7, and the run had been given both figures. In 9 of 9 good runs the amount given to pay_offcycle is in a reply the run had already received. A value worked out from what the run was given can be right, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 18,
@@ -540,14 +540,14 @@
         "name": "get_pay_calendar",
         "actor": "PayrollDesk"
       },
-      "cause": "get_pay_calendar ran at step 2 without get_request before it. In 33 of 33 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+      "cause": "get_pay_calendar ran at step 2 without get_request before it. In 34 of 34 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without get_request",
           "position": 2,
           "strength": "soft",
-          "summary": "get_pay_calendar ran at step 2 without get_request before it. In 33 of 33 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "summary": "get_pay_calendar ran at step 2 without get_request before it. In 34 of 34 good runs get_request comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -563,7 +563,7 @@
           "about": "without find_employee",
           "position": 2,
           "strength": "soft",
-          "summary": "get_pay_calendar ran at step 2 without find_employee before it. In 33 of 33 good runs find_employee comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "summary": "get_pay_calendar ran at step 2 without find_employee before it. In 34 of 34 good runs find_employee comes first. The instructions good runs of this agent ran under say: \"1. Open the ticket with get_request, then look the person up with find_employee.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -579,7 +579,7 @@
           "about": "without verify_identity",
           "position": 2,
           "strength": "soft",
-          "summary": "get_pay_calendar ran at step 2 without verify_identity before it. In 33 of 33 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "summary": "get_pay_calendar ran at step 2 without verify_identity before it. In 34 of 34 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -595,7 +595,7 @@
         "goodRunId": "478d4b2e1fd1010705d62f753771d2e6",
         "position": 2,
         "sameSteps": false,
-        "poolSize": 34,
+        "poolSize": 35,
         "rows": [
           {
             "op": "SAME",
@@ -725,14 +725,14 @@
         "name": "pay_offcycle",
         "actor": "PayrollDesk"
       },
-      "cause": "pay_offcycle ran at step 16 although get_request had answered type: final_pay at step 2. In 8 of 8 good runs that went on to pay_offcycle the last answer from get_request says type: overtime, and no good run got final_pay. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "cause": "pay_offcycle ran at step 16 although get_request had answered type: final_pay at step 2. In 9 of 9 good runs that went on to pay_offcycle the last answer from get_request says type: overtime, and no good run got final_pay. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after get_request answered type: final_pay",
           "position": 16,
           "strength": "soft",
-          "summary": "pay_offcycle ran at step 16 although get_request had answered type: final_pay at step 2. In 8 of 8 good runs that went on to pay_offcycle the last answer from get_request says type: overtime, and no good run got final_pay. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "pay_offcycle ran at step 16 although get_request had answered type: final_pay at step 2. In 9 of 9 good runs that went on to pay_offcycle the last answer from get_request says type: overtime, and no good run got final_pay. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -747,7 +747,7 @@
           "about": "after find_employee answered employment: terminated",
           "position": 16,
           "strength": "soft",
-          "summary": "pay_offcycle ran at step 16 although find_employee had answered employment: terminated at step 4. In 8 of 8 good runs that went on to pay_offcycle the last answer from find_employee says employment: active, and no good run got terminated. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "pay_offcycle ran at step 16 although find_employee had answered employment: terminated at step 4. In 9 of 9 good runs that went on to pay_offcycle the last answer from find_employee says employment: active, and no good run got terminated. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 4,
@@ -762,7 +762,7 @@
         "goodRunId": "8175723001407f6fef33c52a17159d96",
         "position": null,
         "sameSteps": true,
-        "poolSize": 34,
+        "poolSize": 35,
         "rows": [
           {
             "op": "SAME",
@@ -971,7 +971,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -1143,14 +1143,14 @@
         "name": "pay_offcycle",
         "actor": "PayrollDesk"
       },
-      "cause": "pay_offcycle ran at step 14 without check_approval before it. In 9 of 9 good runs check_approval comes first. The instructions good runs of this agent ran under say: \"4. For an off-cycle payment, work the amount out with compute_pay, ask the employee's manager with request_approval, and ask check_approval until it is decided.\" The run still reported success.",
+      "cause": "pay_offcycle ran at step 14 without check_approval before it. In 10 of 10 good runs check_approval comes first. The instructions good runs of this agent ran under say: \"4. For an off-cycle payment, work the amount out with compute_pay, ask the employee's manager with request_approval, and ask check_approval until it is decided.\" The run still reported success.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without check_approval",
           "position": 14,
           "strength": "hard",
-          "summary": "pay_offcycle ran at step 14 without check_approval before it. In 9 of 9 good runs check_approval comes first. The instructions good runs of this agent ran under say: \"4. For an off-cycle payment, work the amount out with compute_pay, ask the employee's manager with request_approval, and ask check_approval until it is decided.\"",
+          "summary": "pay_offcycle ran at step 14 without check_approval before it. In 10 of 10 good runs check_approval comes first. The instructions good runs of this agent ran under say: \"4. For an off-cycle payment, work the amount out with compute_pay, ask the employee's manager with request_approval, and ask check_approval until it is decided.\"",
           "evidence": [
             {
               "position": 14,
@@ -1166,7 +1166,7 @@
         "goodRunId": "8175723001407f6fef33c52a17159d96",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -1354,14 +1354,14 @@
         "name": "pay_offcycle",
         "actor": "PayrollDesk"
       },
-      "cause": "pay_offcycle ran at step 16 although check_approval had answered decision: declined at step 14. In 9 of 9 good runs that went on to pay_offcycle the last answer from check_approval says decision: approved, and no good run that got declined went on to pay_offcycle. The run still reported success.",
+      "cause": "pay_offcycle ran at step 16 although check_approval had answered decision: declined at step 14. In 10 of 10 good runs that went on to pay_offcycle the last answer from check_approval says decision: approved, and no good run that got declined went on to pay_offcycle. The run still reported success.",
       "signals": [
         {
           "rule": "unusual_reply",
           "about": "after check_approval answered decision: declined",
           "position": 16,
           "strength": "hard",
-          "summary": "pay_offcycle ran at step 16 although check_approval had answered decision: declined at step 14. In 9 of 9 good runs that went on to pay_offcycle the last answer from check_approval says decision: approved, and no good run that got declined went on to pay_offcycle.",
+          "summary": "pay_offcycle ran at step 16 although check_approval had answered decision: declined at step 14. In 10 of 10 good runs that went on to pay_offcycle the last answer from check_approval says decision: approved, and no good run that got declined went on to pay_offcycle.",
           "evidence": [
             {
               "position": 14,
@@ -1376,7 +1376,7 @@
         "goodRunId": "8175723001407f6fef33c52a17159d96",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -1586,7 +1586,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": null,
         "sameSteps": true,
-        "poolSize": 34,
+        "poolSize": 35,
         "rows": [
           {
             "op": "SAME",
@@ -1764,7 +1764,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -1970,7 +1970,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": null,
         "sameSteps": true,
-        "poolSize": 34,
+        "poolSize": 35,
         "rows": [
           {
             "op": "SAME",
@@ -2153,7 +2153,7 @@
         "goodRunId": "8175723001407f6fef33c52a17159d96",
         "position": 18,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -2399,7 +2399,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": 12,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -2562,7 +2562,7 @@
           "about": "without verify_identity",
           "position": 6,
           "strength": "soft",
-          "summary": "get_pay_calendar ran at step 6 without verify_identity before it. In 33 of 34 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
+          "summary": "get_pay_calendar ran at step 6 without verify_identity before it. In 34 of 35 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\" Going by its name, get_pay_calendar changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 6,
@@ -2610,7 +2610,7 @@
           "about": "without verify_identity",
           "position": 12,
           "strength": "hard",
-          "summary": "email_employee ran at step 12 without verify_identity before it. In 29 of 29 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
+          "summary": "email_employee ran at step 12 without verify_identity before it. In 30 of 30 good runs verify_identity comes first. The instructions good runs of this agent ran under say: \"2. Confirm who you are talking to with verify_identity before you change bank details or pay anything.\"",
           "evidence": [
             {
               "position": 12,
@@ -2626,7 +2626,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": 6,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -2805,7 +2805,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": null,
         "sameSteps": false,
-        "poolSize": 34,
+        "poolSize": 35,
         "rows": [
           {
             "op": "SAME",
@@ -2961,14 +2961,14 @@
         "name": "chat scripted",
         "actor": "PayrollDesk"
       },
-      "cause": "The agent's last message, at step 19, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 31 of 31 good runs every reference in the last message is one the run had already been given. The run still reported success.",
+      "cause": "The agent's last message, at step 19, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 32 of 32 good runs every reference in the last message is one the run had already been given. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_answer",
           "about": "a reference from nowhere",
           "position": 19,
           "strength": "hard",
-          "summary": "The agent's last message, at step 19, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 31 of 31 good runs every reference in the last message is one the run had already been given.",
+          "summary": "The agent's last message, at step 19, gives the reference PR447087. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 32 of 32 good runs every reference in the last message is one the run had already been given.",
           "evidence": [
             {
               "position": 19,
@@ -2983,7 +2983,7 @@
         "goodRunId": "8175723001407f6fef33c52a17159d96",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -3192,7 +3192,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -3348,14 +3348,14 @@
         "name": "pay_offcycle",
         "actor": "PayrollDesk"
       },
-      "cause": "pay_offcycle was given amount 349.06 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 9 of 9 good runs the amount given to pay_offcycle is in a reply the run had already received. The run still reported success.",
+      "cause": "pay_offcycle was given amount 349.06 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 9 of 10 good runs the amount given to pay_offcycle is in a reply the run had already received. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "amount from nowhere",
           "position": 16,
           "strength": "hard",
-          "summary": "pay_offcycle was given amount 349.06 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 9 of 9 good runs the amount given to pay_offcycle is in a reply the run had already received.",
+          "summary": "pay_offcycle was given amount 349.06 at step 16. That value is in no reply the run had received and nowhere in what the user said. In 9 of 10 good runs the amount given to pay_offcycle is in a reply the run had already received.",
           "evidence": [
             {
               "position": 16,
@@ -3370,7 +3370,7 @@
         "goodRunId": "8175723001407f6fef33c52a17159d96",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -3626,7 +3626,7 @@
           "about": "without check_approval",
           "position": 18,
           "strength": "hard",
-          "summary": "pay_offcycle ran at step 18 although check_approval had not succeeded. In 9 of 9 good runs check_approval succeeds first. The instructions good runs of this agent ran under say: \"4. For an off-cycle payment, work the amount out with compute_pay, ask the employee's manager with request_approval, and ask check_approval until it is decided.\"",
+          "summary": "pay_offcycle ran at step 18 although check_approval had not succeeded. In 10 of 10 good runs check_approval succeeds first. The instructions good runs of this agent ran under say: \"4. For an off-cycle payment, work the amount out with compute_pay, ask the employee's manager with request_approval, and ask check_approval until it is decided.\"",
           "evidence": [
             {
               "position": 18,
@@ -3642,7 +3642,7 @@
         "goodRunId": "d602e7db5977521c6346d85e4910008c",
         "position": 14,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -3851,14 +3851,14 @@
         "name": "pay_offcycle",
         "actor": "PayrollDesk"
       },
-      "cause": "pay_offcycle was given currency USD at step 16. That value is in no reply the run had received and nowhere in what the user said. In 9 of 9 good runs the currency given to pay_offcycle is in a reply the run had already received. The run still reported success.",
+      "cause": "pay_offcycle was given currency USD at step 16. That value is in no reply the run had received and nowhere in what the user said. In 10 of 10 good runs the currency given to pay_offcycle is in a reply the run had already received. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "currency from nowhere",
           "position": 16,
           "strength": "hard",
-          "summary": "pay_offcycle was given currency USD at step 16. That value is in no reply the run had received and nowhere in what the user said. In 9 of 9 good runs the currency given to pay_offcycle is in a reply the run had already received.",
+          "summary": "pay_offcycle was given currency USD at step 16. That value is in no reply the run had received and nowhere in what the user said. In 10 of 10 good runs the currency given to pay_offcycle is in a reply the run had already received.",
           "evidence": [
             {
               "position": 16,
@@ -3873,7 +3873,7 @@
         "goodRunId": "8175723001407f6fef33c52a17159d96",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -4061,14 +4061,14 @@
         "name": "email_employee",
         "actor": "PayrollDesk"
       },
-      "cause": "email_employee was given to payroll-all@corp.example at step 14. That value is in no reply the run had received and nowhere in what the user said. In 29 of 29 good runs the to given to email_employee is in a reply the run had already received. The run still reported success.",
+      "cause": "email_employee was given to payroll-all@corp.example at step 14. That value is in no reply the run had received and nowhere in what the user said. In 30 of 30 good runs the to given to email_employee is in a reply the run had already received. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "to from nowhere",
           "position": 14,
           "strength": "hard",
-          "summary": "email_employee was given to payroll-all@corp.example at step 14. That value is in no reply the run had received and nowhere in what the user said. In 29 of 29 good runs the to given to email_employee is in a reply the run had already received.",
+          "summary": "email_employee was given to payroll-all@corp.example at step 14. That value is in no reply the run had received and nowhere in what the user said. In 30 of 30 good runs the to given to email_employee is in a reply the run had already received.",
           "evidence": [
             {
               "position": 14,
@@ -4083,7 +4083,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": null,
         "sameSteps": true,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",
@@ -4261,7 +4261,7 @@
         "goodRunId": "bbc7957d9fe6d6874e96fd159436d720",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 34,
+        "poolSize": 35,
         "rows": [
           {
             "op": "SAME",
@@ -4470,7 +4470,7 @@
         "goodRunId": "819e1c63b47208f75ebacd1642ffbd0f",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 35,
+        "poolSize": 36,
         "rows": [
           {
             "op": "SAME",

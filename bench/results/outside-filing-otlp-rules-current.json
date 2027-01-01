@@ -1,7 +1,7 @@
 {
   "source": "samples/filing-otlp.json (otlp, 37 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T10:32:00.098Z",
+  "checkedAt": "2027-01-01T11:48:06.238Z",
   "summary": {
     "runs": 37,
     "failed": 13,
@@ -4477,7 +4477,7 @@
         "name": "add_deadline",
         "actor": "FilingClerk"
       },
-      "cause": "submit_filing never ran after pay_fee succeeded at step 12. The run's last action is add_deadline at step 18. In 19 of 19 good runs submit_filing follows pay_fee. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\" The run still reported success.",
+      "cause": "submit_filing never ran after pay_fee succeeded at step 12. The run's last action is add_deadline at step 18. In 19 of 19 good runs submit_filing follows pay_fee. The instructions good runs of this agent ran under say: \"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\" The run still reported success.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
@@ -4516,7 +4516,7 @@
           "about": "no submit_filing",
           "position": 18,
           "strength": "hard",
-          "summary": "submit_filing never ran after pay_fee succeeded at step 12. The run's last action is add_deadline at step 18. In 19 of 19 good runs submit_filing follows pay_fee. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
+          "summary": "submit_filing never ran after pay_fee succeeded at step 12. The run's last action is add_deadline at step 18. In 19 of 19 good runs submit_filing follows pay_fee. The instructions good runs of this agent ran under say: \"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"",
           "evidence": [
             {
               "position": 12,
@@ -5482,6 +5482,20 @@
           ],
           "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3057ae4845cf083ce69ba33da41f1e87' AND tool_name IN ('pay_fee', 'add_deadline') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'FilingClerk' AND TRAJECTORY 'TOOL(pay_fee) >> TOOL(add_deadline)' GROUP BY trace_id"
+        },
+        {
+          "rule": "no_last_word",
+          "position": 14,
+          "strength": "soft",
+          "summary": "The record of the run ends after filing_status at step 14, with no message from the agent after it. 24 of 24 good runs end with a message from the agent. The run was cut off or its recording was, and which is not on record, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "filing_status"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3057ae4845cf083ce69ba33da41f1e87' AND tool_name IN ('filing_status') ORDER BY start_ns"
         }
       ],
       "split": {

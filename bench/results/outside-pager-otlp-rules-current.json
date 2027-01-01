@@ -1,7 +1,7 @@
 {
   "source": "samples/pager-otlp.json (otlp, 40 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T10:32:10.445Z",
+  "checkedAt": "2027-01-01T11:48:16.703Z",
   "summary": {
     "runs": 40,
     "failed": 11,
@@ -111,6 +111,20 @@
           ],
           "query": "SELECT tool_name, status FROM spans WHERE trace_id = '36c29db363db266df4825fb01d912a58' AND tool_name IN ('rollback_deploy', 'resolve_incident') ORDER BY start_ns",
           "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PagerBot' AND TRAJECTORY 'TOOL(rollback_deploy) >> TOOL(resolve_incident)' GROUP BY trace_id"
+        },
+        {
+          "rule": "no_last_word",
+          "position": 10,
+          "strength": "soft",
+          "summary": "The record of the run ends after rollback_deploy at step 10, with no message from the agent after it. 29 of 29 good runs end with a message from the agent. The run was cut off or its recording was, and which is not on record, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "rollback_deploy"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '36c29db363db266df4825fb01d912a58' AND tool_name IN ('rollback_deploy') ORDER BY start_ns"
         }
       ],
       "split": {

@@ -1,7 +1,7 @@
 {
   "source": "samples/payroll2-messages.json (run-list, 54 runs)",
   "trajectdb": "http://127.0.0.1:47466",
-  "checkedAt": "2027-01-01T10:32:48.882Z",
+  "checkedAt": "2027-01-01T11:41:46.681Z",
   "summary": {
     "runs": 54,
     "failed": 3,
