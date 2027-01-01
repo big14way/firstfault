@@ -1,0 +1,10 @@
+The pod desk's other batches (bench/outside/pod), rules alone, each in an empty TrajectDB, at 8a2dedd.
+blocks: the 59 runs as their author first wrote them. renamed: the same runs with the first tool renamed from open_ticket to get_ticket. renamed-gemini: those in Gemini's shape. cuts: ten batches of 12 good runs drawn from each. long: one run of 4,000 lookups, and the same run with one lookup that failed and was never tried again.
+
+== pod blocks: Failures found: 17 of 25 (20 if the runs marked unsure are counted). False alarms: 9 of 34 healthy runs, and 5 more marked unsure. Right step: 14 of the 17 found failures whose step the key marks (14 within one step). Steps matched by step name. False alarms: pod-016, pod-017, pod-018, pod-019, pod-020, pod-021, pod-022, pod-029, pod-030 
+== pod renamed: Failures found: 15 of 25 (18 if the runs marked unsure are counted). False alarms: 1 of 34 healthy runs, and 5 more marked unsure. Right step: 13 of the 15 found failures whose step the key marks (13 within one step). Steps matched by step name. False alarms: pod-030 
+== pod renamed-gemini: Failures found: 14 of 25 (17 if the runs marked unsure are counted). False alarms: 2 of 34 healthy runs, and 5 more marked unsure. Right step: 11 of the 14 found failures whose step the key marks (11 within one step). Steps matched by step name. False alarms: pod-030, pod-033 
+== pod cuts first (ten batches of 12 good runs): 32 failed, 16 unsure, 72 clean of 120
+== pod cuts renamed (ten batches of 12 good runs): 24 failed, 16 unsure, 80 clean of 120
+== pod long-alone: 1 run checked: 0 failed, 0 unsure, 1 clean
+== pod long-bad-alone: 1 run checked: 0 failed, 0 unsure, 1 clean
