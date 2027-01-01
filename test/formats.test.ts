@@ -396,6 +396,10 @@ test("tool calls and replies written as blocks inside a message's content are ea
   }]);
   const partRows = parts.spans.map((span) => ({ ...span, parent_span_id: span.parent_span_id ?? "" })) as unknown as Record<string, unknown>[];
   assert.deepEqual(buildRun("p1", partRows, []).steps.filter((step) => step.kind === "TOOL").map((step) => [step.name, step.args, step.result]), [["issue_refund", '{"id":"7"}', '{"refunded":true}']]);
+  // A message that holds only text parts keeps its words: what the user asked and what the agent said last.
+  const partRun = buildRun("p1", partRows, []);
+  assert.equal(partRun.task, "Refund order 7");
+  assert.equal(partRun.steps.at(-1)!.text, "Done.");
 
   // A list with no such content is stored exactly as before: same ids, same steps.
   const plain = [{ id: "r1", messages: [{ role: "user", content: "Hello" }, { role: "assistant", content: "Hi." }] }];

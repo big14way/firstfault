@@ -337,7 +337,7 @@ export const resultLooksFailed = (result: string, changes = false, tool = "", ar
             if (FAILED_WORD.test(word)) return true;
             if (NOT_DONE.test(word) && !args.toLowerCase().includes(word)) return true;
             const verb = TURNED_DOWN[word];
-            // close_ticket({"outcome": "declined"}) answering "declined" repeats what it was told to set.
+            // close_case({"outcome": "declined"}) answering "declined" repeats what it was told to set.
             if (verb !== undefined && (verb === "" || !own.startsWith(verb)) && !args.toLowerCase().includes(word)) return true;
           }
           if (DONE_KEYS.some((key) => parsed[key] === false)) return true;
@@ -443,17 +443,18 @@ const isBlock = (block: unknown, type: string): block is Json => isObject(block)
  * Messages whose content is a list of blocks, with a tool call as a "tool_use" block in the
  * assistant's message and its reply as a "tool_result" block in the user message after it, are
  * rewritten as the same messages with tool_calls and one tool message for each reply, so that every
- * call and every reply is a step. The same is done for messages made of "parts" that hold a
- * functionCall or a functionResponse. Each item keeps the number of the message it came from. A
- * list with no such content comes back as it is.
+ * call and every reply is a step. The same is done for messages made of "parts": a functionCall, a
+ * functionResponse, or the words of the message as text. Each item keeps the number of the message
+ * it came from. A list with no such content comes back as it is.
  */
 export const withBlocks = (items: unknown[]): { item: unknown; from: number }[] => {
   const out: { item: unknown; from: number }[] = [];
   items.forEach((raw, from) => {
     const content = isObject(raw) ? raw["content"] : undefined;
     const parts = isObject(raw) && content === undefined && Array.isArray(raw["parts"]) ? (raw["parts"] as unknown[]).filter(isObject) : [];
-    if (isObject(raw) && parts.some((part) => isObject(part["functionCall"]) || isObject(part["functionResponse"]))) {
-      const words = parts.map((part) => (typeof part["text"] === "string" ? part["text"] : "")).filter((one) => one !== "").join("\n");
+    const words = parts.map((part) => (typeof part["text"] === "string" ? part["text"] : "")).filter((one) => one !== "").join("\n");
+    // A message of text parts only (what the user said, what the agent answered) is read too.
+    if (isObject(raw) && (words !== "" || parts.some((part) => isObject(part["functionCall"]) || isObject(part["functionResponse"])))) {
       for (const part of parts) {
         const reply = part["functionResponse"];
         if (isObject(reply)) out.push({ item: { role: "tool", name: text(reply["name"]), content: text(reply["response"]) }, from });
