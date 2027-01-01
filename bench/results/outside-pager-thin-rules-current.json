@@ -1,7 +1,7 @@
 {
   "source": "samples/pager-thin.json (otlp, 40 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T22:21:01.667Z",
+  "checkedAt": "2027-01-01T09:17:42.735Z",
   "summary": {
     "runs": 40,
     "failed": 2,

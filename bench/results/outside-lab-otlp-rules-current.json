@@ -1,12 +1,12 @@
 {
   "source": "samples/lab-otlp.json (otlp, 29 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T22:20:34.211Z",
+  "checkedAt": "2027-01-01T09:17:11.422Z",
   "summary": {
     "runs": 29,
     "failed": 11,
-    "unsure": 1,
-    "clean": 17
+    "unsure": 2,
+    "clean": 16
   },
   "runs": [
     {
@@ -2229,14 +2229,178 @@
     {
       "runId": "74e7a9e224586df5e801e68cdf89d7f4",
       "agent": "LabDesk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "63c469e892502cfa",
+        "name": "start_assay",
+        "actor": "LabDesk"
+      },
+      "cause": "start_assay ran at step 6 although check_consent had answered consent: missing at step 4. In 14 of 15 good runs the last answer from check_consent says consent: signed, and no good run that got missing went on to start_assay. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after check_consent answered consent: missing",
+          "position": 6,
+          "strength": "soft",
+          "summary": "start_assay ran at step 6 although check_consent had answered consent: missing at step 4. In 14 of 15 good runs the last answer from check_consent says consent: signed, and no good run that got missing went on to start_assay. An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "result",
+              "quote": "{\"consent\": \"missing\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '74e7a9e224586df5e801e68cdf89d7f4' AND tool_name IN ('check_consent', 'start_assay') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "f743ce6fe0dc4bb920519c40f0512a50",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 17,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LabDesk",
+            "b": "AGENT:invoke_agent LabDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_sample",
+            "b": "d1:TOOL:find_sample",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool find_sample, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_consent",
+            "b": "d1:TOOL:check_consent",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool check_consent, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:start_assay",
+            "b": "d1:TOOL:start_assay",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool start_assay, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:assay_status",
+            "b": "d1:TOOL:assay_status",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool assay_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:record_result",
+            "b": "d1:TOOL:record_result",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool record_result, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:notify_clinician",
+            "b": "d1:TOOL:notify_clinician",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool notify_clinician, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '74e7a9e224586df5e801e68cdf89d7f4' VS 'f743ce6fe0dc4bb920519c40f0512a50'"
+      },
       "stepCount": 15,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 4,
+          "field": "result",
+          "quote": "{\"consent\": \"missing\"}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },

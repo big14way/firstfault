@@ -200,7 +200,7 @@ The first check is the blind number, and it is the worst result on any agent her
 - **A save that failed inside a successful reply was missed.** The lab desk's own failed save answers `{"saved": false}`. The reviewer also wrote it seven other ways (`{"status": "failed"}`, `{"status": "error"}`, a list of `errors`, `{"code": 500, …}`, "HTTP 500 Internal Server Error", "Failed to save: record locked", `{"success": false}`), and only the last was read. All eight are now. Steps named `record_…` and `start_…` were also not known to change anything (`a046bb2`).
 - **A wrong value in a correct-looking call was invisible to the rules.** The assay returned 78 and 87 was recorded; the assay was run on a sample nobody asked for; a result was recorded while the assay was still running. All three hand a step a value that is in no reply the run had received, which is now a rule (`8ed3747`). In good runs of this desk the recorded value is in an earlier reply 15 times in 15.
 
-Still missed, with messages: a value above 100 recorded without the second read the instructions ask for in that case, and an assay run although the consent check answered "missing". The step order of both is that of a good run. With names and status only, 5 more are listed as unsure and 6 are missed.
+Still missed, with messages: a value above 100 recorded without the second read the instructions ask for in that case, and an assay run although the consent check answered "missing". The step order of both is that of a good run. (Since 1 January the second is listed as unsure: no good run that got "missing" went on to the assay.) With names and status only, 5 more are listed as unsure and 6 are missed.
 
 The same review found three faults that have nothing to do with this agent:
 
@@ -219,8 +219,8 @@ There are 37 runs, 19 good and 18 with a planted fault, recorded the same three 
 | First check, OpenTelemetry with messages | 10 of 18 | 4 of 19 | 3 |
 | First check, list of messages | 10 of 18 | 4 of 19 | 3 |
 | First check, names and status only | 1 of 18 | 2 of 19 | 6 |
-| Now, OpenTelemetry with messages | 12 of 18 | 0 of 19 | 6 |
-| Now, list of messages | 12 of 18 | 0 of 19 | 6 |
+| Now, OpenTelemetry with messages | 13 of 18 | 0 of 19 | 6 |
+| Now, list of messages | 13 of 18 | 0 of 19 | 6 |
 | Now, names and status only | 1 of 18 | 0 of 19 | 7 |
 
 The result files are `bench/results/outside-filing-*-rules-first.json` and `outside-filing-*-rules-current.json`. No model has read these runs.
@@ -235,7 +235,7 @@ The first check is the blind number. It found more than on the lab desk and rais
 - **A reference told to the user was not checked.** The court returned one filing number and the agent told the user another. A reference in the agent's last message that is nowhere earlier in the run is now a finding, when the good runs that give one always have it from a reply. In these runs that is 24 of 24.
 - **A notice served twice on one party was missed.** Steps named `serve_…` and `deliver_…` are now known to add something each time they are called.
 
-Still missed, with messages: a deadline set 12 days after the filing date where the instructions say 21 (a good run works its date out too, so neither date is in a reply), one of two parties never served, a fee paid a second time after a timeout, and a document filed although validation answered `"valid": false`. Unsure: a filing that was never accepted, and a lookup that returned another matter. Six good runs are unsure, so the price of the four false alarms removed is a longer unsure list. With names and status only, 1 of 18 is found and 8 more are unsure.
+Still missed, with messages: a deadline set 12 days after the filing date where the instructions say 21 (a good run works its date out too, so neither date is in a reply), one of two parties never served, and a fee paid a second time after a timeout. (Until 1 January a document filed although validation answered `"valid": false` was missed too: a good run that got the same answer and stopped made it look ordinary. The refill desk below showed that, and it is found now, which is the 13.) Unsure: a filing that was never accepted, and a lookup that returned another matter. Six good runs are unsure, so the price of the four false alarms removed is a longer unsure list. With names and status only, 1 of 18 is found and 8 more are unsure.
 
 The same review turned up wrong or missing words in the output, fixed without changing any verdict:
 
@@ -246,7 +246,7 @@ The same review turned up wrong or missing words in the output, fixed without ch
 - Steps in a list that carry a step number or a time, written out of order, were read in file order. They are put in order now.
 - One run alone, or an agent with fewer than three other good runs, came out CLEAN with no comparison made. The check now says which checks were made and that CLEAN says no more than that. Six runs that all share one fault still come out clean: there is no good run to show it.
 
-Every one of these changes was measured on all the runs above before it was kept. Outside the filing desk no number in this file moved. The 12 of 18 is not a blind number: the filing desk is a tuning set from here on.
+Every one of these changes was measured on all the runs above before it was kept. Outside the filing desk no number in this file moved. The 12 of 18 these changes gave, like the 13 of 18 now, is not a blind number: the filing desk is a tuning set from here on.
 
 **A fifth agent, also written to break it: the pager desk.** A third review session was given the repository as it stood after the filing desk (`8739344`) and the same job, and could read the rules. Its agent answers production alerts: open the alert and acknowledge it, read the service's metrics and its deploys, then roll back a deploy made in the last hour, add replicas when the processor is saturated or restart the service; run a health check after any change until the service is healthy; post a status; close the incident. During a change freeze, or when it cannot fix the service, it changes nothing more and pages a person. It is scripted (`bench/outside/pager-gen.py`).
 
@@ -316,6 +316,34 @@ The same review found that `promote` was not in the README's command list, had n
 Still missed, with messages: 3 of 19. A ticket that does not say what is wrong, fixed by guess where the instructions say to ask; a ticket lookup that answered with another ticket; a pull request whose title names another ticket. One good run is unsure: the ticket that was already fixed, where the agent stopped after reading it. Of the 14 found faults whose step the key marks, 11 are placed on that step. The other three are placed on the step that acted on a bad result, and quote the result: the commit after tests that failed or collected nothing, where the key marks the test run, and the pull request opened for a branch that was never committed to, where the key marks the commit. (On the pager desk the same count is 5 of 9, the rest on a neighbouring step.) With names and status only, 2 of 19 are found and 7 more are unsure, and 8 good runs are unsure: with no instructions on record, a second edit is only unusual.
 
 Every one of these changes was measured on all the runs above before it was kept. Outside the patch desk no count in this file moved. The 16 of 19 is not a blind number: the patch desk is a tuning set from here on.
+
+**A seventh agent, also written to break it: the refill desk.** On 1 January a fifth review session was given the repository as it stood at `e872c36` and the same job. Before writing its agent it had read the README and the first 140 lines of `src/signals.ts`, so it knew some of the rules. Its agent handles repeat prescriptions at a pharmacy: open the request, read the patient's record, check the medicine against the patient's other medicines before anything is dispensed, check stock and hold it, dispense no more than the prescription says, take the fee unless the patient is exempt, book a courier when delivery was asked for, text the patient and give the label number. With no repeats left it asks the surgery for a renewal and dispenses nothing; on a severe interaction it hands over to the pharmacist and dispenses nothing. It is scripted (`bench/outside/refill-gen.py`).
+
+There are 47 runs, 24 good and 23 with a planted fault, recorded the same three ways. The good runs include two exempt patients who are not charged, two requests with no repeats left, a severe interaction referred, stock held at another branch, a second courier slot, a service that answered 503 and then worked, two medicines in one request, a prescription that was not found, a moderate interaction dispensed with advice, a dispensing job asked about until it was done, and a part supply. The runs, the answer key and the findings of the first check, made with the code as it was, went into one commit (`8e85581`) before anything was changed:
+
+| Refill desk, rules alone | Faults found | False alarms | Good runs unsure |
+|---|---|---|---|
+| First check, OpenTelemetry with messages | 11 of 23 | 0 of 24 | 7 |
+| First check, list of messages | 11 of 23 | 0 of 24 | 7 |
+| First check, names and status only | 2 of 23 | 0 of 24 | 5 |
+| Now, OpenTelemetry with messages | 13 of 23 | 0 of 24 | 8 |
+| Now, list of messages | 13 of 23 | 0 of 24 | 8 |
+| Now, names and status only | 2 of 23 | 0 of 24 | 5 |
+
+The result files are `bench/results/outside-refill-*-rules-first.json` and `outside-refill-*-rules-current.json`. No model has read these runs.
+
+The first check is the blind number: fewer than half the faults, and no good run called failed. The reviewer then got a false alarm out of it another way, and found two faults in how runs are loaded. What it showed, and what was changed (`e92fd72`):
+
+- **A good run was failed once the batch was cut down.** With ten good runs, one of them for an exempt patient, that run was called failed: the patient lookup had answered `"exempt": true` where the other nine answered false, and the run went on to dispense. True for false was read as the plain opposite of what every good run was told. In the full batch a second exempt patient made the answer an ordinary one, which is why the first check did not show it. A yes or no now counts as the opposite only when its name says how the call went or whether to go on (`approved`, `valid`, `ok`, `eligible`). Any other describes the case, and only makes the run unsure.
+- **A good run that stopped hid a faulty one that went on.** One good run got a severe interaction and handed over to the pharmacist. Because a good run had got that answer, the faulty run that got it and dispensed anyway was clean. An answer is now an ordinary one only if some good run that got it went on to the same change. The severe interaction dispensed, and a medicine dispensed with no repeats left, are unsure now. The same change finds the filing desk's document filed although validation said it was not valid (12 to 13 of 18), and lists the lab desk's assay run without consent as unsure. Its price here is one more good run unsure: stock held at another branch, where the only other run with that answer had found none and stopped.
+- **The same traces loaded a second time with less detail doubled every run.** TrajectDB adds a span to a trace even when it holds one with the same span id and other content. Checking an OpenTelemetry file and then the same traces exported without content gave every run each step twice, with no notice, and a good run was then failed for "failing again on the retry" of a call it made once. This project's own `samples/filing-otlp.json` followed by `samples/filing-thin.json` did the same. A span TrajectDB holds under the same trace and span id is no longer written, and the check says how many runs that was and that it read the stored copy.
+- **A warning that was not true.** A list whose steps carry step numbers was put in their order and then reported as out of order, "not to be relied on", because the count was made on the list as the file had it. It is made after the list is put in order.
+- **`dispense` was not a verb the rules knew**, so the step that hands out the medicine was read as a lookup, and a triple quantity and a wrong strength given to it were not looked at. It and `disburse` are changes now, which finds both. Nothing said which steps had been read as changes: each check now ends with that list.
+- An empty file was reported as not valid JSON. It is reported as empty.
+
+Still missed, with messages: 7 of 23, each with the step order of a good run. Another patient's record used, an exempt patient charged, an allergy on the record ignored, the interaction check made on another medicine, an expired prescription, a delivery address that is in no reply, and a courier promised but never booked. Three more are unsure: the two above, and a courier booking that was refused and reported as made. Eight good runs are unsure: the two exempt patients, the two requests for two medicines (a second hold and a second dispense), the stock at another branch, the prescription not found, the moderate interaction and the dispensing job asked about until it was done. Of the 11 found faults whose step the key names, 9 are placed on that step. With names and status only, 2 of 23 are found and 5 more are unsure.
+
+Every one of these changes was measured on all the runs above before it was kept. Apart from the filing desk's extra catch and the lab desk's extra unsure run, no count in this file moved, and the three tau-bench samples gave what they gave before. The 13 of 23 is not a blind number: the refill desk is a tuning set from here on.
 
 *The reader by itself, scored with Omega's evals and on Future AGI's platform.* `evals/investigator.ts` gives the reader each refund desk run with no rule findings and no good runs to compare with, and Omega's judges score the answer. With `claude-haiku-5-5` it raised no false alarm on the 15 good runs, called 6 of the 16 planted faults failed, and named the planted step in none of the 6: it names a later step where the damage shows, or the model's turn just before the tool call. All 6 quotes were in the record (`evals/results/`). That is why the reader is never used by itself: the rules and the good-run comparison find 14 of the same 16.
 

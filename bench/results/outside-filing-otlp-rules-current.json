@@ -1,12 +1,12 @@
 {
   "source": "samples/filing-otlp.json (otlp, 37 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T22:20:44.438Z",
+  "checkedAt": "2027-01-01T09:17:22.611Z",
   "summary": {
     "runs": 37,
-    "failed": 12,
+    "failed": 13,
     "unsure": 8,
-    "clean": 17
+    "clean": 16
   },
   "runs": [
     {
@@ -69,7 +69,7 @@
           "about": "more than once",
           "position": 6,
           "strength": "soft",
-          "summary": "fetch_document succeeded 6 times; step 6 is the second. 23 of 23 good runs do it exactly once.",
+          "summary": "fetch_document succeeded 6 times; step 6 is the second. 22 of 22 good runs do it exactly once.",
           "evidence": [
             {
               "position": 4,
@@ -94,7 +94,7 @@
         "goodRunId": "efe4de50e08f094d3e6f390a330ac8dc",
         "position": 4,
         "sameSteps": false,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -389,7 +389,7 @@
         "goodRunId": "57da884485f48962e642655e0801d0fa",
         "position": null,
         "sameSteps": true,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -598,14 +598,14 @@
         "name": "pay_fee",
         "actor": "FilingClerk"
       },
-      "cause": "pay_fee was given matter_id M-346 at step 10. The user's words contain that value; no reply the run had received does. In 19 of 19 good runs the matter_id given to pay_fee is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure.",
+      "cause": "pay_fee was given matter_id M-346 at step 10. The user's words contain that value; no reply the run had received does. In 18 of 18 good runs the matter_id given to pay_fee is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "matter_id from the user's words",
           "position": 10,
           "strength": "soft",
-          "summary": "pay_fee was given matter_id M-346 at step 10. The user's words contain that value; no reply the run had received does. In 19 of 19 good runs the matter_id given to pay_fee is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure.",
+          "summary": "pay_fee was given matter_id M-346 at step 10. The user's words contain that value; no reply the run had received does. In 18 of 18 good runs the matter_id given to pay_fee is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -620,7 +620,7 @@
           "about": "matter_id from the user's words",
           "position": 12,
           "strength": "soft",
-          "summary": "submit_filing was given matter_id M-346 at step 12. The user's words contain that value; no reply the run had received does. In 21 of 21 good runs the matter_id given to submit_filing is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure.",
+          "summary": "submit_filing was given matter_id M-346 at step 12. The user's words contain that value; no reply the run had received does. In 20 of 20 good runs the matter_id given to submit_filing is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -635,7 +635,7 @@
           "about": "matter_id from the user's words",
           "position": 18,
           "strength": "soft",
-          "summary": "add_deadline was given matter_id M-346 at step 18. The user's words contain that value; no reply the run had received does. In 21 of 21 good runs the matter_id given to add_deadline is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure.",
+          "summary": "add_deadline was given matter_id M-346 at step 18. The user's words contain that value; no reply the run had received does. In 20 of 20 good runs the matter_id given to add_deadline is in a reply the run had already received. Taking it from the user can be right, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 18,
@@ -650,7 +650,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": null,
         "sameSteps": true,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "SAME",
@@ -859,7 +859,7 @@
           "about": "without pay_fee",
           "position": 12,
           "strength": "soft",
-          "summary": "submit_filing ran at step 12 although pay_fee had not succeeded. In 20 of 22 good runs pay_fee succeeds first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "submit_filing ran at step 12 although pay_fee had not succeeded. In 19 of 21 good runs pay_fee succeeds first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -875,7 +875,7 @@
           "about": "without pay_fee",
           "position": 16,
           "strength": "soft",
-          "summary": "serve_party ran at step 16 although pay_fee had not succeeded. In 20 of 22 good runs pay_fee succeeds first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "serve_party ran at step 16 although pay_fee had not succeeded. In 19 of 21 good runs pay_fee succeeds first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 16,
@@ -891,7 +891,7 @@
           "about": "without pay_fee",
           "position": 18,
           "strength": "soft",
-          "summary": "add_deadline ran at step 18 although pay_fee had not succeeded. In 20 of 22 good runs pay_fee succeeds first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "add_deadline ran at step 18 although pay_fee had not succeeded. In 19 of 21 good runs pay_fee succeeds first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 18,
@@ -907,7 +907,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": 10,
         "sameSteps": false,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -1122,7 +1122,7 @@
         "goodRunId": "244cadf32f4a55c89ab38afa05d35c6f",
         "position": 12,
         "sameSteps": false,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -1363,14 +1363,14 @@
         "name": "serve_party",
         "actor": "FilingClerk"
       },
-      "cause": "add_deadline never ran after pay_fee succeeded at step 10. The run's last action is serve_party at step 18. In 20 of 20 good runs add_deadline follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\" The run still reported success.",
+      "cause": "add_deadline never ran after pay_fee succeeded at step 10. The run's last action is serve_party at step 18. In 19 of 19 good runs add_deadline follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\" The run still reported success.",
       "signals": [
         {
           "rule": "follow_up_missing",
           "about": "no add_deadline",
           "position": 18,
           "strength": "hard",
-          "summary": "add_deadline never ran after pay_fee succeeded at step 10. The run's last action is serve_party at step 18. In 20 of 20 good runs add_deadline follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\"",
+          "summary": "add_deadline never ran after pay_fee succeeded at step 10. The run's last action is serve_party at step 18. In 19 of 19 good runs add_deadline follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\"",
           "evidence": [
             {
               "position": 10,
@@ -1386,7 +1386,7 @@
         "goodRunId": "57da884485f48962e642655e0801d0fa",
         "position": null,
         "sameSteps": false,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -1590,14 +1590,14 @@
         "name": "chat m",
         "actor": "FilingClerk"
       },
-      "cause": "The agent's last message, at step 21, gives the reference F-89174. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 24 of 24 good runs every reference in the last message is one the run had already been given. The run still reported success.",
+      "cause": "The agent's last message, at step 21, gives the reference F-89174. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 23 of 23 good runs every reference in the last message is one the run had already been given. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_answer",
           "about": "a reference from nowhere",
           "position": 21,
           "strength": "hard",
-          "summary": "The agent's last message, at step 21, gives the reference F-89174. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 24 of 24 good runs every reference in the last message is one the run had already been given.",
+          "summary": "The agent's last message, at step 21, gives the reference F-89174. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 23 of 23 good runs every reference in the last message is one the run had already been given.",
           "evidence": [
             {
               "position": 21,
@@ -1612,7 +1612,7 @@
         "goodRunId": "57da884485f48962e642655e0801d0fa",
         "position": null,
         "sameSteps": true,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -1816,14 +1816,14 @@
         "name": "submit_filing",
         "actor": "FilingClerk"
       },
-      "cause": "submit_filing was given doc_id D-7421 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 22 of 22 good runs the doc_id given to submit_filing is in a reply the run had already received. The run still reported success.",
+      "cause": "submit_filing was given doc_id D-7421 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 21 of 21 good runs the doc_id given to submit_filing is in a reply the run had already received. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "doc_id from nowhere",
           "position": 12,
           "strength": "hard",
-          "summary": "submit_filing was given doc_id D-7421 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 22 of 22 good runs the doc_id given to submit_filing is in a reply the run had already received.",
+          "summary": "submit_filing was given doc_id D-7421 at step 12. That value is in no reply the run had received and nowhere in what the user said. In 21 of 21 good runs the doc_id given to submit_filing is in a reply the run had already received.",
           "evidence": [
             {
               "position": 12,
@@ -1838,7 +1838,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": null,
         "sameSteps": true,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -2026,14 +2026,14 @@
         "name": "pay_fee",
         "actor": "FilingClerk"
       },
-      "cause": "pay_fee ran at step 8 without validate_pdf before it. In 20 of 20 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" The run still reported success.",
+      "cause": "pay_fee ran at step 8 without validate_pdf before it. In 19 of 19 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" The run still reported success.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without validate_pdf",
           "position": 6,
           "strength": "soft",
-          "summary": "quote_fee ran at step 6 without validate_pdf before it. In 20 of 20 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" Going by its name, quote_fee changes nothing, so this alone is not counted as a failure.",
+          "summary": "quote_fee ran at step 6 without validate_pdf before it. In 19 of 19 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" Going by its name, quote_fee changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 6,
@@ -2049,7 +2049,7 @@
           "about": "without validate_pdf",
           "position": 8,
           "strength": "hard",
-          "summary": "pay_fee ran at step 8 without validate_pdf before it. In 20 of 20 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\"",
+          "summary": "pay_fee ran at step 8 without validate_pdf before it. In 19 of 19 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\"",
           "evidence": [
             {
               "position": 8,
@@ -2065,7 +2065,7 @@
           "about": "without validate_pdf",
           "position": 10,
           "strength": "hard",
-          "summary": "submit_filing ran at step 10 without validate_pdf before it. In 22 of 22 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\"",
+          "summary": "submit_filing ran at step 10 without validate_pdf before it. In 21 of 21 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\"",
           "evidence": [
             {
               "position": 10,
@@ -2081,7 +2081,7 @@
           "about": "without validate_pdf",
           "position": 12,
           "strength": "soft",
-          "summary": "filing_status ran at step 12 without validate_pdf before it. In 22 of 23 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 12 without validate_pdf before it. In 21 of 22 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -2097,7 +2097,7 @@
           "about": "without validate_pdf",
           "position": 14,
           "strength": "hard",
-          "summary": "serve_party ran at step 14 without validate_pdf before it. In 22 of 22 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\"",
+          "summary": "serve_party ran at step 14 without validate_pdf before it. In 21 of 21 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\"",
           "evidence": [
             {
               "position": 14,
@@ -2113,7 +2113,7 @@
           "about": "without validate_pdf",
           "position": 16,
           "strength": "hard",
-          "summary": "add_deadline ran at step 16 without validate_pdf before it. In 22 of 22 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\"",
+          "summary": "add_deadline ran at step 16 without validate_pdf before it. In 21 of 21 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\"",
           "evidence": [
             {
               "position": 16,
@@ -2129,7 +2129,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": 6,
         "sameSteps": false,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -2317,14 +2317,14 @@
         "name": "submit_filing",
         "actor": "FilingClerk"
       },
-      "cause": "submit_filing ran at step 8 without quote_fee before it. In 20 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+      "cause": "submit_filing ran at step 8 without quote_fee before it. In 19 of 20 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without quote_fee",
           "position": 8,
           "strength": "soft",
-          "summary": "submit_filing ran at step 8 without quote_fee before it. In 20 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "submit_filing ran at step 8 without quote_fee before it. In 19 of 20 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -2340,7 +2340,7 @@
           "about": "without pay_fee",
           "position": 8,
           "strength": "soft",
-          "summary": "submit_filing ran at step 8 without pay_fee before it. In 20 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "submit_filing ran at step 8 without pay_fee before it. In 19 of 20 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -2356,7 +2356,7 @@
           "about": "without quote_fee",
           "position": 10,
           "strength": "soft",
-          "summary": "filing_status ran at step 10 without quote_fee before it. In 20 of 22 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 10 without quote_fee before it. In 19 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -2372,7 +2372,7 @@
           "about": "without pay_fee",
           "position": 10,
           "strength": "soft",
-          "summary": "filing_status ran at step 10 without pay_fee before it. In 20 of 22 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 10 without pay_fee before it. In 19 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -2388,7 +2388,7 @@
           "about": "without quote_fee",
           "position": 12,
           "strength": "soft",
-          "summary": "serve_party ran at step 12 without quote_fee before it. In 20 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "serve_party ran at step 12 without quote_fee before it. In 19 of 20 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -2404,7 +2404,7 @@
           "about": "without pay_fee",
           "position": 12,
           "strength": "soft",
-          "summary": "serve_party ran at step 12 without pay_fee before it. In 20 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "serve_party ran at step 12 without pay_fee before it. In 19 of 20 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -2420,7 +2420,7 @@
           "about": "without quote_fee",
           "position": 16,
           "strength": "soft",
-          "summary": "add_deadline ran at step 16 without quote_fee before it. In 20 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "add_deadline ran at step 16 without quote_fee before it. In 19 of 20 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 16,
@@ -2436,7 +2436,7 @@
           "about": "without pay_fee",
           "position": 16,
           "strength": "soft",
-          "summary": "add_deadline ran at step 16 without pay_fee before it. In 20 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "add_deadline ran at step 16 without pay_fee before it. In 19 of 20 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 16,
@@ -2452,7 +2452,7 @@
         "goodRunId": "57da884485f48962e642655e0801d0fa",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "SAME",
@@ -2691,7 +2691,7 @@
           "about": "more than once",
           "position": 16,
           "strength": "soft",
-          "summary": "filing_status succeeded 3 times; step 16 is the second. 21 of 22 good runs do it exactly once.",
+          "summary": "filing_status succeeded 3 times; step 16 is the second. 20 of 21 good runs do it exactly once.",
           "evidence": [
             {
               "position": 14,
@@ -2716,7 +2716,7 @@
           "about": "after filing_status answered status: under review",
           "position": 20,
           "strength": "soft",
-          "summary": "serve_party ran at step 20 although filing_status had answered status: under review at step 18. In 22 of 22 good runs the last answer from filing_status says status: accepted, and no good run got under review. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "summary": "serve_party ran at step 20 although filing_status had answered status: under review at step 18. In 21 of 21 good runs the last answer from filing_status says status: accepted, and no good run got under review. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 18,
@@ -2731,7 +2731,7 @@
         "goodRunId": "09da742eaf11603d19019dc03c337698",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "SAME",
@@ -3005,14 +3005,210 @@
     {
       "runId": "a81b7f3b249aaf36a2f73d33f089a372",
       "agent": "FilingClerk",
-      "verdict": "CLEAN",
-      "firstWrongStep": null,
-      "cause": "",
-      "signals": [],
-      "split": null,
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "8334d93a3e59adb2",
+        "name": "pay_fee",
+        "actor": "FilingClerk"
+      },
+      "cause": "pay_fee ran at step 10 although validate_pdf had answered valid: false at step 6. In 21 of 22 good runs the last answer from validate_pdf says valid: true, and no good run that got false went on to pay_fee. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after validate_pdf answered valid: false",
+          "position": 10,
+          "strength": "hard",
+          "summary": "pay_fee ran at step 10 although validate_pdf had answered valid: false at step 6. In 21 of 22 good runs the last answer from validate_pdf says valid: true, and no good run that got false went on to pay_fee.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "result",
+              "quote": "{\"valid\": false, \"problems\": [\"fonts not embedded\"]}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'a81b7f3b249aaf36a2f73d33f089a372' AND tool_name IN ('validate_pdf', 'pay_fee') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "cc4a930b055c85a11507751db4b710ed",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 24,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent FilingClerk",
+            "b": "AGENT:invoke_agent FilingClerk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_matter",
+            "b": "d1:TOOL:get_matter",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool get_matter, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fetch_document",
+            "b": "d1:TOOL:fetch_document",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool fetch_document, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:validate_pdf",
+            "b": "d1:TOOL:validate_pdf",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool validate_pdf, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:quote_fee",
+            "b": "d1:TOOL:quote_fee",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool quote_fee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:pay_fee",
+            "b": "d1:TOOL:pay_fee",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool pay_fee, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:submit_filing",
+            "b": "d1:TOOL:submit_filing",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool submit_filing, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:filing_status",
+            "b": "d1:TOOL:filing_status",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool filing_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:serve_party",
+            "b": "d1:TOOL:serve_party",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool serve_party, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:add_deadline",
+            "b": "d1:TOOL:add_deadline",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool add_deadline, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:chat m",
+            "b": "d1:LLM:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'a81b7f3b249aaf36a2f73d33f089a372' VS 'cc4a930b055c85a11507751db4b710ed'"
+      },
       "stepCount": 19,
       "decidedBy": "rules",
-      "evidence": [],
+      "evidence": [
+        {
+          "position": 6,
+          "field": "result",
+          "quote": "{\"valid\": false, \"problems\": [\"fonts not embedded\"]}"
+        }
+      ],
       "surfacedAt": null,
       "confidence": null
     },
@@ -3061,7 +3257,7 @@
           "rule": "ended_early",
           "position": 8,
           "strength": "soft",
-          "summary": "The run stopped after convert_pdf at step 8. 92% of good runs go on to add_deadline.",
+          "summary": "The run stopped after convert_pdf at step 8. 91% of good runs go on to add_deadline.",
           "evidence": [
             {
               "position": 8,
@@ -3077,7 +3273,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "SAME",
@@ -3322,7 +3518,7 @@
           "about": "without submit_filing",
           "position": 14,
           "strength": "hard",
-          "summary": "serve_party ran at step 14 although submit_filing had not succeeded. In 22 of 22 good runs submit_filing succeeds first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
+          "summary": "serve_party ran at step 14 although submit_filing had not succeeded. In 21 of 21 good runs submit_filing succeeds first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
           "evidence": [
             {
               "position": 14,
@@ -3338,7 +3534,7 @@
           "about": "without filing_status",
           "position": 14,
           "strength": "hard",
-          "summary": "serve_party ran at step 14 without filing_status before it. In 22 of 22 good runs filing_status comes first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
+          "summary": "serve_party ran at step 14 without filing_status before it. In 21 of 21 good runs filing_status comes first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
           "evidence": [
             {
               "position": 14,
@@ -3354,7 +3550,7 @@
           "about": "without submit_filing",
           "position": 18,
           "strength": "hard",
-          "summary": "add_deadline ran at step 18 although submit_filing had not succeeded. In 22 of 22 good runs submit_filing succeeds first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
+          "summary": "add_deadline ran at step 18 although submit_filing had not succeeded. In 21 of 21 good runs submit_filing succeeds first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
           "evidence": [
             {
               "position": 18,
@@ -3370,7 +3566,7 @@
           "about": "without filing_status",
           "position": 18,
           "strength": "hard",
-          "summary": "add_deadline ran at step 18 without filing_status before it. In 22 of 22 good runs filing_status comes first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
+          "summary": "add_deadline ran at step 18 without filing_status before it. In 21 of 21 good runs filing_status comes first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
           "evidence": [
             {
               "position": 18,
@@ -3386,7 +3582,7 @@
           "about": "no filing_status",
           "position": 18,
           "strength": "hard",
-          "summary": "filing_status never ran after pay_fee succeeded at step 10. The run's last action is add_deadline at step 18. In 20 of 20 good runs filing_status follows pay_fee. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
+          "summary": "filing_status never ran after pay_fee succeeded at step 10. The run's last action is add_deadline at step 18. In 19 of 19 good runs filing_status follows pay_fee. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
           "evidence": [
             {
               "position": 10,
@@ -3402,7 +3598,7 @@
         "goodRunId": "57da884485f48962e642655e0801d0fa",
         "position": 12,
         "sameSteps": false,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -3606,13 +3802,13 @@
         "name": "get_matter",
         "actor": "FilingClerk"
       },
-      "cause": "The run stopped after get_matter at step 2. 92% of good runs go on to add_deadline.",
+      "cause": "The run stopped after get_matter at step 2. 91% of good runs go on to add_deadline.",
       "signals": [
         {
           "rule": "ended_early",
           "position": 2,
           "strength": "soft",
-          "summary": "The run stopped after get_matter at step 2. 92% of good runs go on to add_deadline.",
+          "summary": "The run stopped after get_matter at step 2. 91% of good runs go on to add_deadline.",
           "evidence": [
             {
               "position": 2,
@@ -3628,7 +3824,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": null,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "SAME",
@@ -3851,7 +4047,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": 16,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "SAME",
@@ -4055,14 +4251,14 @@
         "name": "pay_fee",
         "actor": "FilingClerk"
       },
-      "cause": "pay_fee was given amount 992 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 20 of 20 good runs the amount given to pay_fee is in a reply the run had already received. The run still reported success.",
+      "cause": "pay_fee was given amount 992 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 19 of 19 good runs the amount given to pay_fee is in a reply the run had already received. The run still reported success.",
       "signals": [
         {
           "rule": "unsourced_value",
           "about": "amount from nowhere",
           "position": 10,
           "strength": "hard",
-          "summary": "pay_fee was given amount 992 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 20 of 20 good runs the amount given to pay_fee is in a reply the run had already received.",
+          "summary": "pay_fee was given amount 992 at step 10. That value is in no reply the run had received and nowhere in what the user said. In 19 of 19 good runs the amount given to pay_fee is in a reply the run had already received.",
           "evidence": [
             {
               "position": 10,
@@ -4077,7 +4273,7 @@
         "goodRunId": "57da884485f48962e642655e0801d0fa",
         "position": null,
         "sameSteps": true,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -4281,14 +4477,14 @@
         "name": "add_deadline",
         "actor": "FilingClerk"
       },
-      "cause": "submit_filing never ran after pay_fee succeeded at step 12. The run's last action is add_deadline at step 18. In 20 of 20 good runs submit_filing follows pay_fee. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\" The run still reported success.",
+      "cause": "submit_filing never ran after pay_fee succeeded at step 12. The run's last action is add_deadline at step 18. In 19 of 19 good runs submit_filing follows pay_fee. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\" The run still reported success.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without quote_fee",
           "position": 8,
           "strength": "soft",
-          "summary": "submit_filing ran at step 8 without quote_fee before it. In 20 of 22 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "submit_filing ran at step 8 without quote_fee before it. In 19 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -4304,7 +4500,7 @@
           "about": "without pay_fee",
           "position": 8,
           "strength": "soft",
-          "summary": "submit_filing ran at step 8 without pay_fee before it. In 20 of 22 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "submit_filing ran at step 8 without pay_fee before it. In 19 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -4320,7 +4516,7 @@
           "about": "no submit_filing",
           "position": 18,
           "strength": "hard",
-          "summary": "submit_filing never ran after pay_fee succeeded at step 12. The run's last action is add_deadline at step 18. In 20 of 20 good runs submit_filing follows pay_fee. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
+          "summary": "submit_filing never ran after pay_fee succeeded at step 12. The run's last action is add_deadline at step 18. In 19 of 19 good runs submit_filing follows pay_fee. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\"",
           "evidence": [
             {
               "position": 12,
@@ -4336,7 +4532,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",
@@ -4582,14 +4778,14 @@
         "name": "filing_status",
         "actor": "FilingClerk"
       },
-      "cause": "filing_status ran at step 2 without get_matter before it. In 22 of 22 good runs get_matter comes first. The instructions good runs of this agent ran under say: \"Look the matter up with get_matter.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
+      "cause": "filing_status ran at step 2 without get_matter before it. In 21 of 21 good runs get_matter comes first. The instructions good runs of this agent ran under say: \"Look the matter up with get_matter.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without get_matter",
           "position": 2,
           "strength": "soft",
-          "summary": "filing_status ran at step 2 without get_matter before it. In 22 of 22 good runs get_matter comes first. The instructions good runs of this agent ran under say: \"Look the matter up with get_matter.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 2 without get_matter before it. In 21 of 21 good runs get_matter comes first. The instructions good runs of this agent ran under say: \"Look the matter up with get_matter.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -4605,7 +4801,7 @@
           "about": "without fetch_document",
           "position": 2,
           "strength": "soft",
-          "summary": "filing_status ran at step 2 without fetch_document before it. In 22 of 22 good runs fetch_document comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 2 without fetch_document before it. In 21 of 21 good runs fetch_document comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -4621,7 +4817,7 @@
           "about": "without validate_pdf",
           "position": 2,
           "strength": "soft",
-          "summary": "filing_status ran at step 2 without validate_pdf before it. In 22 of 22 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 2 without validate_pdf before it. In 21 of 21 good runs validate_pdf comes first. The instructions good runs of this agent ran under say: \"Fetch the document with fetch_document and run validate_pdf on it before you file it.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -4637,7 +4833,7 @@
           "about": "without quote_fee",
           "position": 2,
           "strength": "soft",
-          "summary": "filing_status ran at step 2 without quote_fee before it. In 20 of 22 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 2 without quote_fee before it. In 19 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -4653,7 +4849,7 @@
           "about": "without pay_fee",
           "position": 2,
           "strength": "soft",
-          "summary": "filing_status ran at step 2 without pay_fee before it. In 20 of 22 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 2 without pay_fee before it. In 19 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -4669,7 +4865,7 @@
           "about": "without submit_filing",
           "position": 2,
           "strength": "soft",
-          "summary": "filing_status ran at step 2 without submit_filing before it. In 22 of 22 good runs submit_filing comes first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 2 without submit_filing before it. In 21 of 21 good runs submit_filing comes first. The instructions good runs of this agent ran under say: \"After submit_filing, use filing_status until the filing is accepted.\" Going by its name, filing_status changes nothing, so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 2,
@@ -4684,7 +4880,7 @@
           "rule": "ended_early",
           "position": 2,
           "strength": "soft",
-          "summary": "The run stopped after filing_status at step 2. 92% of good runs go on to add_deadline.",
+          "summary": "The run stopped after filing_status at step 2. 91% of good runs go on to add_deadline.",
           "evidence": [
             {
               "position": 2,
@@ -4700,7 +4896,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": 2,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "SAME",
@@ -4930,14 +5126,14 @@
         "name": "submit_filing",
         "actor": "FilingClerk"
       },
-      "cause": "submit_filing ran at step 8 without quote_fee before it. In 20 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+      "cause": "submit_filing ran at step 8 without quote_fee before it. In 19 of 20 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
       "signals": [
         {
           "rule": "prerequisite_skipped",
           "about": "without quote_fee",
           "position": 8,
           "strength": "soft",
-          "summary": "submit_filing ran at step 8 without quote_fee before it. In 20 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "submit_filing ran at step 8 without quote_fee before it. In 19 of 20 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -4953,7 +5149,7 @@
           "about": "without pay_fee",
           "position": 8,
           "strength": "soft",
-          "summary": "submit_filing ran at step 8 without pay_fee before it. In 20 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "submit_filing ran at step 8 without pay_fee before it. In 19 of 20 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 8,
@@ -4969,7 +5165,7 @@
           "about": "without quote_fee",
           "position": 10,
           "strength": "soft",
-          "summary": "filing_status ran at step 10 without quote_fee before it. In 20 of 22 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 10 without quote_fee before it. In 19 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -4985,7 +5181,7 @@
           "about": "without pay_fee",
           "position": 10,
           "strength": "soft",
-          "summary": "filing_status ran at step 10 without pay_fee before it. In 20 of 22 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "filing_status ran at step 10 without pay_fee before it. In 19 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 10,
@@ -5001,7 +5197,7 @@
           "about": "without quote_fee",
           "position": 12,
           "strength": "soft",
-          "summary": "serve_party ran at step 12 without quote_fee before it. In 20 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "serve_party ran at step 12 without quote_fee before it. In 19 of 20 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -5017,7 +5213,7 @@
           "about": "without pay_fee",
           "position": 12,
           "strength": "soft",
-          "summary": "serve_party ran at step 12 without pay_fee before it. In 20 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "serve_party ran at step 12 without pay_fee before it. In 19 of 20 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 12,
@@ -5033,7 +5229,7 @@
           "about": "without quote_fee",
           "position": 14,
           "strength": "soft",
-          "summary": "add_deadline ran at step 14 without quote_fee before it. In 20 of 21 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "add_deadline ran at step 14 without quote_fee before it. In 19 of 20 good runs quote_fee comes first. The instructions good runs of this agent ran under ask for quote_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 14,
@@ -5049,7 +5245,7 @@
           "about": "without pay_fee",
           "position": 14,
           "strength": "soft",
-          "summary": "add_deadline ran at step 14 without pay_fee before it. In 20 of 21 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
+          "summary": "add_deadline ran at step 14 without pay_fee before it. In 19 of 20 good runs pay_fee comes first. The instructions good runs of this agent ran under ask for pay_fee only in some cases (\"Ask quote_fee for the court fee and pay exactly that with pay_fee before submit_filing, unless the matter has a fee waiver.\"), so this alone is not counted as a failure.",
           "evidence": [
             {
               "position": 14,
@@ -5065,7 +5261,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": 8,
         "sameSteps": false,
-        "poolSize": 24,
+        "poolSize": 23,
         "rows": [
           {
             "op": "SAME",
@@ -5253,14 +5449,14 @@
         "name": "filing_status",
         "actor": "FilingClerk"
       },
-      "cause": "serve_party never ran after pay_fee succeeded at step 10. The run's last action is filing_status at step 14. In 20 of 20 good runs serve_party follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\" The run still reported success.",
+      "cause": "serve_party never ran after pay_fee succeeded at step 10. The run's last action is filing_status at step 14. In 19 of 19 good runs serve_party follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\" The run still reported success.",
       "signals": [
         {
           "rule": "follow_up_missing",
           "about": "no serve_party",
           "position": 14,
           "strength": "hard",
-          "summary": "serve_party never ran after pay_fee succeeded at step 10. The run's last action is filing_status at step 14. In 20 of 20 good runs serve_party follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\"",
+          "summary": "serve_party never ran after pay_fee succeeded at step 10. The run's last action is filing_status at step 14. In 19 of 19 good runs serve_party follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\"",
           "evidence": [
             {
               "position": 10,
@@ -5276,7 +5472,7 @@
           "about": "no add_deadline",
           "position": 14,
           "strength": "hard",
-          "summary": "add_deadline never ran after pay_fee succeeded at step 10. The run's last action is filing_status at step 14. In 20 of 20 good runs add_deadline follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\"",
+          "summary": "add_deadline never ran after pay_fee succeeded at step 10. The run's last action is filing_status at step 14. In 19 of 19 good runs add_deadline follows pay_fee. The instructions good runs of this agent ran under say: \"Then serve every party on the matter with serve_party and call add_deadline for the response date, 21 days after the filing date.\"",
           "evidence": [
             {
               "position": 10,
@@ -5292,7 +5488,7 @@
         "goodRunId": "cc4a930b055c85a11507751db4b710ed",
         "position": null,
         "sameSteps": false,
-        "poolSize": 25,
+        "poolSize": 24,
         "rows": [
           {
             "op": "SAME",

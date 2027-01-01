@@ -1,7 +1,7 @@
 {
   "source": "samples/lab-thin.json (trajectdb-spans, 29 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T22:20:41.026Z",
+  "checkedAt": "2027-01-01T09:17:18.790Z",
   "summary": {
     "runs": 29,
     "failed": 2,

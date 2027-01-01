@@ -1,7 +1,7 @@
 {
   "source": "samples/filing-thin.json (otlp, 37 runs)",
   "trajectdb": "http://127.0.0.1:47461",
-  "checkedAt": "2026-12-31T22:20:51.315Z",
+  "checkedAt": "2027-01-01T09:17:30.298Z",
   "summary": {
     "runs": 37,
     "failed": 1,
