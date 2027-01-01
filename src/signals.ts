@@ -1171,8 +1171,8 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       if (source.lookup !== true && fromReply && fromReply.support >= 0.9 * fromReply.total) continue;
       strayAt.add(lost.position);
       const field = name.slice(lost.step.length + 1);
-      // A lookup given a name that is nowhere earlier can be the agent reading one out of what it
-      // was told: an airport for a city, a function for a symptom. A figure or a reference cannot.
+      // A lookup given a name or a date that is nowhere earlier can be the agent working one out from
+      // what it was told: an airport for a city, the day after tomorrow. A figure or a reference cannot.
       const aName = source.lookup === true && !/^-?\d+(\.\d+)?$/.test(lost.value) && referencesIn(lost.value).length === 0;
       signals.push({
         rule: "unsourced_value",
@@ -1182,7 +1182,7 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         summary: `${lost.step} was given ${field} ${lost.value} at step ${lost.position}. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. ` +
           `In ${usual.support} of ${usual.total} good runs the ${field} given to ${lost.step} is in one of those.` +
           (lost.workedOut !== undefined ? ` It is ${lost.workedOut}, and the run had been given ${/ and | less /.test(lost.workedOut) ? "both figures" : "that figure"}, so it may have been worked out; this alone is not counted as a failure.` :
-          aName ? ` ${lost.step} only looks something up, and an agent can rightly work a name out from what it was told, so this alone is not counted as a failure.` :
+          aName ? ` ${lost.step} only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.` :
           usual.total >= MIN_POOL_VALUES ? "" : ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`),
         evidence: [{ position: lost.position, field: "args", quote: clip(run.steps.find((step) => step.position === lost.position)?.args ?? "") }],
         query: `SELECT ${columns(run, "tool_name", "tool_args", "tool_result")} FROM spans WHERE trace_id = ${lit(run.id)} AND (tool_name = ${lit(lost.step)} OR tool_result LIKE ${lit(`%${lost.value}%`)}) ORDER BY start_ns`

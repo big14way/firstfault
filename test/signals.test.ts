@@ -662,7 +662,7 @@ test("where a call's values come from: a reply the run had received, the user's 
   assert.equal(valueSources(comma).get("issue_refund.amount")?.fromReply, true);
 });
 
-test("a lookup given a figure or a reference that is in nothing the run had is a failure; a name is unsure", () => {
+test("a lookup given a figure or a reference that is in nothing the run had is a failure; a name or a date is unsure", () => {
   const job = (id: string, asked: string, unit: string, level: number, read = level, site = "north"): Run => {
     const r = run(id, ["read_gauge", "work_out", "reset_unit"], { task: `Please service unit ${asked}.` });
     Object.assign(r.steps[0]!, { args: `{"unit":"${unit}"}`, result: `{"unit":"${unit}","level":${level},"site":"north"}` });
@@ -684,7 +684,7 @@ test("a lookup given a figure or a reference that is in nothing the run had is a
   // A name no reply gave: an agent can read one out of what it was told, so the run is unsure.
   const name = from(job("w", "U-2001", "U-2001", 44, 44, "south"));
   assert.deepEqual(name.map((signal) => [signal.about, signal.strength, signal.position]), [["site from nowhere", "soft", 2]]);
-  assert.match(name[0]!.summary, /work_out only looks something up, and an agent can rightly work a name out from what it was told, so this alone is not counted as a failure\.$/);
+  assert.match(name[0]!.summary, /work_out only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure\.$/);
 });
 
 test("a value given to a changing call that is nowhere earlier in the run is a failure when good runs always pass on a reply's value", () => {
