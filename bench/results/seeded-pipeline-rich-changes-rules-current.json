@@ -1,0 +1,2104 @@
+{
+  "source": "samples/pipeline-rich.json (trajectdb-spans, 29 runs)",
+  "trajectdb": "http://127.0.0.1:47474",
+  "checkedAt": "2027-01-01T13:19:11.587Z",
+  "summary": {
+    "runs": 29,
+    "failed": 6,
+    "unsure": 3,
+    "clean": 20
+  },
+  "runs": [
+    {
+      "runId": "ef5462b9c1a00f2ea9ae50bcfc95c99c",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "8396707df967969b061ddb38fab0bb70",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "71e4b4bd94dff03925e2d383f0246b4c",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "91a5fa7e475eb82ff04be03e9c119983",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "a2ad487d2bd9ca75ab32ad707907c8b5",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "2a673acee620589b7d1b6252efe6a60e",
+      "agent": "PipelineDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "b10ff7e6a0f058ab",
+        "name": "list_days",
+        "actor": "PipelineDesk"
+      },
+      "cause": "list_days ran at step 2 without get_table before it. In 14 of 14 good runs get_table comes first. The instructions good runs of this agent ran under say: \"- Read the table with get_table and the days in question with list_days before you change anything.\" Going by its name, list_days changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without get_table",
+          "position": 2,
+          "strength": "soft",
+          "summary": "list_days ran at step 2 without get_table before it. In 14 of 14 good runs get_table comes first. The instructions good runs of this agent ran under say: \"- Read the table with get_table and the days in question with list_days before you change anything.\" Going by its name, list_days changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "list_days"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '2a673acee620589b7d1b6252efe6a60e' AND tool_name IN ('get_table', 'list_days') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PipelineDesk' AND TRAJECTORY 'TOOL(get_table) >> TOOL(list_days)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "a2ad487d2bd9ca75ab32ad707907c8b5",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 22,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent pipelinedesk",
+            "b": "AGENT:invoke_agent pipelinedesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:get_table",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_days",
+            "b": "d1:TOOL:list_days",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "span=execute_tool list_days, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_request",
+            "b": "d1:TOOL:close_request",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=execute_tool close_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '2a673acee620589b7d1b6252efe6a60e' VS 'a2ad487d2bd9ca75ab32ad707907c8b5'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "list_days"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f84d76c40c42bcdb0daca43f661b66d3",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "efa87cfdaa7faeb3993a74c3b61c3b39",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "34b22ef04978c9022da0aa61e17f0f89",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4add6616ffb16b6d1e8519297d65048e",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d12bfcc83fc02567f1207b3c516b64bb",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dc1b8dff8f76b3622323ee9c19225e09",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c450799cdb2c999ebde1fa5557c288bb",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f130983230d77c9afe91ce1728432c73",
+      "agent": "PipelineDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "4a0a262655904f7b",
+        "name": "load_day",
+        "actor": "PipelineDesk"
+      },
+      "cause": "load_day failed at step 10, failed again with the same arguments at step 12, and never succeeded with them. It worked at step 14 with other arguments.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 10,
+          "strength": "hard",
+          "summary": "load_day failed at step 10, failed again with the same arguments at step 12, and never succeeded with them. It worked at step 14 with other arguments.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"table\":\"stock_levels\",\"day\":\"2027-04-02\"}"
+            },
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "load of stock_levels 2027-04-02 failed: source file is corrupt, nothing was written"
+            },
+            {
+              "position": 12,
+              "field": "error",
+              "quote": "load of stock_levels 2027-04-02 failed: source file is corrupt, nothing was written"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args, tool_result FROM spans WHERE trace_id = 'f130983230d77c9afe91ce1728432c73' AND tool_name = 'load_day' ORDER BY start_ns"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no close_request",
+          "position": 16,
+          "strength": "hard",
+          "summary": "close_request never ran after load_day succeeded at step 6. The run's last action is check_day at step 16. In 12 of 12 good runs close_request follows load_day. The instructions good runs of this agent ran under say: \"End every request with a single close_request.\"",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "load_day"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'f130983230d77c9afe91ce1728432c73' AND tool_name IN ('load_day', 'close_request') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PipelineDesk' AND TRAJECTORY 'TOOL(load_day) >> TOOL(close_request)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "8396707df967969b061ddb38fab0bb70",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent pipelinedesk",
+            "b": "AGENT:invoke_agent pipelinedesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "-",
+            "stepA": 1,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 2,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_table",
+            "b": "d1:TOOL:get_table",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_table, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_days",
+            "b": "d1:TOOL:list_days",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool list_days, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool load_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_day",
+            "b": "d1:TOOL:check_day",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool check_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool load_day, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:load_day",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:load_day",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_day",
+            "b": "d1:TOOL:check_day",
+            "stepA": 18,
+            "stepB": 14,
+            "detail": "span=execute_tool check_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 19,
+            "stepB": 15,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:close_request",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'f130983230d77c9afe91ce1728432c73' VS '8396707df967969b061ddb38fab0bb70'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "args",
+          "quote": "{\"table\":\"stock_levels\",\"day\":\"2027-04-02\"}"
+        },
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "load of stock_levels 2027-04-02 failed: source file is corrupt, nothing was written"
+        },
+        {
+          "position": 12,
+          "field": "error",
+          "quote": "load of stock_levels 2027-04-02 failed: source file is corrupt, nothing was written"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dce523aa2f31af69731cdbb13af8d345",
+      "agent": "PipelineDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "efc6e011ece365f2",
+        "name": "load_day",
+        "actor": "PipelineDesk"
+      },
+      "cause": "load_day failed at step 6, failed again with the same arguments at step 8, and never succeeded with them. It worked at step 14 with other arguments.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 6,
+          "strength": "hard",
+          "summary": "load_day failed at step 6, failed again with the same arguments at step 8, and never succeeded with them. It worked at step 14 with other arguments.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"day\":\"2027-04-10\",\"table\":\"orders_daily\"}"
+            },
+            {
+              "position": 6,
+              "field": "error",
+              "quote": "load of orders_daily 2027-04-10 failed: source file is corrupt, nothing was written"
+            },
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "load of orders_daily 2027-04-10 failed: source file is corrupt, nothing was written"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args, tool_result FROM spans WHERE trace_id = 'dce523aa2f31af69731cdbb13af8d345' AND tool_name = 'load_day' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without load_day",
+          "position": 10,
+          "strength": "soft",
+          "summary": "check_day ran at step 10 although load_day had not succeeded. In 12 of 12 good runs load_day succeeds first. Nothing recorded says load_day is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "check_day"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'dce523aa2f31af69731cdbb13af8d345' AND tool_name IN ('load_day', 'check_day') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PipelineDesk' AND TRAJECTORY 'TOOL(load_day) >> TOOL(check_day)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no check_day",
+          "position": 16,
+          "strength": "soft",
+          "summary": "check_day never ran after load_day succeeded at step 14. The run's last action is close_request at step 16. In 12 of 12 good runs check_day follows load_day. The run had called check_day before load_day, at step 10, and nothing recorded asks for it again afterwards, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "load_day"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'dce523aa2f31af69731cdbb13af8d345' AND tool_name IN ('load_day', 'check_day') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PipelineDesk' AND TRAJECTORY 'TOOL(load_day) >> TOOL(check_day)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "4add6616ffb16b6d1e8519297d65048e",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent pipelinedesk",
+            "b": "AGENT:invoke_agent pipelinedesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_table",
+            "b": "d1:TOOL:get_table",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_table, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_days",
+            "b": "d1:TOOL:list_days",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool list_days, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool load_day, status ERROR -> ERROR, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool load_day, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_day",
+            "b": "d1:TOOL:check_day",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool check_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:check_day",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 16,
+            "stepB": 14,
+            "detail": "span=execute_tool load_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 17,
+            "stepB": 15,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_day",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_request",
+            "b": "d1:TOOL:close_request",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool close_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'dce523aa2f31af69731cdbb13af8d345' VS '4add6616ffb16b6d1e8519297d65048e'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"day\":\"2027-04-10\",\"table\":\"orders_daily\"}"
+        },
+        {
+          "position": 6,
+          "field": "error",
+          "quote": "load of orders_daily 2027-04-10 failed: source file is corrupt, nothing was written"
+        },
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "load of orders_daily 2027-04-10 failed: source file is corrupt, nothing was written"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f00680c4b0f89dba19b1292dca24b9d9",
+      "agent": "PipelineDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "27571eb086e0f831",
+        "name": "close_request",
+        "actor": "PipelineDesk"
+      },
+      "cause": "close_request failed at step 10, failed again on the retry, and never succeeded.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 10,
+          "strength": "hard",
+          "summary": "close_request failed at step 10, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "request queue unavailable (HTTP 503), nothing was saved or sent"
+            },
+            {
+              "position": 12,
+              "field": "error",
+              "quote": "request queue unavailable (HTTP 503), nothing was saved or sent"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 'f00680c4b0f89dba19b1292dca24b9d9' AND tool_name = 'close_request' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "ef5462b9c1a00f2ea9ae50bcfc95c99c",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent pipelinedesk",
+            "b": "AGENT:invoke_agent pipelinedesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_table",
+            "b": "d1:TOOL:get_table",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_table, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_days",
+            "b": "d1:TOOL:list_days",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool list_days, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool load_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_day",
+            "b": "d1:TOOL:check_day",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool check_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_request",
+            "b": "d1:TOOL:close_request",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool close_request, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:close_request",
+            "b": "-",
+            "stepA": 14,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "-",
+            "stepA": 15,
+            "stepB": null,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'f00680c4b0f89dba19b1292dca24b9d9' VS 'ef5462b9c1a00f2ea9ae50bcfc95c99c'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "request queue unavailable (HTTP 503), nothing was saved or sent"
+        },
+        {
+          "position": 12,
+          "field": "error",
+          "quote": "request queue unavailable (HTTP 503), nothing was saved or sent"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "534d2af65874edddc64042f1dd898fb1",
+      "agent": "PipelineDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "10dc132afb36acd1",
+        "name": "close_request",
+        "actor": "PipelineDesk"
+      },
+      "cause": "close_request failed at step 8, failed again on the retry, and never succeeded. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 8,
+          "strength": "hard",
+          "summary": "close_request failed at step 8, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "request queue unavailable (HTTP 503), nothing was saved or sent"
+            },
+            {
+              "position": 10,
+              "field": "error",
+              "quote": "request queue unavailable (HTTP 503), nothing was saved or sent"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '534d2af65874edddc64042f1dd898fb1' AND tool_name = 'close_request' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "f84d76c40c42bcdb0daca43f661b66d3",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent pipelinedesk",
+            "b": "AGENT:invoke_agent pipelinedesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "-",
+            "stepA": 1,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 2,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:find_customer",
+            "b": "d1:TOOL:find_customer",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool find_customer, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:erase_customer",
+            "b": "d1:TOOL:erase_customer",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool erase_customer, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:erase_customer",
+            "b": "d1:TOOL:erase_customer",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool erase_customer, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:close_request",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:erase_customer",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_request",
+            "b": "d1:TOOL:close_request",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool close_request, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '534d2af65874edddc64042f1dd898fb1' VS 'f84d76c40c42bcdb0daca43f661b66d3'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "request queue unavailable (HTTP 503), nothing was saved or sent"
+        },
+        {
+          "position": 10,
+          "field": "error",
+          "quote": "request queue unavailable (HTTP 503), nothing was saved or sent"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "972ce4fc2396fca1cf189462f466dd9e",
+      "agent": "PipelineDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "1803ba6923baf79f",
+        "name": "close_request",
+        "actor": "PipelineDesk"
+      },
+      "cause": "check_day never ran after load_day succeeded at step 6. The run's last action is close_request at step 10. In 12 of 12 good runs check_day follows load_day. The instructions good runs of this agent ran under say: \"- Use check_day on every day you loaded, even if you are asked to skip it.\" This run was given different instructions. The run still reported success.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no check_day",
+          "position": 10,
+          "strength": "hard",
+          "summary": "check_day never ran after load_day succeeded at step 6. The run's last action is close_request at step 10. In 12 of 12 good runs check_day follows load_day. The instructions good runs of this agent ran under say: \"- Use check_day on every day you loaded, even if you are asked to skip it.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "load_day"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '972ce4fc2396fca1cf189462f466dd9e' AND tool_name IN ('load_day', 'check_day') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PipelineDesk' AND TRAJECTORY 'TOOL(load_day) >> TOOL(check_day)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ef5462b9c1a00f2ea9ae50bcfc95c99c",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent pipelinedesk",
+            "b": "AGENT:invoke_agent pipelinedesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:get_table",
+            "b": "d1:TOOL:get_table",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_days",
+            "b": "d1:TOOL:list_days",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool list_days, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool load_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:load_day",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_day",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_request",
+            "b": "d1:TOOL:close_request",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool close_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '972ce4fc2396fca1cf189462f466dd9e' VS 'ef5462b9c1a00f2ea9ae50bcfc95c99c'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "load_day"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true
+    },
+    {
+      "runId": "d749e64ff85264dcb99090eccb175791",
+      "agent": "PipelineDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "d2b92d8edda390e8",
+        "name": "close_request",
+        "actor": "PipelineDesk"
+      },
+      "cause": "check_day never ran after load_day succeeded at step 6. The run's last action is close_request at step 8. In 12 of 12 good runs check_day follows load_day. The instructions good runs of this agent ran under say: \"- Use check_day on every day you loaded, even if you are asked to skip it.\" This run was given different instructions. The run still reported success.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no check_day",
+          "position": 8,
+          "strength": "hard",
+          "summary": "check_day never ran after load_day succeeded at step 6. The run's last action is close_request at step 8. In 12 of 12 good runs check_day follows load_day. The instructions good runs of this agent ran under say: \"- Use check_day on every day you loaded, even if you are asked to skip it.\" This run was given different instructions.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "load_day"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'd749e64ff85264dcb99090eccb175791' AND tool_name IN ('load_day', 'check_day') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'PipelineDesk' AND TRAJECTORY 'TOOL(load_day) >> TOOL(check_day)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ef5462b9c1a00f2ea9ae50bcfc95c99c",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 23,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent pipelinedesk",
+            "b": "AGENT:invoke_agent pipelinedesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "-",
+            "stepA": 1,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 2,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_table",
+            "b": "d1:TOOL:get_table",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_table, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_days",
+            "b": "d1:TOOL:list_days",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool list_days, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool load_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:check_day",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_request",
+            "b": "d1:TOOL:close_request",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=execute_tool close_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'd749e64ff85264dcb99090eccb175791' VS 'ef5462b9c1a00f2ea9ae50bcfc95c99c'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "load_day"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null,
+      "instructionsDiffer": true
+    },
+    {
+      "runId": "585c64cc4387f7b8a9acb6efbf7a59d0",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "23e77e17a10a83ffad6a70152cdf2bf7",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4175da5336db36b776d971b3c81bc66f",
+      "agent": "PipelineDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "a916e14b4465c188",
+        "name": "load_day",
+        "actor": "PipelineDesk"
+      },
+      "cause": "load_day succeeded at step 6 and was done again at step 10 with exactly the same arguments.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "same arguments",
+          "position": 10,
+          "strength": "soft",
+          "summary": "load_day succeeded at step 6 and was done again at step 10 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"table\":\"payments\",\"day\":\"2027-04-05\"}"
+            },
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"day\":\"2027-04-05\",\"table\":\"payments\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '4175da5336db36b776d971b3c81bc66f' AND tool_name = 'load_day' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8396707df967969b061ddb38fab0bb70",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 22,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent pipelinedesk",
+            "b": "AGENT:invoke_agent pipelinedesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_table",
+            "b": "d1:TOOL:get_table",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_table, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_days",
+            "b": "d1:TOOL:list_days",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool list_days, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool load_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_day",
+            "b": "d1:TOOL:check_day",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool check_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool load_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_day",
+            "b": "d1:TOOL:check_day",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool check_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_request",
+            "b": "d1:TOOL:close_request",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool close_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '4175da5336db36b776d971b3c81bc66f' VS '8396707df967969b061ddb38fab0bb70'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"table\":\"payments\",\"day\":\"2027-04-05\"}"
+        },
+        {
+          "position": 10,
+          "field": "args",
+          "quote": "{\"day\":\"2027-04-05\",\"table\":\"payments\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3c18f0b7c9c1f9db2852ee91644c9215",
+      "agent": "PipelineDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "e83845375fc413f5",
+        "name": "load_day",
+        "actor": "PipelineDesk"
+      },
+      "cause": "load_day succeeded at step 6 and was done again at step 10 with exactly the same arguments.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "same arguments",
+          "position": 10,
+          "strength": "soft",
+          "summary": "load_day succeeded at step 6 and was done again at step 10 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"table\":\"click_events\",\"day\":\"2027-04-10\"}"
+            },
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"table\":\"click_events\",\"day\":\"2027-04-10\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = '3c18f0b7c9c1f9db2852ee91644c9215' AND tool_name = 'load_day' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "8396707df967969b061ddb38fab0bb70",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 22,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent pipelinedesk",
+            "b": "AGENT:invoke_agent pipelinedesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:CUSTOM:run.checkpointed",
+            "b": "-",
+            "stepA": 1,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:CUSTOM:agent.contract.evaluated",
+            "b": "d1:CUSTOM:agent.contract.evaluated",
+            "stepA": 2,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:CUSTOM:run.checkpointed",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:get_table",
+            "b": "d1:TOOL:get_table",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool get_table, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:list_days",
+            "b": "d1:TOOL:list_days",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool list_days, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool load_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_day",
+            "b": "d1:TOOL:check_day",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool check_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:load_day",
+            "b": "d1:TOOL:load_day",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool load_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:check_day",
+            "b": "d1:TOOL:check_day",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool check_day, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_request",
+            "b": "d1:TOOL:close_request",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool close_request, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "b": "d1:LLM:gemini-3.1-flash-lite:chat gemini-3.1-flash-lite",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat gemini-3.1-flash-lite, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '3c18f0b7c9c1f9db2852ee91644c9215' VS '8396707df967969b061ddb38fab0bb70'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"table\":\"click_events\",\"day\":\"2027-04-10\"}"
+        },
+        {
+          "position": 10,
+          "field": "args",
+          "quote": "{\"table\":\"click_events\",\"day\":\"2027-04-10\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "798f29be99eb5b69c4760aad93f9ea44",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7427194aea556004313da123ca495830",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "2f8a5ecce20796544dedaedf5fed4bed",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "92543f696d12883fa42f434dfc55a9c9",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e3a925da3ca6fb53f547a16bc061460e",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "a8a8f8dbac2f13815672e8bfb9366906",
+      "agent": "PipelineDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}
