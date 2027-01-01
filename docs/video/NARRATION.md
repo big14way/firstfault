@@ -1,8 +1,6 @@
 # Firstfault demo video: narration
 
-Watch it: [youtu.be/lcy_8PljfNs](https://youtu.be/lcy_8PljfNs), 2 minutes 25 seconds. That upload is the first cut, made when six outside agents had been checked.
-
-The table below is the current cut, 2 minutes 30 seconds: the same scenes, with the results slide and its narration (s6) brought up to the ten agents and the benchmark runs kept aside to the end.
+Watch it: [youtu.be/vSbNexSd7HM](https://youtu.be/vSbNexSd7HM), 2 minutes 30 seconds.
 
 The narration is an AI voice (en-US-AndrewNeural at +6%), with captions. Every terminal scene replays lines the command really printed, with lines selected and waits shortened (`make-schedules.js`); the page scenes are screen recordings of the report the demo writes and of Future AGI's platform. `scenes.json` lists what was recorded and `demo.json` is the cut. The recorder, the cutting script and the recordings themselves are not in this repository.
 
