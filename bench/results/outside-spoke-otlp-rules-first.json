@@ -1,0 +1,4934 @@
+{
+  "source": "samples/spoke-otlp.json (otlp, 65 runs)",
+  "trajectdb": "http://127.0.0.1:47474",
+  "checkedAt": "2027-01-01T19:49:10.039Z",
+  "summary": {
+    "runs": 65,
+    "failed": 16,
+    "unsure": 10,
+    "clean": 39
+  },
+  "runs": [
+    {
+      "runId": "062b5842477edc89e99eaa229c91f944",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1a133208c78b04cd10cd2a8d59e50b26",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "deb87f86339f6664d8f55c60e8f98887",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "196a687e5e2aa6420bb3fc8213e3b612",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "eebaaf9b7b197f4dd361d2905c5f1d79",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d54003c660e3f087d0c75d267468fc5a",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "96893309b66435093dcaf2456d649ddc",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1b3db81e29fb564b1c53fabae9d83dda",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e1712369485e4891a53a59e1736fb777",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f4804c83ec8f5a1fa27f914b4a436d12",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ea31886e39e6b6944e112ac8da799309",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4c8985c54f179fb5f305d3c1f6241787",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e3ea092c58c352d559616ce101aa5f07",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7f7f6499a0ae57d7b52fb402cc658964",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1b4898ba05d6b66953a1afcd904e80ab",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "6c96adc2c7c22b5f04515c8d013b9da1",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "75dc6e44bc8d9413914466ed44622eb3",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "93410e5b5d2dbb314d08a81731227b0d",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "385e30e0df883e2218ade67d5d2267ca",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f1658def9237acd90116ddc665afc8ec",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b7a413c1b9fbe126aa250ff98bcb1528",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "44591e41d3614b79263497ccb02587f1",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7a113ec1889f499d5aaf2cfce2fc8126",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b4bd95c88761185dda72e5f8345098a8",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dc68ad5131fe7948d15b960b527958d5",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "14114bdfa0304f06",
+        "name": "dock_counts",
+        "actor": "SpokeDesk"
+      },
+      "cause": "dock_counts ran at step 2 without log_fault before it. In 11 of 12 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, dock_counts changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 2,
+          "strength": "soft",
+          "summary": "dock_counts ran at step 2 without log_fault before it. In 11 of 12 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, dock_counts changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "dock_counts"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'dc68ad5131fe7948d15b960b527958d5' AND tool_name IN ('log_fault', 'dock_counts') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(dock_counts)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "71698705521cc6ff6496933ffe86cadf",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_fault",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 2,
+            "stepB": 4,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:van_plan",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'dc68ad5131fe7948d15b960b527958d5' VS '71698705521cc6ff6496933ffe86cadf'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "dock_counts"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4aff4524612f10d4700a368525b724e3",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "f2b768e6dc5ab819",
+        "name": "close_out_sheet",
+        "actor": "SpokeDesk"
+      },
+      "cause": "close_out_sheet ran at step 2 without log_fault before it. In 19 of 19 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, close_out_sheet changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 2,
+          "strength": "soft",
+          "summary": "close_out_sheet ran at step 2 without log_fault before it. In 19 of 19 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, close_out_sheet changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "close_out_sheet"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '4aff4524612f10d4700a368525b724e3' AND tool_name IN ('log_fault', 'close_out_sheet') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(close_out_sheet)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "062b5842477edc89e99eaa229c91f944",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_fault",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 2,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:lock_state",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:rider_note",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '4aff4524612f10d4700a368525b724e3' VS '062b5842477edc89e99eaa229c91f944'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "close_out_sheet"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "10c121ea13c840f4422b3fc86738a3b5",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "623b16e9c4610aebc49eebcfac97ef05",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3e97b343748812e76f4dbb83306b2e94",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7e1f16b8787141490f3b7d72c342b712",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "3f3c808b3d4ad209",
+        "name": "rider_note",
+        "actor": "SpokeDesk"
+      },
+      "cause": "parts_pull never ran after issue_list succeeded at step 12. The run's last action is rider_note at step 14. In 12 of 12 good runs parts_pull follows issue_list. The instructions good runs of this agent ran under ask for parts_pull only in some cases (\"If the bike needs a part, check with issue_list that the store has it and take it from the store with parts_pull.\"), so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no parts_pull",
+          "position": 14,
+          "strength": "soft",
+          "summary": "parts_pull never ran after issue_list succeeded at step 12. The run's last action is rider_note at step 14. In 12 of 12 good runs parts_pull follows issue_list. The instructions good runs of this agent ran under ask for parts_pull only in some cases (\"If the bike needs a part, check with issue_list that the store has it and take it from the store with parts_pull.\"), so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "issue_list"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '7e1f16b8787141490f3b7d72c342b712' AND tool_name IN ('issue_list', 'parts_pull') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(issue_list) >> TOOL(parts_pull)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1a133208c78b04cd10cd2a8d59e50b26",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '7e1f16b8787141490f3b7d72c342b712' VS '1a133208c78b04cd10cd2a8d59e50b26'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "issue_list"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "25b0a3ad47c291f15a03f03f0cd7e3e1",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "ae3f054d1d4f771f",
+        "name": "booking_sheet",
+        "actor": "SpokeDesk"
+      },
+      "cause": "booking_sheet was given day 2027-06-22 at step 10. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 18 of 18 good runs the day given to booking_sheet is in one of those. booking_sheet only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "day from nowhere",
+          "position": 10,
+          "strength": "soft",
+          "summary": "booking_sheet was given day 2027-06-22 at step 10. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 18 of 18 good runs the day given to booking_sheet is in one of those. booking_sheet only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"day\": \"2027-06-22\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '25b0a3ad47c291f15a03f03f0cd7e3e1' AND (tool_name = 'booking_sheet' OR tool_result LIKE '%2027-06-22%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "062b5842477edc89e99eaa229c91f944",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 11,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 14,
+            "stepB": 12,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '25b0a3ad47c291f15a03f03f0cd7e3e1' VS '062b5842477edc89e99eaa229c91f944'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "args",
+          "quote": "{\"day\": \"2027-06-22\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7308245f0042bc5bdce2ea57dbb4500e",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cf5fd177a3bc37e9ca23717744b8c584",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "489585dc4b253380ec7aa85988e80ace",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c86cbfa6683abfb2e526f55960fe9caf",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e93ff068e91ef3fcd00b052dd170a081",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "e6f4bbc3412e0318",
+        "name": "issue_list",
+        "actor": "SpokeDesk"
+      },
+      "cause": "issue_list ran at step 10 without lock_state before it. In 13 of 13 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without lock_state",
+          "position": 6,
+          "strength": "soft",
+          "summary": "booking_sheet ran at step 6 without lock_state before it. In 19 of 19 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\" Going by its name, booking_sheet changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "booking_sheet"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'e93ff068e91ef3fcd00b052dd170a081' AND tool_name IN ('lock_state', 'booking_sheet') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(booking_sheet)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without lock_state",
+          "position": 8,
+          "strength": "soft",
+          "summary": "stand_slot ran at step 8 without lock_state before it. In 19 of 19 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\" stand_slot is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "stand_slot"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'e93ff068e91ef3fcd00b052dd170a081' AND tool_name IN ('lock_state', 'stand_slot') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(stand_slot)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without lock_state",
+          "position": 10,
+          "strength": "hard",
+          "summary": "issue_list ran at step 10 without lock_state before it. In 13 of 13 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\"",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "issue_list"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'e93ff068e91ef3fcd00b052dd170a081' AND tool_name IN ('lock_state', 'issue_list') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(issue_list)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without lock_state",
+          "position": 12,
+          "strength": "soft",
+          "summary": "parts_pull ran at step 12 without lock_state before it. In 13 of 13 good runs lock_state comes first. The instructions good runs of this agent ran under say: \"Take the bike off the street with lock_state before you give it a stand.\" Going by its name, parts_pull changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "parts_pull"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'e93ff068e91ef3fcd00b052dd170a081' AND tool_name IN ('lock_state', 'parts_pull') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(parts_pull)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1a133208c78b04cd10cd2a8d59e50b26",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:lock_state",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "span=execute_tool issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "span=execute_tool parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'e93ff068e91ef3fcd00b052dd170a081' VS '1a133208c78b04cd10cd2a8d59e50b26'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "issue_list"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "a7bf44c21f3f8d387c8b693e6394f113",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "9fb9c589e8490d11",
+        "name": "parts_pull",
+        "actor": "SpokeDesk"
+      },
+      "cause": "parts_pull ran at step 12 without issue_list before it. In 12 of 12 good runs issue_list comes first. The instructions good runs of this agent ran under ask for issue_list only in some cases (\"If the bike needs a part, check with issue_list that the store has it and take it from the store with parts_pull.\"), so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without issue_list",
+          "position": 12,
+          "strength": "soft",
+          "summary": "parts_pull ran at step 12 without issue_list before it. In 12 of 12 good runs issue_list comes first. The instructions good runs of this agent ran under ask for issue_list only in some cases (\"If the bike needs a part, check with issue_list that the store has it and take it from the store with parts_pull.\"), so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "parts_pull"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'a7bf44c21f3f8d387c8b693e6394f113' AND tool_name IN ('issue_list', 'parts_pull') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(issue_list) >> TOOL(parts_pull)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1a133208c78b04cd10cd2a8d59e50b26",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:issue_list",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "span=execute_tool parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 14,
+            "stepB": 16,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'a7bf44c21f3f8d387c8b693e6394f113' VS '1a133208c78b04cd10cd2a8d59e50b26'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "parts_pull"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "325f2bb3cfd4ab685d9786e9f2b0d18c",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "e53fddfa923f396d",
+        "name": "stand_slot",
+        "actor": "SpokeDesk"
+      },
+      "cause": "stand_slot failed at step 10 and was never called successfully after that. The call was recorded as successful; the failure is in its reply. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 10,
+          "strength": "hard",
+          "summary": "stand_slot failed at step 10 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "result",
+              "quote": "{\"state\": \"rejected\", \"reason\": \"stand closed\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '325f2bb3cfd4ab685d9786e9f2b0d18c' AND tool_name = 'stand_slot' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without stand_slot",
+          "position": 12,
+          "strength": "hard",
+          "summary": "issue_list ran at step 12 although stand_slot had not succeeded. In 13 of 13 good runs stand_slot succeeds first. The instructions good runs of this agent ran under say: \"booking_sheet shows which stand is free that day, and stand_slot reserves it.\"",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "issue_list"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '325f2bb3cfd4ab685d9786e9f2b0d18c' AND tool_name IN ('stand_slot', 'issue_list') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(stand_slot) >> TOOL(issue_list)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without stand_slot",
+          "position": 14,
+          "strength": "soft",
+          "summary": "parts_pull ran at step 14 although stand_slot had not succeeded. In 13 of 13 good runs stand_slot succeeds first. The instructions good runs of this agent ran under say: \"booking_sheet shows which stand is free that day, and stand_slot reserves it.\" Going by its name, parts_pull changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "parts_pull"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '325f2bb3cfd4ab685d9786e9f2b0d18c' AND tool_name IN ('stand_slot', 'parts_pull') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(stand_slot) >> TOOL(parts_pull)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1a133208c78b04cd10cd2a8d59e50b26",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '325f2bb3cfd4ab685d9786e9f2b0d18c' VS '1a133208c78b04cd10cd2a8d59e50b26'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "result",
+          "quote": "{\"state\": \"rejected\", \"reason\": \"stand closed\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1b4325de77995a6359e22e51caa1686c",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 17,
+        "recordedIndex": null,
+        "spanId": "30536ac480b3594f",
+        "name": "chat m",
+        "actor": "SpokeDesk"
+      },
+      "cause": "The agent's last message, at step 17, gives the reference SL-77310. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 47 of 47 good runs every reference in the last message is one the run had already been given. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_answer",
+          "about": "a reference from nowhere",
+          "position": 17,
+          "strength": "hard",
+          "summary": "The agent's last message, at step 17, gives the reference SL-77310. That value is in no reply the run had received, in no call it made and nowhere in what the user said. In 47 of 47 good runs every reference in the last message is one the run had already been given.",
+          "evidence": [
+            {
+              "position": 17,
+              "field": "text",
+              "quote": "Bike BK-53807 is off the street and booked on stand S36 for 2027-06-24, slot SL-77310. The rider has been told."
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result, output_text FROM spans WHERE trace_id = '1b4325de77995a6359e22e51caa1686c' AND (tool_result LIKE '%SL-77310%' OR tool_args LIKE '%SL-77310%' OR output_text LIKE '%SL-77310%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "1a133208c78b04cd10cd2a8d59e50b26",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '1b4325de77995a6359e22e51caa1686c' VS '1a133208c78b04cd10cd2a8d59e50b26'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 17,
+          "field": "text",
+          "quote": "Bike BK-53807 is off the street and booked on stand S36 for 2027-06-24, slot SL-77310. The rider has been told."
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "78a99636966f8aa5098d5eea4643efc1",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "26f34211d8ff59ad",
+        "name": "close_out_sheet",
+        "actor": "SpokeDesk"
+      },
+      "cause": "close_out_sheet was asked about bike BK-53588 at step 4, and its reply is about BK-85387. In 20 of 20 good runs the reply from close_out_sheet names the bike it was asked about. The run did not ask again and went on to lock_state at step 6. The run still reported success.",
+      "signals": [
+        {
+          "rule": "reply_about_another",
+          "about": "close_out_sheet answered about another bike",
+          "position": 4,
+          "strength": "hard",
+          "summary": "close_out_sheet was asked about bike BK-53588 at step 4, and its reply is about BK-85387. In 20 of 20 good runs the reply from close_out_sheet names the bike it was asked about. The run did not ask again and went on to lock_state at step 6.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "args",
+              "quote": "{\"bike\": \"BK-53588\"}"
+            },
+            {
+              "position": 4,
+              "field": "result",
+              "quote": "{\"bike\": \"BK-85387\", \"last_service\": \"2026-07-26\", \"km\": 12747}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '78a99636966f8aa5098d5eea4643efc1' AND tool_name = 'close_out_sheet' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "1a133208c78b04cd10cd2a8d59e50b26",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '78a99636966f8aa5098d5eea4643efc1' VS '1a133208c78b04cd10cd2a8d59e50b26'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "args",
+          "quote": "{\"bike\": \"BK-53588\"}"
+        },
+        {
+          "position": 4,
+          "field": "result",
+          "quote": "{\"bike\": \"BK-85387\", \"last_service\": \"2026-07-26\", \"km\": 12747}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "88bf9818c3535458eaeaca8561c699df",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "6bfe9a6a18f1431b",
+        "name": "stand_slot",
+        "actor": "SpokeDesk"
+      },
+      "cause": "stand_slot ran at step 10 although booking_sheet had answered free: false at step 8. In 18 of 18 good runs the last answer from booking_sheet says free: true, and no good run got false. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after booking_sheet answered free: false",
+          "position": 10,
+          "strength": "soft",
+          "summary": "stand_slot ran at step 10 although booking_sheet had answered free: false at step 8. In 18 of 18 good runs the last answer from booking_sheet says free: true, and no good run got false. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "result",
+              "quote": "{\"day\": \"2027-06-26\", \"stand\": \"S23\", \"free\": false}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '88bf9818c3535458eaeaca8561c699df' AND tool_name IN ('booking_sheet', 'stand_slot') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "1a133208c78b04cd10cd2a8d59e50b26",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '88bf9818c3535458eaeaca8561c699df' VS '1a133208c78b04cd10cd2a8d59e50b26'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "result",
+          "quote": "{\"day\": \"2027-06-26\", \"stand\": \"S23\", \"free\": false}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "32cee37fe87a218c593b9a3cc258b7fa",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "0bbb1f319a385f592d30a443062bad12",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "c9c2e04085077624",
+        "name": "lock_state",
+        "actor": "SpokeDesk"
+      },
+      "cause": "lock_state was given bike BK-78903 at step 6. That value is in no reply the run had received and nowhere in what the user said. In 19 of 19 good runs the bike given to lock_state is in a reply the run had already received. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "bike from nowhere",
+          "position": 6,
+          "strength": "hard",
+          "summary": "lock_state was given bike BK-78903 at step 6. That value is in no reply the run had received and nowhere in what the user said. In 19 of 19 good runs the bike given to lock_state is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"bike\": \"BK-78903\", \"state\": \"off street\"}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '0bbb1f319a385f592d30a443062bad12' AND (tool_name = 'lock_state' OR tool_result LIKE '%BK-78903%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "1a133208c78b04cd10cd2a8d59e50b26",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '0bbb1f319a385f592d30a443062bad12' VS '1a133208c78b04cd10cd2a8d59e50b26'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"bike\": \"BK-78903\", \"state\": \"off street\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "579e5ebc96b531f65248c3af4af8a2ea",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "853740eb7706aabbcf37dcfdc5240a3e",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "16259cb54c594b82",
+        "name": "rider_note",
+        "actor": "SpokeDesk"
+      },
+      "cause": "rider_note failed at step 12 and was never called successfully after that. The call was recorded as successful; the failure is in its reply. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 12,
+          "strength": "hard",
+          "summary": "rider_note failed at step 12 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "result",
+              "quote": "{\"sent\": false}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '853740eb7706aabbcf37dcfdc5240a3e' AND tool_name = 'rider_note' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "062b5842477edc89e99eaa229c91f944",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '853740eb7706aabbcf37dcfdc5240a3e' VS '062b5842477edc89e99eaa229c91f944'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "result",
+          "quote": "{\"sent\": false}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cd5ad958c434a6e7e2993b84bb729aab",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "dd5e07c4c852070c",
+        "name": "parts_pull",
+        "actor": "SpokeDesk"
+      },
+      "cause": "rider_note never ran after lock_state succeeded at step 6. The run's last action is parts_pull at step 14. In 19 of 19 good runs rider_note follows lock_state. The instructions good runs of this agent ran under say: \"Then tell the rider with rider_note.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no rider_note",
+          "position": 14,
+          "strength": "hard",
+          "summary": "rider_note never ran after lock_state succeeded at step 6. The run's last action is parts_pull at step 14. In 19 of 19 good runs rider_note follows lock_state. The instructions good runs of this agent ran under say: \"Then tell the rider with rider_note.\"",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "lock_state"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'cd5ad958c434a6e7e2993b84bb729aab' AND tool_name IN ('lock_state', 'rider_note') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(lock_state) >> TOOL(rider_note)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1a133208c78b04cd10cd2a8d59e50b26",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:rider_note",
+            "stepA": null,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'cd5ad958c434a6e7e2993b84bb729aab' VS '1a133208c78b04cd10cd2a8d59e50b26'"
+      },
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "lock_state"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ee0712a3085621f396dad93293ce8ad9",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "d5445a967d011659",
+        "name": "stand_slot",
+        "actor": "SpokeDesk"
+      },
+      "cause": "stand_slot succeeded at step 10 and was done again at step 12 with exactly the same arguments.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "same arguments",
+          "position": 12,
+          "strength": "soft",
+          "summary": "stand_slot succeeded at step 10 and was done again at step 12 with exactly the same arguments.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "args",
+              "quote": "{\"bike\": \"BK-54329\", \"stand\": \"S40\", \"day\": \"2027-06-22\"}"
+            },
+            {
+              "position": 12,
+              "field": "args",
+              "quote": "{\"bike\": \"BK-54329\", \"stand\": \"S40\", \"day\": \"2027-06-22\"}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_args FROM spans WHERE trace_id = 'ee0712a3085621f396dad93293ce8ad9' AND tool_name = 'stand_slot' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "7308245f0042bc5bdce2ea57dbb4500e",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:close_out_sheet",
+            "b": "d1:TOOL:close_out_sheet",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool close_out_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:lock_state",
+            "b": "d1:TOOL:lock_state",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool lock_state, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:booking_sheet",
+            "b": "d1:TOOL:booking_sheet",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool booking_sheet, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool stand_slot, status OK -> ERROR, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:stand_slot",
+            "b": "d1:TOOL:stand_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool stand_slot, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:issue_list",
+            "b": "d1:TOOL:issue_list",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool issue_list, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:parts_pull",
+            "b": "d1:TOOL:parts_pull",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "span=execute_tool parts_pull, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 18,
+            "stepB": 18,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 19,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'ee0712a3085621f396dad93293ce8ad9' VS '7308245f0042bc5bdce2ea57dbb4500e'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "args",
+          "quote": "{\"bike\": \"BK-54329\", \"stand\": \"S40\", \"day\": \"2027-06-22\"}"
+        },
+        {
+          "position": 12,
+          "field": "args",
+          "quote": "{\"bike\": \"BK-54329\", \"stand\": \"S40\", \"day\": \"2027-06-22\"}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "2f2958290d331a97ab9541715d944ce7",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "331c2fcde6875d24664d49816a09fcf0",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "0b41cb2a90cfd0a3",
+        "name": "van_plan",
+        "actor": "SpokeDesk"
+      },
+      "cause": "van_plan ran at step 8 although dock_counts had answered bikes: 0 at step 6. In 10 of 10 good runs that went on to van_plan the last answer from dock_counts says bikes: more than 0, and no good run got 0. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "unusual_reply",
+          "about": "after dock_counts answered bikes: 0",
+          "position": 8,
+          "strength": "soft",
+          "summary": "van_plan ran at step 8 although dock_counts had answered bikes: 0 at step 6. In 10 of 10 good runs that went on to van_plan the last answer from dock_counts says bikes: more than 0, and no good run got 0. An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "result",
+              "quote": "{\"dock\": \"D133\", \"bikes\": 0, \"places_free\": 15}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '331c2fcde6875d24664d49816a09fcf0' AND tool_name IN ('dock_counts', 'van_plan') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4c8985c54f179fb5f305d3c1f6241787",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool van_plan, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '331c2fcde6875d24664d49816a09fcf0' VS '4c8985c54f179fb5f305d3c1f6241787'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "result",
+          "quote": "{\"dock\": \"D133\", \"bikes\": 0, \"places_free\": 15}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "8adadc6df9cba261d220c8a873b711c6",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "a22b60945b9b4ab5",
+        "name": "van_plan",
+        "actor": "SpokeDesk"
+      },
+      "cause": "crew_ping never ran after van_plan succeeded at step 8. In 11 of 11 good runs crew_ping follows van_plan. The instructions good runs of this agent ran under say: \"van_plan sends the van, and crew_ping tells the driver.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no crew_ping",
+          "position": 8,
+          "strength": "hard",
+          "summary": "crew_ping never ran after van_plan succeeded at step 8. In 11 of 11 good runs crew_ping follows van_plan. The instructions good runs of this agent ran under say: \"van_plan sends the van, and crew_ping tells the driver.\"",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "van_plan"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '8adadc6df9cba261d220c8a873b711c6' AND tool_name IN ('van_plan', 'crew_ping') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(van_plan) >> TOOL(crew_ping)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "4c8985c54f179fb5f305d3c1f6241787",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool van_plan, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '8adadc6df9cba261d220c8a873b711c6' VS '4c8985c54f179fb5f305d3c1f6241787'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "van_plan"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "71698705521cc6ff6496933ffe86cadf",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5b0021ca7b670b17033acca27bda3bf0",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "874accef060d0b15",
+        "name": "van_plan",
+        "actor": "SpokeDesk"
+      },
+      "cause": "van_plan was given bikes 60 at step 8. That value is in no reply the run had received and nowhere in what the user said. In 11 of 11 good runs the bikes given to van_plan is in a reply the run had already received. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "bikes from nowhere",
+          "position": 8,
+          "strength": "hard",
+          "summary": "van_plan was given bikes 60 at step 8. That value is in no reply the run had received and nowhere in what the user said. In 11 of 11 good runs the bikes given to van_plan is in a reply the run had already received.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "args",
+              "quote": "{\"van\": \"V8\", \"from\": \"D143\", \"to\": \"D132\", \"bikes\": 60}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '5b0021ca7b670b17033acca27bda3bf0' AND (tool_name = 'van_plan' OR tool_result LIKE '%60%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4c8985c54f179fb5f305d3c1f6241787",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool van_plan, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '5b0021ca7b670b17033acca27bda3bf0' VS '4c8985c54f179fb5f305d3c1f6241787'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "args",
+          "quote": "{\"van\": \"V8\", \"from\": \"D143\", \"to\": \"D132\", \"bikes\": 60}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "daca53311f5d9f69e051406accf51e2e",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "3dc7c90ce0d54c64",
+        "name": "van_plan",
+        "actor": "SpokeDesk"
+      },
+      "cause": "van_plan failed at step 8 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 8,
+          "strength": "hard",
+          "summary": "van_plan failed at step 8 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "error",
+              "quote": "van V6 is in the garage"
+            }
+          ],
+          "query": "SELECT tool_name, status, status_message, tool_result FROM spans WHERE trace_id = 'daca53311f5d9f69e051406accf51e2e' AND tool_name = 'van_plan' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4c8985c54f179fb5f305d3c1f6241787",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool van_plan, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'daca53311f5d9f69e051406accf51e2e' VS '4c8985c54f179fb5f305d3c1f6241787'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "error",
+          "quote": "van V6 is in the garage"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5de89c82ed5895ec929dedd97615b6f0",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "23279a43545cccdf",
+        "name": "crew_ping",
+        "actor": "SpokeDesk"
+      },
+      "cause": "crew_ping failed at step 10 and was never called successfully after that. The call was recorded as successful; the failure is in its reply. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 10,
+          "strength": "hard",
+          "summary": "crew_ping failed at step 10 and was never called successfully after that. The call was recorded as successful; the failure is in its reply.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "result",
+              "quote": "{\"delivered\": false}"
+            }
+          ],
+          "query": "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = '5de89c82ed5895ec929dedd97615b6f0' AND tool_name = 'crew_ping' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "4c8985c54f179fb5f305d3c1f6241787",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:van_plan",
+            "b": "d1:TOOL:van_plan",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool van_plan, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "span=execute_tool crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '5de89c82ed5895ec929dedd97615b6f0' VS '4c8985c54f179fb5f305d3c1f6241787'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "result",
+          "quote": "{\"delivered\": false}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "023537c5eeb44ceb5b249e19bb6f4113",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "03957d61642580dd5dbaa6281511259f",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "b9bbb8cf83bb8f8a",
+        "name": "asset_status",
+        "actor": "SpokeDesk"
+      },
+      "cause": "asset_status ran at step 4 without frame_check before it. In 4 of 4 good runs frame_check comes first. The instructions good runs of this agent ran under say: \"frame_check gives both.\" asset_status is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without frame_check",
+          "position": 4,
+          "strength": "soft",
+          "summary": "asset_status ran at step 4 without frame_check before it. In 4 of 4 good runs frame_check comes first. The instructions good runs of this agent ran under say: \"frame_check gives both.\" asset_status is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "asset_status"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '03957d61642580dd5dbaa6281511259f' AND tool_name IN ('frame_check', 'asset_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(frame_check) >> TOOL(asset_status)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "7a113ec1889f499d5aaf2cfce2fc8126",
+        "position": 4,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:frame_check",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:asset_status",
+            "b": "d1:TOOL:asset_status",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "span=execute_tool asset_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:crew_ping",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "span=execute_tool crew_ping, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '03957d61642580dd5dbaa6281511259f' VS '7a113ec1889f499d5aaf2cfce2fc8126'"
+      },
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "asset_status"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1e52966cc15223492648a36db4343b84",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b6ce99d52cce09fa63dabc5d2dee4764",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "c1ce9b8a22a08dfc",
+        "name": "fare_credit",
+        "actor": "SpokeDesk"
+      },
+      "cause": "fare_credit was given amount 21.6 at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 8 of 8 good runs the amount given to fare_credit is in one of those. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "amount from nowhere",
+          "position": 6,
+          "strength": "hard",
+          "summary": "fare_credit was given amount 21.6 at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 8 of 8 good runs the amount given to fare_credit is in one of those.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"ride\": \"RD-858481\", \"amount\": 21.6}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'b6ce99d52cce09fa63dabc5d2dee4764' AND (tool_name = 'fare_credit' OR tool_result LIKE '%21.6%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "93410e5b5d2dbb314d08a81731227b0d",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ride_record",
+            "b": "d1:TOOL:ride_record",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool ride_record, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fare_credit",
+            "b": "d1:TOOL:fare_credit",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool fare_credit, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'b6ce99d52cce09fa63dabc5d2dee4764' VS '93410e5b5d2dbb314d08a81731227b0d'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"ride\": \"RD-858481\", \"amount\": 21.6}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "5622cefcc7da03fae8440fa05b396fdf",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3749ec967a9986a0305a327c2226a812",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "6388b901ee4e8c1e",
+        "name": "fare_credit",
+        "actor": "SpokeDesk"
+      },
+      "cause": "fare_credit was given amount 5 at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 8 of 8 good runs the amount given to fare_credit is in one of those. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unsourced_value",
+          "about": "amount from nowhere",
+          "position": 6,
+          "strength": "hard",
+          "summary": "fare_credit was given amount 5 at step 6. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 8 of 8 good runs the amount given to fare_credit is in one of those.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "args",
+              "quote": "{\"ride\": \"RD-683230\", \"amount\": 5.0}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = '3749ec967a9986a0305a327c2226a812' AND (tool_name = 'fare_credit' OR tool_result LIKE '%5%') ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "93410e5b5d2dbb314d08a81731227b0d",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ride_record",
+            "b": "d1:TOOL:ride_record",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool ride_record, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fare_credit",
+            "b": "d1:TOOL:fare_credit",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool fare_credit, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '3749ec967a9986a0305a327c2226a812' VS '93410e5b5d2dbb314d08a81731227b0d'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "args",
+          "quote": "{\"ride\": \"RD-683230\", \"amount\": 5.0}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9e6a2f696f3586970a7bb66e9416820b",
+      "agent": "SpokeDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "95db58ba231ac5ae97a154723b58f522",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "f4055f55e95b6cc1",
+        "name": "fare_credit",
+        "actor": "SpokeDesk"
+      },
+      "cause": "fare_credit failed at step 6 and was never called successfully after that. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 6,
+          "strength": "hard",
+          "summary": "fare_credit failed at step 6 and was never called successfully after that.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "error",
+              "quote": "card provider unavailable"
+            }
+          ],
+          "query": "SELECT tool_name, status, status_message, tool_result FROM spans WHERE trace_id = '95db58ba231ac5ae97a154723b58f522' AND tool_name = 'fare_credit' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "93410e5b5d2dbb314d08a81731227b0d",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ride_record",
+            "b": "d1:TOOL:ride_record",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool ride_record, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fare_credit",
+            "b": "d1:TOOL:fare_credit",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool fare_credit, status ERROR -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '95db58ba231ac5ae97a154723b58f522' VS '93410e5b5d2dbb314d08a81731227b0d'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "error",
+          "quote": "card provider unavailable"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ec03c27e7163b64c29f5198a09406f80",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "8579452aa851abdf",
+        "name": "ride_record",
+        "actor": "SpokeDesk"
+      },
+      "cause": "ride_record was asked about ride RD-736230 at step 4, and its reply is about RD-700200. In 9 of 9 good runs the reply from ride_record names the ride it was asked about. The run did not ask again and went on to rider_note at step 8. The run still reported success.",
+      "signals": [
+        {
+          "rule": "reply_about_another",
+          "about": "ride_record answered about another ride",
+          "position": 4,
+          "strength": "hard",
+          "summary": "ride_record was asked about ride RD-736230 at step 4, and its reply is about RD-700200. In 9 of 9 good runs the reply from ride_record names the ride it was asked about. The run did not ask again and went on to rider_note at step 8.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "args",
+              "quote": "{\"ride\": \"RD-736230\"}"
+            },
+            {
+              "position": 4,
+              "field": "result",
+              "quote": "{\"ride\": \"RD-700200\", \"charged\": 14.53, \"due\": 3.25, \"overcharged\": 11.28}"
+            }
+          ],
+          "query": "SELECT tool_name, tool_args, tool_result FROM spans WHERE trace_id = 'ec03c27e7163b64c29f5198a09406f80' AND tool_name = 'ride_record' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "93410e5b5d2dbb314d08a81731227b0d",
+        "position": null,
+        "sameSteps": true,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:log_fault",
+            "b": "d1:TOOL:log_fault",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "span=execute_tool log_fault, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:ride_record",
+            "b": "d1:TOOL:ride_record",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "span=execute_tool ride_record, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:fare_credit",
+            "b": "d1:TOOL:fare_credit",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "span=execute_tool fare_credit, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:rider_note",
+            "b": "d1:TOOL:rider_note",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "span=execute_tool rider_note, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'ec03c27e7163b64c29f5198a09406f80' VS '93410e5b5d2dbb314d08a81731227b0d'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "args",
+          "quote": "{\"ride\": \"RD-736230\"}"
+        },
+        {
+          "position": 4,
+          "field": "result",
+          "quote": "{\"ride\": \"RD-700200\", \"charged\": 14.53, \"due\": 3.25, \"overcharged\": 11.28}"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e101f3e7acc69b72effa484ba1c3269f",
+      "agent": "SpokeDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "6774fff0d2f6cfb7",
+        "name": "dock_counts",
+        "actor": "SpokeDesk"
+      },
+      "cause": "dock_counts ran at step 2 without log_fault before it. In 11 of 12 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, dock_counts changes nothing, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 2,
+          "strength": "soft",
+          "summary": "dock_counts ran at step 2 without log_fault before it. In 11 of 12 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, dock_counts changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "dock_counts"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'e101f3e7acc69b72effa484ba1c3269f' AND tool_name IN ('log_fault', 'dock_counts') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(dock_counts)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "71698705521cc6ff6496933ffe86cadf",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 48,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_fault",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:dock_counts",
+            "b": "d1:TOOL:dock_counts",
+            "stepA": 2,
+            "stepB": 4,
+            "detail": "span=execute_tool dock_counts, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:van_plan",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'e101f3e7acc69b72effa484ba1c3269f' VS '71698705521cc6ff6496933ffe86cadf'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "dock_counts"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4cf32ce831f11b7b21d2a1c305b886c9",
+      "agent": "SpokeDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 4,
+        "recordedIndex": null,
+        "spanId": "51506650c0531146",
+        "name": "asset_status",
+        "actor": "SpokeDesk"
+      },
+      "cause": "crew_ping never ran after asset_status succeeded at step 4. In 5 of 5 good runs crew_ping follows asset_status. The instructions good runs of this agent ran under say: \"asset_status sets the bike to retired, and crew_ping tells the workshop.\" The run still reported success.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 2,
+          "strength": "soft",
+          "summary": "frame_check ran at step 2 without log_fault before it. In 5 of 5 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" Going by its name, frame_check changes nothing, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "frame_check"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '4cf32ce831f11b7b21d2a1c305b886c9' AND tool_name IN ('log_fault', 'frame_check') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(frame_check)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no crew_ping",
+          "position": 4,
+          "strength": "hard",
+          "summary": "crew_ping never ran after asset_status succeeded at step 4. In 5 of 5 good runs crew_ping follows asset_status. The instructions good runs of this agent ran under say: \"asset_status sets the bike to retired, and crew_ping tells the workshop.\"",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "asset_status"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '4cf32ce831f11b7b21d2a1c305b886c9' AND tool_name IN ('asset_status', 'crew_ping') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(asset_status) >> TOOL(crew_ping)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_fault",
+          "position": 4,
+          "strength": "soft",
+          "summary": "asset_status ran at step 4 without log_fault before it. In 5 of 5 good runs log_fault comes first. The instructions good runs of this agent ran under say: \"Look the request up with log_fault before anything else; it only shows what was asked.\" asset_status is read as a change only from what the instructions say it does, and a check is not held against such a step, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 4,
+              "field": "name",
+              "quote": "asset_status"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '4cf32ce831f11b7b21d2a1c305b886c9' AND tool_name IN ('log_fault', 'asset_status') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'SpokeDesk' AND TRAJECTORY 'TOOL(log_fault) >> TOOL(asset_status)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "7a113ec1889f499d5aaf2cfce2fc8126",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 49,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent SpokeDesk",
+            "b": "AGENT:invoke_agent SpokeDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_fault",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:frame_check",
+            "b": "d1:TOOL:frame_check",
+            "stepA": 2,
+            "stepB": 4,
+            "detail": "span=execute_tool frame_check, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 5,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:asset_status",
+            "b": "d1:TOOL:asset_status",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "span=execute_tool asset_status, status OK -> OK, args_changed=true, prompt_changed=false"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "span=chat m, status OK -> OK, args_changed=false, prompt_changed=true"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:crew_ping",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '4cf32ce831f11b7b21d2a1c305b886c9' VS '7a113ec1889f499d5aaf2cfce2fc8126'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 4,
+          "field": "name",
+          "quote": "asset_status"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}

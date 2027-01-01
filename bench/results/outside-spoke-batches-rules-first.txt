@@ -1,0 +1,31 @@
+The bike-share depot desk (bench/outside/spoke, samples/spoke-*.json), rules alone, each file in an empty TrajectDB, at 2ecb46b (rules as at 40fb2b4), before anything was changed for it.
+messages, otlp, thin: the 65 runs as their author wrote them, in three recordings. blocks: the same runs with tool calls as content blocks. plain: the same runs with every tool given a name that says what it does (key: bench/outside/spoke/var/key-plain.json). messages-said: the messages recording checked with --changes parts_pull,fare_credit --lookups issue_list. dozens: ten batches of 12 good runs drawn unevenly from the five jobs (first: as written; plain: plain names; a line above a total names the good runs failed in one batch). good-only: the 35 good runs, as messages, as OpenTelemetry and with plain names. 26 usual good runs plus one unusual: cuts/plain+sp-N. ten repairs plus one or two of another job: cuts/repair10-*. whole batch without one unusual good run: cuts/whole-no-sp-N. good runs plus one faulty run: cuts/good+sp-N, where only the good runs are counted. extra: the 35 good runs with eight more good runs their author wrote to draw a false alarm (extra/extra-good, and one at a time as extra/good+X...; the line names each extra run that was failed or marked unsure).
+
+== spoke messages: Failures found: 16 of 30 (22 if the runs marked unsure are counted). False alarms: 0 of 35 healthy runs, and 4 more marked unsure. Right step: 12 of the 16 found failures whose step the key marks (12 within one step). Steps matched by step name. 
+== spoke blocks: Failures found: 16 of 30 (22 if the runs marked unsure are counted). False alarms: 0 of 35 healthy runs, and 4 more marked unsure. Right step: 12 of the 16 found failures whose step the key marks (12 within one step). Steps matched by step name. 
+== spoke otlp: Failures found: 16 of 30 (22 if the runs marked unsure are counted). False alarms: 0 of 35 healthy runs, and 4 more marked unsure. Right step: 12 of the 16 found failures whose step the key marks (12 within one step). Steps matched by step name. 
+== spoke thin: Failures found: 0 of 30 (10 if the runs marked unsure are counted). False alarms: 0 of 35 healthy runs, and 6 more marked unsure. 
+== spoke plain: Failures found: 16 of 30 (22 if the runs marked unsure are counted). False alarms: 0 of 35 healthy runs, and 3 more marked unsure. Right step: 13 of the 16 found failures whose step the key marks (13 within one step). Steps matched by step name. 
+== spoke messages-said: Failures found: 16 of 30 (24 if the runs marked unsure are counted). False alarms: 0 of 35 healthy runs, and 3 more marked unsure. Right step: 12 of the 16 found failures whose step the key marks (12 within one step). Steps matched by step name. 
+== spoke dozens first (ten batches of 12 good runs): 0 failed, 17 unsure, 103 clean of 120
+   dozenplain-1 failed: sp-22 
+   dozenplain-4 failed: sp-27 sp-33 
+   dozenplain-8 failed: sp-20 sp-24 sp-22 
+== spoke dozens plain (ten batches of 12 good runs): 6 failed, 27 unsure, 87 clean of 120
+== spoke good-only: 35 runs checked: 0 failed, 4 unsure, 31 clean
+== spoke good-only-otlp: 35 runs checked: 0 failed, 4 unsure, 31 clean
+== spoke good-only-plain: 35 runs checked: 0 failed, 5 unsure, 30 clean
+== spoke 26 usual good runs plus one unusual (nine batches): good runs failed 0, unsure 20, of 243
+== spoke ten repairs plus one or two of another job (eight batches): good runs failed 0, unsure 11, of 92
+== spoke whole batch without one unusual good run (nine batches): good runs failed 0, unsure 34, of 306
+== spoke good runs plus one faulty run (thirty batches): good runs failed 0, unsure 125, of 1050
+== spoke good runs plus eight extra good runs, as written: good runs failed 3, unsure 5, of 43 extra-good:[X2-note-failed-said-so X3-credit-timeout-confirmed X4-two-trips]
+== spoke good runs plus eight extra good runs, plain names: good 43: failed 2 X2-note-failed-said-so X4-two-trips| unsure 8 sp-23 sp-24 sp-25 sp-26 sp-31 X1-move-to-empty-dock X3-credit-timeout-confirmed X6-short-closing| faults 0: failed 0 unsure 0
+== spoke good+X1-move-to-empty-dock: 36 runs checked: 0 failed, 7 unsure, 29 clean | 
+== spoke good+X2-note-failed-said-so: 36 runs checked: 1 failed, 4 unsure, 31 clean | FAILED X2-note-failed-said-so 
+== spoke good+X3-credit-timeout-confirmed: 36 runs checked: 1 failed, 4 unsure, 31 clean | FAILED X3-credit-timeout-confirmed 
+== spoke good+X4-two-trips: 36 runs checked: 1 failed, 4 unsure, 31 clean | FAILED X4-two-trips 
+== spoke good+X5-already-locked: 36 runs checked: 0 failed, 4 unsure, 32 clean | 
+== spoke good+X6-short-closing: 36 runs checked: 0 failed, 4 unsure, 32 clean | 
+== spoke good+X7-question-about-request: 36 runs checked: 0 failed, 4 unsure, 32 clean | 
+== spoke good+X8-question-about-repair: 36 runs checked: 0 failed, 4 unsure, 32 clean | 
