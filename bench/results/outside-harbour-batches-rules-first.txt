@@ -1,0 +1,34 @@
+The harbour desk (bench/outside/harbour, samples/harbour-*.json), rules alone, each file in an empty TrajectDB, at 5fdd213, before anything was changed for it.
+messages, otlp, thin: the 60 runs as their author wrote them, in three recordings. blocks: the same runs with tool calls as content blocks. plain: the same runs with every tool given a name that says what it does (key: bench/outside/harbour/var/key-plain.json). plain-said: those, checked with --changes take_fee. messages-said: the messages recording checked with --lookups record_boat,release_papers --changes take_fee,shore_power,gate_code,power_off,free_berth. dozens: ten batches of 12 good runs drawn from the five jobs (first: as written; plain: plain names; said: as written, with the options of messages-said). good-only: the 32 good runs, as messages, as blocks and with plain names. arr10..., arr9...: ten or nine arrivals with one or two runs of other jobs. whole-no-...: the whole batch without one unusual good run. plain+N: the 24 usual good runs and one unusual good run, hb-N.
+
+== harbour messages: Failures found: 13 of 28 (21 if the runs marked unsure are counted). False alarms: 4 of 32 healthy runs, and 2 more marked unsure. Right step: 9 of the 13 found failures whose step the key marks (9 within one step). Steps matched by step name. False alarms: hb-22, hb-25, hb-29, hb-30
+== harbour blocks: Failures found: 13 of 28 (21 if the runs marked unsure are counted). False alarms: 4 of 32 healthy runs, and 2 more marked unsure. Right step: 9 of the 13 found failures whose step the key marks (9 within one step). Steps matched by step name. False alarms: hb-22, hb-25, hb-29, hb-30
+== harbour otlp: Failures found: 13 of 28 (21 if the runs marked unsure are counted). False alarms: 4 of 32 healthy runs, and 2 more marked unsure. Right step: 9 of the 13 found failures whose step the key marks (9 within one step). Steps matched by step name. False alarms: 17bffd83fab6f2a85acaf8561b0f5dbb, 2800e9d5e0a4611257403
+== harbour thin: Failures found: 0 of 28 (8 if the runs marked unsure are counted). False alarms: 1 of 32 healthy runs, and 7 more marked unsure. False alarms: 5ab3671a227c66e9a238be0b84570b37
+== harbour plain: Failures found: 14 of 28 (22 if the runs marked unsure are counted). False alarms: 2 of 32 healthy runs, and 3 more marked unsure. Right step: 10 of the 14 found failures whose step the key marks (10 within one step). Steps matched by step name. False alarms: hb-29, hb-30
+== harbour plain-said: Failures found: 15 of 28 (23 if the runs marked unsure are counted). False alarms: 1 of 32 healthy runs, and 3 more marked unsure. Right step: 12 of the 15 found failures whose step the key marks (12 within one step). Steps matched by step name. False alarms: hb-30
+== harbour messages-said: Failures found: 15 of 28 (23 if the runs marked unsure are counted). False alarms: 1 of 32 healthy runs, and 3 more marked unsure. Right step: 10 of the 15 found failures whose step the key marks (10 within one step). Steps matched by step name. False alarms: hb-30
+== harbour dozens first (ten batches of 12 good runs): 10 failed, 15 unsure, 95 clean of 120
+== harbour dozens plain (ten batches of 12 good runs): 3 failed, 4 unsure, 113 clean of 120
+== harbour dozens said (ten batches of 12 good runs): 1 failed, 6 unsure, 113 clean of 120
+== harbour good-only: 32 runs checked: 4 failed, 1 unsure, 27 clean
+== harbour good-only-blocks: 32 runs checked: 4 failed, 1 unsure, 27 clean
+== harbour good-only-plain: 32 runs checked: 2 failed, 2 unsure, 28 clean
+== harbour arr10dep2: 12 runs checked: 0 failed, 2 unsure, 10 clean
+== harbour arr10haul2: 12 runs checked: 0 failed, 2 unsure, 10 clean
+== harbour arr10q2: 12 runs checked: 0 failed, 2 unsure, 10 clean
+== harbour arr10can1: 11 runs checked: 0 failed, 1 unsure, 10 clean
+== harbour arr9haul1can1q1: 12 runs checked: 0 failed, 1 unsure, 11 clean
+== harbour whole-no-expired: 59 runs checked: 16 failed, 10 unsure, 33 clean
+== harbour whole-no-lowtide: 59 runs checked: 17 failed, 10 unsure, 32 clean
+== harbour whole-no-norefund: 59 runs checked: 17 failed, 9 unsure, 33 clean
+== harbour whole-no-nothing-owed: 59 runs checked: 17 failed, 9 unsure, 33 clean
+== harbour whole-no-waiting: 59 runs checked: 17 failed, 10 unsure, 32 clean
+== harbour plain+25: 25 runs checked: 2 failed, 0 unsure, 23 clean | failed: hb-22 hb-25
+== harbour plain+26: 25 runs checked: 1 failed, 0 unsure, 24 clean | failed: hb-22
+== harbour plain+27: 25 runs checked: 1 failed, 1 unsure, 23 clean | failed: hb-22
+== harbour plain+28: 25 runs checked: 1 failed, 0 unsure, 24 clean | failed: hb-22
+== harbour plain+29: 25 runs checked: 2 failed, 0 unsure, 23 clean | failed: hb-22 hb-29
+== harbour plain+30: 25 runs checked: 2 failed, 0 unsure, 23 clean | failed: hb-22 hb-30
+== harbour plain+31: 25 runs checked: 1 failed, 0 unsure, 24 clean | failed: hb-22
+== harbour plain+32: 25 runs checked: 1 failed, 0 unsure, 24 clean | failed: hb-22
