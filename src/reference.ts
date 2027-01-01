@@ -192,6 +192,17 @@ export class ReferencePool {
       }
       return without.filter((names) => [...names].some((name) => !usedWithCheck.has(name))).length;
     };
+    // What a step answered in the good runs that went on to an action after it: the commonest answer and how many share it.
+    const onwardHabit = (tool: string, field: string, action: string): { value: string; support: number; total: number } | null => {
+      const counts = new Map<string, number>();
+      for (const [id, c] of this.contributions) {
+        const value = c.replies.get(replyField(tool, field));
+        if (id === runId || value === undefined || !c.after.has(`${tool}>${action}`)) continue;
+        counts.set(value, (counts.get(value) ?? 0) + 1);
+      }
+      const top = [...counts].sort((a, b) => b[1] - a[1])[0];
+      return top ? { value: top[0], support: top[1], total: [...counts.values()].reduce((sum, n) => sum + n, 0) } : null;
+    };
     const wentOnWith = (tool: string, field: string, value: string, action: string): number => {
       let count = 0;
       for (const [id, c] of this.contributions) {
@@ -199,7 +210,7 @@ export class ReferencePool {
       }
       return count;
     };
-    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, replyHabit, beforeGiven, reachedAnotherWay, wentOnWith, ...(instructions !== undefined ? { instructions } : {}) };
+    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, replyHabit, beforeGiven, reachedAnotherWay, onwardHabit, wentOnWith, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

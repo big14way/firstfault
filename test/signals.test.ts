@@ -932,14 +932,34 @@ test("a change made after a check answered the opposite of what every good run w
   // Too few good runs to call it a failure.
   const few = new ReferencePool(Array.from({ length: 6 }, (_, i) => checked(`g${i + 1}`, "ready")));
   assert.equal(structuralSignals(closed, few.statsWithout(closed.id)).find((signal) => signal.rule === "unusual_reply")?.strength, "soft");
-  // Some good runs got that answer too: it is one of the agent's ordinary cases.
-  const mixed = new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), checked("g20", "not ready")]);
+  // Three good runs got that answer too and went on: it is one of the agent's ordinary cases.
+  const mixed = new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), ...["g20", "g21", "g22"].map((id) => checked(id, "not ready"))]);
   assert.deepEqual(structuralSignals(closed, mixed.statsWithout(closed.id)).filter((signal) => signal.rule === "unusual_reply"), []);
+  // One other run did: that can as well be a second run with the same fault, so both are unsure and neither is clean.
+  const twins = new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), checked("g20", "not ready"), closed]);
+  for (const twin of twins.runs.filter((one) => one.id === "x" || one.id === "g20")) {
+    const shared = structuralSignals(twin, twins.statsWithout(twin.id)).filter((signal) => signal.rule === "unusual_reply");
+    assert.deepEqual(shared.map((signal) => [signal.position, signal.strength]), [[4, "soft"]], twin.id);
+  }
+  assert.match(structuralSignals(closed, twins.statsWithout("x"))[0]!.summary, /In 19 of 20 good runs the last answer from test_unit says state: ready\. Only 1 other run with no failed step went on to close_case after not ready\. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure\.$/);
+  // An answer that only describes the case, which one other good run went on from, is left alone as before.
+  const described = new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), checked("g20", "standby")]);
+  assert.deepEqual(structuralSignals(checked("y", "standby"), described.statsWithout("y")).filter((signal) => signal.rule === "unusual_reply"), []);
   // A good run that got that answer and stopped short does not make it an ordinary case: nobody went on from it.
   const halted = new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), checked("g20", "not ready", ["read_gauge", "reset_unit", "test_unit"])]);
   const wentOn = structuralSignals(closed, halted.statsWithout(closed.id)).filter((signal) => signal.rule === "unusual_reply");
   assert.deepEqual(wentOn.map((signal) => [signal.position, signal.strength]), [[4, "hard"]]);
-  assert.match(wentOn[0]!.summary, /In 19 of 20 good runs the last answer from test_unit says state: ready, and no good run that got not ready went on to close_case\.$/);
+  assert.match(wentOn[0]!.summary, /In 19 of 19 good runs that went on to close_case the last answer from test_unit says state: ready, and no good run that got not ready went on to close_case\.$/);
+  // Several good runs were refused and rightly stopped: they no longer hide the run that was refused and carried on.
+  const refused = new ReferencePool([...Array.from({ length: 9 }, (_, i) => checked(`g${i + 1}`, "ready")), ...["h1", "h2", "h3"].map((id) => checked(id, "not ready", ["read_gauge", "reset_unit", "test_unit"]))]);
+  assert.deepEqual(structuralSignals(closed, refused.statsWithout(closed.id)).filter((signal) => signal.rule === "unusual_reply").map((signal) => [signal.position, signal.strength]), [[4, "hard"]]);
+  // A second check gave the usual answer before the change: the first no may have been settled, so the run is unsure.
+  const second = run("v", ["read_gauge", "reset_unit", "test_unit", "test_by_hand", "close_case"]);
+  second.steps[2]!.result = '{"unit":"U-v","state":"not ready","checks":12}';
+  second.steps[3]!.result = '{"state":"ready","by":"bench 2"}';
+  const settled = structuralSignals(second, guided.statsWithout("v")).filter((signal) => signal.rule === "unusual_reply");
+  assert.deepEqual(settled.map((signal) => signal.strength), ["soft"]);
+  assert.match(settled[0]!.summary, /test_by_hand answered state: ready at step 4, before close_case, so the run may have settled it that way; this alone is not counted as a failure\.$/);
   const standby = structuralSignals(checked("y", "standby"), new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), checked("g20", "standby", ["read_gauge", "reset_unit", "test_unit"])]).statsWithout("y"));
   assert.deepEqual(standby.filter((signal) => signal.rule === "unusual_reply").map((signal) => signal.strength), ["soft"]);
   assert.match(standby.find((signal) => signal.rule === "unusual_reply")!.summary, /An answer good runs never went on from can still be one the agent was right to act on/);

@@ -102,6 +102,8 @@ export interface ReferenceStats {
    * `action` after it. Nought, where good runs did get that answer, says each of them stopped short.
    */
   wentOnWith: (tool: string, field: string, value: string, action: string) => number;
+  /** What a step answered in the good runs that went on to an action after it. */
+  onwardHabit: (tool: string, field: string, action: string) => { value: string; support: number; total: number } | null;
 }
 
 const NEGATION = /\b(do not|don't|dont|never|avoid|skip|no need to|instead of|rather than|not)\b/g;
@@ -1028,12 +1030,11 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         (reference.prerequisites.get(later.name) ?? []).some((need) => need.tool === tool && need.always));
       if (!went) continue;
       for (const [field, value] of reply.words) {
-        const usual = reference.replyHabit.get(replyField(tool, field));
-        if (!usual || usual.total < MIN_POOL_HARD || usual.support < 0.9 * usual.total || value === usual.value) continue;
-        // A good run that got this answer and made the same change shows the answer can be gone on
-        // from. Good runs that got it and all stopped short show the opposite.
-        const stopped = usual.others.has(value);
-        if (stopped && reference.wentOnWith(tool, field, value, went.name) > 0) continue;
+        const all = reference.replyHabit.get(replyField(tool, field));
+        // The answer is set against the good runs that went on to the same change. A good run that
+        // was refused and rightly stopped says nothing for a run that was refused and carried on.
+        const usual = reference.onwardHabit(tool, field, went.name);
+        if (!all || !usual || usual.total < MIN_POOL_HARD || usual.support < 0.9 * usual.total || value === usual.value) continue;
         // The plain opposite of what every good run was told (false for true, "not ready" for "ready")
         // is a failure when there are enough good runs to go by. Any other answer good runs never
         // got can be one the agent was right to act on, and only makes the run unsure.
@@ -1045,21 +1046,39 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         const yesOrNo = value === "true" || value === "false";
         const opposite = oppositeAnswer(value, usual.value);
         const named = count ? HOW_IT_WENT.test(field.toLowerCase()) : yesOrNo ? saysHowItWent(field) : true;
-        const certain = opposite && usual.total >= MIN_POOL_VALUES && named;
+        // A good run that got this answer and made the same change shows the answer can be gone on
+        // from. One or two that did, after the plain opposite of the usual answer, show less: a fault
+        // two runs share looks the same, so the run is unsure and not clean.
+        const onward = reference.wentOnWith(tool, field, value, went.name);
+        if (onward > 0 && !(opposite && named && onward < MIN_POOL_SOFT)) continue;
+        const stopped = all.value === value || all.others.has(value);
+        // Another step gave the usual answer for the same thing before the change: a second way of
+        // checking that worked where the first did not. Whether it settles the first is not on record.
+        const madeGood = [...lastReplies(run)].find(([other, later]) => other !== tool && later.position > reply.position && later.position < went.position && later.words.get(field) === usual.value);
+        // A change of the run's own that no good run makes and the instructions name: the run was
+        // doing another of the agent's jobs, and an answer that only describes the case is that job's.
+        const otherJob = !opposite && actions.some((other) => other.position < went.position && other.status !== "ERROR" && other.name !== went.name && changesSomething(other.name) &&
+          !reference.callsOnce.has(other.name) && reference.instructions !== undefined && mentions(reference.instructions, other.name) !== null);
+        if (otherJob) continue;
+        const certain = opposite && usual.total >= MIN_POOL_VALUES && named && onward === 0 && madeGood === undefined;
         signals.push({
           rule: "unusual_reply",
           about: `after ${tool} answered ${field}: ${value}`,
           position: went.position,
           strength: certain ? "hard" : "soft",
-          summary: `${went.name} ran at step ${went.position} although ${tool} had answered ${field}: ${reply.counts.get(field) ?? value} at step ${reply.position}. In ${usual.support} of ${usual.total} good runs the last answer from ${tool} says ${field}: ${usual.value}, and ` +
-            (stopped ? `no good run that got ${value} went on to ${went.name}.` : `no good run got ${value}.`) +
-            (certain ? "" : opposite && named && usual.total < MIN_POOL_VALUES
-              ? ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`
-              : opposite && yesOrNo
-                ? " A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure."
-                : stopped
-                  ? " An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure."
-                  : " An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure."),
+          summary: `${went.name} ran at step ${went.position} although ${tool} had answered ${field}: ${reply.counts.get(field) ?? value} at step ${reply.position}. ` +
+            `In ${usual.support} of ${usual.total} good runs${usual.total === all.total ? "" : ` that went on to ${went.name}`} the last answer from ${tool} says ${field}: ${usual.value}` +
+            (onward > 0 ? `. Only ${onward} other ${onward === 1 ? "run" : "runs"} with no failed step went on to ${went.name} after ${value}. A fault that two runs share looks the same as a rare answer that was right to act on, so this alone is not counted as a failure.`
+              : (stopped ? `, and no good run that got ${value} went on to ${went.name}.` : `, and no good run got ${value}.`) +
+                (certain ? "" : madeGood !== undefined
+                  ? ` ${madeGood[0]} answered ${field}: ${usual.value} at step ${madeGood[1].position}, before ${went.name}, so the run may have settled it that way; this alone is not counted as a failure.`
+                  : opposite && named && usual.total < MIN_POOL_VALUES
+                    ? ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`
+                    : opposite && yesOrNo
+                      ? " A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure."
+                      : stopped
+                        ? " An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure."
+                        : " An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure.")),
           evidence: [{ position: reply.position, field: "result", quote: clip(run.steps.find((step) => step.position === reply.position)?.result ?? "") }],
           query: `SELECT ${columns(run, "tool_name", "status", "tool_result")} FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name IN (${lit(tool)}, ${lit(went.name)}) ORDER BY start_ns`
         });
