@@ -47,6 +47,17 @@ test("a failed tool with no status message takes its error text from the result"
   assert.equal(run.steps[2]!.error, "policy service unavailable (HTTP 503)");
 });
 
+test("a status message that only says the call failed gives way to the reply, which says why", () => {
+  const worded = otel.map((one) => (one.status === "ERROR" ? { ...one, status_message: "error" } : one));
+  const run = buildRun("t1", worded, []);
+  assert.equal(run.steps[2]!.error, "policy service unavailable (HTTP 503)");
+  const query = structuralSignals(run, null).find((signal) => signal.rule === "unrecovered_error")!.query;
+  assert.equal(query, "SELECT tool_name, status, tool_result FROM spans WHERE trace_id = 't1' AND tool_name = 'read_policy' ORDER BY start_ns");
+  // With no reply on record the word is all there is.
+  const bare = buildRun("t1", worded.map((one) => (one.status === "ERROR" ? { ...one, tool_result: "" } : one)), []);
+  assert.equal(bare.steps[2]!.error, "error");
+});
+
 test("the printed query asks for the reply when the error text is only there, and leaves out a step column the recorder left at 0", () => {
   const run = buildRun("t1", otel, []);
   const query = structuralSignals(run, null).find((signal) => signal.rule === "unrecovered_error")!.query;

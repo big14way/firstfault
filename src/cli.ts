@@ -54,6 +54,8 @@ or a list of runs, each with its steps under history, messages, traj, trajectory
 interface Args {
   command: string;
   file: string | null;
+  /** Anything given after the file. No command takes a second one, and it must not be dropped quietly. */
+  more: string[];
   flags: Map<string, string | true>;
 }
 
@@ -79,7 +81,7 @@ const parseArgs = (argv: string[]): Args => {
     // A mistyped option must not be dropped quietly: the check would run without it and look fine.
     else throw new Error(`Unknown option ${arg}. Run with --help to see the options.`);
   }
-  return { command: rest[0] ?? "", file: rest[1] ?? null, flags };
+  return { command: rest[0] ?? "", file: rest[1] ?? null, more: rest.slice(2), flags };
 };
 
 const fail = (message: string): never => {
@@ -99,6 +101,11 @@ const main = async (): Promise<void> => {
   const both = named("--lookups").filter((name) => named("--changes").includes(name));
   if (both.length > 0) fail(`${both.join(", ")} cannot be both a lookup and a change. Name it under --lookups or under --changes.`);
   readAs({ lookups: named("--lookups"), changes: named("--changes") });
+
+  // One file or one folder. A second file would be left unread, and a check of half the runs looks like a check of all of them.
+  if (args.command === "check" && args.file !== null && args.more.length > 0) {
+    fail(`check takes one file or one folder, and ${args.more.length + 1} were given: ${[args.file, ...args.more].join(", ")}. Put the files in one folder and check the folder, or check them one at a time.`);
+  }
 
   const url = (args.flags.get("--db") as string | undefined) ?? process.env["TRAJECTDB_URL"] ?? "http://127.0.0.1:4318";
   const db = new TrajectDb(url, process.env["TRAJECTDB_API_KEY"]);

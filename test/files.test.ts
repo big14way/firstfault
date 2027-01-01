@@ -41,6 +41,10 @@ test("an option the command does not know stops it, instead of being dropped", (
   const typo = spawnSync(process.execPath, [cli, "check", "runs.json", "--no-store"], { encoding: "utf8" });
   assert.equal(typo.status, 2);
   assert.match(typo.stderr, /Unknown option --no-store\./);
+  // Nor is a second file: half the runs checked would look like all of them.
+  const two = spawnSync(process.execPath, [cli, "check", "a.json", "b.json"], { encoding: "utf8" });
+  assert.equal(two.status, 2);
+  assert.match(two.stderr, /check takes one file or one folder, and 2 were given: a\.json, b\.json\./);
   const help = spawnSync(process.execPath, [cli, "--help"], { encoding: "utf8" });
   assert.equal(help.status, 0);
   assert.match(help.stdout, /check <folder>/);

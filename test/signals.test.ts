@@ -791,6 +791,29 @@ test("a failed call followed at once by another form of the same tool that worke
   assert.equal(decide(both, structuralSignals(both, pool.statsWithout(both.id))).verdict, "FAILED");
 });
 
+test("a failed change followed at once by another tool given the same thing makes the run unsure, not failed", () => {
+  const told = "Send the berth with send_text, then call close_visit.";
+  const visit = (id: string, calls: string[]) => {
+    const r = run(id, calls, { instructions: told });
+    for (const step of r.steps) if (step.name !== "get_visit" && step.name !== "close_visit") step.args = '{"visit":"V-1","berth":"B-12"}';
+    return r;
+  };
+  const pool = new ReferencePool(Array.from({ length: 12 }, (_, i) => visit(`g${i}`, ["get_visit", "send_text", "close_visit"])));
+  const byEmail = visit("x", ["get_visit", "send_text!", "send_email", "close_visit"]);
+  byEmail.steps[1]!.error = "number not in service";
+  const signals = structuralSignals(byEmail, pool.statsWithout("x"));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(signals[0]!.summary, /send_email was called next, at step 3, and succeeded, so the run may have done the same job that way\./);
+  assert.equal(decide(byEmail, signals).verdict, "UNSURE");
+  // Given something else, the other tool did another job.
+  const other = visit("y", ["get_visit", "send_text!", "send_email", "close_visit"]);
+  other.steps[2]!.args = '{"visit":"V-1","berth":"C-40"}';
+  assert.equal(decide(other, structuralSignals(other, pool.statsWithout("y"))).verdict, "FAILED");
+  // A lookup given the same thing does not do a change's job.
+  const looked = visit("z", ["get_visit", "send_text!", "get_berth", "close_visit"]);
+  assert.equal(decide(looked, structuralSignals(looked, pool.statsWithout("z"))).verdict, "FAILED");
+});
+
 test("a tool that turns down what the user named, after which the agent says so and stops, makes the run unsure", () => {
   const build = (args: string, error: string, before: string[] = []) => {
     const r = run("x", [...before, "fetch_document", "convert_pdf!"], { task: "Please file D-9100 on matter M-910." });
@@ -1582,6 +1605,41 @@ test("what the instructions say a step does comes before what its name suggests"
   // A tool's own description, where the trace kept it, is read the same way.
   const described = run("c", ["record_sheet", "van_slot"], { tools: [{ name: "record_sheet", description: "Reads a customer's sheet." }, { name: "van_slot", description: "Books a van for a day." }] });
   assert.deepEqual(saidOtherwise([described]), { lookups: ["record_sheet"], changes: [["van_slot", "book"]] });
+});
+
+test("more of the ways instructions say what a step does", () => {
+  const rules = [
+    "You run a boat yard desk.",
+    "Every job starts with open_job, which shows what was asked for. record_hull has the hull's measurements.",
+    "Make sure the hull is insured with release_cert before you give it a cradle. If it is not, tell the yard master with yard_flag.",
+    "Then cradle_plan assigns the cradle, yard_power switches the supply on, and pass_code makes a code for the crew.",
+    "closing_sum shows what is owed. Charge exactly that with till_fee, then turn the supply off with supply_off and give the cradle back with free_cradle.",
+    "Give the crew the code from code_sheet."
+  ].join("\n");
+  const known = ["open_job", "record_hull", "release_cert", "yard_flag", "cradle_plan", "yard_power", "pass_code", "closing_sum", "till_fee", "supply_off", "free_cradle", "code_sheet"];
+  const does = (tool: string) => saidToDo(rules, tool, known)?.does ?? null;
+  // The tool as the subject of a sentence, with or without "which".
+  assert.equal(does("open_job"), "lookup");
+  assert.equal(does("record_hull"), "lookup");
+  assert.equal(does("closing_sum"), "lookup");
+  assert.equal(does("cradle_plan"), "change");
+  assert.equal(does("yard_power"), "change");
+  assert.equal(does("pass_code"), "change");
+  // "Make sure ... with" finds something out.
+  assert.equal(does("release_cert"), "lookup");
+  assert.equal(does("yard_flag"), "change");
+  // A word between the verb and its object, and a verb that ends its clause with "off" or "back".
+  assert.deepEqual(saidToDo(rules, "till_fee", known), { does: "change", verb: "charge" });
+  assert.equal(does("supply_off"), "change");
+  assert.equal(does("free_cradle"), "change");
+  assert.equal(does("code_sheet"), null);
+  assert.equal(saidToDo("Give the crew the code with code_sheet.", "code_sheet"), null);
+  // A name that takes money or a booking is a change by itself; one that takes a reading is not.
+  assert.equal(changesSomething("take_payment"), true);
+  assert.equal(changesSomething("take_deposit"), true);
+  assert.equal(changesSomething("takePayment"), true);
+  assert.equal(changesSomething("take_reading"), false);
+  assert.equal(changesSomething("take_snapshot"), false);
 });
 
 test("two jobs that share a habit do not switch off the rule for a run of a third", () => {

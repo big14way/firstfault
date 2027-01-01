@@ -362,8 +362,10 @@ export const shownAs = (lookups: string[], changes: Iterable<[string, string]> =
 const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue|serve|deliver|dispense|disburse)/;
 /** Opening one of these makes a new one: a pull request, a ticket, an account. Opening a file, a page or an alert reads it. */
 const OPENS_NEW = /^open_(?:an?_|new_)?(?:[a-z0-9]+_)?(pull_request|pr|merge_request|mr|change_request|ticket|issue|case|incident|dispute|claim|account|order|position|task|bug|thread)(?![a-z])/;
+/** Taking one of these moves money or makes a booking: take_payment, take_deposit. Taking a reading or a snapshot looks something up. */
+const TAKES = /^take_(?:an?_|the_)?(payment|fee|deposit|charge|money|order|booking|reservation)(?![a-z])/;
 const isLookup = (bare: string): boolean => saidLookup.has(bare) || (shownLookup.has(bare) && !saidChange.has(bare));
-const addsEachTime = (name: string): boolean => !isLookup(bareName(name)) && (ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name)) || ADDS_EACH_TIME.test(shownChange.get(bareName(name)) ?? ""));
+const addsEachTime = (name: string): boolean => !isLookup(bareName(name)) && (ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name)) || TAKES.test(bareName(name)) || ADDS_EACH_TIME.test(shownChange.get(bareName(name)) ?? ""));
 
 const CHANGE_VERBS = /^(re|un)?(accept|activate|add|adjust|allocate|alter|amend|append|apply|approve|archive|assign|attach|ban|block|book|bump|buy|cancel|capture|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|decrease|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|disburse|dispatch|dispense|drop|edit|email|enable|enqueue|enroll|erase|escalate|evict|exchange|expire|extend|finalize|flag|forward|grant|increase|insert|install|invite|issue|kill|launch|lock|lower|mark|merge|migrate|modify|move|notify|offboard|onboard|override|overwrite|patch|pause|pay|place|post|prescribe|promote|provision|publish|purchase|purge|push|put|raise|reboot|record|redeem|reduce|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|reverse|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|toggle|topup|transfer|trigger|truncate|unassign|unban|unblock|undo|unenroll|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|waive|wipe|withdraw|withhold|write)(?![a-z])/;
 
@@ -378,13 +380,13 @@ const CHANGE_VERBS = /^(re|un)?(accept|activate|add|adjust|allocate|alter|amend|
 export const changesSomething = (name: string): boolean => {
   const bare = bareName(name);
   if (isLookup(bare)) return false;
-  return saidChange.has(bare) || shownChange.has(bare) || CHANGE_VERBS.test(bare) || OPENS_NEW.test(bare);
+  return saidChange.has(bare) || shownChange.has(bare) || CHANGE_VERBS.test(bare) || OPENS_NEW.test(bare) || TAKES.test(bare);
 };
 
 const escapedName = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** What a name says by itself, with nothing said or shown about it. */
-const changeByName = (bare: string): boolean => CHANGE_VERBS.test(bare) || OPENS_NEW.test(bare);
+const changeByName = (bare: string): boolean => CHANGE_VERBS.test(bare) || OPENS_NEW.test(bare) || TAKES.test(bare);
 
 /**
  * Is the step one that the checks good runs make before a change are there to protect? A step read
@@ -393,6 +395,8 @@ const changeByName = (bare: string): boolean => CHANGE_VERBS.test(bare) || OPENS
  * was done) is described that way as often as the step that moves the money. Such a step is still
  * checked for everything else a change is checked for: done twice, given a value from nowhere, done
  * after an answer good runs never went on from, left without the step good runs take after it.
+ * Holding a step to them when fewer than three in four good runs take it, as a step of one job
+ * among several, was tried: it failed good runs in batches of seven, where that share says little.
  */
 const bindsChecks = (name: string): boolean => {
   const bare = bareName(name);
@@ -402,7 +406,11 @@ const bindsChecks = (name: string): boolean => {
 /** Verbs that say a step only reads something: "read the card with ...", "look the order up with ...". */
 const READS = /^(read|fetch|get|find|list|search|query|retrieve|view|see|lookup)$/;
 /** Verbs that say a step does something, beyond those a name opens with: a sentence about a tool uses more of them than names do. */
-const DOES = /^(insure|order|refer|hand|pass|bill|invoice|credit|debit|file|log|note|tag|label|print|message|text|alert|warn|remind|end)$/;
+const DOES = /^(insure|order|refer|hand|pass|bill|invoice|credit|debit|file|log|note|tag|label|print|message|text|alert|warn|remind|end|switch|turn|make|tell|inform)$/;
+/** What a sentence about the tool itself can say of a step that only reads: "<tool> has the measurements", "<tool> shows what is owed". */
+const HOLDS = /^(has|have|show|contain|display)$/;
+/** Words that can stand between a verb and its object: "charge exactly that", "always read the card". */
+const ADVERB = /^(?:[a-z]+ly|just|also|always|again|first|then|now|still|even)$/;
 /** Words a clause can open with before its verb: "then always read ...", "you must first book ...". */
 const LEAD_IN = /^(?:\d{1,2}\.|and|or|also|first|next|finally|always|please|you|must|should|need|to|have|can|may|then|again|now|just|simply|do|not|never|don't|dont)$/;
 
@@ -423,7 +431,13 @@ const verbSays = (word: string, next: string, describing = false, last = "", isV
   const forms = baseForms(word);
   const after = next.toLowerCase().replace(/[^a-z]/g, "");
   if (forms.includes("look")) return /^(up|for|at|into|through)$/.test(after) || (OBJECT_OPENS.test(after) && last.toLowerCase() === "up") ? "lookup" : null;
+  // "Make sure the boat is insured with ..." finds something out, whatever the tool is called.
+  if (forms.includes("make") && after === "sure") return "lookup";
   if (!isVerb && !OBJECT_OPENS.test(after)) return null;
+  if (forms.includes("verify") || forms.includes("ensure")) return "lookup";
+  // "Give the berth back" returns it; "give the guest the code" need change nothing.
+  if (forms.includes("give")) return last.toLowerCase().replace(/[^a-z]/g, "") === "back" ? "change" : null;
+  if (describing && forms.some((form) => HOLDS.test(form))) return "lookup";
   if (describing && forms.includes("return")) return "lookup";
   if (forms.includes("check")) return /^(in|out|off)$/.test(last.toLowerCase()) ? null : "lookup";
   // "Confirm the booking" makes it firm and "confirm who is calling" finds something out: the word says neither.
@@ -439,7 +453,7 @@ const orderedWith = (clause: string): [string, string, string][] => {
   for (const part of clause.split(/\b(?:and|or)\b/i)) {
     const words = part.trim().split(/\s+/).filter((word) => word !== "");
     while (words.length > 0 && LEAD_IN.test(words[0]!.toLowerCase())) words.shift();
-    if (words.length > 0) out.push([words[0]!, words[1] ?? "", words.at(-1) ?? ""]);
+    if (words.length > 0) out.push([words[0]!, words.slice(1).find((word) => !ADVERB.test(word.toLowerCase())) ?? "", words.at(-1) ?? ""]);
   }
   return out;
 };
@@ -472,7 +486,8 @@ export const saidToDo = (instructions: string, tool: string, known: Iterable<str
         const rest = sentence.slice(found.index + found[0].length);
         const withIt = /^(.*?)\b(?:with|using|via|through|by calling|by)\s+(?:the\s+)?(?:tool\s+)?$/is.exec(clause);
         const useIt = /\b(?:use|call|run|invoke)\s+(?:the\s+)?(?:tool\s+)?$/i.test(clause) ? /^\s+(?:tool\s+)?to\s+([A-Za-z]+)(?:\s+([A-Za-z]+))?/.exec(rest) : null;
-        const itDoes = /^\s+([a-z]+s)\s+([a-z]+)/.exec(rest);
+        const itDoes = /^\s*(?:,\s*(?:which|that)\s+|\s)(?:(?:also|then|only|always)\s+)?([a-z]+s)\s+([a-z]+)/.exec(rest);
+        const before = said.length;
         if (withIt) {
           for (const [verb, next, last] of orderedWith(withIt[1]!)) {
             const does = verbSays(verb, next, false, last);
@@ -481,7 +496,9 @@ export const saidToDo = (instructions: string, tool: string, known: Iterable<str
         } else if (useIt) {
           const does = verbSays(useIt[1]!, useIt[2] ?? "", false, "", true);
           if (does !== null) said.push({ does, verb: useIt[1]!.toLowerCase() });
-        } else if (itDoes) {
+        }
+        // "Every job starts with <tool>, which shows ...": the words before the name said nothing, the ones after it do.
+        if (said.length === before && !useIt && itDoes) {
           const does = verbSays(itDoes[1]!, itDoes[2]!, true);
           if (does !== null) said.push({ does, verb: baseForms(itDoes[1]!).find((form) => CHANGE_VERBS.test(form) || DOES.test(form) || READS.test(form)) ?? itDoes[1]!.toLowerCase() });
         }
@@ -1116,7 +1133,10 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     // The call that came next was another form of the same tool, one good runs hardly use, and it
     // worked: served by post after the email bounced. The job may have been done that way.
     const after = actions.find((later) => later.position > streak.at(-1)!.position);
-    const otherForm = !looped && after !== undefined && after.status !== "ERROR" && sameToolOtherForm(tool, after.name) &&
+    // Or another tool altogether, given exactly what the failed call was given: emailed after the text bounced.
+    const sameCall = change && after !== undefined && after.name !== tool && changesSomething(after.name) && first.args !== "" &&
+      sameArgs(streak.at(-1)!.args) === sameArgs(after.args) && argValues(after.args).filter((value) => value.length >= 2).length >= 2;
+    const otherForm = !looped && after !== undefined && after.status !== "ERROR" && (sameToolOtherForm(tool, after.name) || sameCall) &&
       (reference === null || (reference.callsOnce.get(after.name)?.total ?? 0) <= 0.1 * reference.poolSize) ? after : null;
     if (otherForm !== null) stoodIn.set(otherForm.position, tool);
     // A change that ran out of time may still have been made: the reply does not say. The run asked

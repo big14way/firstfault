@@ -92,6 +92,9 @@ const readMessages = (raw: string): { text: string; calls: string } | null => {
   }
 };
 
+/** A status message that says nothing but that the call failed. */
+const ONLY_SAYS_FAILED = /^(?:error|errored|failed|failure|exception)[.!]?$/i;
+
 /** A tool result recorded as a bare JSON string, without its quotes. */
 const unquoted = (value: string): string => {
   if (value.startsWith('"') && value.endsWith('"')) {
@@ -205,7 +208,8 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
       name: kind === "TOOL" && tool !== "" ? tool : str(row["name"]) || tool || kind.toLowerCase(),
       actor: actorOf(row),
       status,
-      error: recorded === "ERROR" ? str(row["status_message"]) || str(attrs(row)["omega.error"]) || unquoted(result) || str(attrs(row)["error.type"]) : "",
+      // A status message of one word that only says the call failed ("error") tells less than the reply does.
+      error: recorded === "ERROR" ? (ONLY_SAYS_FAILED.test(str(row["status_message"]).trim()) ? "" : str(row["status_message"])) || str(attrs(row)["omega.error"]) || unquoted(result) || str(row["status_message"]) || str(attrs(row)["error.type"]) : "",
       ...(saidFailed ? { saidFailed: true as const } : {}),
       args: str(row["tool_args"]) || (turn?.calls ?? ""),
       result,
