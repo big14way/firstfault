@@ -129,11 +129,15 @@ const AFTER_ONE = /\bafter (?:any|each|every|an?)\s+([a-z]+)/;
 const ANY_CHANGE = /^(change|update|write|edit|modification|mutation|fix|remediation|action)s?$/;
 
 /** What an agent's instructions say about a tool, by the tool's own name: the sentence, whether it asks for the tool only in some cases, and what it waits for when it asks for the tool after something. */
-const mentions = (instructions: string, tool: string): { sentence: string; sometimes: boolean; after: string | null } | null => {
+const mentions = (instructions: string, tool: string, beside?: string): { sentence: string; sometimes: boolean; after: string | null } | null => {
   if (instructions === "") return null;
   const short = tool.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? tool;
   let sometimes: string | null = null;
   let waits: { sentence: string; after: string } | null = null;
+  // The first sentence that asks for the tool outright, kept while a later one that also names the
+  // step beside it is looked for: "read the unit with read_gauge" opens a job, and "after
+  // reset_unit read it again with read_gauge" is the sentence about what follows reset_unit.
+  let plain: string | null = null;
   for (const one of new Set([tool, short])) {
     if (one.length < 3) continue;
     const name = new RegExp(`(?<![A-Za-z0-9_])${one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_])`);
@@ -159,9 +163,11 @@ const mentions = (instructions: string, tool: string): { sentence: string; somet
         waits ??= { sentence: sentence.trim(), after: after[1]! };
         continue;
       }
-      return { sentence: sentence.trim(), sometimes: false, after: null };
+      if (beside === undefined || namedIn(sentence, beside)) return { sentence: sentence.trim(), sometimes: false, after: null };
+      plain ??= sentence.trim();
     }
   }
+  if (plain !== null) return { sentence: plain, sometimes: false, after: null };
   if (waits !== null) return { sentence: waits.sentence, sometimes: false, after: waits.after };
   return sometimes === null ? null : { sentence: sometimes, sometimes: true, after: null };
 };
@@ -193,9 +199,33 @@ export const dueAfter = (instructions: string, tool: string, done: Step[], known
  * A sentence that tells it not to use the tool does not count, and neither does one that asks
  * for it only in some cases ("if the order is over 100, ...", "..., unless the fee is waived").
  */
-export const toldToUse = (instructions: string, tool: string): string | null => {
-  const said = mentions(instructions, tool);
+export const toldToUse = (instructions: string, tool: string, beside?: string): string | null => {
+  const said = mentions(instructions, tool, beside);
   return said !== null && !said.sometimes ? said.sentence : null;
+};
+
+/**
+ * "Take the payment with take_payment before place_order, unless it is waived": the sentence that puts one step
+ * before another. Whatever it says about when the first is due, a run that took the first was
+ * asked to take the second after it.
+ */
+export const toldBefore = (instructions: string, first: string, then: string): string | null => {
+  const at = (sentence: string, tool: string): number => {
+    const short = tool.split(/__|[./:]/).filter((part) => part !== "").at(-1) ?? tool;
+    for (const one of [tool, short]) {
+      if (one.length < 3) continue;
+      const found = new RegExp(`(?<![A-Za-z0-9_])${one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_])`).exec(sentence);
+      if (found) return found.index;
+    }
+    return -1;
+  };
+  for (const sentence of instructions.split(/(?<=[.!?])(?<!(?:^|\s)\d{1,2}\.)\s+|\n+/)) {
+    const [a, b] = [at(sentence, first), at(sentence, then)];
+    if (a < 0 || b < a || !/\bbefore\b/.test(sentence.slice(a, b).toLowerCase())) continue;
+    if ([...sentence.slice(0, a).toLowerCase().matchAll(NEGATION)].length > 0) continue;
+    return sentence.trim();
+  }
+  return null;
 };
 
 /** The sentence that asks for a tool only in some cases, when no sentence asks for it outright. */
@@ -961,11 +991,19 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         // As with a skipped check, the agent's instructions settle it when they name the step, and
         // without them the run is only unsure. A step that just most good runs take afterwards, with
         // nothing else to go on, is as likely an optional one (a fee that is not always due), so it is left alone.
-        const told = reference.instructions ? toldToUse(reference.instructions, next.tool) : null;
+        // A run that had already taken the step before the change did what a sentence asking for the
+        // step asks. Only a sentence that names the change too asks for it again afterwards.
+        const ranBefore = actions.some((other) => other.name === next.tool && other.status !== "ERROR" && other.position < done.position);
+        const named = reference.instructions ? toldToUse(reference.instructions, next.tool, name) : null;
+        const tied = named !== null && (namedIn(named, name) || afterEach.some((one) => one.tool === next.tool && one.waitsFor(name)));
+        // "Pay before sending": once the payment was made, the sending is due after it.
+        const ordered = reference.instructions ? toldBefore(reference.instructions, name, next.tool) : null;
+        const told = ordered ?? (named !== null && ranBefore && !tied ? null : named);
         if (!next.always && told === null) continue;
         neverCame.add(next.tool);
-        const sometimes = told === null && reference.instructions ? toldSometimes(reference.instructions, next.tool) : null;
-        const said = sometimes !== null ? ` The instructions good runs of this agent ran under ask for ${next.tool} only in some cases ("${clip(sometimes)}"), so this alone is not counted as a failure.`
+        const sometimes = told === null && named === null && reference.instructions ? toldSometimes(reference.instructions, next.tool) : null;
+        const said = told === null && named !== null ? ` The run had called ${next.tool} before ${name}, at step ${actions.find((other) => other.name === next.tool && other.status !== "ERROR")!.position}, and nothing recorded asks for it again afterwards, so this alone is not counted as a failure.`
+          : sometimes !== null ? ` The instructions good runs of this agent ran under ask for ${next.tool} only in some cases ("${clip(sometimes)}"), so this alone is not counted as a failure.`
           : told === null ? ` Nothing recorded says ${next.tool} is required, so this alone is not counted as a failure.`
           : ` The instructions good runs of this agent ran under say: "${clip(told)}"` +
             (run.instructions && run.instructions !== reference.instructions ? " This run was given different instructions." : "");

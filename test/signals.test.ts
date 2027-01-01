@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { copiesAmong, decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, closingSource, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
+import { bareName, changesSomething, closingSource, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -1231,4 +1231,32 @@ test("an opposite answer is still a failure when good runs of another job close 
   // The other job's runs, and a reset that tested ready, are left alone.
   assert.deepEqual(structuralSignals(relabel("y"), pool.statsWithout("y")), []);
   assert.deepEqual(structuralSignals(reset("z", "ready"), pool.statsWithout("z")), []);
+});
+
+test("a step the run had already taken is not asked for again by a sentence that names no more than the step", () => {
+  const RULES = "1. Open the case, then read the unit with read_gauge.\n2. Change the setting with reset_unit.\n3. Tell the owner with send_note.";
+  const job = (id: string, calls: string[], rules = RULES) => {
+    const r = run(id, calls);
+    r.instructions = rules;
+    return r;
+  };
+  // Every good run reads the gauge again after the reset. Nothing asks for that.
+  const habit = new ReferencePool(Array.from({ length: 8 }, (_, i) => job(`g${i + 1}`, ["read_gauge", "reset_unit", "read_gauge", "send_note"])));
+  const once = job("x", ["read_gauge", "reset_unit", "send_note"]);
+  const found = structuralSignals(once, habit.statsWithout("x")).filter((signal) => signal.rule === "follow_up_missing");
+  assert.deepEqual(found.map((signal) => signal.strength), ["soft"]);
+  assert.match(found[0]!.summary, /The run had called read_gauge before reset_unit, at step 1, and nothing recorded asks for it again afterwards, so this alone is not counted as a failure\.$/);
+  assert.equal(decide(once, structuralSignals(once, habit.statsWithout("x"))).verdict, "UNSURE");
+
+  // A sentence that names the change too does ask, and it is the one quoted.
+  const ASKED = RULES.replace("2. Change the setting with reset_unit.", "2. Change the setting with reset_unit, then read the unit again with read_gauge to confirm it.");
+  const asked = new ReferencePool(Array.from({ length: 8 }, (_, i) => job(`g${i + 1}`, ["read_gauge", "reset_unit", "read_gauge", "send_note"], ASKED)));
+  const skipped = structuralSignals(job("y", ["read_gauge", "reset_unit", "send_note"], ASKED), asked.statsWithout("y")).filter((signal) => signal.rule === "follow_up_missing");
+  assert.deepEqual(skipped.map((signal) => signal.strength), ["hard"]);
+  assert.match(skipped[0]!.summary, /say: "2\. Change the setting with reset_unit, then read the unit again with read_gauge to confirm it\."$/);
+
+  // "Send the form after paying": a sentence that puts the change before the step asks for the step once the change was made.
+  assert.equal(toldBefore("Pay with take_payment before place_order, unless the fee is waived.", "take_payment", "place_order"), "Pay with take_payment before place_order, unless the fee is waived.");
+  assert.equal(toldBefore("Never use take_payment before place_order.", "take_payment", "place_order"), null);
+  assert.equal(toldBefore("Use place_order before take_payment.", "take_payment", "place_order"), null);
 });
