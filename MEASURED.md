@@ -20,6 +20,7 @@ For scale, the best figures in the dataset's own paper for methods that are not 
 - *Airline* is the tuning set.
 - *Retail, first sample* was held out and run once, at commit `a61cddc`.
 - *Retail, second sample* shares no run with the first. It was run once with the rules alone at commit `ae4cc5c`, after the rules had been changed, and once with the reader at commit `3800013`. The rules were the same in both runs, and the reader and second check had been left alone since `c873054`, before any reader saw this sample.
+- *Retail, third sample* shares no run with the first two. It was run once, with the rules alone, on 1 January at commit `709c9be`, after the last change to the rules, and its result file was committed as it came out (`906054b`). Where it said FAILED it was right 9 times in 10: all nine are a step that failed and never went through (a customer lookup that found nobody, an address change or a return that was refused), and the false alarm is a refused return on a run the benchmark passed. Of the 23 unsure, 18 are passing runs. A fourth sample of 40 and 40 is left and has not been looked at.
 
 | Rules alone | Failures caught | False alarms | Unsure |
 |---|---|---|---|
@@ -29,8 +30,9 @@ For scale, the best figures in the dataset's own paper for methods that are not 
 | Retail first sample, rules as they are now (no longer held out) | 9 of 40 | 0 of 40 | 28 |
 | Retail second sample, held out, run once at `ae4cc5c` | 7 of 40 | 1 of 40 | 25 |
 | Retail second sample, rules as they are now (no longer held out) | 7 of 40 | 1 of 40 | 26 |
+| Retail third sample, held out, run once at `709c9be` | 9 of 40 | 1 of 40 | 23 |
 
-The rows for the rules as they are now can be printed again from the result files, with no database and no model: `node bench/taubench.ts score --domain airline --tag current`, `--domain retail --tag current` and `--domain retail --tag second-sample-current`.
+The rows for the rules as they are now can be printed again from the result files, with no database and no model: `node bench/taubench.ts score --domain airline --tag current`, `--domain retail --tag current`, `--domain retail --tag second-sample-current` and `--domain retail --tag third-sample`.
 
 The first held-out run went badly: on an agent they had not been tuned on, the rules raised a false alarm on 23 of 40 passing runs. Reading those runs gave three causes, fixed in commit `ae4cc5c`:
 

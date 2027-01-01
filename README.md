@@ -222,6 +222,7 @@ Each check was followed by fixes that name no agent, and each fix was measured o
 |---|---|
 | Who&When: 164 failed multi-agent runs with the wrong step labelled by people, read with the free `gemini-3.5-flash-lite` | Exact step named in 44.8% of the 116 algorithm-generated runs and 16.7% of the 48 hand-crafted ones |
 | tau-bench retail, second sample (40 failed and 40 passed runs), rules alone | 7 of 40 failures caught, 1 of 40 false alarms, 25 unsure |
+| tau-bench retail, third sample (40 and 40, no run shared with the first two), rules alone, run once on 1 January after the last change to the rules (`709c9be`) | 9 of 40 failures caught, 1 of 40 false alarms, 23 unsure |
 | The same sample, rules + `claude-haiku-5-5` | 12 of 40 caught, 5 of 40 false alarms, 45 unsure |
 
 tau-bench grades only the final database, so "caught" there is the verdict alone, and a run it passes can still hold a mistake: two of the reader's four false alarms on that sample are real errors in the record (MEASURED.md quotes them).
@@ -277,7 +278,7 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 - When every run of an agent shares one fault there is no good run to show it, and the runs come out CLEAN. The check says when it had too few good runs to compare with; it cannot tell six runs that share a fault from six good ones.
 - The rule for a value that no reply contains needs recorded arguments and 8 good runs that make the same call, and it stops seeing a made-up value once more than about 1 run in 10 shares it. A value the agent rightly works out for itself is safe only because good runs then work it out too.
 - Where the reader finds a fault that is only in content, it often names the step where the agent went on as if nothing had happened, not the tool call that first went wrong: 2 of 10 exact on the pipeline desk.
-- Rules alone find few failures on an agent whose instructions were not recorded: 7 of 40 on the held-out retail sample. They are built to be right when they say FAILED, and to leave the rest unsure or to the reader.
+- Rules alone find few failures on an agent whose instructions were not recorded: 7 of 40 and 9 of 40 on the two held-out retail samples. They are built to be right when they say FAILED, and to leave the rest unsure or to the reader.
 - With a small model as reader it found 12 of 40 failures on that sample, with 5 false alarms, and listed more than half the runs as unsure. A larger model as reader has not been tried.
 - A step that good runs take and a run leaves out is a failure only when the recorded instructions name it. Without them the run is UNSURE, because the order of steps cannot tell a fault from an optional step.
 - The good-run comparison needs good runs of the same agent. With none, only the per-run rules apply. The pool is every run of the agent with no recorded error that the rules do not call failed, so runs that failed quietly stay in it and weaken the comparison.
