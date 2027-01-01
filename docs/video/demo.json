@@ -133,23 +133,23 @@
    "head": "Tested on agents it had not seen",
    "bullets": [
     {
-     "k": "6 agents",
+     "k": "10 agents",
      "v": "written in separate sessions, each checked once before any fix"
     },
     {
-     "k": "First check of the four written to break it",
-     "v": "32 of 70 faults found, 9 of 75 good runs wrongly failed"
+     "k": "First check of the eight written to break it",
+     "v": "81 of 167 faults found, 20 of 185 good runs wrongly failed"
     },
     {
      "k": "Now",
-     "v": "50 of 70 found, no good run wrongly failed"
+     "v": "106 of 167 found, no good run wrongly failed"
     },
     {
-     "k": "Kept",
-     "v": "every first check is in the history, before its fix"
+     "k": "Kept aside to the end",
+     "v": "80 benchmark runs, run once: 8 of 40 failures caught, 1 false alarm in 40"
     }
    ],
-   "vo": "Track four judges this on runs the tool has never seen, so I tested it that way. Six agents were written in separate sessions, four of them by reviewers trying to break it. On first sight the rules found just under half of those planted faults and wrongly failed nine good runs. The first results are in the history as they were. After fixing what they showed, it finds seven in ten and wrongly fails none. It still misses faults that leave no mark in the record."
+   "vo": "Track four judges this on runs the tool has never seen, so I tested it that way. Ten agents were written in separate sessions, eight of them by reviewers trying to break it. On first sight the rules found just under half of those planted faults and wrongly failed twenty good runs. The first results are in the history as they were. After fixing what they showed, it finds more than six in ten and wrongly fails none. On eighty benchmark runs kept aside until the last change, it wrongly failed one. It still misses faults that leave no mark in the record."
   },
   {
    "id": "s7",
