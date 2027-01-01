@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { copiesAmong, decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, closingSource, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom } from "../src/signals.ts";
+import { bareName, changesSomething, closingSource, hadLastWord, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -1292,4 +1292,33 @@ test("a figure that is two given figures added, one taken from another, or one r
   assert.match(summed[0]!.summary, /it is the sum of 91\.8 and 137\.7, and the run had been given both figures\./);
   const invented = structuralSignals(paid("y", 318.4, [91.8, 137.7]), pool.statsWithout("y")).filter((signal) => signal.rule === "unsourced_value");
   assert.deepEqual(invented.map((signal) => [signal.about, signal.strength]), [["amount from nowhere", "hard"]]);
+});
+
+test("a record that ends on a step, where good runs end on the agent's own message, makes the run unsure", () => {
+  // A run with its messages: the task, its calls with arguments and replies, and the agent's answer at the end.
+  const told = (id: string, calls: string[], answer: string | null) => {
+    const r = run(id, calls, { task: "Please reset unit 7." });
+    for (const step of r.steps) { step.args = '{"unit":7}'; step.result = '{"ok":true}'; }
+    if (answer !== null) r.steps.push({ ...r.steps.at(-1)!, position: r.steps.length + 1, recordedIndex: r.steps.length, spanId: `${id}-say`, kind: "LLM", name: "chat", args: "", result: "", text: answer });
+    return r;
+  };
+  const pool = new ReferencePool(Array.from({ length: 8 }, (_, i) => told(`g${i + 1}`, ["read_gauge", "reset_unit", "send_note"], "Unit 7 is reset.")));
+  assert.equal(hadLastWord(pool.runs[0]!), true);
+
+  // Cut off on a call that got no reply.
+  const open = told("x", ["read_gauge", "reset_unit"], null);
+  open.steps.at(-1)!.result = "";
+  const cut = structuralSignals(open, pool.statsWithout("x")).filter((signal) => signal.rule === "no_last_word");
+  assert.deepEqual(cut.map((signal) => [signal.position, signal.strength]), [[2, "soft"]]);
+  assert.equal(cut[0]!.summary, "The record of the run ends at step 2 on a call to reset_unit with no reply, and with no message from the agent after it. 8 of 8 good runs end with a message from the agent. The run was cut off or its recording was, and which is not on record, so this alone is not counted as a failure.");
+  assert.equal(decide(open, structuralSignals(open, pool.statsWithout("x"))).verdict, "UNSURE");
+
+  // Stopped after a lookup, or on an empty message: the same.
+  const early = structuralSignals(told("y", ["read_gauge"], "  "), pool.statsWithout("y")).filter((signal) => signal.rule === "no_last_word");
+  assert.match(early[0]!.summary, /^The record of the run ends after read_gauge at step 1, with no message from the agent after it\./);
+  // A run that answered is left alone, and so is every run of a recording that kept no messages.
+  assert.deepEqual(structuralSignals(told("z", ["read_gauge", "reset_unit", "send_note"], "Done."), pool.statsWithout("z")).filter((signal) => signal.rule === "no_last_word"), []);
+  const bare = new ReferencePool(Array.from({ length: 8 }, (_, i) => run(`b${i + 1}`, ["read_gauge", "reset_unit", "send_note"])));
+  assert.equal(hadLastWord(bare.runs[0]!), null);
+  assert.deepEqual(structuralSignals(run("w", ["read_gauge", "reset_unit"]), bare.statsWithout("w")).filter((signal) => signal.rule === "no_last_word"), []);
 });

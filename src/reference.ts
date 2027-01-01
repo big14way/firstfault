@@ -1,5 +1,5 @@
 import { lit, type TrajectDb } from "./trajectdb.ts";
-import { changesSomething, CLOSING, closingSource, isAction, lastReplies, MIN_POOL_HARD, MIN_POOL_SOFT, replyField, USUAL_SHARE, valueSources, type ReferenceStats } from "./signals.ts";
+import { changesSomething, CLOSING, closingSource, hadLastWord, isAction, lastReplies, MIN_POOL_HARD, MIN_POOL_SOFT, replyField, USUAL_SHARE, valueSources, type ReferenceStats } from "./signals.ts";
 import type { Run, Split, Step } from "./types.ts";
 
 /** What one good run contributes to the pool's figures. */
@@ -19,6 +19,8 @@ interface Contribution {
   given: Map<string, boolean>;
   /** For each field of a tool's last reply that says something in a word: the word. */
   replies: Map<string, string>;
+  /** Whether a message of the agent's comes after its last step; null when that cannot be told. */
+  spoke: boolean | null;
 }
 
 const contributionOf = (run: Run): Contribution => {
@@ -47,7 +49,7 @@ const contributionOf = (run: Run): Contribution => {
   if (closing) values.set(CLOSING, closing.stray.length === 0);
   const replies = new Map<string, string>();
   for (const [tool, reply] of lastReplies(run)) for (const [field, value] of reply.words) replies.set(replyField(tool, field), value);
-  return { actions, before, okCalls, after, last, values, given, replies };
+  return { actions, before, okCalls, after, last, values, given, replies, spoke: hadLastWord(run) };
 };
 
 /**
@@ -132,6 +134,12 @@ export class ReferencePool {
     for (const [tool, rawCount] of this.lastCount) {
       const count = rawCount - (own?.last === tool ? 1 : 0);
       if (withLast > 0 && (usualLast === null || count / withLast > usualLast.share)) usualLast = { tool, share: count / withLast };
+    }
+    const lastWord = { support: 0, total: 0 };
+    for (const [id, c] of this.contributions) {
+      if (id === runId || c.spoke === null) continue;
+      lastWord.total++;
+      if (c.spoke) lastWord.support++;
     }
     const callsOnce = new Map<string, { once: number; total: number }>();
     for (const [id, c] of this.contributions) {
@@ -222,7 +230,7 @@ export class ReferencePool {
       }
       return count;
     };
-    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, valueGiven, replyHabit, beforeGiven, reachedAnotherWay, onwardHabit, wentOnWith, ...(instructions !== undefined ? { instructions } : {}) };
+    return { poolSize, prerequisites, followUps, usualLast, lastWord, callsOnce, standIns, valueFromReply, valueGiven, replyHabit, beforeGiven, reachedAnotherWay, onwardHabit, wentOnWith, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

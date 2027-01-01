@@ -68,6 +68,8 @@ export interface ReferenceStats {
   followUps: Map<string, { tool: string; support: number; total: number; always: boolean }[]>;
   /** The action most good runs end on, with the share that do. */
   usualLast: { tool: string; share: number } | null;
+  /** Of the good runs whose messages were recorded, how many end with a message from the agent after their last step. */
+  lastWord: { support: number; total: number };
   /** For an action: how many good runs use it, and how many of those do it successfully exactly once. */
   callsOnce: Map<string, { once: number; total: number }>;
   /**
@@ -647,6 +649,18 @@ export const closingSource = (run: Run): ClosingSource | null => {
   // A reference that is only a number has to be there as that whole number: 443 is not in 4436.
   const given = (value: string): boolean => (/^\d+$/.test(value) ? new RegExp(`(?<!\\d)${value}(?!\\d)`).test(before) : squeezed.includes(compact(value)));
   return { position: last.position, quoted, stray: quoted.filter((value) => !given(value)) };
+};
+
+/**
+ * Did the agent have the last word? True when a message of its own comes after its last step,
+ * false when the record ends on a step or on an empty message, and null when the run took no step
+ * or was recorded without messages, so there is nothing to tell by.
+ */
+export const hadLastWord = (run: Run): boolean | null => {
+  const last = run.steps.filter(isAction).at(-1);
+  const told = (step: Step): boolean => !isAction(step) && step.text.trim() !== "";
+  if (last === undefined || !(run.task.trim() !== "" || run.steps.some(told))) return null;
+  return run.steps.some((step) => step.position > last.position && told(step) && !(step.kind === "CUSTOM" && (step.name === "user" || step.name === "system")));
 };
 
 /**
@@ -1242,6 +1256,25 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
         });
         break;
       }
+    }
+
+    // 6. The record ends on a step, with no word from the agent after it, where good runs end on the
+    // agent's own message: the run was cut off, or its recording was. Never a failure by itself.
+    const closes = reference.lastWord;
+    const lastStep = actions.at(-1);
+    if (lastStep && hadLastWord(run) === false && closes.total >= MIN_POOL_HARD && closes.support >= 0.9 * closes.total) {
+      const open = lastStep.status !== "ERROR" && lastStep.args !== "" && lastStep.result === "" && lastStep.error === "";
+      signals.push({
+        rule: "no_last_word",
+        position: lastStep.position,
+        strength: "soft",
+        summary: (open
+          ? `The record of the run ends at step ${lastStep.position} on a call to ${lastStep.name} with no reply, and with no message from the agent after it.`
+          : `The record of the run ends after ${lastStep.name} at step ${lastStep.position}, with no message from the agent after it.`) +
+          ` ${closes.support} of ${closes.total} good runs end with a message from the agent. The run was cut off or its recording was, and which is not on record, so this alone is not counted as a failure.`,
+        evidence: [{ position: lastStep.position, field: "name", quote: lastStep.name }],
+        query: ownSteps(run, [lastStep.name])
+      });
     }
 
     // 5. The run stopped without the action nearly every good run ends on.

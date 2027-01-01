@@ -40,6 +40,7 @@ const KIND_WORDS: Record<string, string> = {
   no_progress_loop: "was repeated without getting anywhere",
   follow_up_missing: "is where the run stopped short",
   ended_early: "is where the run stopped short",
+  no_last_word: "is where the record of the run ends",
   content: "was wrong in what it said or did"
 };
 
