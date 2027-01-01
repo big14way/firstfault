@@ -230,6 +230,9 @@ const main = async (): Promise<void> => {
     runIds = [args.flags.get("--run") as string];
     source = `run ${runIds[0]!}`;
     pageSource = source;
+    // A run id TrajectDB does not hold is a mistake to report, not a run with nothing wrong.
+    const held = await db.query(`SELECT trace_id FROM spans WHERE trace_id = ${lit(runIds[0]!)} LIMIT 1`);
+    if (held.rows.length === 0) fail(`No run with the id ${runIds[0]!} in TrajectDB at ${url}. A run loaded from a file keeps the id its file gave it unless the check said it was stored under another.`);
   } else if (typeof args.flags.get("--project") === "string") {
     runIds = await listRunIds(db, args.flags.get("--project") as string);
     source = `project ${args.flags.get("--project") as string}`;
