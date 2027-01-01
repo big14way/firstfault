@@ -1102,8 +1102,15 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
     // from, and the run went on to a change good runs make only after that step (needs recorded
     // payloads). One finding per reply.
     for (const [tool, reply] of lastReplies(run)) {
-      const went = actions.find((later) => later.position > reply.position && later.status !== "ERROR" && changesSomething(later.name) &&
-        (reference.prerequisites.get(later.name) ?? []).some((need) => need.tool === tool && need.always));
+      // Or one that good runs doing this run's job make only after that step. An agent with several
+      // jobs can close them all with the same step (a message to the customer), and then no step
+      // comes before it in every good run. The job is told by a change this run made earlier: among
+      // the good runs that made it too, the step still comes first.
+      const onThisPath = (later: Step): boolean => actions.some((own) => own.position < later.position && own.status !== "ERROR" && own.name !== later.name && own.name !== tool && changesSomething(own.name) &&
+        ((seen) => seen.total >= MIN_POOL_HARD && seen.support >= 0.9 * seen.total)(reference.beforeGiven(later.name, tool, own.name)));
+      const follows = (later: Step): boolean => later.position > reply.position && later.status !== "ERROR" && changesSomething(later.name);
+      const went = actions.find((later) => follows(later) && (reference.prerequisites.get(later.name) ?? []).some((need) => need.tool === tool && need.always)) ??
+        actions.find((later) => follows(later) && later.name !== tool && onThisPath(later));
       if (!went) continue;
       for (const [field, value] of reply.words) {
         const all = reference.replyHabit.get(replyField(tool, field));

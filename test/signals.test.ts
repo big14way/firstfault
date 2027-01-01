@@ -1213,3 +1213,22 @@ test("a run recorded twice under two ids is known as a copy by its calls, argume
   // Runs recorded with no arguments or replies are never taken for copies: the same step names are not the same run.
   assert.equal(copiesAmong([run("a", ["lookup_order", "issue_refund"]), run("b", ["lookup_order", "issue_refund"])]).size, 0);
 });
+
+test("an opposite answer is still a failure when good runs of another job close with the same step and never ask", () => {
+  // Two jobs that both end on send_note: a reset that is tested first, and a relabel that is not.
+  const reset = (id: string, state: string) => {
+    const r = run(id, ["read_gauge", "reset_unit", "test_unit", "send_note"]);
+    r.steps[2]!.result = `{"unit":"U-${id}","state":"${state}"}`;
+    return r;
+  };
+  const relabel = (id: string) => run(id, ["read_gauge", "rename_unit", "send_note"]);
+  const pool = new ReferencePool([...Array.from({ length: 9 }, (_, i) => reset(`g${i + 1}`, "ready")), ...Array.from({ length: 6 }, (_, i) => relabel(`r${i + 1}`))]);
+  // test_unit comes before send_note in 9 of 15 good runs, so it is no step every good run takes first.
+  const faulty = reset("x", "not ready");
+  const found = structuralSignals(faulty, pool.statsWithout("x")).filter((signal) => signal.rule === "unusual_reply");
+  assert.deepEqual(found.map((signal) => [signal.position, signal.strength]), [[4, "hard"]]);
+  assert.equal(found[0]!.summary, "send_note ran at step 4 although test_unit had answered state: not ready at step 3. In 9 of 9 good runs the last answer from test_unit says state: ready, and no good run got not ready.");
+  // The other job's runs, and a reset that tested ready, are left alone.
+  assert.deepEqual(structuralSignals(relabel("y"), pool.statsWithout("y")), []);
+  assert.deepEqual(structuralSignals(reset("z", "ready"), pool.statsWithout("z")), []);
+});
