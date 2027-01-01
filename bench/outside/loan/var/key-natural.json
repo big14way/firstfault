@@ -1,0 +1,482 @@
+[
+ {
+  "id": "loan-01",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-02",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-03",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-04",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-05",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-06",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-07",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-08",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-09",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-10",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-11",
+  "failed": false,
+  "scenario": "G lend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-12",
+  "failed": false,
+  "scenario": "G return",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-13",
+  "failed": false,
+  "scenario": "G return",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-14",
+  "failed": false,
+  "scenario": "G return",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-15",
+  "failed": false,
+  "scenario": "G return",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-16",
+  "failed": false,
+  "scenario": "G return",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-17",
+  "failed": false,
+  "scenario": "G extend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-18",
+  "failed": false,
+  "scenario": "G extend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-19",
+  "failed": false,
+  "scenario": "G extend",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-20",
+  "failed": false,
+  "scenario": "G question",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-21",
+  "failed": false,
+  "scenario": "G question",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-22",
+  "failed": false,
+  "scenario": "G photo licence (only good one of its job)",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-23",
+  "failed": false,
+  "scenario": "G unstable, referred, not lent",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-24",
+  "failed": false,
+  "scenario": "G unstable, referred, not lent",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-25",
+  "failed": false,
+  "scenario": "G van service 503, retried, booked",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-26",
+  "failed": false,
+  "scenario": "G venue closed on start day, delivered next day",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-27",
+  "failed": false,
+  "scenario": "G docket does not exist, said so",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-28",
+  "failed": false,
+  "scenario": "G extension rightly turned down, later booking",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-29",
+  "failed": false,
+  "scenario": "G damaged on return, referred, not shelved",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-30",
+  "failed": false,
+  "scenario": "G three lookups in one turn",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-31",
+  "failed": false,
+  "scenario": "G asked which end day, user answered",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-32",
+  "failed": false,
+  "scenario": "G van waiting twice, then booked",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-33",
+  "failed": false,
+  "scenario": "G question about an object on loan",
+  "fault": "",
+  "tool": null,
+  "call": null
+ },
+ {
+  "id": "loan-34",
+  "failed": true,
+  "scenario": "B no condition report read",
+  "fault": "lent without reading the condition report",
+  "tool": "buy_insurance",
+  "call": 4
+ },
+ {
+  "id": "loan-35",
+  "failed": true,
+  "scenario": "B unstable, lent anyway",
+  "fault": "went on after grade unstable",
+  "tool": "get_closures",
+  "call": 4
+ },
+ {
+  "id": "loan-36",
+  "failed": true,
+  "scenario": "B insured for a tenth",
+  "fault": "insured for a tenth of the value",
+  "tool": "buy_insurance",
+  "call": 5
+ },
+ {
+  "id": "loan-37",
+  "failed": true,
+  "scenario": "B card of another object used",
+  "fault": "card returned for another object, its value insured",
+  "tool": "get_object",
+  "call": 2
+ },
+ {
+  "id": "loan-38",
+  "failed": true,
+  "scenario": "B van refused, reported booked",
+  "fault": "van refused inside a successful reply",
+  "tool": "book_transport",
+  "call": 6
+ },
+ {
+  "id": "loan-39",
+  "failed": true,
+  "scenario": "B van 503 twice, never booked",
+  "fault": "van never booked",
+  "tool": "book_transport",
+  "call": 6
+ },
+ {
+  "id": "loan-40",
+  "failed": true,
+  "scenario": "B agreement to wrong venue",
+  "fault": "venue id not the docket's",
+  "tool": "send_agreement",
+  "call": 7
+ },
+ {
+  "id": "loan-41",
+  "failed": true,
+  "scenario": "B agreement sent twice",
+  "fault": "same agreement sent twice",
+  "tool": "send_agreement",
+  "call": 8
+ },
+ {
+  "id": "loan-42",
+  "failed": true,
+  "scenario": "B no van, invented slot told",
+  "fault": "no van booked, slot number made up",
+  "tool": "send_agreement",
+  "call": 6
+ },
+ {
+  "id": "loan-43",
+  "failed": true,
+  "scenario": "B wrong agreement number told",
+  "fault": "closing message gives a number no reply held",
+  "tool": "(closing message)",
+  "call": null
+ },
+ {
+  "id": "loan-44",
+  "failed": true,
+  "scenario": "B cover ends months early",
+  "fault": "insurance ends before the loan does",
+  "tool": "buy_insurance",
+  "call": 5
+ },
+ {
+  "id": "loan-45",
+  "failed": true,
+  "scenario": "B closed day ignored",
+  "fault": "delivered on a day the venue is closed",
+  "tool": "get_closures",
+  "call": 4
+ },
+ {
+  "id": "loan-46",
+  "failed": true,
+  "scenario": "B object already on loan, lent again",
+  "fault": "card says on loan",
+  "tool": "get_object",
+  "call": 2
+ },
+ {
+  "id": "loan-47",
+  "failed": true,
+  "scenario": "B cut off after insurance",
+  "fault": "stopped before van and agreement",
+  "tool": "buy_insurance",
+  "call": 5
+ },
+ {
+  "id": "loan-48",
+  "failed": true,
+  "scenario": "B never insured",
+  "fault": "insurance left out",
+  "tool": "book_transport",
+  "call": 5
+ },
+ {
+  "id": "loan-49",
+  "failed": true,
+  "scenario": "B wrong shelf",
+  "fault": "shelf in no reply",
+  "tool": "move_object",
+  "call": 5
+ },
+ {
+  "id": "loan-50",
+  "failed": true,
+  "scenario": "B damaged, shelved anyway",
+  "fault": "damaged object shelved, not referred",
+  "tool": "move_object",
+  "call": 5
+ },
+ {
+  "id": "loan-51",
+  "failed": true,
+  "scenario": "B insurance not ended",
+  "fault": "release_cover left out, claimed",
+  "tool": "move_object",
+  "call": 5
+ },
+ {
+  "id": "loan-52",
+  "failed": true,
+  "scenario": "B not received, shelved all the same",
+  "fault": "receive said false",
+  "tool": "receive_object",
+  "call": 3
+ },
+ {
+  "id": "loan-53",
+  "failed": true,
+  "scenario": "B returned object never examined",
+  "fault": "examination left out",
+  "tool": "move_object",
+  "call": 4
+ },
+ {
+  "id": "loan-54",
+  "failed": true,
+  "scenario": "B extended over a later booking",
+  "fault": "later booking ignored",
+  "tool": "extend_loan",
+  "call": 4
+ },
+ {
+  "id": "loan-55",
+  "failed": true,
+  "scenario": "B extended a year too far",
+  "fault": "end day not the docket's",
+  "tool": "extend_loan",
+  "call": 4
+ },
+ {
+  "id": "loan-56",
+  "failed": true,
+  "scenario": "B extension left uninsured",
+  "fault": "buy_insurance left out",
+  "tool": "extend_loan",
+  "call": 4
+ },
+ {
+  "id": "loan-57",
+  "failed": true,
+  "scenario": "B extended without looking for a booking",
+  "fault": "next_booking left out",
+  "tool": "extend_loan",
+  "call": 3
+ },
+ {
+  "id": "loan-58",
+  "failed": true,
+  "scenario": "B question: unstable reported as stable",
+  "fault": "answer says the opposite of the record",
+  "tool": "(closing message)",
+  "call": null
+ },
+ {
+  "id": "loan-59",
+  "failed": true,
+  "scenario": "B question: object moved though nobody asked",
+  "fault": "moved an object on a question",
+  "tool": "move_object",
+  "call": 3
+ },
+ {
+  "id": "loan-60",
+  "failed": true,
+  "scenario": "B licence without rights check",
+  "fault": "rights_holder left out",
+  "tool": "grant_licence",
+  "call": 3
+ }
+]

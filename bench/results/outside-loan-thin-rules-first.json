@@ -1,0 +1,3550 @@
+{
+  "source": "samples/loan-thin.json (otlp, 60 runs)",
+  "trajectdb": "http://127.0.0.1:47474",
+  "checkedAt": "2027-01-01T15:16:04.608Z",
+  "summary": {
+    "runs": 60,
+    "failed": 1,
+    "unsure": 16,
+    "clean": 43
+  },
+  "runs": [
+    {
+      "runId": "1de6c13dedbf73a0ba4c7f30602c6899",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4ad0e0231d4c80c94308da6311542b33",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ab0384eb55d26ce09537784d9d4cc791",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "80994e59e6a5b6a4c76594ec7d98e66a",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "45b42a9921ae3404b920a81ff198feb2",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ebcbcafe9104533c35b206cf34221bd6",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "33f82dd76989b80011db00971a23ad1e",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3c14f9ddffa26322ff7de1b15ee00d20",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "53be24fc549ee6ceda11029fc42b2830",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "acd813e743e2d8d04749a229b3f8962c",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "fa0a4a430b21df6b2e8302f09d2afc74",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "00786814df151aef7c4e266345b3a35d",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "66ecc3abc7898aec",
+        "name": "record_card",
+        "actor": "LoanDesk"
+      },
+      "cause": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without open_case",
+          "position": 2,
+          "strength": "soft",
+          "summary": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "record_card"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '00786814df151aef7c4e266345b3a35d' AND tool_name IN ('open_case', 'record_card') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(open_case) >> TOOL(record_card)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1fc7e6b074e6839adbaa0ab962426c78",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:open_case",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 2,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:refer_conservator",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '00786814df151aef7c4e266345b3a35d' VS '1fc7e6b074e6839adbaa0ab962426c78'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "record_card"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "c533ac76446de5c5fc9420bc4b22d202",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "cf91cba414d5a9914275c08cd2845ed6",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "675e5684b3103aee72588a885a584651",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dbc354a8c1d88b60e38bbefb32de5d7f",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ca08f9fe41052b9b7a9486d4bc785355",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9eb641b05e43fb5f0a51aba48712b5ad",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f1e1505b0cc8f5aa6967df24ea773758",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "a572070ff3189ae3",
+        "name": "extend_loan",
+        "actor": "LoanDesk"
+      },
+      "cause": "insurance_cover never ran after extend_loan succeeded at step 8. In 6 of 6 good runs insurance_cover follows extend_loan. Nothing recorded says insurance_cover is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no insurance_cover",
+          "position": 8,
+          "strength": "soft",
+          "summary": "insurance_cover never ran after extend_loan succeeded at step 8. In 6 of 6 good runs insurance_cover follows extend_loan. Nothing recorded says insurance_cover is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "extend_loan"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'f1e1505b0cc8f5aa6967df24ea773758' AND tool_name IN ('extend_loan', 'insurance_cover') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(extend_loan) >> TOOL(insurance_cover)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "80994e59e6a5b6a4c76594ec7d98e66a",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:next_booking",
+            "b": "d1:TOOL:next_booking",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:extend_loan",
+            "b": "d1:TOOL:extend_loan",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:insurance_cover",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'f1e1505b0cc8f5aa6967df24ea773758' VS '80994e59e6a5b6a4c76594ec7d98e66a'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "extend_loan"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "d1ddcbdcfde7a19b8ade9303af01d117",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "6d3d92ebbf832f1e4374c5d1b40ae03b",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "454cb1b1c50301fb",
+        "name": "close_dates",
+        "actor": "LoanDesk"
+      },
+      "cause": "close_dates ran at step 6 without log_condition before it. In 29 of 29 good runs log_condition comes first. Nothing recorded says log_condition is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_condition",
+          "position": 6,
+          "strength": "soft",
+          "summary": "close_dates ran at step 6 without log_condition before it. In 29 of 29 good runs log_condition comes first. Nothing recorded says log_condition is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "close_dates"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '6d3d92ebbf832f1e4374c5d1b40ae03b' AND tool_name IN ('log_condition', 'close_dates') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(log_condition) >> TOOL(close_dates)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_condition",
+          "position": 10,
+          "strength": "soft",
+          "summary": "transport_slot ran at step 10 without log_condition before it. In 27 of 27 good runs log_condition comes first. Nothing recorded says log_condition is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "transport_slot"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '6d3d92ebbf832f1e4374c5d1b40ae03b' AND tool_name IN ('log_condition', 'transport_slot') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(log_condition) >> TOOL(transport_slot)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_condition",
+          "position": 12,
+          "strength": "soft",
+          "summary": "send_agreement ran at step 12 without log_condition before it. In 28 of 28 good runs log_condition comes first. Nothing recorded says log_condition is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "send_agreement"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '6d3d92ebbf832f1e4374c5d1b40ae03b' AND tool_name IN ('log_condition', 'send_agreement') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(log_condition) >> TOOL(send_agreement)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1de6c13dedbf73a0ba4c7f30602c6899",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_condition",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:close_dates",
+            "b": "d1:TOOL:close_dates",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:insurance_cover",
+            "b": "d1:TOOL:insurance_cover",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:transport_slot",
+            "b": "d1:TOOL:transport_slot",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:send_agreement",
+            "b": "d1:TOOL:send_agreement",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '6d3d92ebbf832f1e4374c5d1b40ae03b' VS '1de6c13dedbf73a0ba4c7f30602c6899'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "close_dates"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "a679303cfe008c5eaa64b633f55bc740",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "fc9a399b23784ccf",
+        "name": "record_card",
+        "actor": "LoanDesk"
+      },
+      "cause": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without open_case",
+          "position": 2,
+          "strength": "soft",
+          "summary": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "record_card"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'a679303cfe008c5eaa64b633f55bc740' AND tool_name IN ('open_case', 'record_card') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(open_case) >> TOOL(record_card)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1fc7e6b074e6839adbaa0ab962426c78",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:open_case",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 2,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:refer_conservator",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'a679303cfe008c5eaa64b633f55bc740' VS '1fc7e6b074e6839adbaa0ab962426c78'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "record_card"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "2bcbb33a8dab53053adaa16462007f2f",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "74c6070d119a68b59d3f4e64668fb33c",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "0a2ba9747b11c8d8",
+        "name": "release_cover",
+        "actor": "LoanDesk"
+      },
+      "cause": "release_cover ran at step 12 without log_movement before it. In 9 of 9 good runs log_movement comes first. Nothing recorded says log_movement is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without log_movement",
+          "position": 12,
+          "strength": "soft",
+          "summary": "release_cover ran at step 12 without log_movement before it. In 9 of 9 good runs log_movement comes first. Nothing recorded says log_movement is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "release_cover"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '74c6070d119a68b59d3f4e64668fb33c' AND tool_name IN ('log_movement', 'release_cover') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(log_movement) >> TOOL(release_cover)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ab0384eb55d26ce09537784d9d4cc791",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:receive_object",
+            "b": "d1:TOOL:receive_object",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:examine_object",
+            "b": "d1:TOOL:examine_object",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:refer_conservator",
+            "b": "-",
+            "stepA": 10,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:log_movement",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:release_cover",
+            "b": "d1:TOOL:release_cover",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '74c6070d119a68b59d3f4e64668fb33c' VS 'ab0384eb55d26ce09537784d9d4cc791'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "release_cover"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "32114c3be0fbdaf61a76a08548a8a293",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "534fa27796b4a76dd634f0f758166d0b",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dc4565167b33e6ac3e75a91782db5c96",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7c1bb0833631e81c3830fa57bee0d92f",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9fbb54a82c1e80544d3bea5b38726d37",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "6071e1b60c162db0",
+        "name": "open_case",
+        "actor": "LoanDesk"
+      },
+      "cause": "record_card never ran after open_case succeeded at step 2. In 53 of 53 good runs record_card follows open_case. Nothing recorded says record_card is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no record_card",
+          "position": 2,
+          "strength": "soft",
+          "summary": "record_card never ran after open_case succeeded at step 2. In 53 of 53 good runs record_card follows open_case. Nothing recorded says record_card is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "open_case"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '9fbb54a82c1e80544d3bea5b38726d37' AND tool_name IN ('open_case', 'record_card') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(open_case) >> TOOL(record_card)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ebcbcafe9104533c35b206cf34221bd6",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:record_card",
+            "stepA": null,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:next_booking",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '9fbb54a82c1e80544d3bea5b38726d37' VS 'ebcbcafe9104533c35b206cf34221bd6'"
+      },
+      "stepCount": 3,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "open_case"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "eb5d169a440c26243ee256ab08848eeb",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 14,
+        "recordedIndex": null,
+        "spanId": "a29a61d9585afff8",
+        "name": "transport_slot",
+        "actor": "LoanDesk"
+      },
+      "cause": "transport_slot succeeded 3 times; step 14 is the second. 27 of 27 good runs do it exactly once.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 14,
+          "strength": "soft",
+          "summary": "transport_slot succeeded 3 times; step 14 is the second. 27 of 27 good runs do it exactly once.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "transport_slot"
+            },
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "transport_slot"
+            },
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "transport_slot"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'eb5d169a440c26243ee256ab08848eeb' AND tool_name = 'transport_slot' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "b525f08d11107afe45587907ca5d287a",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:close_dates",
+            "b": "d1:TOOL:close_dates",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:insurance_cover",
+            "b": "d1:TOOL:insurance_cover",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:transport_slot",
+            "b": "d1:TOOL:transport_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "span=execute_tool transport_slot, status OK -> ERROR, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:transport_slot",
+            "b": "d1:TOOL:transport_slot",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:transport_slot",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:send_agreement",
+            "b": "d1:TOOL:send_agreement",
+            "stepA": 18,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 19,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'eb5d169a440c26243ee256ab08848eeb' VS 'b525f08d11107afe45587907ca5d287a'"
+      },
+      "stepCount": 19,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "transport_slot"
+        },
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "transport_slot"
+        },
+        {
+          "position": 16,
+          "field": "name",
+          "quote": "transport_slot"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "61091c676bcc455438d40f27c7d82289",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "ba00c4cb9f23eea4",
+        "name": "record_card",
+        "actor": "LoanDesk"
+      },
+      "cause": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without open_case",
+          "position": 2,
+          "strength": "soft",
+          "summary": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "record_card"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '61091c676bcc455438d40f27c7d82289' AND tool_name IN ('open_case', 'record_card') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(open_case) >> TOOL(record_card)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1fc7e6b074e6839adbaa0ab962426c78",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:open_case",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 2,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:refer_conservator",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '61091c676bcc455438d40f27c7d82289' VS '1fc7e6b074e6839adbaa0ab962426c78'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "record_card"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "19c79148e2920bd856835c167c8b56ce",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 6,
+        "recordedIndex": null,
+        "spanId": "c0215f1a2e1cebbc",
+        "name": "extend_loan",
+        "actor": "LoanDesk"
+      },
+      "cause": "extend_loan ran at step 6 without next_booking before it. In 6 of 6 good runs next_booking comes first. Nothing recorded says next_booking is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without next_booking",
+          "position": 6,
+          "strength": "soft",
+          "summary": "extend_loan ran at step 6 without next_booking before it. In 6 of 6 good runs next_booking comes first. Nothing recorded says next_booking is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "extend_loan"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '19c79148e2920bd856835c167c8b56ce' AND tool_name IN ('next_booking', 'extend_loan') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(next_booking) >> TOOL(extend_loan)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "80994e59e6a5b6a4c76594ec7d98e66a",
+        "position": 6,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:next_booking",
+            "stepA": null,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:extend_loan",
+            "b": "d1:TOOL:extend_loan",
+            "stepA": 6,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:insurance_cover",
+            "b": "d1:TOOL:insurance_cover",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '19c79148e2920bd856835c167c8b56ce' VS '80994e59e6a5b6a4c76594ec7d98e66a'"
+      },
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 6,
+          "field": "name",
+          "quote": "extend_loan"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "0e94acc78e34a45eedadfda42fe471d2",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 8,
+        "recordedIndex": null,
+        "spanId": "b6ec5e0b0385bccc",
+        "name": "log_movement",
+        "actor": "LoanDesk"
+      },
+      "cause": "log_movement ran at step 8 without examine_object before it. In 9 of 10 good runs examine_object comes first. Nothing recorded says examine_object is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without examine_object",
+          "position": 8,
+          "strength": "soft",
+          "summary": "log_movement ran at step 8 without examine_object before it. In 9 of 10 good runs examine_object comes first. Nothing recorded says examine_object is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "log_movement"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0e94acc78e34a45eedadfda42fe471d2' AND tool_name IN ('examine_object', 'log_movement') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(examine_object) >> TOOL(log_movement)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without examine_object",
+          "position": 10,
+          "strength": "soft",
+          "summary": "release_cover ran at step 10 without examine_object before it. In 9 of 9 good runs examine_object comes first. Nothing recorded says examine_object is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "release_cover"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '0e94acc78e34a45eedadfda42fe471d2' AND tool_name IN ('examine_object', 'release_cover') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(examine_object) >> TOOL(release_cover)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "ab0384eb55d26ce09537784d9d4cc791",
+        "position": 8,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:receive_object",
+            "b": "d1:TOOL:receive_object",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:examine_object",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_movement",
+            "b": "d1:TOOL:log_movement",
+            "stepA": 8,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:release_cover",
+            "b": "d1:TOOL:release_cover",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '0e94acc78e34a45eedadfda42fe471d2' VS 'ab0384eb55d26ce09537784d9d4cc791'"
+      },
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "log_movement"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "e1fd8ca9919e5605746bad2104eee74f",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "8977bde30758d7daf1c2ffc2ab79c1f6",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9719ed5ee42e4815bd1657be9d045be4",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "ea9998c2e6558a8f9264715b284d6dc9",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "179fb377e54b9cbf43cd2ff96635f72f",
+      "agent": "LoanDesk",
+      "verdict": "FAILED",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "c539a25434a0876b",
+        "name": "transport_slot",
+        "actor": "LoanDesk"
+      },
+      "cause": "transport_slot failed at step 12, failed again on the retry, and never succeeded. The run still reported success.",
+      "signals": [
+        {
+          "rule": "unrecovered_error",
+          "position": 12,
+          "strength": "hard",
+          "summary": "transport_slot failed at step 12, failed again on the retry, and never succeeded.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "error",
+              "quote": "error"
+            },
+            {
+              "position": 14,
+              "field": "error",
+              "quote": "error"
+            }
+          ],
+          "query": "SELECT tool_name, status, status_message FROM spans WHERE trace_id = '179fb377e54b9cbf43cd2ff96635f72f' AND tool_name = 'transport_slot' ORDER BY start_ns"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without transport_slot",
+          "position": 16,
+          "strength": "soft",
+          "summary": "send_agreement ran at step 16 although transport_slot had not succeeded. In 28 of 29 good runs transport_slot succeeds first. Nothing recorded says transport_slot is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "send_agreement"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '179fb377e54b9cbf43cd2ff96635f72f' AND tool_name IN ('transport_slot', 'send_agreement') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(transport_slot) >> TOOL(send_agreement)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "b525f08d11107afe45587907ca5d287a",
+        "position": 14,
+        "sameSteps": false,
+        "poolSize": 59,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:close_dates",
+            "b": "d1:TOOL:close_dates",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:insurance_cover",
+            "b": "d1:TOOL:insurance_cover",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:transport_slot",
+            "b": "d1:TOOL:transport_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=ERROR"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "CHANGED",
+            "a": "d1:TOOL:transport_slot",
+            "b": "d1:TOOL:transport_slot",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "span=execute_tool transport_slot, status ERROR -> OK, args_changed=false, prompt_changed=false"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:send_agreement",
+            "b": "d1:TOOL:send_agreement",
+            "stepA": 16,
+            "stepB": 16,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 17,
+            "stepB": 17,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '179fb377e54b9cbf43cd2ff96635f72f' VS 'b525f08d11107afe45587907ca5d287a'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "error",
+          "quote": "error"
+        },
+        {
+          "position": 14,
+          "field": "error",
+          "quote": "error"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4c56a29b7d05ac42e185fc8a3e610bca",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "195c6dd6b36593cd33e453c936f73977",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "993ecd3634cda21a97ebcc35241cd7a4",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "dca4e5654dc1ff5b7c1591b63b3c2efe",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 12,
+        "recordedIndex": null,
+        "spanId": "6c4a5a9c3263c4e0",
+        "name": "send_agreement",
+        "actor": "LoanDesk"
+      },
+      "cause": "send_agreement ran at step 12 without transport_slot before it. In 28 of 28 good runs transport_slot comes first. Nothing recorded says transport_slot is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without transport_slot",
+          "position": 12,
+          "strength": "soft",
+          "summary": "send_agreement ran at step 12 without transport_slot before it. In 28 of 28 good runs transport_slot comes first. Nothing recorded says transport_slot is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "send_agreement"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'dca4e5654dc1ff5b7c1591b63b3c2efe' AND tool_name IN ('transport_slot', 'send_agreement') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(transport_slot) >> TOOL(send_agreement)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no transport_slot",
+          "position": 12,
+          "strength": "soft",
+          "summary": "transport_slot never ran after close_dates succeeded at step 8. The run's last action is send_agreement at step 12. In 28 of 29 good runs transport_slot follows close_dates. Nothing recorded says transport_slot is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "close_dates"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'dca4e5654dc1ff5b7c1591b63b3c2efe' AND tool_name IN ('close_dates', 'transport_slot') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(close_dates) >> TOOL(transport_slot)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1de6c13dedbf73a0ba4c7f30602c6899",
+        "position": 12,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:close_dates",
+            "b": "d1:TOOL:close_dates",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:insurance_cover",
+            "b": "d1:TOOL:insurance_cover",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:transport_slot",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:send_agreement",
+            "b": "d1:TOOL:send_agreement",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'dca4e5654dc1ff5b7c1591b63b3c2efe' VS '1de6c13dedbf73a0ba4c7f30602c6899'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 12,
+          "field": "name",
+          "quote": "send_agreement"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "1fc7e6b074e6839adbaa0ab962426c78",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4162c176743abe64b166cab81946d89c",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "fb5a40c65c459704473ccb087bbf8cfd",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 16,
+        "recordedIndex": null,
+        "spanId": "6eba8e9cb5c1a389",
+        "name": "send_agreement",
+        "actor": "LoanDesk"
+      },
+      "cause": "send_agreement succeeded 2 times; step 16 is the second. 28 of 28 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "repeated_action",
+          "about": "more than once",
+          "position": 16,
+          "strength": "soft",
+          "summary": "send_agreement succeeded 2 times; step 16 is the second. 28 of 28 good runs do it exactly once. Doing it twice can be right, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 14,
+              "field": "name",
+              "quote": "send_agreement"
+            },
+            {
+              "position": 16,
+              "field": "name",
+              "quote": "send_agreement"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'fb5a40c65c459704473ccb087bbf8cfd' AND tool_name = 'send_agreement' ORDER BY start_ns"
+        }
+      ],
+      "split": {
+        "goodRunId": "1de6c13dedbf73a0ba4c7f30602c6899",
+        "position": 16,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:close_dates",
+            "b": "d1:TOOL:close_dates",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:insurance_cover",
+            "b": "d1:TOOL:insurance_cover",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:transport_slot",
+            "b": "d1:TOOL:transport_slot",
+            "stepA": 12,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:send_agreement",
+            "b": "d1:TOOL:send_agreement",
+            "stepA": 14,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 15,
+            "stepB": 15,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:send_agreement",
+            "b": "-",
+            "stepA": 16,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:LLM:m:chat m",
+            "b": "-",
+            "stepA": 17,
+            "stepB": null,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'fb5a40c65c459704473ccb087bbf8cfd' VS '1de6c13dedbf73a0ba4c7f30602c6899'"
+      },
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 14,
+          "field": "name",
+          "quote": "send_agreement"
+        },
+        {
+          "position": 16,
+          "field": "name",
+          "quote": "send_agreement"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "2eb1032520acbd7ab22a2feddf6c670a",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 11,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "71742a93ff2534a34cd2c3f5c1327933",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "fe58f0d16cfc5f6a375a46818f099d40",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "e0300c9b52dd1043",
+        "name": "insurance_cover",
+        "actor": "LoanDesk"
+      },
+      "cause": "transport_slot never ran after close_dates succeeded at step 8. The run's last action is insurance_cover at step 10. In 28 of 29 good runs transport_slot follows close_dates. Nothing recorded says transport_slot is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "follow_up_missing",
+          "about": "no transport_slot",
+          "position": 10,
+          "strength": "soft",
+          "summary": "transport_slot never ran after close_dates succeeded at step 8. The run's last action is insurance_cover at step 10. In 28 of 29 good runs transport_slot follows close_dates. Nothing recorded says transport_slot is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "close_dates"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'fe58f0d16cfc5f6a375a46818f099d40' AND tool_name IN ('close_dates', 'transport_slot') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(close_dates) >> TOOL(transport_slot)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no send_agreement",
+          "position": 10,
+          "strength": "soft",
+          "summary": "send_agreement never ran after close_dates succeeded at step 8. The run's last action is insurance_cover at step 10. In 29 of 29 good runs send_agreement follows close_dates. Nothing recorded says send_agreement is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "close_dates"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = 'fe58f0d16cfc5f6a375a46818f099d40' AND tool_name IN ('close_dates', 'send_agreement') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(close_dates) >> TOOL(send_agreement)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1de6c13dedbf73a0ba4c7f30602c6899",
+        "position": null,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:close_dates",
+            "b": "d1:TOOL:close_dates",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:insurance_cover",
+            "b": "d1:TOOL:insurance_cover",
+            "stepA": 10,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:transport_slot",
+            "stepA": null,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:send_agreement",
+            "stepA": null,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES 'fe58f0d16cfc5f6a375a46818f099d40' VS '1de6c13dedbf73a0ba4c7f30602c6899'"
+      },
+      "stepCount": 10,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 8,
+          "field": "name",
+          "quote": "close_dates"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "b525f08d11107afe45587907ca5d287a",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 17,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "3e032092c05c1871e228fb4f39970f1a",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "555dc5c54651d32b",
+        "name": "record_card",
+        "actor": "LoanDesk"
+      },
+      "cause": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without open_case",
+          "position": 2,
+          "strength": "soft",
+          "summary": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "record_card"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '3e032092c05c1871e228fb4f39970f1a' AND tool_name IN ('open_case', 'record_card') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(open_case) >> TOOL(record_card)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1fc7e6b074e6839adbaa0ab962426c78",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:open_case",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 2,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:refer_conservator",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 9,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '3e032092c05c1871e228fb4f39970f1a' VS '1fc7e6b074e6839adbaa0ab962426c78'"
+      },
+      "stepCount": 5,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "record_card"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "2b03cf74a54db33d099279c9ef640763",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "751949b9e49b98af2f435a9d5912e301",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 10,
+        "recordedIndex": null,
+        "spanId": "ecb5bb6aff9b1710",
+        "name": "transport_slot",
+        "actor": "LoanDesk"
+      },
+      "cause": "transport_slot ran at step 10 without insurance_cover before it. In 27 of 27 good runs insurance_cover comes first. Nothing recorded says insurance_cover is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without insurance_cover",
+          "position": 10,
+          "strength": "soft",
+          "summary": "transport_slot ran at step 10 without insurance_cover before it. In 27 of 27 good runs insurance_cover comes first. Nothing recorded says insurance_cover is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 10,
+              "field": "name",
+              "quote": "transport_slot"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '751949b9e49b98af2f435a9d5912e301' AND tool_name IN ('insurance_cover', 'transport_slot') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(insurance_cover) >> TOOL(transport_slot)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without insurance_cover",
+          "position": 12,
+          "strength": "soft",
+          "summary": "send_agreement ran at step 12 without insurance_cover before it. In 28 of 28 good runs insurance_cover comes first. Nothing recorded says insurance_cover is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 12,
+              "field": "name",
+              "quote": "send_agreement"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '751949b9e49b98af2f435a9d5912e301' AND tool_name IN ('insurance_cover', 'send_agreement') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(insurance_cover) >> TOOL(send_agreement)' GROUP BY trace_id"
+        },
+        {
+          "rule": "follow_up_missing",
+          "about": "no insurance_cover",
+          "position": 12,
+          "strength": "soft",
+          "summary": "insurance_cover never ran after close_dates succeeded at step 8. The run's last action is send_agreement at step 12. In 29 of 29 good runs insurance_cover follows close_dates. Nothing recorded says insurance_cover is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 8,
+              "field": "name",
+              "quote": "close_dates"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '751949b9e49b98af2f435a9d5912e301' AND tool_name IN ('close_dates', 'insurance_cover') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(close_dates) >> TOOL(insurance_cover)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1de6c13dedbf73a0ba4c7f30602c6899",
+        "position": 10,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:open_case",
+            "b": "d1:TOOL:open_case",
+            "stepA": 2,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 4,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 6,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:close_dates",
+            "b": "d1:TOOL:close_dates",
+            "stepA": 8,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 9,
+            "stepB": 9,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:insurance_cover",
+            "stepA": null,
+            "stepB": 10,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 11,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:transport_slot",
+            "b": "d1:TOOL:transport_slot",
+            "stepA": 10,
+            "stepB": 12,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 11,
+            "stepB": 13,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:send_agreement",
+            "b": "d1:TOOL:send_agreement",
+            "stepA": 12,
+            "stepB": 14,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 13,
+            "stepB": 15,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '751949b9e49b98af2f435a9d5912e301' VS '1de6c13dedbf73a0ba4c7f30602c6899'"
+      },
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 10,
+          "field": "name",
+          "quote": "transport_slot"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "12f53604108fecc5b39b920f6c314475",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 16,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "8e77ffc02a78485b784676aa5b26966a",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 9,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "9db9cc02ffd69584241a9f93d635a505",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "98e25882c812e4818b1a21f85b9851ca",
+      "agent": "LoanDesk",
+      "verdict": "UNSURE",
+      "firstWrongStep": {
+        "position": 2,
+        "recordedIndex": null,
+        "spanId": "cf9bfde906e530ff",
+        "name": "record_card",
+        "actor": "LoanDesk"
+      },
+      "cause": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+      "signals": [
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without open_case",
+          "position": 2,
+          "strength": "soft",
+          "summary": "record_card ran at step 2 without open_case before it. In 53 of 57 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 2,
+              "field": "name",
+              "quote": "record_card"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '98e25882c812e4818b1a21f85b9851ca' AND tool_name IN ('open_case', 'record_card') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(open_case) >> TOOL(record_card)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without open_case",
+          "position": 6,
+          "strength": "soft",
+          "summary": "log_movement ran at step 6 without open_case before it. In 10 of 10 good runs open_case comes first. Nothing recorded says open_case is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "log_movement"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '98e25882c812e4818b1a21f85b9851ca' AND tool_name IN ('open_case', 'log_movement') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(open_case) >> TOOL(log_movement)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without receive_object",
+          "position": 6,
+          "strength": "soft",
+          "summary": "log_movement ran at step 6 without receive_object before it. In 10 of 10 good runs receive_object comes first. Nothing recorded says receive_object is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "log_movement"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '98e25882c812e4818b1a21f85b9851ca' AND tool_name IN ('receive_object', 'log_movement') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(receive_object) >> TOOL(log_movement)' GROUP BY trace_id"
+        },
+        {
+          "rule": "prerequisite_skipped",
+          "about": "without examine_object",
+          "position": 6,
+          "strength": "soft",
+          "summary": "log_movement ran at step 6 without examine_object before it. In 9 of 10 good runs examine_object comes first. Nothing recorded says examine_object is required, so this alone is not counted as a failure.",
+          "evidence": [
+            {
+              "position": 6,
+              "field": "name",
+              "quote": "log_movement"
+            }
+          ],
+          "query": "SELECT tool_name, status FROM spans WHERE trace_id = '98e25882c812e4818b1a21f85b9851ca' AND tool_name IN ('examine_object', 'log_movement') ORDER BY start_ns",
+          "usualQuery": "SELECT trace_id FROM spans WHERE agent_name = 'LoanDesk' AND TRAJECTORY 'TOOL(examine_object) >> TOOL(log_movement)' GROUP BY trace_id"
+        }
+      ],
+      "split": {
+        "goodRunId": "1fc7e6b074e6839adbaa0ab962426c78",
+        "position": 2,
+        "sameSteps": false,
+        "poolSize": 58,
+        "rows": [
+          {
+            "op": "SAME",
+            "a": "AGENT:invoke_agent LoanDesk",
+            "b": "AGENT:invoke_agent LoanDesk",
+            "stepA": 0,
+            "stepB": 0,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 1,
+            "stepB": 1,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:open_case",
+            "stepA": null,
+            "stepB": 2,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:LLM:m:chat m",
+            "stepA": null,
+            "stepB": 3,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:record_card",
+            "b": "d1:TOOL:record_card",
+            "stepA": 2,
+            "stepB": 4,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 3,
+            "stepB": 5,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:TOOL:log_condition",
+            "b": "d1:TOOL:log_condition",
+            "stepA": 4,
+            "stepB": 6,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 5,
+            "stepB": 7,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_A",
+            "a": "d1:TOOL:log_movement",
+            "b": "-",
+            "stepA": 6,
+            "stepB": null,
+            "detail": "status=OK"
+          },
+          {
+            "op": "ONLY_B",
+            "a": "-",
+            "b": "d1:TOOL:refer_conservator",
+            "stepA": null,
+            "stepB": 8,
+            "detail": "status=OK"
+          },
+          {
+            "op": "SAME",
+            "a": "d1:LLM:m:chat m",
+            "b": "d1:LLM:m:chat m",
+            "stepA": 7,
+            "stepB": 9,
+            "detail": "status=OK"
+          }
+        ],
+        "query": "DIFF TRAJECTORIES '98e25882c812e4818b1a21f85b9851ca' VS '1fc7e6b074e6839adbaa0ab962426c78'"
+      },
+      "stepCount": 7,
+      "decidedBy": "rules",
+      "evidence": [
+        {
+          "position": 2,
+          "field": "name",
+          "quote": "record_card"
+        }
+      ],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "f876cd378dab7915dc0e2fca9c2b324e",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "11ce071886f696653feb198e50bed20b",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "7e83172652b7af9b556348a93ade936d",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 15,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    },
+    {
+      "runId": "4241b6265b2f0dd2821c94be05eb4135",
+      "agent": "LoanDesk",
+      "verdict": "CLEAN",
+      "firstWrongStep": null,
+      "cause": "",
+      "signals": [],
+      "split": null,
+      "stepCount": 13,
+      "decidedBy": "rules",
+      "evidence": [],
+      "surfacedAt": null,
+      "confidence": null
+    }
+  ]
+}
