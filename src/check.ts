@@ -82,6 +82,27 @@ export const decide = (run: Run, signals: Signal[]): Pick<Finding, "verdict" | "
 };
 
 /**
+ * The run a finding is set against: the nearest of the runs this check calls clean. A run it marks
+ * unsure is used only when no clean one can be, and the finding then says so. A run it calls
+ * failed is never used.
+ */
+export const comparison = (run: Run, others: Run[], clean: (id: string) => boolean, failed: (id: string) => boolean = () => false): { good: Run; unsure: boolean } | null => {
+  const usable = others.filter((good) => !failed(good.id));
+  const fromClean = nearestGood(run, usable.filter((good) => clean(good.id)));
+  const good = fromClean ?? nearestGood(run, usable);
+  return good ? { good, unsure: fromClean === null } : null;
+};
+
+/** For a run that only says "I failed": the point where it leaves the nearest good run, or a plain statement that it is not located. */
+const fromDeparture = (run: Run, split: Finding["split"]): Pick<Finding, "firstWrongStep" | "cause"> => {
+  const at = split?.position ?? null;
+  const step = at === null ? undefined : run.steps.find((candidate) => candidate.position === at);
+  return step
+    ? { firstWrongStep: stepRef(step), cause: `The run reported that it failed and no step recorded an error. It first departs from the nearest good run at step ${step.position} (${step.name}).` }
+    : { firstWrongStep: null, cause: "The run reported that it failed, but no step recorded an error and there is no good run to compare it with. The recorded structure does not show where it went wrong." };
+};
+
+/**
  * Check runs that TrajectDB already holds. Uses only what was recorded; no model.
  * Good runs for comparison come from the same batch and, unless switched off, from
  * error-free runs of the same agent already stored.
@@ -129,6 +150,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
   };
 
   const findings: Finding[] = [];
+  const placedByDeparture = new Set<string>();
   for (const run of runs) {
     const pool = pools.get(run.agent)!;
     const stats = pool.statsWithout(run.id);
@@ -144,24 +166,15 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
       // A run this check marks unsure is a poorer thing to set a run against than one it calls clean,
       // so the clean ones are tried first and the finding says so when none of them could be used.
       const clean = cleanIn(run.agent, pool);
-      const cleanOthers = others.filter((good) => clean.has(good.id));
-      const fromClean = nearestGood(run, cleanOthers);
-      const good = fromClean ?? nearestGood(run, others);
-      if (good) split = await splitAgainst(db, run, good, others.length, fromClean === null);
+      const against = comparison(run, others, (id) => clean.has(id));
+      if (against) split = await splitAgainst(db, run, against.good, others.length, against.unsure);
     }
     // A run that only says "I failed" gives the rules nothing to place the fault with.
     // Use the point where it leaves the nearest good run, or say plainly that it is not located.
     const onlyDeclared = decision.verdict === "FAILED" && signals.every((signal) => signal.strength !== "hard" || signal.rule === "declared_failed");
     if (onlyDeclared) {
-      const at = split?.position ?? null;
-      const step = at === null ? undefined : run.steps.find((candidate) => candidate.position === at);
-      if (step) {
-        decision.firstWrongStep = stepRef(step);
-        decision.cause = `The run reported that it failed and no step recorded an error. It first departs from the nearest good run at step ${step.position} (${step.name}).`;
-      } else {
-        decision.firstWrongStep = null;
-        decision.cause = "The run reported that it failed, but no step recorded an error and there is no good run to compare it with. The recorded structure does not show where it went wrong.";
-      }
+      Object.assign(decision, fromDeparture(run, split));
+      placedByDeparture.add(run.id);
     }
     const lead = signals.find((signal) => signal.position === decision.firstWrongStep?.position && signal.rule !== "declared_failed");
     const finding: Finding = {
@@ -261,6 +274,23 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
       }
     }
     findings.push(finding);
+  }
+
+  // A reader can mark a run the rules called clean, and it does so after earlier findings were set
+  // against that run. Those findings are set again, against a run the finished check still calls clean.
+  if (options.model) {
+    const last = new Map(findings.map((finding) => [finding.runId, finding.verdict]));
+    const marked = (id: string): boolean => (last.get(id) ?? "CLEAN") !== "CLEAN";
+    for (const finding of findings) {
+      if (!finding.split || !marked(finding.split.goodRunId)) continue;
+      const run = runs.find((candidate) => candidate.id === finding.runId)!;
+      const pool = pools.get(run.agent)!;
+      const others = pool.runs.filter((good) => good.id !== run.id);
+      const clean = cleanIn(run.agent, pool);
+      const against = comparison(run, others, (id) => clean.has(id) && !marked(id), (id) => last.get(id) === "FAILED");
+      finding.split = against ? await splitAgainst(db, run, against.good, others.length, against.unsure) : null;
+      if (placedByDeparture.has(run.id) && finding.decidedBy === "rules") Object.assign(finding, fromDeparture(run, finding.split));
+    }
   }
   return findings;
 };

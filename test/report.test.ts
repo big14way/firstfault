@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { heldUp } from "../src/check.ts";
+import { comparison, heldUp } from "../src/check.ts";
 import { findingLines, modelUseLine, table, terminalReport } from "../src/report.ts";
 import type { Finding } from "../src/types.ts";
+import { run } from "./helpers.ts";
 
 const finding = (runId: string, verdict: Finding["verdict"], cause = ""): Finding => ({
   runId,
@@ -115,3 +116,20 @@ test("a finding says so when the run it is set against is itself marked unsure",
   assert.match(unsure, /Nearest run with no failed step: run-other, which is itself marked unsure, as no run found clean could be used \(of 4 good runs\)/);
   assert.doesNotMatch(unsure, /Nearest good run/);
 });
+
+test("a finding is set against the nearest run still called clean, and never against one called failed", () => {
+  const bad = run("bad", ["lookup", "fix", "notify!"]);
+  const near = run("near", ["lookup", "fix", "notify"]);
+  const far = run("far", ["lookup", "escalate"]);
+  const others = [near, far];
+  // Every other run clean: the nearest one.
+  assert.deepEqual(comparison(bad, others, () => true), { good: near, unsure: false });
+  // The nearest one was marked unsure after all: the next clean one, with no note needed.
+  assert.deepEqual(comparison(bad, others, (id) => id !== "near"), { good: far, unsure: false });
+  // None is clean: the nearest is used and the finding says it is itself unsure.
+  assert.deepEqual(comparison(bad, others, () => false), { good: near, unsure: true });
+  // A run called failed is not used, even when it is the nearest and nothing else is clean.
+  assert.deepEqual(comparison(bad, others, () => false, (id) => id === "near"), { good: far, unsure: true });
+  assert.equal(comparison(bad, [near], () => true, () => true), null);
+});
+
