@@ -222,10 +222,11 @@ Each check was followed by fixes that name no agent, and each fix was measured o
 |---|---|
 | Who&When: 164 failed multi-agent runs with the wrong step labelled by people, read with the free `gemini-3.5-flash-lite` | Exact step named in 44.8% of the 116 algorithm-generated runs and 16.7% of the 48 hand-crafted ones |
 | tau-bench retail, second sample (40 failed and 40 passed runs), rules alone | 7 of 40 failures caught, 1 of 40 false alarms, 25 unsure |
-| tau-bench retail, third sample (40 and 40, no run shared with the first two), rules alone, run once on 1 January after the last change to the rules (`709c9be`) | 9 of 40 failures caught, 1 of 40 false alarms, 23 unsure |
 | The same sample, rules + `claude-haiku-5-5` | 12 of 40 caught, 5 of 40 false alarms, 45 unsure |
+| tau-bench retail, third sample (40 and 40, no run shared with the first two), rules alone, run once on 1 January after the last change to the rules (`709c9be`) | 9 of 40 failures caught, 1 of 40 false alarms, 23 unsure |
+| The same sample, rules + the free `gemini-3.5-flash-lite` and the second check, run once at the same code | 15 of 40 caught, 7 of 40 false alarms, 21 unsure |
 
-tau-bench grades only the final database, so "caught" there is the verdict alone, and a run it passes can still hold a mistake: two of the reader's four false alarms on that sample are real errors in the record (MEASURED.md quotes them).
+tau-bench grades only the final database, so "caught" there is the verdict alone, and a run it passes can still hold a mistake: two of the reader's four false alarms on the second sample are real errors in the record (MEASURED.md quotes them). On the third sample the reader added 6 catches to the rules' 9, and 6 false alarms to their 1.
 
 **This project's own sample agents.** The rules were worked out on these, so nothing here is blind.
 
