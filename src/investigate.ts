@@ -412,7 +412,7 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
     const found: Evidence[] = [];
     for (const item of parsed.evidence) {
       const at = placeQuote(run, given, item.step, item.quote);
-      if (at !== null) found.push({ position: at.position, field: at.field, quote: item.quote.replace(/\s+/g, " ").trim().slice(0, 300) });
+      if (at !== null) found.push({ position: at.position, field: at.field, quote: item.quote.replace(/\s+/g, " ").trim().slice(0, 300), ...(at.position !== item.step ? { named: item.step } : {}) });
     }
     if (found.length > 0) {
       result.stands = "no";

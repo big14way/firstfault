@@ -27,6 +27,8 @@ interface ResultLine {
   /** What the second check said, when the finding rested on the investigator alone. */
   challenge?: "yes" | "no" | null;
   challengeReason?: string;
+  /** The knock-down rests only on words found in the step next to the one the second check named. */
+  challengeMoved?: boolean;
   effect?: string | null;
   /** What the model was asked for this run. */
   requests?: number;
@@ -126,6 +128,7 @@ const run = async (): Promise<void> => {
       model: model || "rules",
       challenge: finding.challenge?.stands ?? null,
       challengeReason: finding.challenge?.reason ?? "",
+      challengeMoved: finding.challenge?.stands === "no" && finding.challenge.evidence.length > 0 && finding.challenge.evidence.every((item) => item.named !== undefined),
       effect: finding.challenge?.effect ?? null,
       ...(finding.modelUse ? { requests: finding.modelUse.requests, tokensIn: finding.modelUse.input, tokensOut: finding.modelUse.output, tokensCached: finding.modelUse.cached } : {})
     };
@@ -173,6 +176,8 @@ const score = async (): Promise<void> => {
     point("with the second check, process-only counted", (line) => line.verdict === "FAILED" || processOnly(line));
     point("with the second check, as reported", (line) => reported(line) === "FAILED");
     console.log(`  second check: knocked down ${knocked.length} findings (${knocked.filter((line) => !line.failed).length} on passing runs, ${knocked.filter((line) => line.failed).length} on runs that really failed), let ${lines.filter((line) => line.challenge === "yes").length} stand`);
+    const moved = knocked.filter((line) => line.challengeMoved);
+    if (lines.some((line) => line.challengeMoved !== undefined)) console.log(`  of those, resting only on words from the step next to the one the second check named: ${moved.length} (${moved.filter((line) => !line.failed).length} on passing runs, ${moved.filter((line) => line.failed).length} on runs that really failed)`);
   }
 };
 

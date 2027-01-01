@@ -85,6 +85,8 @@ export interface Evidence {
   quote: string;
   /** Which recorded field the quote is in. */
   field: "error" | "result" | "args" | "text" | "status" | "name";
+  /** The step number the second check gave, when its words were found in the step next to that one. */
+  named?: number;
 }
 
 export interface Signal {

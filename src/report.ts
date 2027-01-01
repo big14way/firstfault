@@ -50,7 +50,7 @@ export const findingLines = (finding: Finding): string[] => {
   }
   if (finding.challenge?.stands === "no") {
     lines.push(`  A second check found the record does not support it: ${finding.challenge.reason}`);
-    for (const item of finding.challenge.evidence) lines.push(`    step ${item.position}: "${item.quote}"`);
+    for (const item of finding.challenge.evidence) lines.push(`    step ${item.position}${item.named === undefined ? "" : ` (given as step ${item.named})`}: "${item.quote}"`);
   }
   if (finding.modelError) lines.push("  The model could not be reached for this run, so this rests on the rules alone.");
   if (finding.surfacedAt) lines.push(`  It showed later, at step ${finding.surfacedAt.position}: ${finding.surfacedAt.summary}`);

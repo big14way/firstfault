@@ -65,6 +65,7 @@ test("the second check knocks a finding down only with a quote that is in the re
   const second = await challenge(sample(), claim, { ...base, providerFromModel: () => model });
   assert.equal(second.stands, "no");
   assert.equal(second.evidence[0]?.position, 2);
+  assert.equal(second.evidence[0]?.named, undefined);
 });
 
 test("the second check may quote the agent's instructions as step 0", async () => {
@@ -94,6 +95,7 @@ test("the second check's quote is accepted from the step next to the one it name
   const second = await challenge(sample(), claim, { ...base, providerFromModel: () => model });
   assert.equal(second.stands, "no");
   assert.equal(second.evidence[0]?.position, 2);
+  assert.equal(second.evidence[0]?.named, 1);
   assert.equal(second.evidence[0]?.field, "result");
   assert.equal(model.calls, 1);
 });

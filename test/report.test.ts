@@ -71,6 +71,27 @@ test("a mistake of process alone is listed as unsure and said so", () => {
   assert.match(findingLines(real).join("\n"), /tried to knock this down against the record and could not\.\n  What it led to: a change was made/);
 });
 
+test("a knocked-down finding shows the second check's words under the step they are in, and the step it gave when that was the one beside it", () => {
+  const down: Finding = {
+    ...finding("run-sent", "UNSURE", "The message to the customer failed to send."),
+    decidedBy: "test:model",
+    confidence: 0.9,
+    challenge: {
+      stands: "no",
+      effect: null,
+      reason: "The message was sent.",
+      evidence: [
+        { position: 12, field: "result", quote: '{"sent":true,"length":79}', named: 11 },
+        { position: 12, field: "result", quote: '"sent":true' }
+      ]
+    }
+  };
+  const text = findingLines(down).join("\n");
+  assert.match(text, /A second check found the record does not support it: The message was sent\./);
+  assert.match(text, /step 12 \(given as step 11\): "\{"sent":true,"length":79\}"/);
+  assert.match(text, /step 12: ""sent":true"$/);
+});
+
 test("different instructions are noted once", () => {
   const told = { ...finding("run-a", "FAILED", "The agent refunded an order outside the window."), instructionsDiffer: true as const };
   assert.match(findingLines(told).join("\n"), /\n  This run was given different instructions from the good runs of this agent\./);

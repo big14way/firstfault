@@ -103,7 +103,7 @@ That takes a few minutes on a free key, one request for most runs, and ends with
 
 The report that check wrote on 1 January 2027, on a free key with 33 requests, is at [firstfaulthq.vercel.app/reader](https://firstfaulthq.vercel.app/reader/). Against the answer key it fails 16 of the trip desk's 18 faulty runs and none of the 13 good ones. Those are the same 16 the rules find alone. The reader's own find is a seventeenth, a rebooking onto the wrong day: the second check knocked it down, because the agent had done what its instructions said, so the run is listed as UNSURE with both sides shown. A model does not say the same thing twice. The sample was read three times that morning and the first reading failed one good run; what that showed and what was changed is in [MEASURED.md](MEASURED.md), under "Recorded sample agents".
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 174 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 175 unit tests.
 
 ## What it reads
 
