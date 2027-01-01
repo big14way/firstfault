@@ -67,7 +67,7 @@ test("the skipped check is a failure when the instructions good runs ran under n
 });
 
 test("a step counts as changing something by the verb its name opens with", () => {
-  for (const name of ["issue_refund", "rebook_flight", "cancelOrder", "exchange_delivered_order_items", "modify_pending_order_address", "return_delivered_order_items", "transfer_to_human_agents", "SetAddress", "erase_customer", "reset_password", "settle_invoice", "escalate_ticket"]) {
+  for (const name of ["dispense_item", "disburse_grant", "issue_refund", "rebook_flight", "cancelOrder", "exchange_delivered_order_items", "modify_pending_order_address", "return_delivered_order_items", "transfer_to_human_agents", "SetAddress", "erase_customer", "reset_password", "settle_invoice", "escalate_ticket"]) {
     assert.equal(changesSomething(name), true, name);
   }
   for (const name of ["read_refund_policy", "get_user_details", "find_user_id_by_email", "emails_list", "settings_get", "bookings_search", "calculate", "think", "load_day", "bank_lookup", "settings_list"]) {
@@ -897,9 +897,36 @@ test("a change made after a check answered the opposite of what every good run w
   // Some good runs got that answer too: it is one of the agent's ordinary cases.
   const mixed = new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), checked("g20", "not ready")]);
   assert.deepEqual(structuralSignals(closed, mixed.statsWithout(closed.id)).filter((signal) => signal.rule === "unusual_reply"), []);
+  // A good run that got that answer and stopped short does not make it an ordinary case: nobody went on from it.
+  const halted = new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), checked("g20", "not ready", ["read_gauge", "reset_unit", "test_unit"])]);
+  const wentOn = structuralSignals(closed, halted.statsWithout(closed.id)).filter((signal) => signal.rule === "unusual_reply");
+  assert.deepEqual(wentOn.map((signal) => [signal.position, signal.strength]), [[4, "hard"]]);
+  assert.match(wentOn[0]!.summary, /In 19 of 20 good runs the last answer from test_unit says state: ready, and no good run that got not ready went on to close_case\.$/);
+  const standby = structuralSignals(checked("y", "standby"), new ReferencePool([...Array.from({ length: 19 }, (_, i) => checked(`g${i + 1}`, "ready")), checked("g20", "standby", ["read_gauge", "reset_unit", "test_unit"])]).statsWithout("y"));
+  assert.deepEqual(standby.filter((signal) => signal.rule === "unusual_reply").map((signal) => signal.strength), ["soft"]);
+  assert.match(standby.find((signal) => signal.rule === "unusual_reply")!.summary, /An answer good runs never went on from can still be one the agent was right to act on/);
   // Recorded without replies: nothing to go by.
   const thin = run("t", ["read_gauge", "reset_unit", "test_unit", "close_case"]);
   assert.deepEqual(structuralSignals(thin, guided.statsWithout("t")), []);
+});
+
+test("a yes or no that says how the call went is a failure when it is the opposite; one that describes the case only makes the run unsure", () => {
+  const looked = (id: string, reply: string) => {
+    const r = run(id, ["read_gauge", "reset_unit", "test_unit", "close_case"]);
+    r.steps[2]!.result = reply;
+    return r;
+  };
+  const guided = new ReferencePool(Array.from({ length: 12 }, (_, i) => looked(`g${i + 1}`, '{"approved":true,"isValid":true,"timed_out":false,"exempt":false,"first_order":false}')));
+  const of = (reply: string) => structuralSignals(looked("x", reply), guided.statsWithout("x")).filter((signal) => signal.rule === "unusual_reply");
+  for (const reply of ['{"approved":false,"isValid":true,"timed_out":false,"exempt":false,"first_order":false}', '{"approved":true,"isValid":false,"timed_out":false,"exempt":false,"first_order":false}', '{"approved":true,"isValid":true,"timed_out":true,"exempt":false,"first_order":false}']) {
+    assert.deepEqual(of(reply).map((signal) => signal.strength), ["hard"], reply);
+  }
+  for (const reply of ['{"approved":true,"isValid":true,"timed_out":false,"exempt":true,"first_order":false}', '{"approved":true,"isValid":true,"timed_out":false,"exempt":false,"first_order":true}']) {
+    const found = of(reply);
+    assert.deepEqual(found.map((signal) => signal.strength), ["soft"], reply);
+    assert.match(found[0]!.summary, /and no good run got true\. A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure\.$/);
+    assert.equal(decide(looked("x", reply), found).verdict, "UNSURE");
+  }
 });
 
 test("a count of failures above nought, or of passes at nought, is read like false for true", () => {

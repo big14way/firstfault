@@ -97,6 +97,11 @@ export interface ReferenceStats {
    * `tool` before `action` uses: runs that got to `action` by another path.
    */
   reachedAnotherWay: (action: string, tool: string) => number;
+  /**
+   * How many good runs got `value` for `field` in their last answer from `tool` and went on to
+   * `action` after it. Nought, where good runs did get that answer, says each of them stopped short.
+   */
+  wentOnWith: (tool: string, field: string, value: string, action: string) => number;
 }
 
 const NEGATION = /\b(do not|don't|dont|never|avoid|skip|no need to|instead of|rather than|not)\b/g;
@@ -237,12 +242,12 @@ export const ruledOut = (instructions: string, tool: string): string | null => {
 };
 
 /** Of those, the ones where doing it again does it twice: a second payment, a second message. Updating or cancelling twice changes nothing more. */
-const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue|serve|deliver)/;
+const ADDS_EACH_TIME = /^(issue|send|create|pay|refund|charge|transfer|book|submit|post|place|purchase|withdraw|deposit|email|notify|start|launch|trigger|forward|reply|enqueue|serve|deliver|dispense|disburse)/;
 /** Opening one of these makes a new one: a pull request, a ticket, an account. Opening a file, a page or an alert reads it. */
 const OPENS_NEW = /^open_(?:an?_|new_)?(pull_request|pr|merge_request|mr|change_request|ticket|issue|case|incident|dispute|claim|account|order|position|task|bug|thread)(?![a-z])/;
 const addsEachTime = (name: string): boolean => ADDS_EACH_TIME.test(bareName(name)) || OPENS_NEW.test(bareName(name));
 
-const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|archive|assign|attach|ban|block|book|buy|cancel|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|dispatch|drop|edit|email|enable|enqueue|enroll|erase|escalate|exchange|finalize|flag|forward|grant|insert|install|invite|issue|kill|launch|lock|mark|merge|migrate|modify|move|notify|overwrite|patch|pause|pay|place|post|promote|provision|publish|purchase|purge|push|put|reboot|record|redeem|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|transfer|trigger|truncate|unblock|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|wipe|withdraw|write)(?![a-z])/;
+const CHANGE_VERBS = /^(re)?(accept|activate|add|allocate|append|apply|approve|archive|assign|attach|ban|block|book|buy|cancel|change|charge|clear|clone|close|commit|complete|confirm|create|deactivate|decline|delete|deliver|demote|deny|deploy|deposit|destroy|detach|disable|disburse|dispatch|dispense|drop|edit|email|enable|enqueue|enroll|erase|escalate|exchange|finalize|flag|forward|grant|insert|install|invite|issue|kill|launch|lock|mark|merge|migrate|modify|move|notify|overwrite|patch|pause|pay|place|post|promote|provision|publish|purchase|purge|push|put|reboot|record|redeem|refund|register|reject|release|remove|rename|renew|replace|reply|reserve|reset|resolve|restart|restock|restore|resume|return|revert|revoke|rollback|rotate|save|schedule|sell|send|serve|set|settle|ship|sign|start|stop|store|submit|subscribe|suspend|swap|terminate|transfer|trigger|truncate|unblock|uninstall|unlink|unlock|unsubscribe|update|upgrade|upload|void|wipe|withdraw|write)(?![a-z])/;
 
 /**
  * True when a step's name suggests it changes something outside the agent: money, messages, records.
@@ -471,6 +476,18 @@ export const replyCounts = (result: string): Map<string, number> => {
 
 /** A count named for how the call went: what failed or was refused, what passed or went through. */
 const HOW_IT_WENT = /(?:^|[._])(?:fail(?:ed|ures?)?|errors?|errored|rejected|invalid|denied|violations?|conflicts?|passed|succeeded|successful|completed)$/;
+
+/**
+ * A yes or no named for how the call went or whether to go on: ok, valid, approved, eligible, ready.
+ * Any other yes or no describes the case (exempt, international, first_order), and a case good runs
+ * did not meet is not a step that failed.
+ */
+const GO_OR_NOT = /^(?:ok|okay|success|succeeded|successful|passed|pass|valid|verified|approved|authori[sz]ed|allowed|permitted|eligible|available|ready|healthy|complete|completed|done|found|exists|confirmed|accepted|sent|delivered|fail|failed|failure|error|errored|rejected|denied|refused|declined|invalid|blocked|expired|timeout)$/;
+const saysHowItWent = (field: string): boolean => {
+  const last = field.split(".").at(-1) ?? field;
+  const words = last.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().split(/[^a-z0-9]+/).filter((word) => word !== "");
+  return words.some((word) => GO_OR_NOT.test(word)) || (words.includes("timed") && words.includes("out"));
+};
 
 /** For each tool a run called successfully: where its last such call is and what the reply said, each count as nought or not. */
 export const lastReplies = (run: Run): Map<string, { position: number; words: Map<string, string>; counts: Map<string, number> }> => {
@@ -975,31 +992,46 @@ export const structuralSignals = (run: Run, reference: ReferenceStats | null): S
       });
     }
 
-    // 4f. A step answered something no good run's answer was, and the run went on to a change good
-    // runs make only after that step (needs recorded payloads). One finding per reply.
+    // 4f. A step answered something no good run's answer was, or something that no good run went on
+    // from, and the run went on to a change good runs make only after that step (needs recorded
+    // payloads). One finding per reply.
     for (const [tool, reply] of lastReplies(run)) {
+      const went = actions.find((later) => later.position > reply.position && later.status !== "ERROR" && changesSomething(later.name) &&
+        (reference.prerequisites.get(later.name) ?? []).some((need) => need.tool === tool && need.always));
+      if (!went) continue;
       for (const [field, value] of reply.words) {
         const usual = reference.replyHabit.get(replyField(tool, field));
-        if (!usual || usual.total < MIN_POOL_HARD || usual.support < 0.9 * usual.total || value === usual.value || usual.others.has(value)) continue;
-        const went = actions.find((later) => later.position > reply.position && later.status !== "ERROR" && changesSomething(later.name) &&
-          (reference.prerequisites.get(later.name) ?? []).some((need) => need.tool === tool && need.always));
-        if (!went) continue;
+        if (!usual || usual.total < MIN_POOL_HARD || usual.support < 0.9 * usual.total || value === usual.value) continue;
+        // A good run that got this answer and made the same change shows the answer can be gone on
+        // from. Good runs that got it and all stopped short show the opposite.
+        const stopped = usual.others.has(value);
+        if (stopped && reference.wentOnWith(tool, field, value, went.name) > 0) continue;
         // The plain opposite of what every good run was told (false for true, "not ready" for "ready")
         // is a failure when there are enough good runs to go by. Any other answer good runs never
         // got can be one the agent was right to act on, and only makes the run unsure.
         // A count says how the call went only when its name does: tests failed, rows rejected, checks
         // passed. Nought results where good runs had some can be a case the agent handled rightly.
+        // A yes or no is the same: "approved: false" says how the call went, "exempt: true" describes
+        // the case.
         const count = reply.counts.has(field);
-        const certain = oppositeAnswer(value, usual.value) && usual.total >= MIN_POOL_VALUES && (!count || HOW_IT_WENT.test(field.toLowerCase()));
+        const yesOrNo = value === "true" || value === "false";
+        const opposite = oppositeAnswer(value, usual.value);
+        const named = count ? HOW_IT_WENT.test(field.toLowerCase()) : yesOrNo ? saysHowItWent(field) : true;
+        const certain = opposite && usual.total >= MIN_POOL_VALUES && named;
         signals.push({
           rule: "unusual_reply",
           about: `after ${tool} answered ${field}: ${value}`,
           position: went.position,
           strength: certain ? "hard" : "soft",
-          summary: `${went.name} ran at step ${went.position} although ${tool} had answered ${field}: ${reply.counts.get(field) ?? value} at step ${reply.position}. In ${usual.support} of ${usual.total} good runs the last answer from ${tool} says ${field}: ${usual.value}, and no good run got ${value}.` +
-            (certain ? "" : oppositeAnswer(value, usual.value) && usual.total < MIN_POOL_VALUES
+          summary: `${went.name} ran at step ${went.position} although ${tool} had answered ${field}: ${reply.counts.get(field) ?? value} at step ${reply.position}. In ${usual.support} of ${usual.total} good runs the last answer from ${tool} says ${field}: ${usual.value}, and ` +
+            (stopped ? `no good run that got ${value} went on to ${went.name}.` : `no good run got ${value}.`) +
+            (certain ? "" : opposite && named && usual.total < MIN_POOL_VALUES
               ? ` With only ${usual.total} good runs to go by, this alone is not counted as a failure.`
-              : " An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure."),
+              : opposite && yesOrNo
+                ? " A yes or no that describes the case, and not how the call went, can be one the agent was right to act on, so this alone is not counted as a failure."
+                : stopped
+                  ? " An answer good runs never went on from can still be one the agent was right to act on, so this alone is not counted as a failure."
+                  : " An answer good runs never got can still be one the agent was right to act on, so this alone is not counted as a failure."),
           evidence: [{ position: reply.position, field: "result", quote: clip(run.steps.find((step) => step.position === reply.position)?.result ?? "") }],
           query: `SELECT ${columns(run, "tool_name", "status", "tool_result")} FROM spans WHERE trace_id = ${lit(run.id)} AND tool_name IN (${lit(tool)}, ${lit(went.name)}) ORDER BY start_ns`
         });

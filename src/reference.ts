@@ -192,7 +192,14 @@ export class ReferencePool {
       }
       return without.filter((names) => [...names].some((name) => !usedWithCheck.has(name))).length;
     };
-    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, replyHabit, beforeGiven, reachedAnotherWay, ...(instructions !== undefined ? { instructions } : {}) };
+    const wentOnWith = (tool: string, field: string, value: string, action: string): number => {
+      let count = 0;
+      for (const [id, c] of this.contributions) {
+        if (id !== runId && c.replies.get(replyField(tool, field)) === value && c.after.has(`${tool}>${action}`)) count++;
+      }
+      return count;
+    };
+    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, replyHabit, beforeGiven, reachedAnotherWay, wentOnWith, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

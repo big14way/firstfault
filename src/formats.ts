@@ -271,6 +271,7 @@ export const parseLines = (raw: string): { value: unknown; badLines: number[] } 
         badLines.push(number);
       }
     }
+    if (lines.length === 0) throw new Error("The file is empty.");
     if (good.length === 0 || badLines.length * 2 > lines.length) {
       throw new Error(lines.length <= 1 || good.length === 0
         ? "The file is not valid JSON, and its lines are not JSON either."
@@ -645,7 +646,8 @@ export const convert = (input: unknown, projectId = "firstfault"): Converted => 
       continue;
     }
     const listed = isObject(run) ? LIST_KEYS.map((key) => run[key]).find(Array.isArray) : undefined;
-    if (Array.isArray(listed) && replyBeforeCall(listed)) outOfOrder++;
+    // Counted on the list as it is read: one with step numbers or times has been put in their order by now.
+    if (Array.isArray(listed) && replyBeforeCall(inOrder(listed))) outOfOrder++;
     spans.push(...converted.spans);
     runIds.push(converted.runId);
     roots.set(converted.runId, converted.rootId);

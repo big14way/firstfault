@@ -269,6 +269,8 @@ test("a file of lines keeps its good lines when a few are not JSON, and is refus
   assert.throws(() => parseInput(raw), /Line 2 is not JSON/);
   assert.throws(() => parseLines("not json\nnor this\n{}"), /Line 1 is not JSON, and neither are 1 of the other 2 lines/);
   assert.throws(() => parseLines('{"runs": [{"id": 1, "messages": ['), /not valid JSON/);
+  assert.throws(() => parseLines(""), /^Error: The file is empty\.$/);
+  assert.throws(() => parseLines(" \n\n"), /^Error: The file is empty\.$/);
   assert.deepEqual(parseLines('{"spans": []}'), { value: { spans: [] }, badLines: [] });
 });
 
@@ -348,4 +350,8 @@ test("a list with a tool's reply before its call is counted as out of order", ()
   assert.equal(replyBeforeCall([{ role: "tool", content: "x" }, { role: "assistant", content: "y" }]), false);
   assert.equal(convert([{ id: "a", messages: [call, reply, closing] }, { id: "b", messages: [reply, closing, call] }]).outOfOrder, 1);
   assert.equal(convert([{ id: "a", messages: [call, reply, closing] }]).outOfOrder, undefined);
+  // A list that carries step numbers is put in their order first, so it is not counted however the file lists it.
+  const numbered = [{ ...closing, step: 3 }, { ...reply, step: 2 }, { ...call, step: 1 }];
+  assert.equal(replyBeforeCall(numbered), true);
+  assert.equal(convert([{ id: "n", messages: numbered }]).outOfOrder, undefined);
 });

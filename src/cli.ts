@@ -159,6 +159,7 @@ const main = async (): Promise<void> => {
     let inParts = 0;
     let notRuns = 0;
     let outOfOrder = 0;
+    let heldAlready = 0;
     for (const file of files) {
       let converted;
       let parsed;
@@ -188,9 +189,11 @@ const main = async (): Promise<void> => {
       // earlier file are more steps of that trace, whatever they hold: a trace can be recorded in parts.
       const again = stored.runIds.filter((id) => found.has(id)).length;
       repeated += stored.repeated + (converted.format === "run-list" ? again : 0);
-      inParts += converted.format === "run-list" ? 0 : again;
+      // A run whose steps TrajectDB already held is that run again, not a second part of it.
+      inParts += converted.format === "run-list" ? 0 : Math.max(0, again - stored.heldAlready);
       notRuns += converted.skipped;
       outOfOrder += converted.outOfOrder ?? 0;
+      heldAlready += stored.heldAlready;
       for (const [id, was] of stored.given) given.set(id, was);
       for (const id of stored.runIds) found.add(id);
       formats.add(converted.format);
@@ -200,6 +203,7 @@ const main = async (): Promise<void> => {
     if (notRuns > 0) console.error(`${notRuns} ${notRuns === 1 ? "item in the input is" : "items in the input are"} not a run Firstfault can read (no list of steps under a name it knows) and ${notRuns === 1 ? "was" : "were"} left out.`);
     if (outOfOrder > 0) console.error(`${outOfOrder} ${outOfOrder === 1 ? "run has" : "runs have"} a tool's reply listed before the call that asked for it, so ${outOfOrder === 1 ? "its" : "their"} steps are not in the order they happened. A list has no order but its own: what is found in ${outOfOrder === 1 ? "that run" : "those runs"} rests on the order given and is not to be relied on.`);
     if (repeated > 0) console.error(`${repeated} ${repeated === 1 ? "run is" : "runs are"} in the input more than once, with the same id and the same steps, and ${repeated === 1 ? "is" : "are"} checked once.`);
+    if (heldAlready > 0) console.error(`${heldAlready} ${heldAlready === 1 ? "run is" : "runs are"} already in TrajectDB under the same trace and span ids. ${heldAlready === 1 ? "Its" : "Their"} steps were not written a second time, and the check reads the copy TrajectDB holds. If this input records ${heldAlready === 1 ? "it" : "them"} with more or less detail than that copy, check it against an empty database to read it as it is: npm run demo -- <file> does.`);
     if (inParts > 0) console.error(`${inParts} ${inParts === 1 ? "run has" : "runs have"} steps in more than one file under the same trace id. Each is read as one run with all of those steps: a trace can be recorded in parts. If they are different runs that share an id, check the files one at a time.`);
     const other = [...given].filter(([id, was]) => !renamed.some((one) => one.to === id) && id !== was);
     // Stored in another spelling because of its characters, as opposed to stored under another name because the id was taken.
@@ -249,6 +253,7 @@ const main = async (): Promise<void> => {
   if (args.flags.has("--with-stored") && args.flags.has("--no-stored")) fail("Give --with-stored or --no-stored, not both.");
   const storedNotes: string[] = [];
   const aloneNotes: string[] = [];
+  const changeNotes: string[] = [];
   const findings = await checkRuns(db, runIds, {
     ...(args.flags.has("--with-stored") ? { useStoredRuns: true } : args.flags.has("--no-stored") ? { useStoredRuns: false } : {}),
     onPool: (agent, from) => {
@@ -256,6 +261,7 @@ const main = async (): Promise<void> => {
       // Each run is compared with the good runs other than itself.
       if (from.batch + from.stored - 1 < MIN_POOL_SOFT) aloneNotes.push(`${agent}: ${from.batch + from.stored} ${from.batch + from.stored === 1 ? "run" : "runs"} with no failed step`);
     },
+    onChanges: (agent, names) => changeNotes.push(`${agent}: ${names.length === 0 ? "none" : names.join(", ")}`),
     useMemory: !args.flags.has("--no-memory"),
     allFailed: args.flags.has("--all-failed"),
     ...(model !== "" ? { model } : {}),
@@ -274,6 +280,9 @@ const main = async (): Promise<void> => {
   if (use !== "") console.log(`\n${use}`);
   const groups = groupFindings(findings);
   if (groups.length > 0) console.log(`\n${groupLines(groups, await errorClusters(db, findings)).join("\n")}`);
+
+  // Which steps count as a change is read from their names, and a name the rules do not know is a lookup to them.
+  if (changeNotes.length > 0) console.log(`\nSteps read as changing something, by their names. ${changeNotes.join("; ")}. Every other step is read as a lookup, and the checks on a change (made twice, given a value from nowhere, made after an answer good runs never went on from) are not made on a lookup.`);
 
   const jsonPath = args.flags.get("--json");
   if (typeof jsonPath === "string") {

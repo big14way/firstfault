@@ -4,7 +4,7 @@ import { pacedFromEnv } from "./pace.ts";
 import { applyMemory, loadConfirmed } from "./memory.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
-import { failedOnItsOwn, MIN_POOL_HARD, structuralSignals } from "./signals.ts";
+import { changesSomething, failedOnItsOwn, isAction, MIN_POOL_HARD, structuralSignals } from "./signals.ts";
 import type { TrajectDb } from "./trajectdb.ts";
 import type { Finding, Run, Signal, Step, Verdict } from "./types.ts";
 
@@ -17,6 +17,8 @@ export interface CheckOptions {
   useStoredRuns?: boolean;
   /** Told once per agent where its good runs for comparison came from. */
   onPool?: (agent: string, from: { batch: number; stored: number }) => void;
+  /** Told once per agent which of its steps are read as changing something, by name. */
+  onChanges?: (agent: string, names: string[]) => void;
   /** Use the faults confirmed earlier with promote. Default true. */
   useMemory?: boolean;
   /** A vendor:model string. When set, runs that recorded content are also read by the investigator. */
@@ -135,6 +137,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     // Counted after that, so a run this check calls failed is not reported as one of its own good runs.
     const keptFromBatch = kept.filter((run) => inBatch.has(run.id)).length;
     options.onPool?.(agent, { batch: keptFromBatch, stored: kept.length - keptFromBatch });
+    options.onChanges?.(agent, [...new Set(runs.filter((run) => run.agent === agent).flatMap((run) => run.steps.filter(isAction).map((step) => step.name)))].filter(changesSomething).sort());
     pools.set(agent, pool);
   }
 

@@ -28,7 +28,7 @@ export const planPromotion = (findings: Finding[], dataset: string): PromotePlan
     name: SCORE_NAME,
     value_num: finding.firstWrongStep!.position,
     value_bool: false,
-    // The rule, and after a colon what it was about: "prerequisite_skipped:without check_stock".
+    // The rule, and after a colon what it was about: "prerequisite_skipped:without verify_seal".
     // A finding the reader made is filed under the rule that was half sure of the same step, when one was.
     value_cat: ((at) => (finding.decidedBy === "rules" || at !== undefined ? faultKey(at) : "content"))(finding.signals.find((signal) => signal.position === finding.firstWrongStep!.position)),
     source: "HUMAN",
