@@ -101,7 +101,7 @@ npm run check -- samples/trip-rich.json --model google:gemini-3.5-flash-lite --s
 
 That takes a few minutes on a free key, one request for most runs, and ends with a line saying how many requests and tokens it used. Without `--model` no request leaves your machine.
 
-`node src/cli.ts --help` lists every option. `npm test` runs the 159 unit tests.
+`node src/cli.ts --help` lists every option. `npm test` runs the 171 unit tests.
 
 ## What it reads
 
