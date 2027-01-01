@@ -51,6 +51,21 @@ test("a run written as chat messages becomes one step per message", () => {
   assert.equal(tool.status, "ERROR");
 });
 
+test("a reply to a step named for opening a thing is stored as recorded: whether it opened a new one is settled when the runs are checked", () => {
+  const one = (name: string, reply: string) =>
+    convert([{ id: "r1", messages: [
+      { role: "user", content: "Please handle C-7." },
+      { role: "assistant", content: "", tool_calls: [{ id: "c1", function: { name, arguments: '{"case":"C-7"}' } }] },
+      { role: "tool", tool_call_id: "c1", content: reply }
+    ] }]).spans.find((span) => span.kind === "TOOL")!;
+  // "rejected" may describe the case that was read, so the loader does not call the step failed.
+  assert.equal(one("open_case", '{"case":"C-7","status":"rejected"}').status, "OK");
+  // A reply that says the call itself failed is a failure whatever the step does.
+  assert.equal(one("open_case", '{"error":"case not found"}').status, "ERROR");
+  // A step that changes something by its verb is read as before.
+  assert.equal(one("close_case", '{"case":"C-7","status":"rejected"}').status, "ERROR");
+});
+
 test("answer fields never reach the spans", () => {
   const out = convert([
     {

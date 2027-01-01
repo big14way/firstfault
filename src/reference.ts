@@ -230,7 +230,25 @@ export class ReferencePool {
       }
       return count;
     };
-    return { poolSize, prerequisites, followUps, usualLast, lastWord, callsOnce, standIns, valueFromReply, valueGiven, replyHabit, beforeGiven, reachedAnotherWay, onwardHabit, wentOnWith, ...(instructions !== undefined ? { instructions } : {}) };
+    const caseOf = (lookup: string, field: string, habit: "before" | "after", action: string, tool: string): { value: string; support: number; total: number } | null => {
+      const counts = new Map<string, number>();
+      for (const [id, c] of this.contributions) {
+        const value = c.replies.get(replyField(lookup, field));
+        if (id === runId || value === undefined || !(habit === "before" ? c.before.has(`${action}<${tool}`) : c.after.has(`${action}>${tool}`))) continue;
+        counts.set(value, (counts.get(value) ?? 0) + 1);
+      }
+      const top = [...counts].sort((a, b) => b[1] - a[1])[0];
+      return top ? { value: top[0], support: top[1], total: [...counts.values()].reduce((sum, n) => sum + n, 0) } : null;
+    };
+    const sameCaseWithout = (lookup: string, field: string, value: string, habit: "before" | "after", action: string, tool: string): number => {
+      let count = 0;
+      for (const [id, c] of this.contributions) {
+        if (id === runId || c.replies.get(replyField(lookup, field)) !== value) continue;
+        if (habit === "before" ? c.actions.has(action) && !c.before.has(`${action}<${tool}`) : (c.okCalls.get(action) ?? 0) > 0 && !c.after.has(`${action}>${tool}`)) count++;
+      }
+      return count;
+    };
+    return { poolSize, prerequisites, followUps, usualLast, lastWord, callsOnce, standIns, valueFromReply, valueGiven, replyHabit, beforeGiven, reachedAnotherWay, onwardHabit, wentOnWith, caseOf, sameCaseWithout, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

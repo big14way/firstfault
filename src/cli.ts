@@ -266,6 +266,7 @@ const main = async (): Promise<void> => {
   const aloneNotes: string[] = [];
   const fewNotes: string[] = [];
   const changeNotes: string[] = [];
+  let shownLookups: string[] = [];
   const noCallNotes: string[] = [];
   let copies = 0;
   const findings = await checkRuns(db, runIds, {
@@ -277,6 +278,7 @@ const main = async (): Promise<void> => {
       else if (from.batch + from.stored === MIN_POOL_SOFT) fewNotes.push(`${agent}: ${MIN_POOL_SOFT} runs with no failed step`);
     },
     onChanges: (agent, names) => changeNotes.push(`${agent}: ${names.length === 0 ? "none" : names.join(", ")}`),
+    onShownLookups: (names) => { shownLookups = names; },
     onNoCalls: (agent, count) => noCallNotes.push(`${agent} (${count} runs)`),
     onCopies: (count) => { copies = count; },
     useMemory: !args.flags.has("--no-memory"),
@@ -302,7 +304,7 @@ const main = async (): Promise<void> => {
   if (groups.length > 0) console.log(`\n${groupLines(groups, await errorClusters(db, findings)).join("\n")}`);
 
   // Which steps count as a change is read from their names, and a name the rules do not know is a lookup to them.
-  if (changeNotes.length > 0) console.log(`\nSteps read as changing something, by their names. ${changeNotes.join("; ")}. Every other step is read as a lookup, and the checks on a change (made twice, given a value from nowhere, made after an answer good runs never went on from) are not made on a lookup. If a name was read wrongly, check again with --lookups <name> or --changes <name>.`);
+  if (changeNotes.length > 0) console.log(`\nSteps read as changing something, by their names. ${changeNotes.join("; ")}. Every other step is read as a lookup, and the checks on a change (made twice, given a value from nowhere, made after an answer good runs never went on from) are not made on a lookup.${shownLookups.length > 0 ? ` ${shownLookups.join(", ")} ${shownLookups.length === 1 ? "is" : "are"} read as a lookup although the name suggests opening a new one: every call was given the reference of the thing itself, which the run already had.` : ""} If a name was read wrongly, check again with --lookups <name> or --changes <name>.`);
 
   const jsonPath = args.flags.get("--json");
   if (typeof jsonPath === "string") {

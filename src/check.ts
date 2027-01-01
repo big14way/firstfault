@@ -4,7 +4,7 @@ import { pacedFromEnv } from "./pace.ts";
 import { applyMemory, loadConfirmed } from "./memory.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
-import { saysNotDone, changesSomething, failedOnItsOwn, isAction, MIN_POOL_HARD, sameArgs, structuralSignals } from "./signals.ts";
+import { saysNotDone, changesSomething, failedOnItsOwn, isAction, MIN_POOL_HARD, readingOpens, sameArgs, shownAs, structuralSignals } from "./signals.ts";
 import type { TrajectDb } from "./trajectdb.ts";
 import type { Finding, Run, Signal, Step, Verdict } from "./types.ts";
 
@@ -19,6 +19,8 @@ export interface CheckOptions {
   onPool?: (agent: string, from: { batch: number; stored: number }) => void;
   /** Told once per agent which of its steps are read as changing something, by name. */
   onChanges?: (agent: string, names: string[]) => void;
+  /** Told once, with the steps whose names suggest a change and which the runs showed to be lookups. */
+  onShownLookups?: (names: string[]) => void;
   /** Told for an agent with several runs in which no tool call was read at all, with the number of its runs. */
   onNoCalls?: (agent: string, runs: number) => void;
   /** Told once, with how many runs are a copy of another run that was checked or compared with. */
@@ -139,7 +141,18 @@ export const copiesAmong = (runs: Run[], firstWith: Map<string, string> = new Ma
  * error-free runs of the same agent already stored.
  */
 export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckOptions = {}): Promise<Finding[]> => {
-  const runs = await loadRuns(db, runIds);
+  // What an earlier check's runs showed about a name does not hold for this one. What this one's
+  // show stays in place afterwards, so that a report written from the same runs reads them the same way.
+  shownAs([]);
+  let runs = await loadRuns(db, runIds);
+  // A step named for opening a ticket that is given a ticket the run already had reads it. Whether
+  // a reply says its step failed depends on what the step does, so the runs are read again.
+  const shown = readingOpens(runs);
+  if (shown.length > 0) {
+    shownAs(shown);
+    runs = await loadRuns(db, runIds);
+    options.onShownLookups?.(shown);
+  }
   const inBatch = new Set(runs.map((run) => run.id));
 
   // Faults an engineer confirmed earlier with `promote`, read back from TrajectDB.

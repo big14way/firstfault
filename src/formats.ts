@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { bareName, changesSomething } from "./signals.ts";
+import { bareName, changesSomething, opensOnly } from "./signals.ts";
 import type { SpanInput } from "./types.ts";
 
 /**
@@ -585,7 +585,7 @@ const runToSpans = (run: Json, used: Map<string, string>, projectId: string): Ru
       const recordedStatus = firstText(item, ["status"]).toLowerCase();
       const recordedError = text(item["error"]);
       const failed = recordedStatus === "error" || recordedStatus === "failed" || recordedError !== "" ||
-        item["ok"] === false || resultLooksFailed(result, changesSomething(toolName), toolName, args);
+        item["ok"] === false || resultLooksFailed(result, changesSomething(toolName) && !opensOnly(toolName), toolName, args);
       steps.push({
         ...base,
         kind: "TOOL",

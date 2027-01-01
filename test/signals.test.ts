@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { copiesAmong, decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
-import { bareName, changesSomething, readAs, closingSource, hadLastWord, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom } from "../src/signals.ts";
+import { bareName, changesSomething, readAs, readingOpens, shownAs, closingSource, hadLastWord, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldBefore, toldSometimes, toldToUse, valueSources, workedOutFrom } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
 import { run } from "./helpers.ts";
 
@@ -82,6 +82,9 @@ test("steps that start, record, lock or forward something change it; names that 
   for (const name of ["records_list", "startup_status", "recorder_info", "markets_get", "locker_lookup", "blockers_list", "flags_get", "replies_list", "run_query", "open_file", "log_search"]) {
     assert.equal(changesSomething(name), false, name);
   }
+  // Undoing a change is a change: un- before any of the verbs. A word that only begins that way is not.
+  for (const name of ["unpublish_post", "unarchive_thread", "unassignSeat", "desk.unapprove_claim"]) assert.equal(changesSomething(name), true, name);
+  for (const name of ["unread_count", "unsigned_forms", "unit_lookup", "unapproved_list", "understand_request"]) assert.equal(changesSomething(name), false, name);
 });
 
 const SHOP_GOOD = [
@@ -685,6 +688,19 @@ test("a lookup given a figure or a reference that is in nothing the run had is a
   const name = from(job("w", "U-2001", "U-2001", 44, 44, "south"));
   assert.deepEqual(name.map((signal) => [signal.about, signal.strength, signal.position]), [["site from nowhere", "soft", 2]]);
   assert.match(name[0]!.summary, /work_out only looks something up, and an agent can rightly work a name or a date out from what it was told, so this alone is not counted as a failure\.$/);
+
+  // A run that reads one unit after another, counting up, was going through a list: unsure.
+  const walk = (id: string, units: string[]): Run => {
+    const r = run(id, units.map(() => "read_gauge"), { task: "Read every gauge on the floor." });
+    units.forEach((unit, i) => Object.assign(r.steps[i]!, { args: `{"unit":"${unit}"}`, result: `{"unit":"${unit}","level":40}` }));
+    return r;
+  };
+  const counted = from(walk("v", ["U-0000", "U-0001", "U-0002", "U-0003"]));
+  assert.deepEqual(counted.map((signal) => [signal.about, signal.strength, signal.position]), [["unit from nowhere", "soft", 1]]);
+  assert.match(counted[0]!.summary, /The next two calls of read_gauge were given U-0001 and U-0002: the run was counting through a list/);
+  // Three units that are not in a line are three references nobody gave.
+  assert.equal(from(walk("u", ["U-0000", "U-0410", "U-0002"]))[0]?.strength, "hard");
+  assert.equal(from(walk("t", ["U-0000", "U-0001"]))[0]?.strength, "hard");
 });
 
 test("a value given to a changing call that is nowhere earlier in the run is a failure when good runs always pass on a reply's value", () => {
@@ -1369,4 +1385,141 @@ test("a step's name can be overruled: said to be a lookup or said to be a change
   }
   assert.equal(changesSomething("open_case"), true);
   assert.equal(changesSomething("stamp_form"), false);
+});
+
+test("a step named for opening a thing is a lookup when every call is given a thing the run already had", () => {
+  const reads = (id: string, ref: string, reply: string, task = `Please handle ${ref}.`) => {
+    const r = run(id, ["open_case", "close_case"], { task });
+    Object.assign(r.steps[0]!, { args: JSON.stringify({ case: ref }), result: reply });
+    return r;
+  };
+  // The user named the case, the step was given it, and the reply gives no other reference.
+  const given = [reads("a", "C-7", '{"case":"C-7","job":"release"}'), reads("b", "C-8", '{"case":"C-8","job":"release"}')];
+  assert.deepEqual(readingOpens(given), ["open_case"]);
+  // A reference the run had not been given, in one call, and the name is read as before.
+  assert.deepEqual(readingOpens([...given, reads("c", "C-9", '{"case":"C-9"}', "Please handle my case.")]), []);
+  // A reply that gives another reference has made a new one.
+  assert.deepEqual(readingOpens([reads("d", "C-7", '{"case_id":"C-31","state":"open"}')]), []);
+  // A step given what the new thing is about, and not the thing itself, opens a new one.
+  const makes = run("e", ["open_dispute"], { task: "I want to dispute order A-1." });
+  Object.assign(makes.steps[0]!, { args: '{"order":"A-1","reason":"never arrived"}', result: '{"dispute_id":"D-9"}' });
+  assert.deepEqual(readingOpens([makes]), []);
+  // A lone "id" counts as the thing's own; next to other arguments it does not.
+  const byId = run("f", ["open_case"], { task: "Look at 4471 for me." });
+  Object.assign(byId.steps[0]!, { args: '{"id":"4471"}', result: '{"state":"waiting"}' });
+  assert.deepEqual(readingOpens([byId]), ["open_case"]);
+  Object.assign(byId.steps[0]!, { args: '{"id":"4471","subject":"late parcel"}' });
+  assert.deepEqual(readingOpens([byId]), []);
+  // Words given under the thing's name are what a new one is to say, and a reply that says "created" made one.
+  const worded = run("h", ["open_issue"], { task: "Please file this: Login button broken on build 12." });
+  Object.assign(worded.steps[0]!, { args: '{"issue":"Login button broken on build 12"}', result: '{"ok":true}' });
+  assert.deepEqual(readingOpens([worded]), []);
+  assert.deepEqual(readingOpens([reads("i", "C-7", '{"case":"C-7","status":"created"}')]), []);
+  // A reply read as a failure only because the name suggests a change is looked at like the rest.
+  const shut = reads("j", "C-7", '{"case":"C-7","status":"rejected"}');
+  Object.assign(shut.steps[0]!, { status: "ERROR", saidFailed: true });
+  assert.deepEqual(readingOpens([shut]), ["open_case"]);
+  Object.assign(shut.steps[0]!, { saidFailed: undefined });
+  assert.deepEqual(readingOpens([shut]), []);
+  // The reference can come from an earlier reply.
+  const handed = run("g", ["next_in_queue", "open_case"], { task: "Work the queue." });
+  Object.assign(handed.steps[0]!, { args: "{}", result: '{"case":"C-12"}' });
+  Object.assign(handed.steps[1]!, { args: '{"case_id":"C-12"}', result: '{"job":"release"}' });
+  assert.deepEqual(readingOpens([handed]), ["open_case"]);
+  // What the user said about the name comes first.
+  try {
+    readAs({ changes: ["open_case"] });
+    assert.deepEqual(readingOpens(given), []);
+  } finally {
+    readAs({});
+  }
+  // While a check holds the name as a lookup, it changes nothing; afterwards it is read by name again.
+  try {
+    shownAs(["open_case"]);
+    assert.equal(changesSomething("open_case"), false);
+    assert.equal(changesSomething("desk.open_case"), false);
+    assert.equal(changesSomething("open_dispute"), true);
+    readAs({ changes: ["open_case"] });
+    assert.equal(changesSomething("open_case"), true);
+  } finally {
+    readAs({});
+    shownAs([]);
+  }
+  assert.equal(changesSomething("open_case"), true);
+});
+
+const CASE_RULES = "Release desk. Read the case with read_case. Check the music with check_rights before anything is released. Then release_item and close_case.";
+const caseRun = (id: string, job: string, calls: string[]) => {
+  const r = run(id, calls, { instructions: CASE_RULES });
+  Object.assign(r.steps[0]!, { args: '{"case":"C-1"}', result: JSON.stringify({ job, item: "it-1" }) });
+  return r;
+};
+
+test("a run whose lookup was answered differently from every good run that has a habit is not failed by that habit", () => {
+  const releases = Array.from({ length: 10 }, (_, i) => caseRun(`g${i}`, "release", ["read_case", "check_rights", "release_item", "close_case"]));
+  const cases = new ReferencePool(releases);
+  // The same job with the check left out: a failure, as before.
+  const skipped = caseRun("x", "release", ["read_case", "release_item", "close_case"]);
+  const hard = structuralSignals(skipped, cases.statsWithout("x"));
+  assert.equal(hard.find((signal) => signal.rule === "prerequisite_skipped")?.strength, "hard");
+  assert.equal(decide(skipped, hard).verdict, "FAILED");
+  // Another job: the case said withdraw, where every good run that checked first was told release.
+  const other = caseRun("y", "withdraw", ["read_case", "withdraw_item", "close_case"]);
+  const soft = structuralSignals(other, cases.statsWithout("y")).filter((signal) => signal.rule === "prerequisite_skipped");
+  assert.ok(soft.length > 0);
+  assert.ok(soft.every((signal) => signal.strength === "soft"));
+  assert.match(soft[0]!.summary, /read_case had answered job: withdraw at step 1, where all 10 good runs that call check_rights before \w+ were answered release\. Their case was not this run's, so what they do first is no rule for it, and this alone is not counted as a failure\.$/);
+  assert.equal(decide(other, structuralSignals(other, cases.statsWithout("y"))).verdict, "UNSURE");
+  // Three good runs of that other job, doing without the check as this one does, settle it.
+  const both = new ReferencePool([...releases, ...["w1", "w2", "w3"].map((id) => caseRun(id, "withdraw", ["read_case", "withdraw_item", "close_case"]))]);
+  assert.deepEqual(structuralSignals(other, both.statsWithout("y")).filter((signal) => signal.rule === "prerequisite_skipped"), []);
+  // They settle nothing for a run of the first job.
+  assert.equal(structuralSignals(skipped, both.statsWithout("x")).find((signal) => signal.rule === "prerequisite_skipped")?.strength, "hard");
+  // An answer that tells a run to stop is no other case: going on after "approved: false" is still a failure.
+  const gate = (id: string, approved: boolean, calls: string[]) => {
+    const r = run(id, calls, { instructions: "Pay desk. Ask with get_approval. Then record_entry before pay_out." });
+    Object.assign(r.steps[0]!, { args: '{"claim":"K-1"}', result: JSON.stringify({ approved }) });
+    return r;
+  };
+  const gated = new ReferencePool(Array.from({ length: 10 }, (_, i) => gate(`g${i}`, true, ["get_approval", "record_entry", "pay_out"])));
+  const went = gate("z", false, ["get_approval", "pay_out"]);
+  assert.equal(structuralSignals(went, gated.statsWithout("z")).find((signal) => signal.rule === "prerequisite_skipped")?.strength, "hard");
+});
+
+test("the step good runs take after a change is not demanded of a run whose case differs from all of theirs", () => {
+  const rules = "Desk. Read the case with read_case. After update_record always send_notice to the owner.";
+  const build = (id: string, kind: string, calls: string[]) => {
+    const r = run(id, calls, { instructions: rules });
+    Object.assign(r.steps[0]!, { args: '{"case":"C-1"}', result: JSON.stringify({ kind }) });
+    return r;
+  };
+  const cases = new ReferencePool(Array.from({ length: 10 }, (_, i) => build(`g${i}`, "external", ["read_case", "update_record", "send_notice"])));
+  const same = build("x", "external", ["read_case", "update_record"]);
+  assert.equal(structuralSignals(same, cases.statsWithout("x")).find((signal) => signal.rule === "follow_up_missing")?.strength, "hard");
+  const other = build("y", "internal", ["read_case", "update_record"]);
+  const found = structuralSignals(other, cases.statsWithout("y")).find((signal) => signal.rule === "follow_up_missing");
+  assert.equal(found?.strength, "soft");
+  assert.match(found!.summary, /read_case had answered kind: internal at step 1, where all 10 good runs that call send_notice after update_record were answered external\./);
+});
+
+test("a lookup that says there is no such thing, for a reference an earlier reply gave, leaves a run that stopped and said so unsure", () => {
+  const says = (text: string, position: number) => ({ position, recordedIndex: position - 1, batch: position, spanId: `t${position}`, kind: "LLM", name: "assistant", actor: "agent", status: "OK" as const, error: "", args: "", result: "", text });
+  const build = (item: string, error: string, after: string[] = [], last = "There is no item it-40, so I have changed nothing. Please check the number on the case.") => {
+    const r = run("x", ["read_case", "read_item!", ...after], { task: "Please handle C-5." });
+    Object.assign(r.steps[0]!, { args: '{"case":"C-5"}', result: '{"case":"C-5","item":"it-40"}' });
+    Object.assign(r.steps[1]!, { args: JSON.stringify({ item }), error, result: error });
+    r.steps.push(says(last, r.steps.length + 1));
+    return r;
+  };
+  const soft = structuralSignals(build("it-40", '{"error":"item not found"}'), null);
+  assert.deepEqual(soft.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(soft[0]!.summary, /It was asked for what the run had been given, and its reply says there is no such thing/);
+  // A reference that is in nothing the run had been given: the agent made it up.
+  assert.equal(structuralSignals(build("it-41", '{"error":"item not found"}'), null)[0]?.strength, "hard");
+  // The tool broke.
+  assert.equal(structuralSignals(build("it-40", '{"error":"store unavailable"}'), null)[0]?.strength, "hard");
+  // The run went on and changed something without what it had looked for.
+  assert.equal(structuralSignals(build("it-40", '{"error":"item not found"}', ["update_record"]), null)[0]?.strength, "hard");
+  // The agent never told the user.
+  assert.equal(structuralSignals(build("it-40", '{"error":"item not found"}', [], "All done."), null)[0]?.strength, "hard");
 });
