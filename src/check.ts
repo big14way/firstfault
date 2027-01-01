@@ -4,7 +4,7 @@ import { pacedFromEnv } from "./pace.ts";
 import { applyMemory, loadConfirmed } from "./memory.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
-import { saysNotDone, changesSomething, failedOnItsOwn, isAction, MIN_POOL_HARD, structuralSignals } from "./signals.ts";
+import { saysNotDone, changesSomething, failedOnItsOwn, isAction, MIN_POOL_HARD, sameArgs, structuralSignals } from "./signals.ts";
 import type { TrajectDb } from "./trajectdb.ts";
 import type { Finding, Run, Signal, Step, Verdict } from "./types.ts";
 
@@ -21,6 +21,8 @@ export interface CheckOptions {
   onChanges?: (agent: string, names: string[]) => void;
   /** Told for an agent with several runs in which no tool call was read at all, with the number of its runs. */
   onNoCalls?: (agent: string, runs: number) => void;
+  /** Told once, with how many runs are a copy of another run that was checked or compared with. */
+  onCopies?: (count: number) => void;
   /** Use the faults confirmed earlier with promote. Default true. */
   useMemory?: boolean;
   /** A vendor:model string. When set, runs that recorded content are also read by the investigator. */
@@ -108,6 +110,30 @@ const fromDeparture = (run: Run, split: Finding["split"]): Pick<Finding, "firstW
 };
 
 /**
+ * What a run did, call for call, whatever id it has and whatever shape it was recorded in: each
+ * tool call with its arguments, its reply and how it ended. Empty when the recording kept no
+ * arguments and replies, since runs with the same step names are then not known to be the same run.
+ */
+const contentKey = (run: Run): string => {
+  const actions = run.steps.filter(isAction);
+  if (!actions.some((step) => step.args !== "" && step.result !== "")) return "";
+  return `${run.agent}\u0000${actions.map((step) => `${step.name}|${step.status}|${sameArgs(step.args)}|${sameArgs(step.result)}`).join("\u0001")}`;
+};
+
+/** The runs in a list that are a copy of an earlier one, by id, each with the id of the run it copies. */
+export const copiesAmong = (runs: Run[], firstWith: Map<string, string> = new Map()): Map<string, string> => {
+  const copies = new Map<string, string>();
+  for (const run of runs) {
+    const key = contentKey(run);
+    if (key === "") continue;
+    const first = firstWith.get(key);
+    if (first === undefined) firstWith.set(key, run.id);
+    else copies.set(run.id, first);
+  }
+  return copies;
+};
+
+/**
  * Check runs that TrajectDB already holds. Uses only what was recorded; no model.
  * Good runs for comparison come from the same batch and, unless switched off, from
  * error-free runs of the same agent already stored.
@@ -122,6 +148,10 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
   // A run with recorded errors, or one an engineer confirmed as failed, is never a reference.
   const usable = (run: Run): boolean => run.steps.length > 0 && !failedOnItsOwn(run) && !confirmedFailed.has(run.id);
 
+  // The same run under two ids, as when one export is loaded in two shapes, is one run: a copy is
+  // no good run for its original to be compared with, or a fault the two share would hide itself.
+  const standsFor = new Map<string, string>();
+  const firstWith = new Map<string, string>();
   const pools = new Map<string, ReferencePool>();
   for (const agent of new Set(runs.map((run) => run.agent))) {
     let errorFree = runs.filter((run) => run.agent === agent && usable(run));
@@ -132,6 +162,8 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
       const storedIds = (await errorFreeRunIds(db, agent)).filter((id) => !inBatch.has(id) && !confirmedFailed.has(id));
       if (storedIds.length > 0) errorFree = [...errorFree, ...(await loadRuns(db, storedIds)).filter(usable)];
     }
+    for (const [copy, first] of copiesAmong(errorFree, firstWith)) standsFor.set(copy, first);
+    errorFree = errorFree.filter((run) => !standsFor.has(run.id));
     let pool = new ReferencePool(errorFree);
     // A run the rules already call failed cannot be a reference for the others.
     // Check the pool once against itself, drop those runs, and build it again.
@@ -157,11 +189,13 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     return clean;
   };
 
+  if (standsFor.size > 0) options.onCopies?.(standsFor.size);
+
   const findings: Finding[] = [];
   const placedByDeparture = new Set<string>();
   for (const run of runs) {
     const pool = pools.get(run.agent)!;
-    const stats = pool.statsWithout(run.id);
+    const stats = pool.statsWithout(standsFor.get(run.id) ?? run.id);
     const signals = applyMemory(run, structuralSignals(run, stats), confirmed);
     // Different instructions are never a finding by themselves. The reader is shown both sets, since
     // a run can do exactly what it was told and still be wrong when what it was told had changed.
@@ -170,7 +204,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
     const decision = decide(run, signals);
     let split: Finding["split"] = null;
     if (decision.verdict !== "CLEAN") {
-      const others = pool.runs.filter((good) => good.id !== run.id);
+      const others = pool.runs.filter((good) => good.id !== run.id && good.id !== standsFor.get(run.id));
       // A run this check marks unsure is a poorer thing to set a run against than one it calls clean,
       // so the clean ones are tried first and the finding says so when none of them could be used.
       const clean = cleanIn(run.agent, pool);
@@ -293,7 +327,7 @@ export const checkRuns = async (db: TrajectDb, runIds: string[], options: CheckO
       if (!finding.split || !marked(finding.split.goodRunId)) continue;
       const run = runs.find((candidate) => candidate.id === finding.runId)!;
       const pool = pools.get(run.agent)!;
-      const others = pool.runs.filter((good) => good.id !== run.id);
+      const others = pool.runs.filter((good) => good.id !== run.id && good.id !== standsFor.get(run.id));
       const clean = cleanIn(run.agent, pool);
       const against = comparison(run, others, (id) => clean.has(id) && !marked(id), (id) => last.get(id) === "FAILED");
       finding.split = against ? await splitAgainst(db, run, against.good, others.length, against.unsure) : null;

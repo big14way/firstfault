@@ -256,6 +256,7 @@ const main = async (): Promise<void> => {
   const fewNotes: string[] = [];
   const changeNotes: string[] = [];
   const noCallNotes: string[] = [];
+  let copies = 0;
   const findings = await checkRuns(db, runIds, {
     ...(args.flags.has("--with-stored") ? { useStoredRuns: true } : args.flags.has("--no-stored") ? { useStoredRuns: false } : {}),
     onPool: (agent, from) => {
@@ -266,6 +267,7 @@ const main = async (): Promise<void> => {
     },
     onChanges: (agent, names) => changeNotes.push(`${agent}: ${names.length === 0 ? "none" : names.join(", ")}`),
     onNoCalls: (agent, count) => noCallNotes.push(`${agent} (${count} runs)`),
+    onCopies: (count) => { copies = count; },
     useMemory: !args.flags.has("--no-memory"),
     allFailed: args.flags.has("--all-failed"),
     ...(model !== "" ? { model } : {}),
@@ -279,6 +281,7 @@ const main = async (): Promise<void> => {
   if (storedNotes.length > 0) console.log(`Compared with ${storedNotes.join("; ")}.`);
   if (aloneNotes.length > 0) console.log(`Too few good runs to compare with (${aloneNotes.join("; ")}). For ${aloneNotes.length === 1 ? "that agent" : "those agents"} only the checks that need no good run were made: a step that failed and never recovered, a loop, the same change made twice. CLEAN there says no more than that.`);
   if (fewNotes.length > 0) console.log(`Few good runs to compare with (${fewNotes.join("; ")}). Each of those ${MIN_POOL_SOFT} had only the other ${MIN_POOL_SOFT - 1} to go by, too few for the checks that count what good runs do, so CLEAN for them says little more than: no step failed without recovering, no loop, no change made twice. The other runs of ${fewNotes.length === 1 ? "that agent" : "those agents"} were compared with all ${MIN_POOL_SOFT}.`);
+  if (copies > 0) console.log(`${copies} ${copies === 1 ? "run with no failed step is a copy" : "runs with no failed step are copies"} of another run: the same calls with the same arguments and replies under another id, as when one export is loaded in two shapes. A copy is checked like any run, and is not used as a good run for its original.`);
   if (noCallNotes.length > 0) console.log(`No tool call was read in any run of ${noCallNotes.join("; ")}: every step is a message. If the agent used tools, this input records their calls in a shape Firstfault does not read, and nothing about them was checked.`);
   console.log("");
   console.log(terminalReport(findings, args.flags.has("--show-uncertain")));

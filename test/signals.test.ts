@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { decide, wantsStored } from "../src/check.ts";
+import { copiesAmong, decide, wantsStored } from "../src/check.ts";
 import { ReferencePool } from "../src/reference.ts";
 import { bareName, changesSomething, closingSource, referencesIn, replyWords, ruledOut, sameArgs, structuralSignals, toldSometimes, toldToUse, valueSources } from "../src/signals.ts";
 import type { Run } from "../src/types.ts";
@@ -1196,4 +1196,20 @@ test("the success sentence is left off when the agent's last message says the jo
   assert.match(decide(r, signals).cause, /The run still reported success\.$/);
   r.steps.push({ ...r.steps[1]!, position: 3, recordedIndex: 2, spanId: "x-2", kind: "LLM", name: "agent", status: "OK", error: "", text: "I could not refund the order: the payment service failed." });
   assert.doesNotMatch(decide(r, structuralSignals(r, null)).cause, /reported success/);
+});
+
+test("a run recorded twice under two ids is known as a copy by its calls, arguments and replies", () => {
+  const made = (id: string, order: string, args = `{"order":"${order}","amount":40}`) => {
+    const r = run(id, ["lookup_order", "issue_refund"]);
+    r.steps[0]!.args = `{"order":"${order}"}`;
+    r.steps[0]!.result = `{"order":"${order}","total":40}`;
+    r.steps[1]!.args = args;
+    r.steps[1]!.result = '{"ok":true}';
+    return r;
+  };
+  // The same run as a list of messages and as spans: other ids, and the arguments written in another order.
+  const copies = copiesAmong([made("case-1", "A-1"), made("case-2", "A-2"), made("0af1", "A-1", '{"amount":40,"order":"A-1"}'), made("0af2", "A-2")]);
+  assert.deepEqual([...copies], [["0af1", "case-1"], ["0af2", "case-2"]]);
+  // Runs recorded with no arguments or replies are never taken for copies: the same step names are not the same run.
+  assert.equal(copiesAmong([run("a", ["lookup_order", "issue_refund"]), run("b", ["lookup_order", "issue_refund"])]).size, 0);
 });
