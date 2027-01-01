@@ -86,6 +86,26 @@ test("a finding stands when the second check objects without a real quote", asyn
   assert.equal(model.calls, 2);
 });
 
+test("the second check's quote is accepted from the step next to the one it named, and kept under the step it is in", async () => {
+  const model = scriptedModel({
+    id: MODEL,
+    turns: [JSON.stringify({ stands: "no", reason: "The policy was read before the refund.", evidence: [{ step: 1, quote: "Refunds are allowed within 30 days of delivery." }] })]
+  });
+  const second = await challenge(sample(), claim, { ...base, providerFromModel: () => model });
+  assert.equal(second.stands, "no");
+  assert.equal(second.evidence[0]?.position, 2);
+  assert.equal(second.evidence[0]?.field, "result");
+  assert.equal(model.calls, 1);
+});
+
+test("a quote two steps from the one the second check named does not knock a finding down", async () => {
+  const objection = JSON.stringify({ stands: "no", reason: "The order was looked up.", evidence: [{ step: 3, quote: '{"item":"desk lamp","paid":42.5,"daysSinceDelivery":45}' }] });
+  const model = scriptedModel({ id: MODEL, turns: [objection, objection] });
+  const second = await challenge(sample(), claim, { ...base, providerFromModel: () => model });
+  assert.equal(second.stands, "yes");
+  assert.equal(second.settled, false);
+});
+
 test("a finding stands when the second check agrees", async () => {
   const model = scriptedModel({ id: MODEL, turns: [JSON.stringify({ stands: "yes", reason: "The order was 45 days old.", evidence: [] })] });
   const second = await challenge(sample(), claim, { ...base, providerFromModel: () => model });

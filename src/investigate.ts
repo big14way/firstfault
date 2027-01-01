@@ -328,6 +328,26 @@ const parseChallenge = (reply: string): { stands: "yes" | "no"; effect: Effect |
 };
 
 /**
+ * Where a quote given by the second check really is: the step it named or, failing that, the
+ * step just after or just before it. A call and its reply are neighbouring steps, and a model
+ * often gives the number of one with words from the other. The finding is kept under the step
+ * the words are in, not the one that was named.
+ */
+const placeQuote = (run: Run, given: Step, named: number, quote: string): { position: number; field: Evidence["field"] } | null => {
+  if (named === 0) {
+    const field = locateQuote(given, quote);
+    return field === null ? null : { position: 0, field };
+  }
+  for (const position of [named, named + 1, named - 1]) {
+    const step = position < 1 ? undefined : run.steps.find((candidate) => candidate.position === position);
+    if (!step) continue;
+    const field = locateQuote(step, quote);
+    if (field !== null) return { position, field };
+  }
+  return null;
+};
+
+/**
  * A second agent tries to knock a finding down before it is reported. It can only do so
  * with a quote that is really in the record; without one, the finding stands.
  */
@@ -391,10 +411,8 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
     }
     const found: Evidence[] = [];
     for (const item of parsed.evidence) {
-      const step = item.step === 0 ? given : run.steps.find((candidate) => candidate.position === item.step);
-      if (!step) continue;
-      const field = locateQuote(step, item.quote);
-      if (field !== null) found.push({ position: item.step, field, quote: item.quote.replace(/\s+/g, " ").trim().slice(0, 300) });
+      const at = placeQuote(run, given, item.step, item.quote);
+      if (at !== null) found.push({ position: at.position, field: at.field, quote: item.quote.replace(/\s+/g, " ").trim().slice(0, 300) });
     }
     if (found.length > 0) {
       result.stands = "no";
@@ -402,7 +420,7 @@ export const challenge = async (run: Run, proposal: Proposal, options: Investiga
       result.settled = true;
       return result;
     }
-    prompt = `${base}\n\nYou said the claim does not stand, but none of your quotes is in the record at the step you named. Answer again in the same JSON form: quote exactly, or say the claim stands.`;
+    prompt = `${base}\n\nYou said the claim does not stand, but none of your quotes is in the record at the step you named or the one next to it. Answer again in the same JSON form: quote exactly, or say the claim stands.`;
   }
   // Said "no" twice without a quote that checks out: the claim is not knocked down.
   result.stands = "yes";
