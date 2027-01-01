@@ -15,6 +15,8 @@ interface Contribution {
   last: string;
   /** For each named value the run gives a changing call: whether every one was in an earlier reply. */
   values: Map<string, boolean>;
+  /** For each named value of a changing call: was every value given under it in a reply or in the user's words? */
+  given: Map<string, boolean>;
   /** For each field of a tool's last reply that says something in a word: the word. */
   replies: Map<string, string>;
 }
@@ -38,12 +40,14 @@ const contributionOf = (run: Run): Contribution => {
     }
     last = step.name;
   }
-  const values = new Map([...valueSources(run)].map(([name, source]) => [name, source.fromReply]));
+  const sources = valueSources(run);
+  const values = new Map([...sources].map(([name, source]) => [name, source.fromReply]));
+  const given = new Map([...sources].map(([name, source]) => [name, source.nowhere === null]));
   const closing = closingSource(run);
   if (closing) values.set(CLOSING, closing.stray.length === 0);
   const replies = new Map<string, string>();
   for (const [tool, reply] of lastReplies(run)) for (const [field, value] of reply.words) replies.set(replyField(tool, field), value);
-  return { actions, before, okCalls, after, last, values, replies };
+  return { actions, before, okCalls, after, last, values, given, replies };
 };
 
 /**
@@ -158,6 +162,14 @@ export class ReferencePool {
         valueFromReply.set(name, { support: seen.support + (fromReply ? 1 : 0), total: seen.total + 1 });
       }
     }
+    const valueGiven: ReferenceStats["valueGiven"] = new Map();
+    for (const [id, c] of this.contributions) {
+      if (id === runId) continue;
+      for (const [name, ok] of c.given) {
+        const seen = valueGiven.get(name) ?? { support: 0, total: 0 };
+        valueGiven.set(name, { support: seen.support + (ok ? 1 : 0), total: seen.total + 1 });
+      }
+    }
     const answers = new Map<string, Map<string, number>>();
     for (const [id, c] of this.contributions) {
       if (id === runId) continue;
@@ -210,7 +222,7 @@ export class ReferencePool {
       }
       return count;
     };
-    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, replyHabit, beforeGiven, reachedAnotherWay, onwardHabit, wentOnWith, ...(instructions !== undefined ? { instructions } : {}) };
+    return { poolSize, prerequisites, followUps, usualLast, callsOnce, standIns, valueFromReply, valueGiven, replyHabit, beforeGiven, reachedAnotherWay, onwardHabit, wentOnWith, ...(instructions !== undefined ? { instructions } : {}) };
   }
 }
 

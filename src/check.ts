@@ -4,7 +4,7 @@ import { pacedFromEnv } from "./pace.ts";
 import { applyMemory, loadConfirmed } from "./memory.ts";
 import { loadRuns } from "./runs.ts";
 import { errorFreeRunIds, nearestGood, ReferencePool, splitAgainst } from "./reference.ts";
-import { changesSomething, failedOnItsOwn, isAction, MIN_POOL_HARD, structuralSignals } from "./signals.ts";
+import { saysNotDone, changesSomething, failedOnItsOwn, isAction, MIN_POOL_HARD, structuralSignals } from "./signals.ts";
 import type { TrajectDb } from "./trajectdb.ts";
 import type { Finding, Run, Signal, Step, Verdict } from "./types.ts";
 
@@ -81,7 +81,8 @@ export const decide = (run: Run, signals: Signal[]): Pick<Finding, "verdict" | "
     .filter((signal) => signal.position === earliest)
     .sort((a, b) => RULE_ORDER.indexOf(a.rule) - RULE_ORDER.indexOf(b.rule))[0]!;
   const step = run.steps.find((candidate) => candidate.position === earliest) ?? run.steps[0]!;
-  const silent = run.declared === "succeeded" && verdict === "FAILED" ? " The run still reported success." : "";
+  // Recorded as a success, and the agent's last message does not say otherwise.
+  const silent = run.declared === "succeeded" && verdict === "FAILED" && !saysNotDone(run) ? " The run still reported success." : "";
   return { verdict, firstWrongStep: stepRef(step), cause: lead.summary + silent };
 };
 

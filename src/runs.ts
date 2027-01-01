@@ -41,6 +41,29 @@ export const spansQuery = (runIds: string[]): string =>
  * chat message with its tool calls (the shape Future AGI's platform receives). Pull the words and
  * the tool calls out of it; anything else is returned as it is.
  */
+/** The user's words among the messages a model step was sent: every turn of theirs, not only the first. */
+const userWordsIn = (a: Record<string, unknown>): string => {
+  const words: string[] = [];
+  const raw = str(a["gen_ai.input.messages"]);
+  if (raw.startsWith("[{")) {
+    try {
+      for (const message of JSON.parse(raw) as { role?: unknown; parts?: unknown; content?: unknown }[]) {
+        if (message.role !== "user") continue;
+        if (typeof message.content === "string" && message.content !== "") words.push(message.content);
+        if (Array.isArray(message.parts)) {
+          for (const part of message.parts as Record<string, unknown>[]) if (part["type"] === "text" && typeof part["content"] === "string" && part["content"] !== "") words.push(part["content"]);
+        }
+      }
+    } catch {
+      return "";
+    }
+  }
+  for (let i = 0; i < 200 && a[`llm.input_messages.${i}.message.role`] !== undefined; i++) {
+    if (str(a[`llm.input_messages.${i}.message.role`]) === "user" && str(a[`llm.input_messages.${i}.message.content`]) !== "") words.push(str(a[`llm.input_messages.${i}.message.content`]));
+  }
+  return words.join("\n");
+};
+
 const readMessages = (raw: string): { text: string; calls: string } | null => {
   const list = raw.startsWith("[{");
   if (!list && !(raw.startsWith("{") && raw.includes('"role"'))) return null;
@@ -167,6 +190,7 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
     const recorded: Step["status"] = rawStatus === "ERROR" ? "ERROR" : rawStatus === "OK" ? "OK" : "UNSET";
     const tool = str(row["tool_name"]);
     const turn = kind === "LLM" ? readMessages(str(row["output_text"])) : null;
+    const heard = kind === "LLM" ? userWordsIn(attrs(row)) : "";
     const result = str(row["tool_result"]);
     // A tool can return normally and still say in its reply that it failed. A runs file from a chat
     // log is read that way already (formats.ts); spans get the same test, so the two agree.
@@ -186,7 +210,8 @@ export const buildRun = (runId: string, rows: Row[], anomalies: string[]): Run =
       args: str(row["tool_args"]) || (turn?.calls ?? ""),
       result,
       // A recorder that copies a tool's result into the span output has said it once already.
-      text: turn ? turn.text : str(row["output_text"]) === result ? "" : str(row["output_text"])
+      text: turn ? turn.text : str(row["output_text"]) === result ? "" : str(row["output_text"]),
+      ...(heard !== "" ? { heard } : {})
     };
   });
 

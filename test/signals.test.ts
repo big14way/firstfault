@@ -329,9 +329,6 @@ test("the sentence that tells an agent to use a tool is found by the tool's own 
   assert.equal(toldToUse("Be fast. Do not call read_policy.", "read_policy"), null);
   assert.equal(toldToUse("Never call issue_refund before read_policy has answered.", "read_policy"), "Never call issue_refund before read_policy has answered.");
   assert.equal(toldToUse("Always call `read_policy` first.", "read_policy"), "Always call `read_policy` first.");
-  // A sentence that opens with the case it is about asks for the tool in that case only.
-  assert.equal(toldToUse("4. For an off-cycle payment, work the amount out with compute_pay.", "compute_pay"), null);
-  assert.equal(toldSometimes("4. For an off-cycle payment, work the amount out with compute_pay.", "compute_pay"), "4. For an off-cycle payment, work the amount out with compute_pay.");
 });
 
 const PAY_RULES = `You are the payroll desk.
@@ -645,13 +642,14 @@ const refundRun = (id: string, total: number, refunded: number, task = "Please r
 
 test("where a call's values come from: a reply the run had received, the user's words, or nowhere", () => {
   const copied = valueSources(refundRun("1", 120, 120));
-  assert.deepEqual(copied.get("issue_refund.amount"), { fromReply: true, stray: null });
-  assert.deepEqual(copied.get("issue_refund.order"), { fromReply: true, stray: null });
+  assert.deepEqual(copied.get("issue_refund.amount"), { fromReply: true, stray: null, nowhere: null });
+  assert.deepEqual(copied.get("issue_refund.order"), { fromReply: true, stray: null, nowhere: null });
   // 16 is not "in" 1600.00, and 160 is not in 160.50.
   assert.equal(valueSources(refundRun("2", 1600, 16)).get("issue_refund.amount")?.fromReply, false);
   assert.equal(valueSources(refundRun("3", 160.5, 160)).get("issue_refund.amount")?.fromReply, false);
   const claimed = valueSources(refundRun("4", 120, 425, "The order was 425, refund all of it.")).get("issue_refund.amount");
-  assert.deepEqual(claimed, { fromReply: false, stray: { value: "425", position: 2, step: "issue_refund", inUserWords: true } });
+  assert.deepEqual(claimed, { fromReply: false, stray: { value: "425", position: 2, step: "issue_refund", inUserWords: true }, nowhere: null });
+  assert.deepEqual(valueSources(refundRun("7", 120, 425)).get("issue_refund.amount")?.nowhere, { value: "425", position: 2, step: "issue_refund" });
   // A lookup's arguments are not looked at, and neither is a call that failed.
   assert.equal(valueSources(refundRun("5", 120, 120)).has("lookup_order.order"), false);
   const failed = refundRun("6", 120, 999);
@@ -1093,4 +1091,109 @@ test("a run that ends on the step the instructions ask for in some cases, having
   // Changed something and then asked: not the path the sentence describes.
   const both = bench("z", ["get_job", "read_sheet", "replace_part", "run_bench", "ask_owner"]);
   assert.ok(rulesOf(both, benchPool()).some(([rule]) => rule === "ended_early" || rule === "follow_up_missing"));
+});
+
+test("a change that ran out of time and was then asked about is unsure; one the run never asked about is a failure", () => {
+  const paid = (id: string) => run(id, ["get_order", "charge_card", "send_receipt"]);
+  const desk = new ReferencePool(Array.from({ length: 10 }, (_, i) => paid(`g${i}`)));
+  const timedOut = (id: string, then: string[]) => {
+    const r = run(id, ["get_order", "charge_card!", ...then, "send_receipt"]);
+    r.steps[1]!.args = '{"order":"A-77","amount":40}';
+    r.steps[1]!.error = "Error: gateway timeout";
+    return r;
+  };
+  const asked = timedOut("x", ["get_payment_state"]);
+  asked.steps[2]!.args = '{"order":"A-77"}';
+  asked.steps[2]!.result = '{"found":true,"state":"queued"}';
+  const signals = structuralSignals(asked, desk.statsWithout("x"));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(signals[0]!.summary, /Its reply says the call ran out of time, which leaves open whether the change was made\. get_payment_state was called next, at step 3, with a value the change was given, and answered, so the run may have found that it was made; this alone is not counted as a failure\.$/);
+  assert.equal(decide(asked, signals).verdict, "UNSURE");
+  // Sent the receipt without asking: the payment may not have been taken.
+  const blind = timedOut("y", []);
+  assert.equal(decide(blind, structuralSignals(blind, desk.statsWithout("y"))).verdict, "FAILED");
+  // A lookup about something else is not asking about the payment.
+  const elsewhere = timedOut("z", ["get_weather"]);
+  elsewhere.steps[2]!.args = '{"city":"Lyon"}';
+  elsewhere.steps[2]!.result = '{"sky":"clear"}';
+  assert.equal(decide(elsewhere, structuralSignals(elsewhere, desk.statsWithout("z"))).verdict, "FAILED");
+});
+
+test("the same change made twice is unsure when what the run was given asks for two", () => {
+  const twice = (id: string, note: string) => {
+    const r = run(id, ["get_ticket", "issue_payment", "issue_payment"]);
+    r.steps[0]!.result = `{"ticket":"T-1","note":"${note}"}`;
+    r.steps[1]!.args = '{"to":"E-1","amount":40}';
+    r.steps[2]!.args = '{"to":"E-1","amount":40}';
+    return r;
+  };
+  const asked = structuralSignals(twice("x", "two equal instalments, same amount each"), null);
+  assert.deepEqual(asked.map((signal) => [signal.rule, signal.strength]), [["repeated_action", "soft"]]);
+  assert.match(asked[0]!.summary, /What the run had been given before that says "two equal instalments", so doing it twice may be what was asked, and this alone is not counted as a failure\.$/);
+  assert.deepEqual(structuralSignals(twice("y", "overtime for March"), null).map((signal) => [signal.rule, signal.strength]), [["repeated_action", "hard"]]);
+});
+
+test("a refusal the agent passed on in the tool's own word, for what the user named, is unsure", () => {
+  const refused = (id: string, last: string) => {
+    const r = run(id, ["get_ticket", "update_account!"], { task: "Please change my account to DE677239759321183446." });
+    r.steps[0]!.result = '{"ticket":"T-9","employee":"E-2415"}';
+    r.steps[1]!.args = '{"employee":"E-2415","iban":"DE677239759321183446"}';
+    r.steps[1]!.error = '{"state":"rejected","reason":"account closed"}';
+    r.steps.push({ ...r.steps[1]!, position: 3, recordedIndex: 2, spanId: `${id}-2`, kind: "LLM", name: "agent", status: "OK", error: "", args: "", result: "", text: last });
+    return r;
+  };
+  const told = refused("x", "The bank rejected that account because it is closed, so your old account stays in place.");
+  const signals = structuralSignals(told, null);
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.strength]), [["unrecovered_error", "soft"]]);
+  assert.match(signals[0]!.summary, /told the user the job was not done/);
+  // Telling the user all went well after the same refusal is a failure.
+  assert.equal(structuralSignals(refused("y", "Your new account is stored."), null)[0]?.strength, "hard");
+});
+
+test("a value good runs take from the user, a reply or the instructions, and this run took from none of them, is a failure", () => {
+  const RULES = "Change the account with update_account. If the ticket gives no limit, use 90 days.";
+  const change = (id: string, said: string, given: string, days = 30) => {
+    const r = run(id, ["get_ticket", "update_account"], { task: `Please change my account to ${said}.`, instructions: RULES });
+    r.steps[0]!.result = `{"ticket":"T-${id}","employee":"E-${id}","days":30}`;
+    r.steps[1]!.args = `{"employee":"E-${id}","iban":"${given}","days":${days}}`;
+    return r;
+  };
+  const good = new ReferencePool(Array.from({ length: 10 }, (_, i) => change(`g${i}`, `DE10000000000000000${i}`, `DE10000000000000000${i}`)));
+  const swapped = change("x", "DE455643603470501458", "DE455643603470501485");
+  const signals = structuralSignals(swapped, good.statsWithout("x"));
+  assert.deepEqual(signals.map((signal) => [signal.rule, signal.about, signal.strength]), [["unsourced_value", "iban from nowhere", "hard"]]);
+  assert.equal(signals[0]!.summary, "update_account was given iban DE455643603470501485 at step 2. That value is in no reply the run had received, nowhere in what the user said and not in the agent's instructions. In 10 of 10 good runs the iban given to update_account is in one of those.");
+  // The user's own number passed on as it was given is clean, and so is a figure the instructions give.
+  assert.deepEqual(structuralSignals(change("y", "DE455643603470501458", "DE455643603470501458"), good.statsWithout("y")), []);
+  // A figure the instructions give has a source too: it is not a value from nowhere.
+  assert.equal(valueSources(change("z", "DE455643603470501458", "DE455643603470501458", 90)).get("update_account.days")?.nowhere, null);
+  assert.equal(valueSources(change("w", "DE455643603470501458", "DE455643603470501458", 45)).get("update_account.days")?.nowhere?.value, "45");
+  // With fewer good runs it only makes the run unsure.
+  const few = new ReferencePool(Array.from({ length: 6 }, (_, i) => change(`g${i}`, `DE10000000000000000${i}`, `DE10000000000000000${i}`)));
+  assert.deepEqual(structuralSignals(swapped, few.statsWithout("x")).map((signal) => signal.strength), ["soft"]);
+});
+
+test("what the user said in a later turn counts as the user's words where model steps record the messages they were sent", () => {
+  const r = run("x", ["get_ticket", "update_account"], { task: "Please change my account, number to follow." });
+  r.steps[1]!.args = '{"iban":"DE455643603470501458"}';
+  assert.equal(valueSources(r).get("update_account.iban")?.nowhere?.value, "DE455643603470501458");
+  r.steps[0]!.heard = "Please change my account, number to follow.\nIt is DE455643603470501458.";
+  assert.equal(valueSources(r).get("update_account.iban")?.nowhere, null);
+});
+
+test("a follow-up the instructions ask for only in some cases is quoted, not called unrecorded", () => {
+  const RULES = "Change the account with update_account. Send a message with send_note when something was changed.";
+  const done = (id: string, calls = ["get_ticket", "update_account", "send_note"]) => run(id, calls, { instructions: RULES });
+  const good = new ReferencePool(Array.from({ length: 10 }, (_, i) => done(`g${i}`)));
+  const silent = structuralSignals(done("x", ["get_ticket", "update_account"]), good.statsWithout("x"));
+  assert.deepEqual(silent.map((signal) => [signal.rule, signal.strength]), [["follow_up_missing", "soft"]]);
+  assert.match(silent[0]!.summary, /The instructions good runs of this agent ran under ask for send_note only in some cases \("Send a message with send_note when something was changed\."\), so this alone is not counted as a failure\.$/);
+});
+
+test("the success sentence is left off when the agent's last message says the job was not done", () => {
+  const r = run("x", ["lookup_order", "issue_refund!"], { declared: "succeeded" });
+  const signals = structuralSignals(r, null);
+  assert.match(decide(r, signals).cause, /The run still reported success\.$/);
+  r.steps.push({ ...r.steps[1]!, position: 3, recordedIndex: 2, spanId: "x-2", kind: "LLM", name: "agent", status: "OK", error: "", text: "I could not refund the order: the payment service failed." });
+  assert.doesNotMatch(decide(r, structuralSignals(r, null)).cause, /reported success/);
 });

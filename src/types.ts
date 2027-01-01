@@ -26,6 +26,11 @@ export interface Step {
   args: string;
   result: string;
   text: string;
+  /**
+   * What the user had said by this step, where a model step records the messages it was sent
+   * (OpenTelemetry GenAI traces keep the whole exchange on each turn). Not set otherwise.
+   */
+  heard?: string;
 }
 
 export interface Run {
