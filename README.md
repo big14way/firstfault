@@ -277,7 +277,7 @@ With `claude-haiku-5-5` as reader both desks come to 16 of 16 and 18 of 18 with 
 - A rule that holds only for some values (a second read above 100) and an answer that was read and then ignored (consent "missing", assay run all the same) leave the step order of a good run. The rules do not see them.
 - The reader judges what the agent did, not whether the job got done. By itself it passed runs where a payment was declined or a service stayed down and the agent reported that correctly (`evals/results/`). Those failures are found by the rules, which do not ask who is to blame. Rewording its instructions to ask whether the job got done did not change that with the small free model, so the rewording was not kept.
 - The reader's numbers come from small models: `claude-haiku-5-5`, and free Gemini and Groq models bounded by their daily quotas.
-- The hosted page is one sample report, made on 31 December 2026 and copied there as the command wrote it. Nothing hosted checks your own runs: the checker runs on your machine and writes its report there.
+- The two hosted pages are sample reports, one made on 31 December 2026 by the rules alone and one on 1 January 2027 with the two agents, each copied there as the command wrote it. Nothing hosted checks your own runs: the checker runs on your machine and writes its report there.
 - A third retail sample, 80 more runs, has not been touched. It is kept for checking any later change to the rules or the reader.
 
 ## Data
