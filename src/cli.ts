@@ -226,7 +226,7 @@ const main = async (): Promise<void> => {
         `${taken.slice(0, 5).map(([id, was]) => `${was} as ${id}`).join(", ")}${taken.length > 5 ? ", …" : ""}. The findings carry both ids.`);
     }
     if (renamed.length > 0) {
-      console.error(`${renamed.length} ${renamed.length === 1 ? "run has an id" : "runs have ids"} that TrajectDB already holds for a different run. ` +
+      console.error(`${renamed.length} ${renamed.length === 1 ? "run has an id" : "runs have ids"} that TrajectDB already holds with other content: another run, or the same run in another shape, loaded earlier or from another file of this check. ` +
         `${renamed.length === 1 ? "It is" : "They are"} checked under a name of ${renamed.length === 1 ? "its" : "their"} own: ` +
         `${renamed.slice(0, 5).map((one) => `${one.from} as ${one.to}`).join(", ")}${renamed.length > 5 ? ", …" : ""}`);
     }
